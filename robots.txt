@@ -1,0 +1,5 @@
+# mehmet.akcin.net — everyone is welcome, search engines and AI assistants included
+User-agent: *
+Allow: /
+
+Sitemap: https://mehmet.akcin.net/sitemap.xml
