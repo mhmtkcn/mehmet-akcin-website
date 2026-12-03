@@ -225,7 +225,7 @@
   .proof small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
   @media (max-width: 860px) { .proof { grid-template-columns: 1fr 1fr; } .proof > *:nth-child(3) { border-left: 0; } .proof > *:nth-child(n+3) { border-top: 1px solid var(--line); } }
   @media (max-width: 420px) { .proof > * { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; } }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; max-width: 820px; }
   .who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
   .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 2px; background: var(--bg); }
   .status { font-family: var(--mono); font-size: 12px; color: var(--signal); line-height: 1.5; }
@@ -237,7 +237,7 @@
   h1 .last { background: linear-gradient(100deg, var(--signal) 10%, var(--signal-2) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .role { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 18px; }
   .role .as { color: var(--bg); background: var(--signal); padding: 2px 7px; border-radius: 4px; font-weight: 700; }
-  .lede { font-size: clamp(18px, 2vw, 21px); margin: 0 0 26px; max-width: 30ch; }
+  .lede { font-size: clamp(18px, 2vw, 21px); margin: 0 0 26px; max-width: 44ch; }
   .lede em { font-style: normal; color: var(--signal); }
 
   .cta { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -245,10 +245,6 @@
   .btn:hover { text-decoration: none; border-color: var(--signal); transform: translateY(-1px); }
   .btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); font-weight: 700; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--signal) 60%, transparent); }
 
-  .map-wrap { position: relative; }
-  #map { display: block; width: 100%; aspect-ratio: 95 / 109; max-height: 640px; }
-  .map-cap { position: absolute; left: 0; bottom: 6px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
-  .map-cap b { color: var(--signal); font-weight: 500; }
 
   /* ---------- whois ticker ---------- */
   .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; background: var(--panel); }
@@ -451,7 +447,6 @@
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .map-wrap { max-width: 380px; margin: 8px auto 0; width: 100%; }
     .geek { grid-template-columns: 1fr 1fr; }
     .feature, .side, .grid2 { grid-template-columns: 1fr; }
     .clock { display: none; }
@@ -481,7 +476,7 @@
   @media print {
     #biocopy { display: none; }
     :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #0a6b3c; --signal-soft: transparent; --cyan: #000; --grid: transparent; }
-    .bar, .ticker, .map-wrap, .pal, .cta, .term, .who-grid, .hero::before { display: none !important; }
+    .bar, .ticker, .pal, .cta, .term, .who-grid, .hero::before { display: none !important; }
     body { font-size: 11pt; background: #fff; }
     .js .reveal { opacity: 1 !important; transform: none !important; }
     section { padding-top: 22px; } .card, .hop { break-inside: avoid; }
@@ -532,10 +527,6 @@
           <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
           <a class="btn" href="https://edgeuno.com/">edgeuno.com ↗</a>
         </div>
-      </div>
-      <div class="map-wrap">
-        <canvas id="map" aria-label="Stylized animated map of the Americas showing EdgeUno's eight countries connected as one network" role="img"></canvas>
-        
       </div>
     </div>
   </div>
@@ -915,9 +906,9 @@
     var next = curTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
-    syncTheme(); readColors();
+    syncTheme();
   });
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncTheme(); readColors(); }); } catch (e) {}
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncTheme(); }); } catch (e) {}
   syncTheme();
 
   /* language menu: close on outside click; remember choice */
@@ -967,128 +958,6 @@
 
   /* ticker: duplicate content for a seamless loop */
   var tk = document.getElementById('ticker'); tk.innerHTML += tk.innerHTML;
-
-  /* ---------- network map ---------- */
-  var NA = [[-168,66],[-162,70],[-150,71],[-140,70],[-128,70],[-115,68],[-100,68],[-95,72],[-85,70],[-80,64],[-75,62],[-65,60],[-60,55],[-56,52],[-60,47],[-66,44],[-70,42],[-74,40],[-76,35],[-81,31],[-80,25.2],[-82,27],[-84,30],[-89,30],[-94,29],[-97,26],[-97.5,22],[-96,19],[-94,18.3],[-91,18.8],[-90.4,21],[-87,21.3],[-88,16],[-84,15],[-83.5,11],[-80,9],[-77.5,8.6],[-79.5,9.6],[-82,8.3],[-85.5,10.5],[-87.5,13],[-92,14.5],[-95,16],[-100,17],[-105,20],[-105.6,23],[-109,26],[-112,29],[-114.8,31.5],[-117,32.5],[-118.5,34],[-121,35.5],[-124,40],[-124,46],[-125,49],[-130,54],[-135,58],[-140,60],[-148,60],[-152,58],[-158,57],[-162,55],[-165,60]];
-  var SA = [[-77.5,8.6],[-75.5,10.8],[-72,12],[-68,11],[-62,10.6],[-60,8.3],[-57,6],[-52,5],[-50,2],[-48,-1],[-44,-2.5],[-39,-3.8],[-35,-5.5],[-35,-9],[-38,-13],[-39,-17.5],[-40.5,-21.5],[-43,-23],[-48,-26],[-49,-29],[-52,-32],[-55,-35],[-57.5,-37.5],[-62,-39],[-65,-41],[-65.5,-45],[-68,-48],[-69,-51],[-68.5,-54.5],[-71.5,-54],[-74,-51],[-75.5,-46],[-74,-42],[-73.5,-37],[-71.5,-30],[-70.3,-20],[-71,-17.5],[-76,-14],[-79,-8],[-81.2,-5],[-80.2,-1],[-79,1],[-78,3],[-77.4,7]];
-  var CUBA = [[-85,21.9],[-82,23.1],[-77,22.6],[-74.2,20.2],[-77.5,19.9],[-80,21.5],[-84,21.6]];
-  var V = { lon0: -125, lon1: -30, lat0: 52, lat1: -57 };
-
-  var NODES = {
-    MIA: [-80.2, 25.8, 'Miami'], MEX: [-99.1, 19.4, 'Mexico City'], BOG: [-74.1, 4.7, 'Bogotá'],
-    UIO: [-78.5, -0.2, 'Quito'], LIM: [-77.0, -12.0, 'Lima'], SCL: [-70.7, -33.4, 'Santiago'],
-    EZE: [-58.4, -34.6, 'Buenos Aires'], GRU: [-46.6, -23.5, 'São Paulo']
-  };
-  var LINKS = [['MIA','MEX'],['MIA','BOG'],['MIA','GRU'],['MEX','BOG'],['BOG','UIO'],['UIO','LIM'],['LIM','SCL'],['SCL','EZE'],['EZE','GRU'],['BOG','GRU'],['LIM','GRU']];
-
-  function inPoly(x, y, p) {
-    var c = false;
-    for (var i = 0, j = p.length - 1; i < p.length; j = i++) {
-      if (((p[i][1] > y) !== (p[j][1] > y)) && (x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0])) c = !c;
-    }
-    return c;
-  }
-  var DOTS = [];
-  for (var la = V.lat0; la > V.lat1; la -= 1.3) {
-    for (var lo = V.lon0; lo < V.lon1; lo += 1.3) {
-      if (inPoly(lo, la, NA) || inPoly(lo, la, SA) || inPoly(lo, la, CUBA)) DOTS.push([lo, la]);
-    }
-  }
-
-  var cv = document.getElementById('map'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
-  var C = {};
-  function readColors() {
-    var s = getComputedStyle(root);
-    ['--dot','--signal','--line','--muted','--ink','--bg','--amber'].forEach(function (k) { C[k] = s.getPropertyValue(k).trim(); });
-    paintDots();
-  }
-  if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', readColors); } catch (e) {} }
-
-  function P(lon, lat) { return [(lon - V.lon0) / (V.lon1 - V.lon0) * W, (V.lat0 - lat) / (V.lat0 - V.lat1) * H]; }
-  function size() {
-    var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    paintDots();
-  }
-  /* the land dots never change, so paint them once to an offscreen layer */
-  var layer = document.createElement('canvas');
-  function paintDots() {
-    if (!W || !C['--dot']) return;
-    layer.width = W * dpr; layer.height = H * dpr;
-    var lx = layer.getContext('2d'); lx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    lx.fillStyle = C['--dot']; var r = Math.max(0.9, W / 430);
-    for (var i = 0; i < DOTS.length; i++) { var p = P(DOTS[i][0], DOTS[i][1]); lx.beginPath(); lx.arc(p[0], p[1], r, 0, 6.283); lx.fill(); }
-  }
-  function ctrl(a, b) {
-    var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1];
-    var k = 0.18; return [mx - dy * k, my + dx * k];
-  }
-  function bez(a, c, b, t) {
-    var u = 1 - t; return [u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]];
-  }
-
-  var packets = [];
-  function spawn() {
-    var L = LINKS[(Math.random() * LINKS.length) | 0];
-    var fwd = Math.random() < 0.5;
-    packets.push({ a: fwd ? L[0] : L[1], b: fwd ? L[1] : L[0], t: 0, s: 0.004 + Math.random() * 0.006 });
-  }
-  for (var i = 0; i < 10; i++) { spawn(); packets[i].t = Math.random(); }
-
-  var hot = {}, hopEl = document.getElementById('hop');
-  var popEls = {}; document.querySelectorAll('.pop').forEach(function (el) { popEls[el.getAttribute('data-c')] = el; });
-
-  function draw(time) {
-    cx.clearRect(0, 0, W, H);
-    if (layer.width) cx.drawImage(layer, 0, 0, W, H);
-
-    cx.lineWidth = 1; cx.strokeStyle = C['--signal']; cx.globalAlpha = 0.22;
-    LINKS.forEach(function (L) {
-      var a = P(NODES[L[0]][0], NODES[L[0]][1]), b = P(NODES[L[1]][0], NODES[L[1]][1]), c = ctrl(a, b);
-      cx.beginPath(); cx.moveTo(a[0], a[1]); cx.quadraticCurveTo(c[0], c[1], b[0], b[1]); cx.stroke();
-    });
-    cx.globalAlpha = 1;
-
-    for (var j = packets.length - 1; j >= 0; j--) {
-      var k = packets[j], a = P(NODES[k.a][0], NODES[k.a][1]), b = P(NODES[k.b][0], NODES[k.b][1]), c = ctrl(a, b);
-      if (!reduce) k.t += k.s;
-      for (var q = 0; q < 6; q++) {
-        var tt = k.t - q * 0.025; if (tt < 0) break;
-        var pt = bez(a, c, b, Math.min(tt, 1));
-        cx.globalAlpha = (1 - q / 6) * 0.9; cx.fillStyle = C['--signal'];
-        cx.beginPath(); cx.arc(pt[0], pt[1], (q === 0 ? 2.4 : 1.6) * Math.max(1, W / 420), 0, 6.283); cx.fill();
-      }
-      cx.globalAlpha = 1;
-      if (k.t >= 1) { hot[k.b] = time; if (hopEl) hopEl.textContent = k.a + ' → ' + k.b; packets.splice(j, 1); spawn(); }
-    }
-
-    Object.keys(NODES).forEach(function (id) {
-      var n = NODES[id], p = P(n[0], n[1]);
-      var age = hot[id] ? (time - hot[id]) / 700 : 9, glow = Math.max(0, 1 - age);
-      cx.fillStyle = C['--signal'];
-      cx.globalAlpha = 0.18 + glow * 0.4;
-      cx.beginPath(); cx.arc(p[0], p[1], 7 + glow * 9, 0, 6.283); cx.fill();
-      cx.globalAlpha = 1;
-      cx.beginPath(); cx.arc(p[0], p[1], id === 'MIA' ? 4.5 : 3.5, 0, 6.283); cx.fill();
-      cx.fillStyle = C['--muted']; cx.font = '500 ' + Math.max(10, Math.round(W / 46)) + 'px "JetBrains Mono", monospace';
-      var left = (id === 'MEX' || id === 'LIM' || id === 'UIO' || id === 'SCL');
-      cx.textAlign = left ? 'right' : 'left';
-      cx.fillText(id, p[0] + (left ? -10 : 10), p[1] + 4);
-      if (popEls[id]) popEls[id].classList.toggle('hot', glow > 0.2);
-    });
-  }
-
-  var running = true, raf;
-  function loop(t) { draw(t || 0); if (running && !reduce) raf = requestAnimationFrame(loop); }
-  size(); readColors(); loop(0);
-  window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
-  if ('IntersectionObserver' in window && !reduce) {
-    new IntersectionObserver(function (e) {
-      var vis = e[0].isIntersecting;
-      if (vis && !running) { running = true; raf = requestAnimationFrame(loop); }
-      if (!vis) { running = false; cancelAnimationFrame(raf); }
-    }).observe(cv);
-  }
 
   /* ---------- section reveal + nav highlight ---------- */
   var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
