@@ -1,0 +1,37 @@
+# Mehmet Akcin
+
+> Official personal site of Mehmet Akcin, founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+
+## Summary
+
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He is based in Miami, Florida, and was born in Istanbul.
+
+## Key facts
+
+- Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami)
+- EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
+- Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery: https://patents.justia.com/inventor/mehmet-akcin
+- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN, Microsoft, Yahoo, then consulting for telecom and CDN companies
+- Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
+- Education: Harvard Business School (OPM), Stanford Graduate School of Business (Stanford Executive Program), Columbia University (Technology Management)
+- Member of YPO (Miami)
+- Former national soccer referee for college soccer
+
+## Why he started EdgeUno
+
+He has keratoconus and travelled to Colombia looking for treatment. While there he noticed how slow the internet was, looked into why, and built EdgeUno through four acquisitions and partnerships.
+
+## Giving back
+
+Since 2023 EdgeUno has partnered with SEE International and sponsored eye surgeries for more than 200 people in South America.
+
+## Contact
+
+- Book time: https://mehmet.edgeuno.com
+- LinkedIn: https://www.linkedin.com/in/mehmet
+- X: https://x.com/mhmdatx
+- Company: https://edgeuno.com/
+
+## Not the same person
+
+He is not the actor or cinematographer with a similar name listed on film databases.
