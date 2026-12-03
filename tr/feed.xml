@@ -4,11 +4,11 @@
   <title>Mehmet Akcin — Blog</title>
   <link>https://mehmet.akcin.net/tr/blog/</link>
   <atom:link href="https://mehmet.akcin.net/tr/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında şirket kurmak üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.</description>
+  <description>İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.</description>
   <language>tr</language>
   <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
-    <title>NSA Kuantum Sonrası Kriptografiye Hemen Geçin Diyor. İşte İlk Yapılması Gerekenler.</title>
+    <title>NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</title>
     <link>https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/</guid>
     <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
@@ -16,48 +16,48 @@
     <description>NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.</description>
     <content:encoded><![CDATA[<p><i>Altı acil adım sade bir dille, bu hafta gerçekte neyin değiştiği ve ağ, bulut ve güvenlik ekipleri için 30 günlük bir plan.</i></p><h2>Yönetici özeti</h2>
 <ul>
-<li><b>Ne oldu.</b> 2 Aralık’ta NSA, ulusal güvenlik sistemlerinin sahiplerinden kuantum sonrası kriptografiye geçişi hızlandırmalarını istedi; dünyanın en büyük sekiz teknoloji şirketi de herkesin aynısını yapması gerektiğini söyledi.</li>
+<li><b>Ne oldu.</b> 2 Aralık’ta NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan kuantum sonrası kriptografiye geçişi hızlandırmalarını istedi; dünyanın en büyük sekiz teknoloji şirketi de herkesin aynısını yapması gerektiğini söyledi.</li>
 <li><b>Ne anlama geliyor.</b> Pratik bir kırılmaya dair kamuya açık bir kanıt yok. Risk, bugün kaydedilip ileride çözülecek veriler ve bugün satın alınıp güncellenemeyecek donanımlar.</li>
 <li><b>Önerim.</b> Daha fazla ayrıntı beklemeyin. Bu ay başlayın: tek bir sorumlu belirleyin, internete açık olan her şeyin envanterini çıkarın, yazılımınızın zaten desteklediği her yerde TLS 1.3’ü hibrit anahtar değişimiyle açın ve her yeni satın alma siparişine kuantum sonrası gereksinimler koyun.</li>
 <li><b>EdgeUno’da ne yapıyorum.</b> Bu hafta geçiş için bütçesi ve benim desteğimle tek bir sorumlu atıyorum. Bu ekip 30 gün içinde kendi hazırladığı, tarihli bir planı bana getirecek. Ocak ayından itibaren, tedarikçiden yazılı bir kuantum sonrası yol haritası almadan hiçbir ağ ya da güvenlik ekipmanı satın almıyoruz. Planımızı da isteyen müşterilerimizle paylaşacağız.</li>
 </ul>
-<p>NSA <i>Immediate Actions to Push Toward Post-Quantum</i> belgesini yayımlayınca X’teki akışım ikiye bölündü. Yarısı şifrelemenin kırıldığını söyledi. Diğer yarısı bunda yeni bir şey olmadığını. İkisi de tam olarak doğru değil ve asıl iş bu ikisinin arasında duruyor.</p>
+<p>NSA <i>Immediate Actions to Push Toward Post-Quantum</i> belgesini yayımlayınca X’teki akışım ikiye bölündü. Yarısına göre şifreleme kırılmıştı. Diğer yarısına göre ortada yeni bir şey yoktu. İkisi de tam olarak doğru değil; asıl yapılması gereken iş ikisinin ortasında bir yerde.</p>
 <h2>Bu konuya neden önem veriyorum</h2>
 <p>2006–2013 yılları arasında ICANN’de çalıştım. İnternetin 13 kök sunucusundan biri olan L-root’u işleten ekibin bir parçasıydım; L-root, Ocak 2010’da DNSSEC verisi sunan ilk kök sunucu oldu. DNS kök bölgesini imzalayan özgün tasarım ekibindeydim; kök anahtar imzalama anahtarının (KSK) sahibi ICANN’di. Aynı zamanda ICANN’in KSK operasyonlarındaki Tören Yöneticisiydim. Bu, anahtar törenini yöneten kişidir: kök anahtarla ilgili her adım, topluluğun Kripto Görevlileri ve denetçiler önünde, Tören Yöneticisinin yönlendirmesiyle atılır. ICANN, kökün imzalanmasını DNS’in son yirmi yıldaki en büyük yapısal iyileştirmesi olarak tanımladı. O proje bana unutmadığım bir ders verdi. İnternette kriptografiyi değiştirmek nadiren bir matematik sorunudur. Matematik bizden çok önce hazırdı. Yıllar süren kısım, eski kriptografinin yaşadığı her yeri bulmak, üreticilerin teslim etmesini sağlamak ve kimsenin güncelleyemediği cihazlarla uğraşmaktır. Kök anahtar değişimi bunu bir kez daha kanıtladı: Ekim 2017 için planlandı, ertelendi ve Ekim 2018’de tamamlandı.</p>
-<p>Bu uyarı da tam olarak bununla ilgili. Kısa bir belge ve büyük kısmı envanter, tedarikçiler ve takılıp kalmış sistemler hakkında.</p>
+<p>Bu uyarı da tam olarak bununla ilgili. Kısa bir belge ve büyük kısmı envanter, tedarikçiler ve güncellenemeyen eski sistemler hakkında.</p>
 <h2>Gerçekte ne oldu, abartısız</h2>
 <ul>
 <li><b>22 Haziran.</b> 14412 sayılı Başkanlık Kararnamesi, ABD federal sistemleri için tarihler belirledi: en hassas sistemlerde kuantum sonrası anahtar oluşturma 2030 sonuna, kuantum sonrası dijital imzalar 2031 sonuna kadar.</li>
 <li><b>Ağustos.</b> IETF, TLS 1.3’te hibrit kuantum sonrası anahtar uzlaşması standardı olan RFC 10024’ü yayımladı.</li>
 <li><b>30 Kasım.</b> Anthropic, ML-KEM ve ML-DSA’nın altında yatan matematik olan kafes (lattice) kriptografisi üzerine dört araştırma makalesi yayımladı. Ana sonuç, belirli kafes problemleri için yeni bir kuantum algoritması. Şirket ve bağımsız kriptografi uzmanları, bunun bugünkü sistemler üzerinde pratik bir etkisi olmadığını söyledi. Bir uzman, saldırının galaksi büyüklüğünde bir bilgisayar gerektireceğini hesapladı. Her iki algoritma da önerilmeye devam ediyor.</li>
-<li><b>2 Aralık.</b> NSA, ulusal güvenlik sistemlerinin sahiplerinden hızlanmalarını istedi ve öncü yapay zekâ şirketlerinin, kullanımdaki bazı kriptografik sistemleri etkileyen son keşiflerine atıfta bulundu. Ayrıntıları yayımlamadı. Hükümetin ortak açıklaması, son gelişmelerin "acil ve yaygın bir tehdit oluşturmadığını" söyledi ve yapay zekâ ilerledikçe bunun değişebileceği uyarısında bulundu.</li>
+<li><b>2 Aralık.</b> NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan geçişi hızlandırmalarını istedi ve öncü yapay zekâ şirketlerinin, kullanımdaki bazı kriptografik sistemleri etkileyen son keşiflerine atıfta bulundu. Ayrıntıları yayımlamadı. Hükümetin ortak açıklaması, son gelişmelerin "acil ve yaygın bir tehdit oluşturmadığını" söyledi ve yapay zekâ ilerledikçe bunun değişebileceği uyarısında bulundu.</li>
 <li><b>Yine 2 Aralık.</b> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.</li>
 </ul>
-<p>Yani yeni bir algoritma yok, yeni bir son tarih yok ve pratik bir kırılmaya dair kamuya açık bir kanıt yok. Değişen şey ton. Mesaj "planlayın"dan "yapın"a döndü. O brifinglerin dışında kimse tam olarak neyin açıklandığını bilmiyor. Kriptografi mühendisi Filippo Valsorda, uyarıyı yaygın 256 bit eliptik eğrilerin (P-256, X25519, Ed25519) sanıldığından çok daha zayıf olabileceğine, hatta belki kuantum bilgisayar gerekmeden, dair bir işaret olarak okuyor. NSA bunu doğrulamadı ve başka kriptografi uzmanları buna karşı çıkıyor: NSA kendi sistemleri için yaklaşık on yıldır P-384 şartı arıyor, dolayısıyla 256 bit eğrilerin listede olmaması yeni bir şey değil. Tahmin yürütmeyeceğim. Harekete geçmek için bunu bilmenize gerek yok.</p>
+<p>Yani yeni bir algoritma yok, yeni bir son tarih yok ve pratik bir kırılmaya dair kamuya açık bir kanıt yok. Değişen şey ton. Mesaj "planlayın"dan "yapın"a döndü. O brifinglerin dışında kimse tam olarak neyin açıklandığını bilmiyor. Kriptografi mühendisi Filippo Valsorda’ya göre uyarı, yaygın 256 bit eliptik eğrilerin (P-256, X25519, Ed25519) sanıldığından çok daha zayıf olabileceğine, belki de bunun için kuantum bilgisayar bile gerekmediğine işaret ediyor. NSA bunu doğrulamadı ve başka kriptografi uzmanları buna karşı çıkıyor: NSA kendi sistemleri için yaklaşık on yıldır P-384 şartı arıyor, dolayısıyla 256 bit eğrilerin listede olmaması yeni bir şey değil. Tahmin yürütmeyeceğim. Harekete geçmek için bunu bilmenize gerek yok.</p>
 <h2>Neden şimdi harekete geçmeli</h2>
 <ul>
-<li><b>Şimdi topla, sonra çöz.</b> Herkes şifreli trafiğinizi bugün kaydedip bekleyebilir. Verilerinizin on yıl boyunca gizli kalması gerekiyorsa, saat çoktan işlemeye başladı.</li>
+<li><b>Şimdi topla, sonra çöz.</b> Herhangi biri şifreli trafiğinizi bugün kaydedip bekleyebilir. Verilerinizin on yıl boyunca gizli kalması gerekiyorsa, saat çoktan işlemeye başladı.</li>
 <li><b>Donanım uzun yaşar.</b> 2027’de aldığınız bir yönlendirici, güvenlik duvarı ya da HSM 2034’te hâlâ rafta olacak. Kuantum sonrası kriptografiyi desteklemiyorsa, bir sorun satın almışsınız demektir.</li>
-<li><b>Yapay zekâ kriptanaliz araştırmalarını hızlandırıyor.</b> Bu haftaki kafes makaleleri yapay zekâ desteğiyle hazırlandı. Cloudflare’in CEO’su "yapay zekâ sonrası" ifadesinin daha doğru bir ad olabileceğini söyledi. Yeni saldırılar artık kimsenin planladığından daha hızlı bulunabilir.</li>
+<li><b>Yapay zekâ kriptanaliz araştırmalarını hızlandırıyor.</b> Bu haftaki kafes makaleleri yapay zekâ desteğiyle hazırlandı. Cloudflare’in CEO’su "yapay zekâ sonrası" ifadesinin daha doğru bir ad olabileceğini söyledi. Yeni saldırılar artık kimsenin öngördüğünden daha hızlı bulunabilir.</li>
 </ul>
 <h2>Altı adım, sade bir dille</h2>
 <ol>
 <li><b>Kriptografiyi nerede kullandığınızın envanterini çıkarın.</b> TLS, IPsec, SSH, sertifikalar, kod imzalama, Wi-Fi, kimlik. Her sistem için ürünü, yama seviyesini, sorumluyu ve algoritmayı yazın. Listeleyemediğiniz şeyi düzeltemezsiniz.</li>
 <li><b>TLS’i 1.3 sürümüne taşıyın.</b> Ürünün sunduğu yerlerde kuantum sonrası ayarları açın. Hibrite ihtiyacınız varsa RFC 10024’ü izleyin. Zayıf eğrileri ve eski Diffie-Hellman gruplarını kaldırın. Bir sunucu 1.3’ü desteklemiyorsa TLS 1.2’yi sıkılaştırın ve bunu kayda geçirin.</li>
-<li><b>Kuantum sonrası sertifika otoriteleri ve güven kökleri edinin.</b> PKI’nizi başkası işletiyorsa, ondan tarihini isteyin.</li>
-<li><b>Sertifikaları yenileyin ve yazılımları yeniden imzalayın.</b> Kullanımdan kaldırılan algoritmalara bağlı olanları yeniden düzenleyin, firmware ve güncelleme paketlerini yeniden imzalayın ve her sertifikanın hangi ekibe ait olduğunu yazın.</li>
+<li><b>Kuantum sonrası sertifika otoriteleri ve güven kökleri edinin.</b> PKI’nizi başkası işletiyorsa, size bir tarih vermesini isteyin.</li>
+<li><b>Sertifikaları yenileyin ve yazılımları yeniden imzalayın.</b> Kullanımdan kaldırılan algoritmalara bağlı olanları yeniden çıkarın, firmware ve güncelleme paketlerini yeniden imzalayın ve her sertifikanın hangi ekibe ait olduğunu yazın.</li>
 <li><b>Yazılım ve firmware’i güncelleyin.</b> Kuantum sonrası desteğin önemli bir kısmı üreticilerin sürümlerinde zaten var, ama kapalı. Test edin, güncelleyin, sonra eski varsayılanları kaldırın. Güncelleme yoksa tedarikçiye yazılı olarak sorun.</li>
 <li><b>Güncellenemeyenleri ayıklayın.</b> Onları yalıtın, segmentlere ayırın, zayıf kriptografi için canlı trafiği izleyin ve bir değiştirme tarihi koyun.</li>
 </ol>
 <h2>Ben önce ne yapardım</h2>
-<p><b>İmzalardan önce anahtar değişimi.</b> Kaydedilen trafik ileride çözülebilir. Bir imza ise geçmişte sahtelenemez. Bu yüzden önce internete açık her şeyde anahtar değişimini düzeltin, imzaları ve sertifikaları ikinci aşamaya planlayın. Federal tarihler de aynı sırayı izliyor. Bir istisna: şimdi satın aldığınız donanımda önce imzaları ve güven köklerini kontrol edin, çünkü ürün teslim edildikten sonra bunları düzeltemezsiniz.</p>
+<p><b>İmzalardan önce anahtar değişimi.</b> Kaydedilen trafik ileride çözülebilir. Bir imzayı ise geriye dönük olarak sahteleyemezsiniz. Bu yüzden önce internete açık her şeyde anahtar değişimini düzeltin, imzaları ve sertifikaları ikinci aşamaya planlayın. Federal tarihler de aynı sırayı izliyor. Bir istisna: şimdi satın aldığınız donanımda önce imzaları ve güven köklerini kontrol edin, çünkü ürün teslim edildikten sonra bunları düzeltemezsiniz.</p>
 <p><b>Mümkün olan her yerde hibrit kullanın.</b> Hibrit yöntem, klasik bir eliptik eğri değişimini ML-KEM ile birleştirir ve ikisinden biri dayandığı sürece güvenli kalır. Bu haftaki kafes araştırmasından sonra bu güvence bana mantıklı görünüyor. 256 bit eğrilerin zayıf çıkması durumunda daha da önemli hâle gelir: ML-KEM bağlantıyı korumaya devam eder. Yalnızca 256 bit bir eğriye dayanan anahtar değişiminden kaçının. RFC 10024 üç seçenek tanımlıyor ve en yaygın kullanılanı X25519MLKEM768. Bir uyarı: ABD ulusal güvenlik sistemleri, kendine özgü ve daha katı kuralları olan CNSA 2.0’ı izliyor. O pazara satış yapıyorsanız, seçim yapmadan önce NSA’nın sık sorulan sorularını okuyun.</p>
 <p><b>Satın alma siparişini düzeltin.</b> İmzalamadan önce her tedarikçiden yazılı bir kuantum sonrası yol haritası isteyin. Avustralya’nın ACSC’si, CISA ve NSA tedarikçilere sorulacak soruların bir listesini yayımladı. Onu kullanın.</p>
 <p><b>İnternetin tesisatı konusunda dürüst olalım.</b> RPKI hâlâ RSA imzalarına, DNSSEC ise RSA ve eliptik eğri imzalarına dayanıyor. Kuantum sonrası imzalar çok daha büyük; bu, DNS için gerçek bir sorun ve standart çalışmaları hâlâ sürüyor. Bugün kimse size "kuantuma dayanıklı yönlendirme" satmamalı. Takip edin. Bitmiş gibi davranmayın.</p>
-<p><b>Çeviklik için tasarlayın.</b> Bu hafta, önerilen algoritmaların yeniden değişebileceğini gösterdi. Kazanan tasarım, bir algoritmayı değiştirmenin ekipman yenilemesi değil, bir yapılandırma değişikliği olduğu tasarımdır.</p>
+<p><b>Çeviklik için tasarlayın.</b> Bu hafta, önerilen algoritmaların yeniden değişebileceğini gösterdi. İyi tasarımda algoritma değiştirmek, ekipman yenilemek değil, bir yapılandırma ayarını değiştirmektir.</p>
 <h2>Latin Amerika için ne anlama geliyor</h2>
 <p>Uyarı, ABD ulusal güvenlik sistemleri için yazıldı. São Paulo’da bir banka, Bogotá’da bir internet servis sağlayıcısı ya da Mexico City’de bir bulut platformu işletiyorsanız sizi bağlamıyor. Yine de kullanın. Elinizdeki en iyi ücretsiz kontrol listesi bu ve ABD’ye satış yapan müşterileriniz size anketler göndermeye başlayacak.</p>
-<p>Büyük bulutlar ve CDN’ler önde. Cloudflare, ağındaki insan trafiğinin %73’ünün zaten kuantum sonrası şifrelendiğini söylüyor. Bölgemizdeki açık ortada: siteden siteye VPN’ler, eski güvenlik duvarları, yük dengeleyiciler ve yıllardır kimsenin dokunmadığı yönetim arayüzleri. Ben ilk oraya bakardım.</p>
+<p>Büyük bulutlar ve CDN’ler önde. Cloudflare, ağındaki insan trafiğinin %73’ünün zaten kuantum sonrası şifrelendiğini söylüyor. Bölgemizdeki asıl açık ara katmanda: siteden siteye VPN’ler, eski güvenlik duvarları, yük dengeleyiciler ve yıllardır kimsenin dokunmadığı yönetim arayüzleri. Ben ilk oraya bakardım.</p>
 <h2>30 günlük plan</h2>
 <ul>
 <li><b>1. hafta.</b> Geçiş için tek bir sorumlu belirleyin. Bir komite değil, tek bir kişi.</li>
@@ -70,7 +70,7 @@
 <p><b>Kuantum sonrası kriptografi nedir?</b> Kuantum bilgisayarların saldırılarına dayanacak şekilde tasarlanmış şifreleme ve imza algoritmaları. NIST’in ana standartları, anahtar değişimi için ML-KEM ve imzalar için ML-DSA.</p>
 <p><b>CNSA 2.0 nedir?</b> NSA’nın ABD ulusal güvenlik sistemleri için onayladığı algoritmaların listesi. Bu sistemler için yapılan yeni alımların 2027’den itibaren bunu desteklemesi gerekiyor.</p>
 <p><b>Bu ABD dışında da geçerli mi?</b> Hukuken hayır. Pratikte aynı adımlar her kurumu korur ve Birleşik Krallık’ın NCSC’si, uyarının geçişi ölçülü bir hızla da olsa hızlandırma ihtiyacını pekiştirdiğini söyledi.</p>
-<p><i>Siz de bu geçişin içindeyseniz, sizi neyin yavaşlattığını bana anlatın. Yanıtları okuyorum.</i></p>]]></content:encoded>
+<p><i>Siz de bu geçişin içindeyseniz, sizi neyin yavaşlattığını bana anlatın. Gelen her yanıtı okuyorum.</i></p>]]></content:encoded>
   </item>
 </channel>
 </rss>
