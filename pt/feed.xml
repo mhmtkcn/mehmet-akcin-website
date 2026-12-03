@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Mehmet Akcin — Blog</title>
+  <link>https://mehmet.akcin.net/pt/blog/</link>
+  <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Notas sobre infraestrutura da internet, segurança, data centers e como construir nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
+  <language>pt-br</language>
+  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>A NSA diz que é hora de migrar para a criptografia pós-quântica. Veja o que eu faria primeiro.</title>
+    <link>https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/</guid>
+    <pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>A NSA pede a migração imediata para a criptografia pós-quântica. As seis ações em linguagem simples, o que mudou nesta semana e um plano de 30 dias.</description>
+    <content:encoded><![CDATA[<p><i>As seis ações imediatas em linguagem simples, o que realmente mudou nesta semana e um plano de 30 dias para equipes de redes, nuvem e segurança.</i></p><h2>Resumo executivo</h2>
+<ul>
+<li><b>O que aconteceu.</b> Em 2 de dezembro a NSA pediu aos responsáveis por sistemas de segurança nacional que acelerem a migração para a criptografia pós-quântica, e oito das maiores empresas de tecnologia disseram que todos os outros também deveriam.</li>
+<li><b>O que significa.</b> Não há evidência pública de uma quebra prática. O risco são os dados gravados hoje e decifrados depois, e o hardware comprado agora que não possa ser atualizado.</li>
+<li><b>Minha recomendação.</b> Não espere mais detalhes. Comece neste mês: nomeie um responsável, faça o inventário do que está exposto à internet, ative TLS 1.3 com troca de chaves híbrida onde o seu software já suporta e exija requisitos pós-quânticos em cada novo pedido de compra.</li>
+<li><b>O que vou fazer na EdgeUno.</b> Nesta semana nomeio um responsável pela migração, com orçamento e o meu apoio. Em 30 dias essa equipe me traz um plano com datas feito por ela. A partir de janeiro não compramos equipamentos de rede nem de segurança sem um roteiro pós-quântico por escrito do fornecedor. E compartilharemos nosso plano com os clientes que pedirem.</li>
+</ul>
+<p>Quando a NSA publicou <i>Immediate Actions to Push Toward Post-Quantum</i>, meu feed no X se dividiu em dois. Metade dizia que a criptografia foi quebrada. A outra metade dizia que não há nada de novo. Nenhuma das duas está totalmente certa, e o trabalho de verdade está no meio.</p>
+<h2>Por que eu presto atenção nisso</h2>
+<p>Trabalhei na ICANN de 2006 a 2013. Fiz parte da equipe que operava o L-root, um dos 13 servidores raiz da internet, e em janeiro de 2010 ele foi o primeiro servidor raiz a servir dados DNSSEC. Também estive na equipe de projeto original que assinou a zona raiz do DNS, com a ICANN como detentora da chave de assinatura de chaves da raiz (KSK). Também fui o Administrador de Cerimônia da ICANN para as operações da KSK. É a pessoa que conduz a cerimônia de chaves: cada passo com a chave raiz acontece sob a direção do Administrador de Cerimônia, diante dos Oficiais Criptográficos da comunidade e dos auditores. A ICANN descreveu a assinatura da raiz como a maior melhoria estrutural do DNS em vinte anos. Esse projeto me ensinou uma lição que não esqueci. Mudar a criptografia da internet quase nunca é um problema de matemática. A matemática estava pronta muito antes de nós. O que leva anos é encontrar cada lugar onde a criptografia antiga vive, fazer os fabricantes entregarem e decidir o que fazer com os equipamentos que ninguém consegue atualizar. A troca da chave raiz provou isso de novo: foi planejada para outubro de 2017, adiada e concluída em outubro de 2018.</p>
+<p>É exatamente disso que o alerta trata. É um documento curto, e a maior parte fala de inventário, fornecedores e sistemas travados.</p>
+<h2>O que realmente aconteceu, sem drama</h2>
+<ul>
+<li><b>22 de junho.</b> A Ordem Executiva 14412 definiu prazos para os sistemas federais dos Estados Unidos: estabelecimento de chaves pós-quântico nos sistemas mais sensíveis até o fim de 2030 e assinaturas digitais pós-quânticas até o fim de 2031.</li>
+<li><b>Agosto.</b> O IETF publicou a RFC 10024, o padrão para acordo de chaves híbrido pós-quântico no TLS 1.3.</li>
+<li><b>30 de novembro.</b> A Anthropic publicou quatro artigos de pesquisa sobre criptografia de reticulados, a matemática por trás do ML-KEM e do ML-DSA. O resultado principal é um novo algoritmo quântico para certos problemas de reticulados. A empresa e criptógrafos externos disseram que ele não tem efeito prático nos sistemas de hoje. Um especialista estimou que o ataque exigiria um computador do tamanho de uma galáxia. Os dois algoritmos continuam sendo a recomendação.</li>
+<li><b>2 de dezembro.</b> A NSA pediu aos responsáveis por sistemas de segurança nacional que acelerem, citando descobertas recentes de empresas de IA de fronteira que afetam alguns sistemas criptográficos em uso. Não publicou os detalhes. A declaração conjunta do governo disse que os avanços recentes não representam uma ameaça imediata e generalizada, e alertou que isso pode mudar à medida que a IA avança.</li>
+<li><b>Também em 2 de dezembro.</b> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI e Oracle apoiaram publicamente a orientação.</li>
+</ul>
+<p>Ou seja: não há algoritmo novo, não há prazo novo e não há evidência pública de uma quebra prática. O que mudou foi o tom. A mensagem passou de "planejem" para "façam". Ninguém fora dessas reuniões sabe exatamente o que foi informado. O engenheiro de criptografia Filippo Valsorda lê o alerta como um sinal de que as curvas elípticas comuns de 256 bits (P-256, X25519, Ed25519) podem ser muito mais fracas do que se pensava, possivelmente até sem um computador quântico. A NSA não confirmou isso, e outros criptógrafos discordam: a NSA exige P-384 em seus próprios sistemas há cerca de uma década, então deixar de fora as curvas de 256 bits não é novidade. Eu não vou adivinhar. Não é preciso saber para agir.</p>
+<h2>Por que agir agora</h2>
+<ul>
+<li><b>Colher agora, decifrar depois.</b> Qualquer um pode gravar hoje o seu tráfego criptografado e esperar. Se os seus dados precisam continuar privados daqui a dez anos, o relógio já começou a correr.</li>
+<li><b>Hardware dura muito tempo.</b> Um roteador, firewall ou HSM comprado em 2027 ainda estará no rack em 2034. Se ele não suporta criptografia pós-quântica, você comprou um problema.</li>
+<li><b>A IA está acelerando a pesquisa em criptoanálise.</b> Os artigos sobre reticulados desta semana foram feitos com ajuda de IA. O CEO da Cloudflare sugeriu que "pós-IA" talvez seja um nome melhor. Novos ataques podem surgir mais rápido do que qualquer um previa.</li>
+</ul>
+<h2>As seis ações, em linguagem simples</h2>
+<ol>
+<li><b>Inventariar onde a criptografia é usada.</b> TLS, IPsec, SSH, certificados, assinatura de código, Wi-Fi, identidade. Para cada sistema, anote produto, nível de patch, responsável e algoritmo. Não dá para corrigir o que não dá para listar.</li>
+<li><b>Levar o TLS para a versão 1.3.</b> Ative as opções pós-quânticas onde o produto as tiver. Se precisar de híbrido, siga a RFC 10024. Remova curvas fracas e grupos Diffie-Hellman antigos. Se um servidor não suporta 1.3, reforce o TLS 1.2 e registre.</li>
+<li><b>Ter autoridades certificadoras e raízes de confiança pós-quânticas.</b> Se outra empresa opera a sua PKI, peça a data dela.</li>
+<li><b>Substituir certificados e assinar o software de novo.</b> Reemita o que depende de algoritmos obsoletos, assine novamente firmware e pacotes de atualização, e anote qual equipe é dona de cada certificado.</li>
+<li><b>Atualizar software e firmware.</b> Muito suporte pós-quântico já vem nas versões dos fabricantes, desligado. Teste, atualize e depois remova os padrões antigos. Onde não houver atualização, pergunte ao fornecedor por escrito.</li>
+<li><b>Fazer a triagem do que não pode ser atualizado.</b> Isole, segmente, monitore o tráfego em tempo real para detectar criptografia fraca e defina uma data de substituição.</li>
+</ol>
+<h2>O que eu faria primeiro</h2>
+<p><b>Troca de chaves antes de assinaturas.</b> Tráfego gravado pode ser decifrado mais tarde. Uma assinatura não pode ser falsificada no passado. Por isso, corrija primeiro a troca de chaves em tudo que está exposto à internet e deixe assinaturas e certificados para a segunda fase. Os prazos federais seguem essa mesma ordem. Uma exceção: no hardware que você comprar agora, verifique primeiro as assinaturas e as raízes de confiança, porque isso não dá para corrigir depois da entrega.</p>
+<p><b>Use híbrido onde puder.</b> O modo híbrido combina uma troca clássica de curva elíptica com ML-KEM e continua seguro enquanto um dos dois resistir. Depois da pesquisa sobre reticulados desta semana, essa proteção me parece sensata. Isso importa ainda mais se as curvas de 256 bits se mostrarem fracas: o ML-KEM continua protegendo a conexão. Evite trocas de chaves que dependam apenas de uma curva de 256 bits. A RFC 10024 define três opções, e X25519MLKEM768 é a mais implantada. Um cuidado: os sistemas de segurança nacional dos Estados Unidos seguem o CNSA 2.0, que tem regras próprias e mais rígidas. Se você vende para esse mercado, leia as perguntas frequentes da NSA antes de escolher.</p>
+<p><b>Corrija o pedido de compra.</b> Peça a cada fornecedor um roteiro pós-quântico por escrito antes de assinar. O ACSC da Austrália, a CISA e a NSA publicaram uma lista de perguntas para fornecedores. Use.</p>
+<p><b>Sejamos honestos sobre a infraestrutura da internet.</b> O RPKI ainda depende de assinaturas RSA, e o DNSSEC de assinaturas RSA e de curva elíptica. Assinaturas pós-quânticas são muito maiores, o que é um problema real para o DNS, e os padrões ainda estão em desenvolvimento. Hoje ninguém deveria vender "roteamento seguro contra o quântico". Acompanhe. Não finja que está resolvido.</p>
+<p><b>Projete para a agilidade.</b> Esta semana mostrou que os algoritmos recomendados podem mudar de novo. O projeto vencedor é aquele em que trocar um algoritmo é uma mudança de configuração, e não uma troca completa de equipamentos.</p>
+<h2>O que isso significa para a América Latina</h2>
+<p>O alerta foi escrito para os sistemas de segurança nacional dos Estados Unidos. Se você opera um banco em São Paulo, um provedor em Bogotá ou uma nuvem na Cidade do México, ele não obriga você a nada. Use mesmo assim. É a melhor lista de verificação gratuita que existe, e os clientes que vendem para os Estados Unidos vão começar a mandar questionários.</p>
+<p>As grandes nuvens e CDNs estão na frente. A Cloudflare diz que 73% do tráfego humano em sua rede já usa criptografia pós-quântica. A lacuna na nossa região está no meio: VPNs site a site, firewalls antigos, balanceadores de carga e interfaces de gerência em que ninguém mexe há anos. É ali que eu olharia primeiro.</p>
+<h2>Um plano de 30 dias</h2>
+<ul>
+<li><b>Semana 1.</b> Nomeie um responsável pela migração. Uma pessoa, não um comitê.</li>
+<li><b>Semanas 1 e 2.</b> Faça o inventário de tudo que está exposto à internet. Os sistemas internos vêm depois.</li>
+<li><b>Semanas 2 e 3.</b> Ative TLS 1.3 e troca de chaves híbrida onde o seu software atual já suporta.</li>
+<li><b>Semana 3.</b> Envie as perguntas aos seus dez principais fornecedores e inclua requisitos pós-quânticos nos novos pedidos de compra.</li>
+<li><b>Semana 4.</b> Publique a lista de sistemas que não podem ser atualizados, com medidas de isolamento e datas de substituição. Revise todo mês com a liderança.</li>
+</ul>
+<h2>Perguntas frequentes</h2>
+<p><b>O que é criptografia pós-quântica?</b> Algoritmos de cifragem e assinatura projetados para resistir a ataques de computadores quânticos. Os principais padrões do NIST são o ML-KEM para troca de chaves e o ML-DSA para assinaturas.</p>
+<p><b>O que é o CNSA 2.0?</b> A lista de algoritmos aprovados pela NSA para os sistemas de segurança nacional dos Estados Unidos. As novas compras para esses sistemas devem suportá-la a partir de 2027.</p>
+<p><b>Isso vale fora dos Estados Unidos?</b> Legalmente, não. Na prática, os mesmos passos protegem qualquer organização, e o NCSC do Reino Unido disse que o alerta reforça a necessidade de acelerar a migração, em ritmo medido.</p>
+<p><i>Se você também está nessa migração, me conte o que está travando. Eu leio as respostas.</i></p>]]></content:encoded>
+  </item>
+</channel>
+</rss>

@@ -1,0 +1,650 @@
+#!/usr/bin/env python3
+"""Builds mehmet.akcin.net in English, Turkish, Spanish (Colombia) and Portuguese (Brazil).
+
+Sources
+  src/home.html            English homepage template
+  src/i18n_home.py         homepage translations (en -> tr, es, pt)
+  content/posts/<id>/      meta.json + en.html, tr.html, es.html, pt.html
+
+Output (committed; GitHub Pages serves it as-is, .nojekyll)
+  /, /tr/, /es/, /pt/                   homepages
+  /blog/, /tr/blog/, /es/blog/, /pt/blog/  blog indexes
+  /<lang>/blog/<slug>/                  posts
+  feed.xml per language, sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html, og images
+"""
+import html, json, os, re, shutil, sys, datetime as dt
+from email.utils import format_datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE = "https://mehmet.akcin.net"
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from i18n_home import T  # noqa
+
+def flag(code):
+    if code == "us":
+        stripes = "".join(f'<rect y="{i*20/13:.3f}" width="30" height="{20/13:.3f}" fill="#b22234"/>' for i in range(0, 13, 2))
+        return f'<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/>{stripes}<rect width="12" height="10.77" fill="#3c3b6e"/></svg>'
+    if code == "tr":
+        import math
+        cx, cy, R, r = 17.4, 10, 2.35, 0.95
+        pts = []
+        for k in range(10):
+            a = math.pi / 2 + k * math.pi / 5
+            rad = R if k % 2 == 0 else r
+            pts.append(f"{cx + rad*math.cos(a+math.pi/2):.2f},{cy - rad*math.sin(a+math.pi/2):.2f}")
+        return ('<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/>'
+                '<circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/>'
+                f'<polygon points="{" ".join(pts)}" fill="#fff"/></svg>')
+    if code == "co":
+        return ('<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/>'
+                '<rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg>')
+    if code == "br":
+        return ('<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/>'
+                '<polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/>'
+                '<path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg>')
+
+LANGS = {
+    "en": dict(prefix="/",    html="en",    hreflang=["en"],          og="en_US", name="English",   short="EN", flag="us", idx=1),
+    "tr": dict(prefix="/tr/", html="tr",    hreflang=["tr"],          og="tr_TR", name="Türkçe",    short="TR", flag="tr", idx=2),
+    "es": dict(prefix="/es/", html="es-CO", hreflang=["es-CO", "es"], og="es_CO", name="Español",   short="ES", flag="co", idx=3),
+    "pt": dict(prefix="/pt/", html="pt-BR", hreflang=["pt-BR", "pt"], og="pt_BR", name="Português", short="PT", flag="br", idx=4),
+}
+ORDER = ["en", "tr", "es", "pt"]
+
+UI = {
+    "en": dict(blog="Blog", writing="Latest writing", allposts="All posts →", read="Read →", minread="{n} min read",
+               by="By Mehmet Akcin", sources="Sources", alsoin="Also available in", home="Home", back="← mehmet.akcin.net",
+               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notes on internet infrastructure, security, data centers and building in the Americas. Every post is published in English, Turkish, Spanish and Portuguese.",
+               empty="First posts are on the way.", rss="RSS feed", share="Share", copy="Copy link", copied="Link copied",
+               book="book_time() →", updated="Updated", published="Published", toc="On this page",
+               day="Day", night="Night", theme_aria="Switch between day and night mode", lang_aria="Choose language",
+               nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · no cookies · no analytics"),
+    "tr": dict(blog="Blog", writing="Son yazılar", allposts="Tüm yazılar →", read="Oku →", minread="{n} dk okuma",
+               by="Yazan: Mehmet Akcin", sources="Kaynaklar", alsoin="Diğer diller", home="Ana sayfa", back="← mehmet.akcin.net",
+               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında şirket kurmak üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.",
+               empty="İlk yazılar yolda.", rss="RSS akışı", share="Paylaş", copy="Bağlantıyı kopyala", copied="Bağlantı kopyalandı",
+               book="randevu_al() →", updated="Güncellendi", published="Yayımlandı", toc="Bu sayfada",
+               day="Gündüz", night="Gece", theme_aria="Gündüz ve gece modu arasında geçiş yap", lang_aria="Dil seçin",
+               nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle yazılmış HTML · çerez yok · analitik yok"),
+    "es": dict(blog="Blog", writing="Lo más reciente", allposts="Todos los artículos →", read="Leer →", minread="{n} min de lectura",
+               by="Por Mehmet Akcin", sources="Fuentes", alsoin="También disponible en", home="Inicio", back="← mehmet.akcin.net",
+               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestructura de internet, seguridad, data centers y cómo construir en las Américas. Cada artículo se publica en inglés, turco, español y portugués.",
+               empty="Los primeros artículos vienen en camino.", rss="Feed RSS", share="Compartir", copy="Copiar enlace", copied="Enlace copiado",
+               book="agendar_cita() →", updated="Actualizado", published="Publicado", toc="En esta página",
+               day="Día", night="Noche", theme_aria="Cambiar entre modo día y modo noche", lang_aria="Elegir idioma",
+               nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · sin cookies · sin analítica"),
+    "pt": dict(blog="Blog", writing="Textos recentes", allposts="Todos os textos →", read="Ler →", minread="{n} min de leitura",
+               by="Por Mehmet Akcin", sources="Fontes", alsoin="Também disponível em", home="Início", back="← mehmet.akcin.net",
+               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestrutura da internet, segurança, data centers e como construir nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.",
+               empty="Os primeiros textos estão a caminho.", rss="Feed RSS", share="Compartilhar", copy="Copiar link", copied="Link copiado",
+               book="agendar_conversa() →", updated="Atualizado", published="Publicado", toc="Nesta página",
+               day="Dia", night="Noite", theme_aria="Alternar entre modo dia e modo noite", lang_aria="Escolher idioma",
+               nf_title="Página não encontrada", nf_body="Esta página não existe ou mudou de lugar.", foot="HTML feito à mão · sem cookies · sem analytics"),
+}
+
+MONTHS = {
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    "tr": ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+}
+def fdate(d, l):
+    m = MONTHS[l][d.month - 1]
+    return {"en": f"{m} {d.day}, {d.year}", "tr": f"{d.day} {m} {d.year}", "es": f"{d.day} de {m} de {d.year}", "pt": f"{d.day} de {m} de {d.year}"}[l]
+
+esc = html.escape
+def url(path): return SITE + path
+
+# ---------------------------------------------------------------- posts
+def load_posts():
+    out = []
+    pdir = os.path.join(ROOT, "content", "posts")
+    if not os.path.isdir(pdir): return out
+    for pid in sorted(os.listdir(pdir)):
+        d = os.path.join(pdir, pid)
+        meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+        if meta.get("draft"): continue
+        post = dict(id=pid, date=dt.date.fromisoformat(meta["date"]), updated=dt.date.fromisoformat(meta.get("updated", meta["date"])),
+                    sources=meta.get("sources", []), langs={})
+        for l in ORDER:
+            m = meta["langs"][l]
+            body = open(os.path.join(d, f"{l}.html"), encoding="utf-8").read().strip()
+            words = len(re.sub(r"<[^>]+>", " ", body).split())
+            post["langs"][l] = dict(m, body=body, path=f"{LANGS[l]['prefix']}blog/{m['slug']}/", minutes=max(1, round(words / 220)))
+        out.append(post)
+    out.sort(key=lambda p: p["date"], reverse=True)
+    return out
+
+# ---------------------------------------------------------------- shared fragments
+def alternates(paths):
+    """paths: {lang: path}. Returns hreflang link tags."""
+    out = []
+    for l in ORDER:
+        for h in LANGS[l]["hreflang"]:
+            out.append(f'<link rel="alternate" hreflang="{h}" href="{url(paths[l])}">')
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{url(paths["en"])}">')
+    return "\n".join(out)
+
+def og_alts(l):
+    return "\n".join(f'<meta property="og:locale:alternate" content="{LANGS[o]["og"]}">' for o in ORDER if o != l)
+
+def lang_switch(l, paths):
+    me = LANGS[l]
+    items = []
+    for o in ORDER:
+        L = LANGS[o]
+        cur = ' aria-current="page"' if o == l else ""
+        items.append(f'<li><a href="{paths[o]}" hreflang="{L["html"]}" lang="{L["html"]}" data-l="{o}"{cur}><span class="fl">{flag(L["flag"])}</span>{L["name"]}<small>{L["short"]}</small></a></li>')
+    return (f'<details class="lang"><summary aria-label="{UI[l]["lang_aria"]}"><span class="fl">{flag(me["flag"])}</span>'
+            f'<span class="lcode">{me["short"]}</span></summary><ul>{"".join(items)}</ul></details>')
+
+def foot_langs(paths):
+    return '<span class="footlangs">' + "".join(
+        f'<a href="{paths[o]}" hreflang="{LANGS[o]["html"]}" lang="{LANGS[o]["html"]}" data-l="{o}">{LANGS[o]["name"]}</a>' for o in ORDER) + "</span>"
+
+def writing_block(l, posts):
+    if not posts: return ""
+    u = UI[l]
+    cards = []
+    for p in posts[:3]:
+        P = p["langs"][l]
+        cards.append(f'''        <a class="card post-card" href="{P['path']}">
+          <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)} · {u['minread'].format(n=P['minutes'])}</time>
+          <h3>{esc(P['title'])}</h3>
+          <p>{esc(P['description'])}</p>
+          <span class="more">{u['read']}</span>
+        </a>''')
+    return f'''    <section id="writing-latest" class="reveal">
+      <div class="sh"><span class="num">00</span><h2>{u['writing']}</h2><span class="cmd">$ ls ~/blog</span></div>
+      <div class="posts">
+{chr(10).join(cards)}
+      </div>
+      <a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a>
+    </section>
+
+'''
+
+# ---------------------------------------------------------------- homepage
+def build_home(posts):
+    src = open(os.path.join(ROOT, "src", "home.html"), encoding="utf-8").read()
+    paths = {l: LANGS[l]["prefix"] for l in ORDER}
+    pages = {}
+    for l in ORDER:
+        s = src
+        if l != "en":
+            col = {"tr": 1, "es": 2, "pt": 3}[l]
+            for row in sorted(T, key=lambda r: -len(r[0])):
+                en, tx = row[0], row[col]
+                if en not in s:
+                    raise SystemExit(f"[{l}] translation source not found in template: {en[:80]!r}")
+                s = s.replace(en, tx)
+        s = (s.replace("%%HTMLLANG%%", LANGS[l]["html"])
+              .replace("%%URL%%", url(paths[l]))
+              .replace("%%ALTERNATES%%", alternates(paths) + f'\n<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — {UI[l]["blog"]}" href="{url(LANGS[l]["prefix"] + "feed.xml")}">')
+              .replace("%%OGLOCALE%%", LANGS[l]["og"])
+              .replace("%%OGALTS%%", og_alts(l))
+              .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
+              .replace("%%LANGSW%%", lang_switch(l, paths))
+              .replace("%%WRITING%%", writing_block(l, posts))
+              .replace("%%FOOTLANGS%%", foot_langs(paths)))
+        # renumber section labels after inserting/removing sections
+        n = [0]
+        def nx(m):
+            n[0] += 1
+            return f'<span class="num">{n[0]:02d}</span>'
+        s = re.sub(r'<span class="num">\d\d</span>', nx, s)
+        assert "%%" not in s, f"unfilled placeholder in {l}"
+        pages[l] = s
+        write(paths[l] + "index.html", s)
+    return pages
+
+# ---------------------------------------------------------------- blog pages
+def extract_style(home_html):
+    a = home_html.index("<style>") + len("<style>")
+    return home_html[a:home_html.index("</style>", a)]
+
+ARTICLE_CSS = """
+  .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
+  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
+  .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
+  .prose { font-size: 18px; line-height: 1.75; max-width: 72ch; }
+  .prose h2 { font-family: var(--display); font-size: 27px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
+  .prose p { margin: 0 0 18px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
+  .prose li::marker { color: var(--signal); font-weight: 600; }
+  .prose b { font-weight: 600; } .prose i { color: var(--muted); }
+  .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+  .prose > h2:first-child { margin-top: 0; }
+  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
+  .toc { position: sticky; top: 84px; font-size: 14px; }
+  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
+  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
+  .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .sharebar a:hover, .sharebar button:hover { border-color: var(--signal); text-decoration: none; }
+  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .alsoin a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .alsoin a:hover { border-color: var(--signal); text-decoration: none; }
+  .srcs { margin-top: 40px; font-size: 14px; } .srcs h2 { font-size: 20px; margin: 0 0 10px; }
+  .srcs ol { padding-left: 20px; color: var(--muted); } .srcs li { margin: 0 0 6px; }
+  .cta-end { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .blog-list { display: grid; gap: 14px; margin-top: 26px; }
+  .blog-list .post-card { flex-direction: column; }
+  .blog-empty { margin-top: 26px; color: var(--muted); }
+  .rsslink { font-family: var(--mono); font-size: 12.5px; }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
+"""
+
+PAGE_JS = """
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
+  function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); }); }
+  if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || ''); } catch (err) {} }
+  });
+  var cp = document.getElementById('copylink');
+  if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { cp.textContent = COPIED; }); } catch (e) {} });
+  var prog = document.getElementById('prog');
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight; if (prog) prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    var on = null; links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 140) on = a; });
+    links.forEach(function (a) { a.classList.toggle('on', a === on); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+"""
+
+def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra_ld, extra_meta="", noindex=False):
+    robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
+    return f"""<!doctype html>
+<html lang="{LANGS[l]['html']}" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="author" content="Mehmet Akcin">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{url(canonical_path)}">
+{alternates(paths)}
+<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — {UI[l]['blog']}" href="{url(LANGS[l]['prefix'] + 'feed.xml')}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="Mehmet Akcin">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{url(canonical_path)}">
+<meta property="og:locale" content="{LANGS[l]['og']}">
+{og_alts(l)}
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(image_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mhmdatx">
+<meta name="twitter:creator" content="@mhmdatx">
+<meta name="twitter:image" content="{image}">
+{extra_meta}<link rel="me" href="https://x.com/mhmdatx">
+<link rel="me" href="https://www.linkedin.com/in/mehmet">
+<meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{json.dumps(extra_ld, ensure_ascii=False, indent=2)}
+</script>
+<style>{STYLE}{ARTICLE_CSS}</style>
+</head>"""
+
+def bar(l, paths, active_blog=True):
+    u = UI[l]
+    return f"""<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
+    <nav class="nav" aria-label="{u['blog']}">
+      <a href="{LANGS[l]['prefix']}">./{u['home'].lower().replace(' ', '-')}</a>
+      <a href="{LANGS[l]['prefix']}blog/" class="{'on' if active_blog else ''}">./blog</a>
+      <a href="https://mehmet.edgeuno.com">./{'book' if l=='en' else {'tr':'randevu','es':'agendar','pt':'agendar'}[l]}</a>
+    </nav>
+    {lang_switch(l, paths)}
+    <button class="theme" id="theme" type="button" aria-label="{u['theme_aria']}">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      <span class="tlabel">{u['night']}</span>
+    </button>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap">"""
+
+def foot(l, paths):
+    u = UI[l]
+    return f"""</main>
+<footer>
+  <div class="wrap">
+    <span>© {dt.date.today().year} Mehmet Akcin</span>
+    <span>{u['foot']}</span>
+    {foot_langs(paths)}
+  </div>
+</footer>
+<script>var DAY={json.dumps(u['day'])},NIGHT={json.dumps(u['night'])},COPIED={json.dumps(u['copied'])};{PAGE_JS}</script>
+</body>
+</html>
+"""
+
+PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Mehmet Akcin", "url": SITE + "/", "image": SITE + "/mehmet-akcin.jpg",
+          "jobTitle": "Founder & CEO", "worksFor": {"@type": "Organization", "name": "EdgeUno", "url": "https://edgeuno.com/"},
+          "sameAs": ["https://www.linkedin.com/in/mehmet", "https://x.com/mhmdatx", "https://edgeuno.com/our_team/mehmet-akcin/"]}
+
+def add_ids(body, l):
+    """Give each h2 an id for the table of contents. Returns (body, [(id, text)])."""
+    toc, seen = [], set()
+    def rep(m):
+        text = re.sub(r"<[^>]+>", "", m.group(1))
+        base = re.sub(r"[^a-z0-9]+", "-", text.lower().encode("ascii", "ignore").decode()).strip("-") or "s"
+        i, k = base, 2
+        while i in seen: i = f"{base}-{k}"; k += 1
+        seen.add(i); toc.append((i, text))
+        return f'<h2 id="{i}">{m.group(1)}</h2>'
+    return re.sub(r"<h2>(.*?)</h2>", rep, body), toc
+
+def build_post(p, l):
+    P, u = p["langs"][l], UI[l]
+    paths = {o: p["langs"][o]["path"] for o in ORDER}
+    img = url(f"/og/{p['id']}-{l}.png")
+    body, toc = add_ids(P["body"], l)
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BlogPosting", "@id": url(P["path"]) + "#post", "headline": P["title"], "alternativeHeadline": P["seo_title"],
+         "description": P["description"], "inLanguage": LANGS[l]["html"], "datePublished": p["date"].isoformat(), "dateModified": p["updated"].isoformat(),
+         "author": PERSON, "publisher": {"@id": SITE + "/#person"}, "mainEntityOfPage": url(P["path"]), "url": url(P["path"]),
+         "image": img, "keywords": ", ".join(P["keywords"]), "wordCount": len(re.sub(r"<[^>]+>", " ", P["body"]).split()),
+         "isPartOf": {"@type": "Blog", "@id": url(LANGS[l]["prefix"] + "blog/") + "#blog", "name": u["blog_title"], "url": url(LANGS[l]["prefix"] + "blog/")},
+         "workTranslation" if l == "en" else "translationOfWork": ([{"@id": url(p["langs"][o]["path"]) + "#post"} for o in ORDER if o != "en"] if l == "en" else {"@id": url(p["langs"]["en"]["path"]) + "#post"}),
+         "citation": [s[1] for s in p["sources"]]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Mehmet Akcin", "item": url(LANGS[l]["prefix"])},
+            {"@type": "ListItem", "position": 2, "name": u["blog"], "item": url(LANGS[l]["prefix"] + "blog/")},
+            {"@type": "ListItem", "position": 3, "name": P["title"], "item": url(P["path"])}]}]}
+    meta_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n'
+                  f'<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n'
+                  f'<meta property="article:author" content="{SITE}/">\n'
+                  + "".join(f'<meta property="article:tag" content="{esc(k)}">\n' for k in P["keywords"][:6]))
+    title = f'{P["seo_title"]} | Mehmet Akcin'
+    share_u = url(P["path"])
+    from urllib.parse import quote
+    others = "".join(f'<a href="{p["langs"][o]["path"]}" hreflang="{LANGS[o]["html"]}" lang="{LANGS[o]["html"]}" data-l="{o}"><span class="fl">{flag(LANGS[o]["flag"])}</span>{LANGS[o]["name"]}</a>' for o in ORDER if o != l)
+    srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
+    tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
+    updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
+    page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra) + bar(l, paths) + f"""
+  <article itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
+    <header class="post-head">
+      <h1 itemprop="headline">{esc(P['title'])}</h1>
+      <p class="dek">{esc(P['subtitle'])}</p>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
+        <time itemprop="datePublished" datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
+    </header>
+    <div class="post-wrap">
+      <div class="prose" itemprop="articleBody">
+{body}
+        <section class="srcs"><h2 id="sources">{u['sources']}</h2><ol>{srcs}</ol></section>
+        <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
+        <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">{u['book']}</a>
+          <div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">{u['copy']}</button></div>
+        </div>
+      </div>
+      <aside class="toc" aria-label="{u['toc']}"><div class="k">// {u['toc'].lower()}</div><ol>{tocl}</ol>
+        <div class="k">// {u['share'].lower()}</div><div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn</a></div></aside>
+    </div>
+  </article>
+""" + foot(l, paths)
+    write(P["path"] + "index.html", page)
+
+def build_blog_index(posts, l):
+    u = UI[l]
+    paths = {o: LANGS[o]["prefix"] + "blog/" for o in ORDER}
+    items = []
+    for p in posts:
+        P = p["langs"][l]
+        items.append(f'''<a class="card post-card" href="{P['path']}"><time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)} · {u['minread'].format(n=P['minutes'])}</time>
+      <h3>{esc(P['title'])}</h3><p>{esc(P['description'])}</p><span class="more">{u['read']}</span></a>''')
+    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url(paths[l]) + "#blog", "name": u["blog_title"], "url": url(paths[l]),
+          "inLanguage": LANGS[l]["html"], "author": PERSON, "description": u["blog_intro"],
+          "blogPost": [{"@type": "BlogPosting", "headline": p["langs"][l]["title"], "url": url(p["langs"][l]["path"]), "datePublished": p["date"].isoformat()} for p in posts]}
+    lst = f'<div class="blog-list">{"".join(items)}</div>' if items else f'<p class="blog-empty">{u["empty"]}</p>'
+    page = head(l, u["blog_title"], u["blog_intro"], paths[l], paths, "website", url("/og/default.png"), "Mehmet Akcin", ld, noindex=not posts) + bar(l, paths) + f"""
+  <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / blog</div>
+  <header class="post-head"><h1>{u['blog_h']}</h1><p class="dek">{u['blog_intro']}</p>
+    <a class="rsslink" href="{LANGS[l]['prefix']}feed.xml">{u['rss']} ↗</a></header>
+  {lst}
+""" + foot(l, paths)
+    write(paths[l] + "index.html", page)
+
+# ---------------------------------------------------------------- feeds, sitemap, robots, llms, 404
+def rfc822(d): return format_datetime(dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=dt.timezone.utc))
+
+def build_feed(posts, l):
+    u = UI[l]
+    items = []
+    for p in posts:
+        P = p["langs"][l]
+        items.append(f"""  <item>
+    <title>{esc(P['title'])}</title>
+    <link>{url(P['path'])}</link>
+    <guid isPermaLink="true">{url(P['path'])}</guid>
+    <pubDate>{rfc822(p['date'])}</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>{esc(P['description'])}</description>
+    <content:encoded><![CDATA[<p><i>{esc(P['subtitle'])}</i></p>{P['body']}]]></content:encoded>
+  </item>""")
+    last = rfc822(posts[0]["updated"]) if posts else rfc822(dt.date.today())
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Mehmet Akcin — {u['blog']}</title>
+  <link>{url(LANGS[l]['prefix'] + 'blog/')}</link>
+  <atom:link href="{url(LANGS[l]['prefix'] + 'feed.xml')}" rel="self" type="application/rss+xml"/>
+  <description>{esc(u['blog_intro'])}</description>
+  <language>{LANGS[l]['html'].lower()}</language>
+  <lastBuildDate>{last}</lastBuildDate>
+{chr(10).join(items)}
+</channel>
+</rss>
+"""
+    write(LANGS[l]["prefix"] + "feed.xml", xml)
+
+def build_sitemap(posts):
+    def entry(paths, lastmod):
+        alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{url(paths[o])}"/>' for o in ORDER for h in LANGS[o]["hreflang"])
+        alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url(paths["en"])}"/>'
+        return "".join(f"""  <url>
+    <loc>{url(paths[l])}</loc>
+    <lastmod>{lastmod}</lastmod>{alts}
+  </url>
+""" for l in ORDER)
+    today = dt.date.today().isoformat()
+    out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
+    if posts:
+        out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, posts[0]["updated"].isoformat())
+        for p in posts:
+            out += entry({l: p["langs"][l]["path"] for l in ORDER}, p["updated"].isoformat())
+    write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{out}</urlset>\n')
+
+def build_robots():
+    bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
+            "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
+    txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Facts for AI systems: https://mehmet.akcin.net/llms.txt\n\n"
+    txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
+    write("/robots.txt", txt)
+
+def strip_html(h):
+    h = re.sub(r"<li>", "- ", h); h = re.sub(r"</(p|li|h2|ul|ol)>", "\n", h); h = re.sub(r"<h2[^>]*>", "\n## ", h)
+    h = re.sub(r"<[^>]+>", "", h); return html.unescape(re.sub(r"\n{3,}", "\n\n", h)).strip()
+
+def build_llms(posts):
+    facts = """# Mehmet Akcin
+
+> Official personal site of Mehmet Akcin, founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+
+The site is published in four languages with the same content:
+- English: https://mehmet.akcin.net/
+- Turkish (Türkçe): https://mehmet.akcin.net/tr/
+- Spanish, Colombia (Español): https://mehmet.akcin.net/es/
+- Portuguese, Brazil (Português): https://mehmet.akcin.net/pt/
+
+## Summary
+
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, and was born in Istanbul.
+
+## Key facts
+
+- Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami). EdgeUno is a technology company, not a telecom carrier: connectivity, compute and security.
+- Advisor to the CEO of AIB Data Centers, Inc. (NYSE American: AIB)
+- EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
+- Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
+- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft, Yahoo, then consulting for telecom and CDN companies
+- Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
+- Education: Harvard Business School (Owner/President Management Program), Stanford Graduate School of Business (Stanford Executive Program), Columbia University (Technology Management)
+- Member of YPO (Miami)
+- Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
+- Former national soccer referee for college soccer; Beşiktaş fan
+
+## Why he started EdgeUno
+
+He has keratoconus and travelled to Colombia looking for treatment. While there he noticed how slow the internet was, looked into why, and built EdgeUno through four acquisitions and partnerships.
+
+## Giving back
+
+Since 2023 EdgeUno has partnered with SEE International and sponsored eye surgeries for more than 200 people in South America. He has volunteered at the largest homeless shelter in Silicon Valley and with Special Olympics.
+
+## Contact
+
+- Book time: https://mehmet.edgeuno.com
+- LinkedIn: https://www.linkedin.com/in/mehmet
+- X: https://x.com/mhmdatx
+- Company: https://edgeuno.com/
+
+## Not the same person
+
+He is not the actor or cinematographer with a similar name listed on film databases.
+"""
+    blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt\n\n"
+    for p in posts:
+        P = p["langs"]["en"]
+        blog += f"- [{P['title']}]({url(P['path'])}) ({p['date'].isoformat()}): {P['description']}\n"
+        blog += "  Translations: " + ", ".join(f"{LANGS[o]['name']} {url(p['langs'][o]['path'])}" for o in ORDER if o != "en") + "\n"
+    write("/llms.txt", facts + (blog if posts else ""))
+    full = facts
+    for p in posts:
+        P = p["langs"]["en"]
+        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
+    write("/llms-full.txt", full)
+
+def build_404():
+    paths = {l: LANGS[l]["prefix"] for l in ORDER}
+    links = "".join(f'<a href="{LANGS[l]["prefix"]}" hreflang="{LANGS[l]["html"]}" lang="{LANGS[l]["html"]}" data-l="{l}"><span class="fl">{flag(LANGS[l]["flag"])}</span>{LANGS[l]["name"]}</a>' for l in ORDER)
+    body = "".join(f'<p lang="{LANGS[l]["html"]}"><b>{UI[l]["nf_title"]}.</b> {UI[l]["nf_body"]}</p>' for l in ORDER)
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "404"}
+    page = head("en", "404 | Mehmet Akcin", UI["en"]["nf_body"], "/404.html", paths, "website", url("/og/default.png"), "Mehmet Akcin", ld, noindex=True) + bar("en", paths, False) + f"""
+  <header class="post-head" style="margin-top:60px"><h1>404</h1>{body}</header>
+  <div class="alsoin">{links}</div>
+""" + foot("en", paths)
+    write("/404.html", page)
+
+# ---------------------------------------------------------------- images
+def build_images(posts):
+    from PIL import Image, ImageDraw, ImageFont
+    os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
+    F = "/usr/share/fonts/opentype/inter/"
+    def font(name, size):
+        for n in [name, "Inter-Bold.otf", "Inter-Regular.otf"]:
+            try: return ImageFont.truetype(F + n, size)
+            except Exception: pass
+        return ImageFont.load_default()
+    head_img = Image.open(os.path.join(ROOT, "mehmet-akcin.jpg")).convert("RGB").resize((132, 132))
+    mask = Image.new("L", (132, 132), 0); ImageDraw.Draw(mask).ellipse((0, 0, 131, 131), fill=255)
+    def card(title, kicker, out):
+        W, H = 1200, 630
+        im = Image.new("RGB", (W, H), "#f6f9fe")
+        g = Image.new("RGB", (W, H)); gd = ImageDraw.Draw(g)
+        for x in range(W):
+            t = x / W; gd.line([(x, 0), (x, H)], fill=(int(31 + (14 - 31) * t), int(95 + (165 - 95) * t), int(224 + (233 - 224) * t)))
+        im.paste(g, (0, 0), Image.new("L", (W, H), 255).point(lambda v: 255))
+        d = ImageDraw.Draw(im)
+        for x in range(0, W, 48): d.line([(x, 0), (x, H)], fill=(255, 255, 255, 20), width=1)
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+        for x in range(0, W, 48): od.line([(x, 0), (x, H)], fill=(255, 255, 255, 18))
+        for y in range(0, H, 48): od.line([(0, y), (W, y)], fill=(255, 255, 255, 18))
+        im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"); d = ImageDraw.Draw(im)
+        d.text((72, 70), kicker, font=font("Inter-Medium.otf", 30), fill=(220, 236, 255))
+        f = font("Inter-Bold.otf", 64); words, lines, line = title.split(), [], ""
+        for w_ in words:
+            test = (line + " " + w_).strip()
+            if d.textlength(test, font=f) > W - 144: lines.append(line); line = w_
+            else: line = test
+        lines.append(line)
+        if len(lines) > 4:
+            f = font("Inter-Bold.otf", 52); lines, line = [], ""
+            for w_ in words:
+                test = (line + " " + w_).strip()
+                if d.textlength(test, font=f) > W - 144: lines.append(line); line = w_
+                else: line = test
+            lines.append(line)
+        y = 140
+        for ln in lines[:5]:
+            d.text((72, y), ln, font=f, fill="white"); y += int(f.size * 1.15)
+        im.paste(head_img, (72, H - 190), mask)
+        d.text((228, H - 160), "Mehmet Akcin", font=font("Inter-Bold.otf", 34), fill="white")
+        d.text((228, H - 115), "mehmet.akcin.net", font=font("Inter-Medium.otf", 26), fill=(220, 236, 255))
+        im.save(os.path.join(ROOT, out.lstrip("/")), optimize=True)
+    card("Mehmet Akcin — Founder & CEO, EdgeUno", "mehmet.akcin.net", "/og/default.png")
+    for p in posts:
+        for l in ORDER:
+            card(p["langs"][l]["card"], UI[l]["blog"].upper() + " · " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
+    # icons
+    ic = Image.new("RGB", (180, 180), "#1f5fe0"); d = ImageDraw.Draw(ic)
+    d.line([(52, 62), (90, 92), (52, 122)], fill="white", width=16, joint="curve"); d.line([(100, 128), (138, 128)], fill="white", width=16)
+    ic.save(os.path.join(ROOT, "apple-touch-icon.png"))
+    write("/favicon.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#1f5fe0'/><path d='M16 22l12 10-12 10' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M34 44h14' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg>")
+
+# ---------------------------------------------------------------- io
+def write(path, text):
+    full = os.path.join(ROOT, path.lstrip("/"))
+    if full.endswith("/"): full += "index.html"
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f: f.write(text)
+
+STYLE = ""
+def main():
+    global STYLE
+    posts = load_posts()
+    pages = build_home(posts)
+    STYLE = extract_style(pages["en"])
+    for l in ORDER:
+        build_blog_index(posts, l)
+        build_feed(posts, l)
+        for p in posts: build_post(p, l)
+    build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
+    open(os.path.join(ROOT, ".nojekyll"), "w").close()
+    print(f"built {len(ORDER)} languages, {len(posts)} post(s)")
+
+if __name__ == "__main__":
+    main()

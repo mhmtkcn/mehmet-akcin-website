@@ -2,20 +2,28 @@
 
 > Official personal site of Mehmet Akcin, founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
+The site is published in four languages with the same content:
+- English: https://mehmet.akcin.net/
+- Turkish (Türkçe): https://mehmet.akcin.net/tr/
+- Spanish, Colombia (Español): https://mehmet.akcin.net/es/
+- Portuguese, Brazil (Português): https://mehmet.akcin.net/pt/
+
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He is based in Miami, Florida, and was born in Istanbul.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, and was born in Istanbul.
 
 ## Key facts
 
-- Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami)
+- Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami). EdgeUno is a technology company, not a telecom carrier: connectivity, compute and security.
+- Advisor to the CEO of AIB Data Centers, Inc. (NYSE American: AIB)
 - EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
-- Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery: https://patents.justia.com/inventor/mehmet-akcin
-- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN, Microsoft, Yahoo, then consulting for telecom and CDN companies
+- Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
+- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft, Yahoo, then consulting for telecom and CDN companies
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
-- Education: Harvard Business School (OPM), Stanford Graduate School of Business (Stanford Executive Program), Columbia University (Technology Management)
+- Education: Harvard Business School (Owner/President Management Program), Stanford Graduate School of Business (Stanford Executive Program), Columbia University (Technology Management)
 - Member of YPO (Miami)
-- Former national soccer referee for college soccer
+- Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
+- Former national soccer referee for college soccer; Beşiktaş fan
 
 ## Why he started EdgeUno
 
@@ -23,7 +31,7 @@ He has keratoconus and travelled to Colombia looking for treatment. While there 
 
 ## Giving back
 
-Since 2023 EdgeUno has partnered with SEE International and sponsored eye surgeries for more than 200 people in South America.
+Since 2023 EdgeUno has partnered with SEE International and sponsored eye surgeries for more than 200 people in South America. He has volunteered at the largest homeless shelter in Silicon Valley and with Special Olympics.
 
 ## Contact
 
@@ -35,3 +43,10 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 ## Not the same person
 
 He is not the actor or cinematographer with a similar name listed on film databases.
+
+## Blog posts
+
+Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt
+
+- [The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.](https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/) (2026-12-03): The NSA says move to post-quantum cryptography now. The six actions in plain language, what changed this week, and a 30-day plan for your team.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/, Español https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/, Português https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/

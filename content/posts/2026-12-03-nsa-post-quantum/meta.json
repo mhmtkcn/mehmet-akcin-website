@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-03",
+  "updated": "2026-12-03",
+  "langs": {
+    "en": {
+      "slug": "nsa-post-quantum-cryptography-immediate-actions",
+      "title": "The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.",
+      "seo_title": "NSA Post-Quantum Advisory: 6 Immediate Actions Explained",
+      "subtitle": "The six immediate actions in plain language, what really changed this week, and a 30-day plan for network, cloud and security teams.",
+      "description": "The NSA says move to post-quantum cryptography now. The six actions in plain language, what changed this week, and a 30-day plan for your team.",
+      "keywords": [
+        "post-quantum cryptography",
+        "PQC migration",
+        "NSA advisory",
+        "CNSA 2.0",
+        "ML-KEM",
+        "TLS 1.3",
+        "hybrid key exchange",
+        "harvest now decrypt later",
+        "crypto agility"
+      ],
+      "card": "NSA: move to post-quantum now. What to do first."
+    },
+    "tr": {
+      "slug": "nsa-kuantum-sonrasi-kriptografi-ilk-adimlar",
+      "title": "NSA Kuantum Sonrası Kriptografiye Hemen Geçin Diyor. İşte İlk Yapılması Gerekenler.",
+      "seo_title": "NSA Kuantum Sonrası Kriptografi Uyarısı: 6 Acil Adım",
+      "subtitle": "Altı acil adım sade bir dille, bu hafta gerçekte neyin değiştiği ve ağ, bulut ve güvenlik ekipleri için 30 günlük bir plan.",
+      "description": "NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.",
+      "keywords": [
+        "kuantum sonrası kriptografi",
+        "PQC geçişi",
+        "NSA uyarısı",
+        "CNSA 2.0",
+        "ML-KEM",
+        "TLS 1.3",
+        "hibrit anahtar değişimi",
+        "şimdi topla sonra çöz",
+        "kripto çevikliği"
+      ],
+      "card": "NSA: Kuantum sonrası kriptografiye şimdi geçin. İlk adımlar."
+    },
+    "es": {
+      "slug": "nsa-criptografia-poscuantica-acciones-inmediatas",
+      "title": "La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.",
+      "seo_title": "Aviso poscuántico de la NSA: las 6 acciones inmediatas",
+      "subtitle": "Las seis acciones inmediatas en lenguaje sencillo, qué cambió realmente esta semana y un plan de 30 días para equipos de redes, nube y seguridad.",
+      "description": "La NSA pide migrar ya a la criptografía poscuántica. Las seis acciones en lenguaje sencillo, qué cambió esta semana y un plan de 30 días para su equipo.",
+      "keywords": [
+        "criptografía poscuántica",
+        "migración PQC",
+        "aviso de la NSA",
+        "CNSA 2.0",
+        "ML-KEM",
+        "TLS 1.3",
+        "intercambio de claves híbrido",
+        "cosechar ahora, descifrar después",
+        "agilidad criptográfica"
+      ],
+      "card": "NSA: migrar ya a lo poscuántico. Lo que yo haría primero."
+    },
+    "pt": {
+      "slug": "nsa-criptografia-pos-quantica-acoes-imediatas",
+      "title": "A NSA diz que é hora de migrar para a criptografia pós-quântica. Veja o que eu faria primeiro.",
+      "seo_title": "Alerta pós-quântico da NSA: as 6 ações imediatas",
+      "subtitle": "As seis ações imediatas em linguagem simples, o que realmente mudou nesta semana e um plano de 30 dias para equipes de redes, nuvem e segurança.",
+      "description": "A NSA pede a migração imediata para a criptografia pós-quântica. As seis ações em linguagem simples, o que mudou nesta semana e um plano de 30 dias.",
+      "keywords": [
+        "criptografia pós-quântica",
+        "migração PQC",
+        "alerta da NSA",
+        "CNSA 2.0",
+        "ML-KEM",
+        "TLS 1.3",
+        "troca de chaves híbrida",
+        "colher agora, decifrar depois",
+        "agilidade criptográfica"
+      ],
+      "card": "NSA: migre já para o pós-quântico. O que eu faria primeiro."
+    }
+  },
+  "sources": [
+    [
+      "NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",
+      "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+    ],
+    [
+      "ONCD, NSA, CISA joint statement, December 2, 2026",
+      "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/"
+    ],
+    [
+      "Joint industry statement (Anthropic)",
+      "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    ],
+    [
+      "Joint industry statement (OpenAI)",
+      "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+    ],
+    [
+      "NSA press release, December 2, 2026",
+      "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+    ],
+    [
+      "The Hacker News, December 3, 2026 (Cloudflare traffic figure)",
+      "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html"
+    ],
+    [
+      "ICANN, DNSSEC deployment in the root zone begins, January 27, 2010",
+      "https://www.icann.org/en/announcements/details/dnssec-deployment-in-root-zone-of-dns-begins-at-icann-27-1-2010-en"
+    ],
+    [
+      "VentureBeat, December 3, 2026 (Valsorda reading of the advisory)",
+      "https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers"
+    ],
+    [
+      "CSO Online, December 3, 2026 (Valsorda on P-256, X25519, Ed25519)",
+      "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html"
+    ],
+    [
+      "IETF RFC 10024, hybrid key agreement for TLS 1.3",
+      "https://www.rfc-editor.org/rfc/rfc10024"
+    ],
+    [
+      "Executive Order 14412",
+      "https://www.presidency.ucsb.edu/documents/executive-order-14412-securing-the-nation-against-advanced-cryptographic-attacks"
+    ],
+    [
+      "ASD ACSC, CISA, NSA: Post-quantum questions to ask your vendors",
+      "https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors"
+    ]
+  ]
+}

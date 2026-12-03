@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,6 +8,14 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="description" content="Official site of Mehmet Akcin, founder and CEO of EdgeUno, a technology company providing connectivity, compute and security across the Americas. Engineer, inventor on 10 US patents.">
 <link rel="canonical" href="https://mehmet.akcin.net/">
+<link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
+<link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
+<link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/">
+<link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/">
+<link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/">
+<link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/">
+<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="profile:first_name" content="Mehmet">
@@ -15,14 +23,21 @@
 <meta property="og:title" content="Mehmet Akcin — Founder & CEO, EdgeUno">
 <meta property="og:description" content="Founder &amp; CEO of EdgeUno. Connectivity, compute and security across the Americas.">
 <meta property="og:url" content="https://mehmet.akcin.net/">
-<meta property="og:image" content="https://mehmet.akcin.net/mehmet-akcin.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://mehmet.akcin.net/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Portrait of Mehmet Akcin">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@mhmdatx">
 <meta name="twitter:creator" content="@mhmdatx">
 <link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
-<meta name="twitter:image" content="https://mehmet.akcin.net/mehmet-akcin.jpg">
+<meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fe0'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -86,6 +101,11 @@
         "url": "https://www.columbia.edu/"
       }
     ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "AIB Data Centers, Inc.",
+      "tickerSymbol": "NYSE American: AIB"
+    },
     "memberOf": {
       "@type": "Organization",
       "name": "YPO",
@@ -260,6 +280,47 @@
 
   .kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 13px; }
   .kv dt { color: var(--dim); } .kv dd { margin: 0; color: var(--ink); }
+
+
+  /* language switcher */
+  .lang { position: relative; }
+  .lang > summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--panel); cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+  .lang > summary::-webkit-details-marker { display: none; }
+  .lang > summary:hover, .lang[open] > summary { border-color: var(--signal); }
+  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,27,51,.12); }
+  .fl svg { display: block; width: 100%; height: 100%; }
+  .lang ul { position: absolute; right: 0; top: 42px; z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,27,51,.16); }
+  .lang li a { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; color: var(--ink); font-size: 14px; text-decoration: none; }
+  .lang li a:hover { background: var(--panel-2); }
+  .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
+  .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
+  .langhint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,27,51,.18); font-size: 14px; max-width: calc(100% - 32px); }
+  .langhint a { font-weight: 600; } .langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 2px; }
+  .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
+
+  /* latest writing */
+  .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .post-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .post-card:hover { text-decoration: none; border-color: var(--signal); transform: translateY(-2px); }
+  .post-card time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .post-card h3 { font-size: 20px; line-height: 1.3; margin: 0; }
+  .post-card p { color: var(--muted); font-size: 15px; margin: 0; }
+  .post-card .more { font-family: var(--mono); font-size: 12.5px; color: var(--signal); margin-top: auto; }
+  .allposts { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; }
+
+  /* advisor card */
+  .advisor { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; margin-top: 14px; }
+  .advisor .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-family: var(--mono); font-size: 13px; padding: 6px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
+  .tkr b { background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
+  .quote-box { min-height: 96px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel-2); }
+  .quote-note { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 8px; }
+  @media (max-width: 860px) { .advisor { grid-template-columns: 1fr; } }
 
   /* story */
   .story { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
@@ -439,10 +500,11 @@
       <a href="#lead">./lead</a>
       <a href="#path">./path</a>
       <a href="#patents">./patents</a>
-      <a href="#pitch">./life</a>
+      <a href="/blog/">./blog</a>
       <a href="#contact">./contact</a>
     </nav>
     <div class="clock" aria-label="Local time in Miami"><b>MIA</b> <span id="clock">--:--</span></div>
+    <details class="lang"><summary aria-label="Choose language"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span><span class="lcode">EN</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="kbd" id="palbtn" type="button" aria-label="Open quick navigation">⌘K</button>
     <button class="theme" id="theme" type="button" aria-label="Switch between day and night mode" title="Day / night">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -458,7 +520,7 @@
     <div class="hero-grid">
       <div>
         <div class="who">
-          <img class="avatar" src="mehmet-akcin.jpg" alt="Mehmet Akcin" width="64" height="64">
+          <img class="avatar" src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="64" height="64">
           <div class="status"><span class="live"></span>Miami, FL · 25.76°N 80.19°W<small>Istanbul-born. Building in the Americas.</small></div>
         </div>
         <h1>Mehmet<br><span class="last">Akcin</span></h1>
@@ -491,7 +553,7 @@
     <div class="ticker-track" id="ticker">
       <span><b>$</b> whois mehmet</span><span>role: <b>Founder &amp; CEO, EdgeUno</b></span><span>edgeuno: <b>connectivity · compute · security</b></span><span>origin-as: <b>AS7195</b></span><span>caida-rank: <b>#19</b> · top in LATAM</span>
       <span>based: Miami</span><span>speaks: BGP · DNS · subsea cables</span><span>into: data centers · GPUs · security · space comms · CDNs</span>
-      <span>built: IX.PR · Infrapedia</span><span>off-duty: former national soccer referee · Beşiktaş fan</span><span>contact: mehmet.edgeuno.com</span>
+      <span>built: IX.PR · Infrapedia</span><span>advises: <b>AIB Data Centers</b> · NYSE American: AIB</span><span>off-duty: former national soccer referee · Beşiktaş fan</span><span>contact: mehmet.edgeuno.com</span>
     </div>
   </div>
 
@@ -545,6 +607,19 @@
           <div class="card pillar"><div class="k">01 / connectivity</div><h3>Connected</h3><p>Fast, reliable links between the Americas and the rest of the world.</p></div>
           <div class="card pillar"><div class="k">02 / compute</div><h3>Powered</h3><p>Cloud, bare metal and GPU compute close to the people who use it.</p></div>
           <div class="card pillar"><div class="k">03 / security</div><h3>Protected</h3><p>Security built in from the network up, not bolted on afterwards.</p></div>
+        </div>
+      </div>
+      <div class="card advisor" id="aib">
+        <div>
+          <div class="k">// also</div>
+          <h3>Advisor to the CEO, AIB Data Centers</h3>
+          <p class="meta">Advising CEO Jerry Tang</p>
+          <p>AIB Data Centers builds data center capacity for AI. It is publicly traded on NYSE American.</p>
+          <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
+        </div>
+        <div>
+          <div class="quote-box" id="aibquote" aria-label="AIB stock quote"></div>
+          <div class="quote-note">Quote by TradingView, may be delayed. Not investment advice.</div>
         </div>
       </div>
     </section>
@@ -694,11 +769,24 @@
       </div>
     </section>
 
+    <section id="writing-latest" class="reveal">
+      <div class="sh"><span class="num">07</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
+      <div class="posts">
+        <a class="card post-card" href="/blog/nsa-post-quantum-cryptography-immediate-actions/">
+          <time datetime="2026-12-03">December 3, 2026 · 7 min read</time>
+          <h3>The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.</h3>
+          <p>The NSA says move to post-quantum cryptography now. The six actions in plain language, what changed this week, and a 30-day plan for your team.</p>
+          <span class="more">Read →</span>
+        </a>
+      </div>
+      <a class="allposts" href="/blog/">All posts →</a>
+    </section>
+
     <section id="edu" class="reveal">
-      <div class="sh"><span class="num">07</span><h2>Credentials</h2><span class="cmd">$ cat cv.txt</span></div>
+      <div class="sh"><span class="num">08</span><h2>Credentials</h2><span class="cmd">$ cat cv.txt</span></div>
       <div class="card bio" id="bio">
         <div class="k">// short bio · free to copy for intros and event programs</div>
-        <p id="biotext">Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas. He founded EdgeUno in 2018 after a trip to Colombia showed him how underserved Latin America's internet was. Its network, AS7195, is the highest-ranked Latin American network in CAIDA's AS Rank (#19 worldwide, December 2026). Before EdgeUno, he held engineering leadership roles at Microsoft and Yahoo and founded IX.PR, the first internet exchange point in the Caribbean. He is the named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery. Born in Istanbul, he lives in Miami.</p>
+        <p id="biotext">Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas. He founded EdgeUno in 2018 after a trip to Colombia showed him how underserved Latin America's internet was. Its network, AS7195, is the highest-ranked Latin American network in CAIDA's AS Rank (#19 worldwide, December 2026). Before EdgeUno, he held engineering leadership roles at Microsoft and Yahoo and founded IX.PR, the first internet exchange point in the Caribbean. He is the named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery. He also advises Jerry Tang, CEO of AIB Data Centers (NYSE American: AIB). Born in Istanbul, he lives in Miami.</p>
         <button class="kbd" id="biocopy" type="button">copy bio</button>
       </div>
       <div class="creds">
@@ -728,7 +816,7 @@
     </section>
 
     <section id="pitch" class="reveal">
-      <div class="sh"><span class="num">08</span><h2>Off the network</h2><span class="cmd">$ whistle --kickoff</span></div>
+      <div class="sh"><span class="num">09</span><h2>Off the network</h2><span class="cmd">$ whistle --kickoff</span></div>
       <div class="pitch">
         <div class="card ref">
           <div class="cards-ico" aria-hidden="true"><i></i><i></i></div>
@@ -745,7 +833,7 @@
     </section>
 
     <section id="giving" class="reveal">
-      <div class="sh"><span class="num">09</span><h2>Giving back</h2></div>
+      <div class="sh"><span class="num">10</span><h2>Giving back</h2></div>
       <div class="card impact">
         <div class="big">200+</div>
         <p>Since 2023, EdgeUno has partnered with SEE International. Together with our team, we've sponsored eye surgeries for more than 200 people in South America.</p>
@@ -767,7 +855,7 @@
     </section>
 
     <section id="contact" class="reveal">
-      <div class="sh"><span class="num">10</span><h2>Say hello</h2></div>
+      <div class="sh"><span class="num">11</span><h2>Say hello</h2></div>
       <p class="intro">If one of these sounds like you, let's talk.</p>
       <div class="who-grid">
         <div class="card"><h3>Connecting the Americas</h3><p>You need fast, reliable connectivity in or out of Latin America.</p></div>
@@ -795,6 +883,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span>hand-built HTML · no cookies · no analytics · press / to navigate</span>
+    <span class="footlangs"><a href="/" hreflang="en" lang="en" data-l="en">English</a><a href="/tr/" hreflang="tr" lang="tr" data-l="tr">Türkçe</a><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es">Español</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt">Português</a></span>
   </div>
 </footer>
 
@@ -830,6 +919,44 @@
   });
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncTheme(); readColors(); }); } catch (e) {}
   syncTheme();
+
+  /* language menu: close on outside click; remember choice */
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]');
+    if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || a.getAttribute('hreflang')); } catch (err) {} }
+  });
+  /* gentle language hint on the English page */
+  (function () {
+    if (document.documentElement.lang !== 'en') return;
+    try { if (localStorage.getItem('langpref')) return; } catch (e) { return; }
+    var H = { tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe oku', '/tr/'], es: ['Esta página también está en español.', 'Leer en español', '/es/'], pt: ['Esta página também está em português.', 'Ler em português', '/pt/'] };
+    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').slice(0, 2).toLowerCase(); });
+    var pick = null; for (var i = 0; i < langs.length; i++) { if (langs[i] === 'en') return; if (H[langs[i]]) { pick = langs[i]; break; } }
+    if (!pick) return;
+    var flag = document.querySelector('.lang a[data-l="' + pick + '"] .fl');
+    var d = document.createElement('div'); d.className = 'langhint'; d.setAttribute('role', 'status');
+    d.innerHTML = (flag ? flag.outerHTML : '') + '<span>' + H[pick][0] + '</span> <a href="' + H[pick][2] + '" hreflang="' + pick + '" data-l="' + pick + '">' + H[pick][1] + ' →</a><button type="button" aria-label="Close">×</button>';
+    d.querySelector('button').addEventListener('click', function () { d.remove(); try { localStorage.setItem('langpref', 'en'); } catch (e) {} });
+    document.body.appendChild(d);
+  })();
+
+  /* live AIB quote (TradingView), loaded when the card scrolls into view, re-themed on day/night switch */
+  (function () {
+    var box = document.getElementById('aibquote'); if (!box) return;
+    var loaded = false;
+    function render() {
+      box.innerHTML = '';
+      var w = document.createElement('div'); w.className = 'tradingview-widget-container';
+      var inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; w.appendChild(inner);
+      var sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js'; sc.async = true;
+      sc.text = JSON.stringify({ symbol: 'AMEX:AIB', width: '100%', isTransparent: true, colorTheme: curTheme() === 'dark' ? 'dark' : 'light', locale: (document.documentElement.lang || 'en').slice(0, 2) });
+      w.appendChild(sc); box.appendChild(w);
+    }
+    function go() { if (!loaded) { loaded = true; render(); } }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '200px' }).observe(box); } else { go(); }
+    themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
+  })();
 
   /* Miami clock */
   var clk = document.getElementById('clock');
@@ -1014,6 +1141,7 @@
     { t: 'What I geek out on', k: 'interests data centers gpu security space cdn subsea dns', h: '#interests', s: './interests' },
     { t: 'The route here', k: 'career path icann microsoft yahoo ix.pr consulting traceroute', h: '#path', s: './path' },
     { t: 'Patents', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: './patents' },
+    { t: 'Blog', k: 'blog posts articles writing', h: '/blog/', s: './blog' },
     { t: 'Short bio', k: 'about who is press intro speaker copy', h: '#bio', s: './bio' },
     { t: 'Credentials', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#edu', s: './cv' },
     { t: 'Off the network', k: 'soccer referee besiktas football life', h: '#pitch', s: './life' },

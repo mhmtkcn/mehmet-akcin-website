@@ -1,7 +1,135 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mehmet.akcin.net/</loc>
     <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/"/>
   </url>
 </urlset>

@@ -1,0 +1,57 @@
+<h2>Resumen ejecutivo</h2>
+<ul>
+<li><b>Qué pasó.</b> El 2 de diciembre la NSA pidió a los responsables de sistemas de seguridad nacional acelerar la migración a la criptografía poscuántica, y ocho de las mayores empresas tecnológicas dijeron que todos los demás también deberían hacerlo.</li>
+<li><b>Qué significa.</b> No hay evidencia pública de una ruptura práctica. El riesgo son los datos grabados hoy y descifrados después, y el hardware comprado ahora que no se pueda actualizar.</li>
+<li><b>Mi recomendación.</b> No espere más detalles. Empiece este mes: nombre un responsable, haga el inventario de lo que está expuesto a internet, active TLS 1.3 con intercambio de claves híbrido donde su software ya lo soporte y exija requisitos poscuánticos en cada nueva orden de compra.</li>
+<li><b>Lo que voy a hacer en EdgeUno.</b> Esta semana nombro a un responsable de la migración, con presupuesto y mi respaldo. En 30 días ese equipo me trae un plan con fechas hecho por ellos. Desde enero no compramos equipos de red ni de seguridad sin una hoja de ruta poscuántica por escrito del proveedor. Y compartiremos nuestro plan con los clientes que lo pidan.</li>
+</ul>
+<p>Cuando la NSA publicó <i>Immediate Actions to Push Toward Post-Quantum</i>, mi línea de tiempo en X se dividió en dos. La mitad decía que el cifrado está roto. La otra mitad decía que no hay nada nuevo. Ninguna de las dos tiene toda la razón, y el trabajo de verdad está en medio.</p>
+<h2>Por qué le presto atención</h2>
+<p>Trabajé en ICANN de 2006 a 2013. Formé parte del equipo que operaba L-root, uno de los 13 servidores raíz de internet, y en enero de 2010 fue el primer servidor raíz en servir datos DNSSEC. También estuve en el equipo de diseño original que firmó la zona raíz del DNS, con ICANN como titular de la clave de firma de claves de la raíz (KSK). También fui el Administrador de Ceremonias de ICANN para las operaciones de la KSK. Es la persona que dirige la ceremonia de claves: cada paso con la clave raíz se hace bajo la dirección del Administrador de Ceremonias, frente a los Oficiales Criptográficos de la comunidad y los auditores. ICANN describió la firma de la raíz como la mayor mejora estructural del DNS en veinte años. Ese proyecto me dejó una lección que no olvido. Cambiar la criptografía de internet casi nunca es un problema de matemáticas. Las matemáticas estaban listas mucho antes que nosotros. Lo que toma años es encontrar cada lugar donde vive la criptografía vieja, lograr que los fabricantes entreguen, y resolver qué hacer con los equipos que nadie puede actualizar. El cambio de la clave raíz lo volvió a demostrar: se planeó para octubre de 2017, se aplazó y se completó en octubre de 2018.</p>
+<p>De eso trata este aviso. Es un documento corto, y la mayor parte habla de inventario, proveedores y sistemas atascados.</p>
+<h2>Qué pasó realmente, sin drama</h2>
+<ul>
+<li><b>22 de junio.</b> La Orden Ejecutiva 14412 fijó fechas para los sistemas federales de Estados Unidos: establecimiento de claves poscuántico en los sistemas más sensibles para finales de 2030 y firmas digitales poscuánticas para finales de 2031.</li>
+<li><b>Agosto.</b> El IETF publicó el RFC 10024, el estándar para el acuerdo de claves híbrido poscuántico en TLS 1.3.</li>
+<li><b>30 de noviembre.</b> Anthropic publicó cuatro artículos de investigación sobre criptografía de retículos, la matemática detrás de ML-KEM y ML-DSA. El resultado principal es un nuevo algoritmo cuántico para ciertos problemas de retículos. La empresa y criptógrafos externos dijeron que no tiene efecto práctico en los sistemas de hoy. Un experto calculó que el ataque necesitaría un computador del tamaño de una galaxia. Ambos algoritmos siguen siendo la recomendación.</li>
+<li><b>2 de diciembre.</b> La NSA pidió a los responsables de sistemas de seguridad nacional que aceleren, y citó descubrimientos recientes de empresas de IA de frontera que afectan a algunos sistemas criptográficos en uso. No publicó los detalles. La declaración conjunta del gobierno dijo que los avances recientes no representan una amenaza inmediata y generalizada, y advirtió que esto podría cambiar a medida que avance la IA.</li>
+<li><b>También el 2 de diciembre.</b> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle respaldaron públicamente la orientación.</li>
+</ul>
+<p>Entonces: no hay algoritmo nuevo, no hay fecha nueva y no hay evidencia pública de una ruptura práctica. Lo que cambió es el tono. El mensaje pasó de "planeen" a "háganlo". Nadie fuera de esas reuniones sabe exactamente qué se informó. El ingeniero de criptografía Filippo Valsorda lee el aviso como una señal de que las curvas elípticas comunes de 256 bits (P-256, X25519, Ed25519) podrían ser mucho más débiles de lo que se creía, posiblemente incluso sin un computador cuántico. La NSA no lo ha confirmado, y otros criptógrafos no están de acuerdo: la NSA exige P-384 en sus propios sistemas desde hace cerca de una década, así que dejar por fuera las curvas de 256 bits no es nuevo. No voy a adivinar. No hace falta saberlo para actuar.</p>
+<h2>Por qué moverse ahora</h2>
+<ul>
+<li><b>Cosechar ahora, descifrar después.</b> Cualquiera puede grabar hoy su tráfico cifrado y esperar. Si sus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.</li>
+<li><b>El hardware dura mucho tiempo.</b> Un router, firewall o HSM que compre en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compró un problema.</li>
+<li><b>La IA está acelerando la investigación en criptoanálisis.</b> Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. El CEO de Cloudflare sugirió que "post-IA" quizá sea un mejor nombre. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.</li>
+</ul>
+<h2>Las seis acciones, en lenguaje sencillo</h2>
+<ol>
+<li><b>Hacer el inventario de dónde se usa criptografía.</b> TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anote producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.</li>
+<li><b>Llevar TLS a la versión 1.3.</b> Active las opciones poscuánticas donde el producto las tenga. Si necesita híbrido, siga el RFC 10024. Elimine curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerce TLS 1.2 y déjelo registrado.</li>
+<li><b>Contar con autoridades de certificación y raíces de confianza poscuánticas.</b> Si un tercero opera su PKI, pídale su fecha.</li>
+<li><b>Reemplazar certificados y volver a firmar software.</b> Reemita lo que dependa de algoritmos obsoletos, vuelva a firmar firmware y paquetes de actualización, y anote qué equipo es dueño de cada certificado.</li>
+<li><b>Actualizar software y firmware.</b> Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Pruebe, actualice y luego quite los valores antiguos por defecto. Si no hay actualización, pregúntele al proveedor por escrito.</li>
+<li><b>Clasificar lo que no se puede actualizar.</b> Aíslelo, segméntelo, vigile el tráfico en vivo para detectar criptografía débil y póngale fecha de reemplazo.</li>
+</ol>
+<h2>Lo que yo haría primero</h2>
+<p><b>Intercambio de claves antes que firmas.</b> El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregle primero el intercambio de claves en todo lo que esté expuesto a internet y deje firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compre ahora, revise primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.</p>
+<p><b>Use híbrido donde pueda.</b> El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evite intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vende a ese mercado, lea las preguntas frecuentes de la NSA antes de elegir.</p>
+<p><b>Arregle la orden de compra.</b> Pídale a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsela.</p>
+<p><b>Seamos honestos con la infraestructura de internet.</b> RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderle "enrutamiento seguro contra lo cuántico". Hágale seguimiento. No finja que ya está resuelto.</p>
+<p><b>Diseñe para la agilidad.</b> Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.</p>
+<h2>Qué significa esto para Latinoamérica</h2>
+<p>El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si usted opera un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no lo obliga. Úselo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarle cuestionarios.</p>
+<p>Las grandes nubes y CDN van adelante. Cloudflare dice que el 73% del tráfico humano en su red ya usa cifrado poscuántico. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.</p>
+<h2>Un plan de 30 días</h2>
+<ul>
+<li><b>Semana 1.</b> Nombre un responsable de la migración. Una persona, no un comité.</li>
+<li><b>Semanas 1 y 2.</b> Haga el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.</li>
+<li><b>Semanas 2 y 3.</b> Active TLS 1.3 e intercambio de claves híbrido donde su software actual ya lo soporte.</li>
+<li><b>Semana 3.</b> Envíe las preguntas a sus diez proveedores principales y agregue requisitos poscuánticos a las nuevas órdenes de compra.</li>
+<li><b>Semana 4.</b> Publique la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísela cada mes con la dirección.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<p><b>¿Qué es la criptografía poscuántica?</b> Algoritmos de cifrado y firma diseñados para resistir ataques de computadores cuánticos. Los principales estándares del NIST son ML-KEM para intercambio de claves y ML-DSA para firmas.</p>
+<p><b>¿Qué es CNSA 2.0?</b> La lista de algoritmos aprobados por la NSA para los sistemas de seguridad nacional de Estados Unidos. Las nuevas compras para esos sistemas deben soportarla desde 2027.</p>
+<p><b>¿Esto aplica fuera de Estados Unidos?</b> Legalmente no. En la práctica, los mismos pasos protegen a cualquier organización, y el NCSC del Reino Unido dijo que la advertencia refuerza la necesidad de acelerar la migración, a un ritmo medido.</p>
+<p><i>Si usted también está en esta migración, cuénteme qué lo está frenando. Leo las respuestas.</i></p>
