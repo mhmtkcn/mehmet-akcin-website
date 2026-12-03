@@ -26,7 +26,7 @@
 <meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fe0'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className += ' js';try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -180,8 +180,15 @@
   .kbd:hover { color: var(--ink); border-color: var(--signal); }
   .clock { font-family: var(--mono); font-size: 12px; color: var(--dim); white-space: nowrap; }
   .clock b { color: var(--muted); font-weight: 500; }
-  .theme { font-family: var(--mono); font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
-  .theme:hover { color: var(--ink); border-color: var(--muted); }
+  .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; font-family: var(--mono); font-size: 12px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+  .theme:hover { border-color: var(--signal); }
+  .theme svg { width: 16px; height: 16px; fill: none; stroke: var(--signal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .theme .moon { fill: var(--signal); stroke: none; }
+  /* show the mode you'd switch TO: moon in day, sun at night */
+  .theme .sun { display: none; }
+  :root[data-theme="dark"] .theme .sun { display: block; } :root[data-theme="dark"] .theme .moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme .sun { display: block; } :root:not([data-theme="light"]) .theme .moon { display: none; } }
 
   /* ---------- hero ---------- */
   .hero { position: relative; padding-top: 48px; padding-bottom: 28px; }
@@ -383,12 +390,18 @@
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; }
-    .map-wrap { max-width: 340px; margin: 8px auto 0; width: 100%; }
+    .map-wrap { max-width: 380px; margin: 8px auto 0; width: 100%; }
+    .geek { grid-template-columns: 1fr 1fr; }
     .feature, .side, .grid2 { grid-template-columns: 1fr; }
     .clock { display: none; }
   }
   @media (max-width: 560px) {
-    .brand, .bar .kbd { display: none; } .nav { margin-left: 0; flex: 1; }
+    .brand, .bar .kbd { display: none; } .nav { margin-left: 0; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    .theme .tlabel { display: none; } .theme { padding: 0 9px; }
+    .wrap { padding: 0 16px; }
+    .cta .btn { flex: 1 1 auto; text-align: center; }
+    .sh h2 { font-size: 28px; }
+    .lede { max-width: none; }
     .hero { padding-top: 28px; }
     h1 { letter-spacing: -2px; }
     .card { padding: 18px; }
@@ -402,6 +415,8 @@
     html { scroll-behavior: auto; }
   }
   @media (max-width: 1020px) { .clock { display: none; } }
+  @media (min-width: 561px) and (max-width: 860px) { .principles, .who-grid { grid-template-columns: 1fr 1fr; } .principle.wide { grid-column: 1 / -1; } }
+  @media (max-width: 480px) { .geek { grid-template-columns: 1fr; } }
   @media print {
     #biocopy { display: none; }
     :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #0a6b3c; --signal-soft: transparent; --cyan: #000; --grid: transparent; }
@@ -429,7 +444,11 @@
     </nav>
     <div class="clock" aria-label="Local time in Miami"><b>MIA</b> <span id="clock">--:--</span></div>
     <button class="kbd" id="palbtn" type="button" aria-label="Open quick navigation">⌘K</button>
-    <button class="theme" id="theme" type="button" aria-label="Toggle light or dark theme">◐</button>
+    <button class="theme" id="theme" type="button" aria-label="Switch between day and night mode" title="Day / night">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      <span class="tlabel">Night</span>
+    </button>
     <div class="prog" id="prog" aria-hidden="true"></div>
   </div>
 </header>
@@ -795,14 +814,22 @@
   try { console.log('%c$ whoami\n%cmehmet · AS7195 · you read source code, we should talk → https://mehmet.edgeuno.com', 'color:#8b97a6;font-family:monospace', 'color:#5ea2ff;font-family:monospace;font-size:13px'); } catch (e) {}
 
   /* theme */
-  try { var t = localStorage.getItem('theme'); if (t) root.setAttribute('data-theme', t); } catch (e) {}
-  document.getElementById('theme').addEventListener('click', function () {
-    var cur = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    var next = cur === 'light' ? 'dark' : 'light';
+  var themeBtn = document.getElementById('theme'), tlabel = themeBtn.querySelector('.tlabel');
+  function curTheme() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function syncTheme() {
+    var c = curTheme();
+    tlabel.textContent = c === 'dark' ? 'Day' : 'Night';
+    themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); });
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = curTheme() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
-    readColors();
+    syncTheme(); readColors();
   });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncTheme(); readColors(); }); } catch (e) {}
+  syncTheme();
 
   /* Miami clock */
   var clk = document.getElementById('clock');
@@ -995,7 +1022,7 @@
     { t: 'LinkedIn', k: 'social', h: 'https://www.linkedin.com/in/mehmet', s: '↗' },
     { t: 'X @mhmdatx', k: 'twitter social', h: 'https://x.com/mhmdatx', s: '↗' },
     { t: 'EdgeUno', k: 'company website', h: 'https://edgeuno.com/', s: '↗' },
-    { t: 'Toggle light / dark', k: 'theme mode', f: function () { document.getElementById('theme').click(); }, s: 'theme' }
+    { t: 'Switch day / night mode', k: 'theme mode light dark day night', f: function () { document.getElementById('theme').click(); }, s: 'theme' }
   ];
   function renderPal() {
     var q = palq.value.trim().toLowerCase();
