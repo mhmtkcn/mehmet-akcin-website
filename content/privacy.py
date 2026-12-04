@@ -1,0 +1,142 @@
+# -*- coding: utf-8 -*-
+# Privacy page, one localized version per language (not word-for-word translations).
+# %%EMAIL%% is replaced at build time with an entity-encoded mailto link.
+
+UPDATED = "2026-12-03"
+
+PRIVACY = {
+"en": dict(
+  path="/privacy/", link="Privacy", title="Privacy", meta_title="Privacy | Mehmet Akcin",
+  desc="How mehmet.akcin.net handles your data: no forms, no analytics, no tracking. What the host and embedded services receive, and how to reach me.",
+  dek="The short version: this site doesn't collect anything about you. Here is the longer version, in plain language.",
+  body="""
+<h2>Who runs this site</h2>
+<p>This is my personal website. I'm Mehmet Akcin, and I'm responsible for it. It is not an EdgeUno website. You can reach me at %%EMAIL%%.</p>
+
+<h2>What I collect</h2>
+<p>Nothing. There are no forms, no accounts, no comments, no analytics, no advertising and no tracking pixels. I don't sell, rent or share data about visitors, because I don't have any.</p>
+
+<h2>What your browser keeps</h2>
+<p>If you switch between day and night mode or choose a language, your browser remembers that choice using local storage. It stays on your device, it's never sent to me, and you can clear it any time from your browser settings.</p>
+
+<h2>Hosting</h2>
+<p>The site is hosted on GitHub Pages, run by GitHub, Inc. in the United States. Like any web host, GitHub records the IP addresses of visitors to keep the service secure. I don't have access to those records. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub privacy statement</a>.</p>
+
+<h2>Content from other services</h2>
+<ul>
+<li><b>Google Fonts.</b> The typefaces load from Google's servers, so Google receives your IP address when the page loads. See the <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.</li>
+<li><b>TradingView.</b> The AIB Data Centers stock quote on the home page comes from TradingView. It loads when you scroll to it, and TradingView then receives your IP address and may set its own cookies. See the <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">TradingView privacy policy</a>.</li>
+<li><b>Links.</b> Links to LinkedIn, X, my booking page and other sites take you to services with their own privacy policies.</li>
+</ul>
+
+<h2>If you email me</h2>
+<p>I use your email only to reply to you, and I don't add you to any list.</p>
+
+<h2>Your rights</h2>
+<p>Depending on where you live, laws such as the GDPR (European Union and United Kingdom), the LGPD (Brazil), Law 1581 of 2012 (Colombia), KVKK (Türkiye) and the CCPA (California) give you the right to ask what data I hold about you, to correct it or to delete it. Write to me at %%EMAIL%% and I'll answer within 30 days.</p>
+
+<h2>Changes</h2>
+<p>If anything here changes, I'll update this page and the date below.</p>
+"""),
+"tr": dict(
+  path="/tr/gizlilik/", link="Gizlilik", title="Gizlilik", meta_title="Gizlilik | Mehmet Akcin",
+  desc="mehmet.akcin.net verilerinizi nasıl ele alıyor: form yok, analitik yok, takip yok. Barındırma ve gömülü hizmetlerin ne aldığı ve bana nasıl ulaşacağınız.",
+  dek="Kısacası: bu site hakkınızda hiçbir bilgi toplamaz. Ayrıntılarını aşağıda sade bir dille anlattım.",
+  body="""
+<h2>Siteyi kim yönetiyor</h2>
+<p>Bu benim kişisel web sitem. Ben Mehmet Akcin, siteden ben sorumluyum. Bu bir EdgeUno sitesi değildir. Bana %%EMAIL%% adresinden ulaşabilirsiniz.</p>
+
+<h2>Hangi verileri topluyorum</h2>
+<p>Hiçbirini. Sitede form, üyelik, yorum, analitik, reklam ya da takip pikseli yok. Ziyaretçilerle ilgili veriyi satmam, kiralamam ya da paylaşmam; zaten elimde böyle bir veri yok.</p>
+
+<h2>Tarayıcınızın sakladıkları</h2>
+<p>Gündüz ve gece modu arasında geçiş yaparsanız ya da bir dil seçerseniz, tarayıcınız bu tercihi yerel depolamada (local storage) hatırlar. Bu bilgi yalnızca cihazınızda kalır, bana gönderilmez ve tarayıcı ayarlarınızdan istediğiniz zaman silebilirsiniz.</p>
+
+<h2>Barındırma</h2>
+<p>Site, ABD merkezli GitHub, Inc.’in işlettiği GitHub Pages üzerinde barındırılıyor. Her barındırma hizmeti gibi GitHub da güvenlik amacıyla ziyaretçilerin IP adreslerini kaydeder. Bu kayıtlara benim erişimim yok. Ayrıntılar için <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub gizlilik bildirimine</a> bakabilirsiniz.</p>
+
+<h2>Başka hizmetlerden gelen içerik</h2>
+<ul>
+<li><b>Google Fonts.</b> Yazı tipleri Google’ın sunucularından yüklenir; bu nedenle sayfa açıldığında Google IP adresinizi görür. Bkz. <a href="https://policies.google.com/privacy?hl=tr" rel="noopener">Google gizlilik politikası</a>.</li>
+<li><b>TradingView.</b> Ana sayfadaki AIB Data Centers hisse fiyatı TradingView’dan gelir. Fiyat kutusuna geldiğinizde yüklenir; TradingView bu sırada IP adresinizi görür ve kendi çerezlerini kullanabilir. Bkz. <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">TradingView gizlilik politikası</a>.</li>
+<li><b>Bağlantılar.</b> LinkedIn, X, randevu sayfam ve diğer sitelere verilen bağlantılar, kendi gizlilik politikaları olan hizmetlere gider.</li>
+</ul>
+
+<h2>Bana e-posta gönderirseniz</h2>
+<p>E-postanızı yalnızca size cevap vermek için kullanırım ve sizi hiçbir listeye eklemem.</p>
+
+<h2>Haklarınız</h2>
+<p>Yaşadığınız yere göre KVKK (Türkiye), GDPR (Avrupa Birliği ve Birleşik Krallık), LGPD (Brezilya), 1581 sayılı Kanun (Kolombiya) ve CCPA (Kaliforniya) gibi yasalar, hakkınızda tuttuğum verileri öğrenme, düzeltme ya da sildirme hakkı tanır. %%EMAIL%% adresine yazmanız yeterli; 30 gün içinde dönüş yaparım.</p>
+
+<h2>Değişiklikler</h2>
+<p>Burada bir şey değişirse bu sayfayı ve aşağıdaki tarihi güncellerim.</p>
+"""),
+"es": dict(
+  path="/es/privacidad/", link="Privacidad", title="Privacidad", meta_title="Privacidad | Mehmet Akcin",
+  desc="Cómo maneja sus datos mehmet.akcin.net: sin formularios, sin analítica, sin rastreo. Qué reciben el hosting y los servicios integrados, y cómo contactarme.",
+  dek="En pocas palabras: este sitio no recoge ningún dato suyo. Aquí va la versión completa, sin letra pequeña.",
+  body="""
+<h2>Quién está detrás de este sitio</h2>
+<p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puede escribirme a %%EMAIL%%.</p>
+
+<h2>Qué datos recojo</h2>
+<p>Ninguno. No hay formularios, cuentas, comentarios, analítica, publicidad ni píxeles de rastreo. No vendo, alquilo ni comparto datos de los visitantes, porque no los tengo.</p>
+
+<h2>Lo que guarda su navegador</h2>
+<p>Si cambia entre el modo día y el modo noche o elige un idioma, su navegador recuerda esa preferencia en el almacenamiento local. Se queda en su dispositivo, nunca me llega y puede borrarla cuando quiera desde la configuración del navegador.</p>
+
+<h2>Hosting</h2>
+<p>El sitio está alojado en GitHub Pages, de GitHub, Inc., en Estados Unidos. Como cualquier proveedor de hosting, GitHub registra las direcciones IP de los visitantes por seguridad. Yo no tengo acceso a esos registros. Consulte la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+
+<h2>Contenido de otros servicios</h2>
+<ul>
+<li><b>Google Fonts.</b> Las fuentes se cargan desde los servidores de Google, así que Google recibe su dirección IP cuando se abre la página. Consulte la <a href="https://policies.google.com/privacy?hl=es-419" rel="noopener">política de privacidad de Google</a>.</li>
+<li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando usted llega a ella; en ese momento TradingView recibe su dirección IP y puede usar sus propias cookies. Consulte la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
+<li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios lo llevan a servicios con sus propias políticas de privacidad.</li>
+</ul>
+
+<h2>Si me escribe</h2>
+<p>Uso su correo solo para responderle y no lo agrego a ninguna lista.</p>
+
+<h2>Sus derechos</h2>
+<p>Según dónde viva, normas como la Ley 1581 de 2012 de Colombia (habeas data), el RGPD (Unión Europea y Reino Unido), la LGPD (Brasil), la KVKK (Turquía) y la CCPA (California) le dan derecho a saber qué datos suyos tengo, a corregirlos o a pedir que los borre. Escríbame a %%EMAIL%% y le respondo en un máximo de 30 días.</p>
+
+<h2>Cambios</h2>
+<p>Si algo de esto cambia, actualizo esta página y la fecha de abajo.</p>
+"""),
+"pt": dict(
+  path="/pt/privacidade/", link="Privacidade", title="Privacidade", meta_title="Privacidade | Mehmet Akcin",
+  desc="Como o mehmet.akcin.net trata seus dados: sem formulários, sem analytics, sem rastreamento. O que a hospedagem e os serviços incorporados recebem e como falar comigo.",
+  dek="Resumindo: este site não coleta nenhum dado seu. Abaixo está a versão completa, sem letra miúda.",
+  body="""
+<h2>Quem é o responsável</h2>
+<p>Este é o meu site pessoal. Sou Mehmet Akcin e sou o responsável por ele. Não é um site da EdgeUno. Você pode falar comigo pelo %%EMAIL%%.</p>
+
+<h2>Quais dados eu coleto</h2>
+<p>Nenhum. Não há formulários, contas, comentários, analytics, anúncios nem pixels de rastreamento. Não vendo, alugo nem compartilho dados de visitantes, porque não tenho nenhum.</p>
+
+<h2>O que o seu navegador guarda</h2>
+<p>Se você alternar entre o modo dia e o modo noite ou escolher um idioma, o seu navegador lembra essa preferência no armazenamento local. Ela fica no seu aparelho, nunca chega até mim e você pode apagá-la quando quiser nas configurações do navegador.</p>
+
+<h2>Hospedagem</h2>
+<p>O site está hospedado no GitHub Pages, da GitHub, Inc., nos Estados Unidos. Como qualquer serviço de hospedagem, o GitHub registra os endereços IP dos visitantes por segurança. Eu não tenho acesso a esses registros. Veja a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaração de privacidade do GitHub</a>.</p>
+
+<h2>Conteúdo de outros serviços</h2>
+<ul>
+<li><b>Google Fonts.</b> As fontes são carregadas dos servidores do Google, então o Google recebe o seu endereço IP quando a página abre. Veja a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener">política de privacidade do Google</a>.</li>
+<li><b>TradingView.</b> A cotação da AIB Data Centers na página inicial vem do TradingView. Ela carrega quando você chega até ela; nesse momento o TradingView recebe o seu endereço IP e pode usar cookies próprios. Veja a <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidade do TradingView</a>.</li>
+<li><b>Links.</b> Os links para LinkedIn, X, minha página de agendamento e outros sites levam a serviços com as suas próprias políticas de privacidade.</li>
+</ul>
+
+<h2>Se você me mandar um e-mail</h2>
+<p>Uso o seu e-mail só para responder e não coloco você em nenhuma lista.</p>
+
+<h2>Seus direitos</h2>
+<p>Dependendo de onde você mora, leis como a LGPD (Brasil), o GDPR (União Europeia e Reino Unido), a Lei 1581 de 2012 (Colômbia), a KVKK (Turquia) e a CCPA (Califórnia) garantem o direito de saber quais dados seus eu tenho, de corrigi-los ou de pedir que sejam apagados. É só escrever para %%EMAIL%% que eu respondo em até 30 dias.</p>
+
+<h2>Alterações</h2>
+<p>Se algo aqui mudar, atualizo esta página e a data abaixo.</p>
+"""),
+}
+
+UPDATED_LABEL = {"en": "Last updated", "tr": "Son güncelleme", "es": "Última actualización", "pt": "Última atualização"}

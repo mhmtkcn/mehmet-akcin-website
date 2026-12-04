@@ -20,6 +20,11 @@ SITE = "https://mehmet.akcin.net"
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from i18n_home import T  # noqa
 
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("privacy", os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "privacy.py"))
+_pm = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_pm)
+PRIVACY, PRIVACY_UPDATED, PRIVACY_UPDATED_LABEL = _pm.PRIVACY, _pm.UPDATED, _pm.UPDATED_LABEL
+
 def flag(code):
     if code == "us":
         stripes = "".join(f'<rect y="{i*20/13:.3f}" width="30" height="{20/13:.3f}" fill="#b22234"/>' for i in range(0, 13, 2))
@@ -58,28 +63,28 @@ UI = {
                empty="First posts are on the way.", rss="RSS feed", share="Share", copy="Copy link", copied="Link copied",
                book="book_time() →", updated="Updated", published="Published", toc="On this page",
                day="Day", night="Night", theme_aria="Switch between day and night mode", lang_aria="Choose language",
-               nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · no cookies · no analytics"),
+               nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · no tracking · no analytics"),
     "tr": dict(blog="Blog", writing="Son yazılar", allposts="Tüm yazılar →", read="Oku →", minread="{n} dk okuma",
                by="Yazan: Mehmet Akcin", sources="Kaynaklar", alsoin="Diğer diller", home="Ana sayfa", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.",
                empty="İlk yazılar yolda.", rss="RSS akışı", share="Paylaş", copy="Bağlantıyı kopyala", copied="Bağlantı kopyalandı",
                book="randevu_al() →", updated="Güncellendi", published="Yayımlandı", toc="Bu sayfada",
                day="Gündüz", night="Gece", theme_aria="Gündüz ve gece modu arasında geçiş yap", lang_aria="Dil seçin",
-               nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle kodlanmış HTML · çerez yok · analitik yok"),
+               nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle kodlanmış HTML · takip yok · analitik yok"),
     "es": dict(blog="Blog", writing="Lo más reciente", allposts="Todos los artículos →", read="Leer →", minread="{n} min de lectura",
                by="Por Mehmet Akcin", sources="Fuentes", alsoin="También disponible en", home="Inicio", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestructura de internet, seguridad, data centers y emprender en las Américas. Cada artículo se publica en inglés, turco, español y portugués.",
                empty="Los primeros artículos vienen en camino.", rss="Feed RSS", share="Compartir", copy="Copiar enlace", copied="Enlace copiado",
                book="agendar_reunión() →", updated="Actualizado", published="Publicado", toc="En esta página",
                day="Día", night="Noche", theme_aria="Cambiar entre modo día y modo noche", lang_aria="Elegir idioma",
-               nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · sin cookies · sin analítica"),
+               nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · sin rastreo · sin analítica"),
     "pt": dict(blog="Blog", writing="Textos recentes", allposts="Todos os textos →", read="Ler →", minread="{n} min de leitura",
                by="Por Mehmet Akcin", sources="Fontes", alsoin="Também disponível em", home="Início", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.",
                empty="Os primeiros textos estão a caminho.", rss="Feed RSS", share="Compartilhar", copy="Copiar link", copied="Link copiado",
                book="agendar_conversa() →", updated="Atualizado", published="Publicado", toc="Nesta página",
                day="Dia", night="Noite", theme_aria="Alternar entre modo dia e modo noite", lang_aria="Escolher idioma",
-               nf_title="Página não encontrada", nf_body="Esta página não existe ou mudou de lugar.", foot="HTML feito à mão · sem cookies · sem analytics"),
+               nf_title="Página não encontrada", nf_body="Esta página não existe ou mudou de lugar.", foot="HTML feito à mão · sem rastreamento · sem analytics"),
 }
 
 MONTHS = {
@@ -340,7 +345,7 @@ def foot(l, paths):
 <footer>
   <div class="wrap">
     <span>© {dt.date.today().year} Mehmet Akcin</span>
-    <span>{u['foot']}</span>
+    <span>{u['foot']} · <a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
     {foot_langs(paths)}
   </div>
 </footer>
@@ -482,6 +487,7 @@ def build_sitemap(posts):
 """ for l in ORDER)
     today = dt.date.today().isoformat()
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
+    out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, posts[0]["updated"].isoformat())
         for p in posts:
@@ -557,6 +563,25 @@ He is not the actor or cinematographer with a similar name listed on film databa
         P = p["langs"]["en"]
         full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
     write("/llms-full.txt", full)
+
+def build_privacy(l):
+    P = PRIVACY[l]
+    paths = {o: PRIVACY[o]["path"] for o in ORDER}
+    em = "".join(f"&#{ord(c)};" for c in "mehmet@akcin.net")
+    mailto = "".join(f"&#{ord(c)};" for c in "mailto:")
+    body = P["body"].replace("%%EMAIL%%", f'<a href="{mailto}{em}">{em}</a>')
+    d = dt.date.fromisoformat(PRIVACY_UPDATED)
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "@id": url(P["path"]) + "#page", "name": P["title"], "url": url(P["path"]),
+          "inLanguage": LANGS[l]["html"], "dateModified": PRIVACY_UPDATED, "about": {"@id": SITE + "/#person"}}
+    page = head(l, P["meta_title"], P["desc"], P["path"], paths, "website", url("/og/default.png"), "Mehmet Akcin", ld) + bar(l, paths, active_blog=False) + f"""
+  <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / {P['link'].lower()}</div>
+  <header class="post-head"><h1>{P['title']}</h1><p class="dek">{esc(P['dek'])}</p></header>
+  <div class="prose">
+{body}
+    <p class="byline"><span>{PRIVACY_UPDATED_LABEL[l]}: <time datetime="{PRIVACY_UPDATED}">{fdate(d, l)}</time></span></p>
+  </div>
+""" + foot(l, paths)
+    write(P["path"] + "index.html", page)
 
 def build_404():
     paths = {l: LANGS[l]["prefix"] for l in ORDER}
@@ -642,6 +667,7 @@ def main():
         build_blog_index(posts, l)
         build_feed(posts, l)
         for p in posts: build_post(p, l)
+        build_privacy(l)
     build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print(f"built {len(ORDER)} languages, {len(posts)} post(s)")

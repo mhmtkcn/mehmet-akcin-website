@@ -45,6 +45,50 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
   </url>
   <url>
+    <loc>https://mehmet.akcin.net/privacy/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/gizlilik/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/privacidad/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/privacy/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/privacidade/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/privacy/"/>
+  </url>
+  <url>
     <loc>https://mehmet.akcin.net/blog/</loc>
     <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
