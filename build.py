@@ -59,7 +59,7 @@ ORDER = ["en", "tr", "es", "pt"]
 UI = {
     "en": dict(blog="Blog", writing="Latest writing", allposts="All posts →", read="Read →", minread="{n} min read",
                by="By Mehmet Akcin", sources="Sources", alsoin="Also available in", home="Home", back="← mehmet.akcin.net",
-               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notes on internet infrastructure, security, data centers and building in the Americas. Every post is published in English, Turkish, Spanish and Portuguese.",
+               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.",
                empty="First posts are on the way.", rss="RSS feed", share="Share", copy="Copy link", copied="Link copied",
                book="book_time() →", updated="Updated", published="Published", toc="On this page",
                day="Day", night="Night", theme_aria="Switch between day and night mode", lang_aria="Choose language",
@@ -518,7 +518,7 @@ The site is published in four languages with the same content:
 
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, edge compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
 ## Key facts
 
