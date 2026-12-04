@@ -386,6 +386,13 @@
     html { scroll-behavior: auto; }
   }
   @media (max-width: 1020px) { .clock { display: none; } }
+  @media (min-width: 561px) and (max-width: 1240px) {
+    .bar .kbd { display: none; }
+    .nav { min-width: 0; flex: 1; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  }
+  @media (hover: none) { .bar .kbd { display: none; } }
+  @media (min-width: 1800px) { html { zoom: 1.12; } }
+  @media (min-width: 2300px) { html { zoom: 1.3; } }
   @media (min-width: 561px) and (max-width: 860px) { .principles, .who-grid { grid-template-columns: 1fr 1fr; } .principle.wide { grid-column: 1 / -1; } }
   @media (max-width: 480px) { .geek { grid-template-columns: 1fr; } }
   @media print {

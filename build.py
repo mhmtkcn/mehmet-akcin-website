@@ -567,7 +567,12 @@ He is not the actor or cinematographer with a similar name listed on film databa
 def build_privacy(l):
     P = PRIVACY[l]
     paths = {o: PRIVACY[o]["path"] for o in ORDER}
-    em = "".join(f"&#{ord(c)};" for c in "mehmet@akcin.net")
+    contact = os.environ.get("SITE_CONTACT_EMAIL", "").strip()
+    if not contact:
+        # Contact address is supplied by the site owner at build time; keep the published privacy pages as they are.
+        if l == ORDER[0]: print("privacy pages kept as published (set SITE_CONTACT_EMAIL to regenerate them)")
+        return
+    em = "".join(f"&#{ord(c)};" for c in contact)
     mailto = "".join(f"&#{ord(c)};" for c in "mailto:")
     body = P["body"].replace("%%EMAIL%%", f'<a href="{mailto}{em}">{em}</a>')
     d = dt.date.fromisoformat(PRIVACY_UPDATED)
