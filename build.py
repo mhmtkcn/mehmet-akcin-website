@@ -206,7 +206,7 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
-              .replace("%%FOOTLANGS%%", foot_langs(paths) + "\n    " + build_info(l)))
+              .replace("%%FOOTLANGS%%", build_info(l)))
         # renumber section labels after inserting/removing sections
         n = [0]
         def nx(m):
@@ -361,7 +361,6 @@ def foot(l, paths):
   <div class="wrap">
     <span>© {dt.date.today().year} Mehmet Akcin</span>
     <span><a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
-    {foot_langs(paths)}
     {build_info(l)}
   </div>
 </footer>
