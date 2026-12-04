@@ -10,7 +10,7 @@ The site is published in four languages with the same content:
 
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, and was born in Istanbul. He is a husband and a father of two.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provides connectivity, compute and security solutions across eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
 ## Key facts
 
@@ -18,9 +18,9 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that provid
 - Advisor to the CEO of AIB Data Centers, Inc. (NYSE American: AIB)
 - EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
 - Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
-- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft, Yahoo, then consulting for telecom and CDN companies
+- Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
-- Education: Harvard Business School (Owner/President Management Program), Stanford Graduate School of Business (Stanford Executive Program), Columbia University (Technology Management)
+- Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018)
 - Member of YPO (Miami)
 - Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
 - Former national soccer referee for college soccer; Beşiktaş fan
