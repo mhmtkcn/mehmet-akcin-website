@@ -145,7 +145,7 @@ def lang_switch(l, paths):
 
 import subprocess as _sp
 from zoneinfo import ZoneInfo as _ZI
-BUILD_TIME = dt.datetime.now(_ZI("America/New_York"))
+BUILD_TIME = dt.datetime.now(dt.timezone.utc)
 try:
     _n = int(_sp.run(["git", "rev-list", "--count", "HEAD"], cwd=os.path.dirname(os.path.abspath(__file__)), capture_output=True, text=True).stdout.strip() or 0)
 except Exception:
@@ -155,7 +155,7 @@ UPDATED_WORD = {"en": "updated", "tr": "güncellendi", "es": "actualizado", "pt"
 
 def build_info(l):
     iso = BUILD_TIME.isoformat(timespec="minutes")
-    shown = BUILD_TIME.strftime("%Y-%m-%d %H:%M") + " " + ("EST" if BUILD_TIME.utcoffset() == dt.timedelta(hours=-5) else "EDT")
+    shown = BUILD_TIME.strftime("%Y-%m-%d %H:%M") + " UTC"
     return f'<span class="buildinfo">{UPDATED_WORD[l]} <time datetime="{iso}">{shown}</time> · {VERSION}</span>'
 
 def foot_langs(paths):
@@ -360,7 +360,7 @@ def foot(l, paths):
 <footer>
   <div class="wrap">
     <span>© {dt.date.today().year} Mehmet Akcin</span>
-    <span>{u['foot']} · <a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
+    <span><a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
     {foot_langs(paths)}
     {build_info(l)}
   </div>

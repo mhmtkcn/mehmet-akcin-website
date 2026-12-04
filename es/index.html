@@ -445,6 +445,7 @@
 
   footer { padding: 64px 0 56px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .story { align-items: center; }
   .buildinfo { flex-basis: 100%; margin-top: 10px; font-size: 11px; color: var(--dim); opacity: .7; letter-spacing: .2px; }
 
   .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
@@ -540,7 +541,6 @@
       <a href="/es/blog/">./blog</a>
       <a href="#contact">./contacto</a>
     </nav>
-    <div class="clock" aria-label="Hora local en Miami"><b>MIA</b> <span id="clock">--:--</span></div>
     <details class="lang"><summary aria-label="Elegir idioma"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span><span class="lcode">ES</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="kbd" id="palbtn" type="button" aria-label="Abrir navegación rápida">⌘K</button>
     <button class="theme" id="theme" type="button" aria-label="Cambiar entre modo día y modo noche" title="Día / noche">
@@ -558,7 +558,7 @@
       <div>
         <div class="who">
           <img class="avatar" src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="64" height="64">
-          <div class="status"><span class="live"></span>Miami, FL · 25.76°N 80.19°W<small>Nació en Estambul. Emprende en las Américas.</small></div>
+          <div class="status"><span class="live"></span>Miami, FL<small>Nació en Estambul. Emprende en las Américas.</small></div>
         </div>
         <h1>Mehmet<br><span class="last">Akcin</span></h1>
         <p class="role">Fundador y CEO, EdgeUno · <span class="as">AS7195</span></p>
@@ -573,9 +573,7 @@
       <figure class="portrait" aria-hidden="true">
         <div class="portrait-frame">
           <img src="/mehmet-akcin.jpg" alt="" width="600" height="600" loading="eager" decoding="async">
-          <span class="portrait-chip"><span class="live"></span>AS7195 · #19</span>
         </div>
-        <div class="portrait-cc"><span>US</span><span>MX</span><span>BR</span><span>CO</span><span>CL</span><span>PE</span><span>AR</span><span>EC</span></div>
       </figure>
     </div>
   </div>
@@ -586,14 +584,6 @@
       <a href="#patents"><b>10</b><span>patentes otorgadas en EE. UU.<small>DNS · seguridad · entrega de contenido</small></span></a>
       <a href="#now"><b>8</b><span>países<small>una sola plataforma en las Américas</small></span></a>
       <a href="#giving"><b>200+</b><span>cirugías de ojos patrocinadas<small>con SEE International</small></span></a>
-    </div>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track" id="ticker">
-      <span><b>$</b> whois mehmet</span><span>rol: <b>Fundador y CEO, EdgeUno</b></span><span>edgeuno: <b>conectividad · edge computing · seguridad</b></span><span>origin-as: <b>AS7195</b></span><span>caida-ranking: <b>#19</b> · primero en Latinoamérica</span>
-      <span>sede: Miami</span><span>domina: BGP · DNS · cables submarinos</span><span>le apasiona: data centers · GPU · seguridad · comunicaciones espaciales · CDN</span>
-      <span>creó: IX.PR · Infrapedia</span><span>asesora a: <b>AIB Data Centers</b> · NYSE American: AIB</span><span>en su tiempo libre: exárbitro nacional de fútbol · hincha del Beşiktaş</span><span>contacto: mehmet.edgeuno.com</span>
     </div>
   </div>
 
@@ -610,11 +600,6 @@
         </div>
         <div>
           <p class="quote">Todo el mundo en Latinoamérica merece <span>un internet tan rápido y seguro</span> como el de cualquier otro lugar del mundo.</p>
-          <ol class="beats">
-            <li><span class="b">qué</span><div><strong>Internet era lento</strong><small>lo noté en Colombia</small></div></li>
-            <li><span class="b">el lío</span><div><strong>Latinoamérica estaba desatendida</strong><small>pagaba más por menos</small></div></li>
-            <li><span class="b">hoy</span><div><strong>EdgeUno</strong><small>4 adquisiciones · la red latinoamericana mejor ubicada en CAIDA</small></div></li>
-          </ol>
         </div>
       </div>
     </section>
@@ -841,10 +826,6 @@
         <div class="card" id="writing">
           <div class="k">// escritos y conferencias</div>
           <p>Escribo sobre infraestructura de internet, incluidas columnas con mi firma en Forbes, y doy charlas en eventos de peering, redes y seguridad. Con gusto doy clases como invitado.</p>
-          <div class="tags">
-            <span class="tag">cables-submarinos</span><span class="tag">como-funciona-internet</span>
-            <span class="tag">fibra-vs-satelite</span><span class="tag">dns</span><span class="tag">infraestructura-latam</span>
-          </div>
         </div>
         <div class="card">
           <div class="k">// comunidades</div>
@@ -922,9 +903,9 @@
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
-    <span>HTML hecho a mano · sin rastreo · sin analítica · <a href="/es/privacidad/">Privacidad</a> · presione / para navegar</span>
+    <span><a href="/es/privacidad/">Privacidad</a></span>
     <span class="footlangs"><a href="/" hreflang="en" lang="en" data-l="en">English</a><a href="/tr/" hreflang="tr" lang="tr" data-l="tr">Türkçe</a><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es">Español</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt">Português</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-04T07:38-05:00">2026-12-04 07:38 EST</time> · v1.21</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-04T12:40+00:00">2026-12-04 12:40 UTC</time> · v1.22</span>
   </div>
 </footer>
 
@@ -1012,16 +993,6 @@
     if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '200px' }).observe(box); } else { go(); }
     themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
   })();
-
-  /* Miami clock */
-  var clk = document.getElementById('clock');
-  function tickClock() {
-    try { clk.textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); } catch (e) {}
-  }
-  tickClock(); setInterval(tickClock, 15000);
-
-  /* ticker: duplicate content for a seamless loop */
-  var tk = document.getElementById('ticker'); tk.innerHTML += tk.innerHTML;
 
   /* ---------- section reveal + nav highlight ---------- */
   var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
