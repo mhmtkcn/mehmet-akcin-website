@@ -485,13 +485,31 @@
     h1 .last { -webkit-text-stroke: 0; color: #000; }
   }
 </style>
+<style>
+  .mobile-menu, .mobile-contact { display: none; }
+  @media screen and (max-width: 560px) {
+    .js .mobile-menu, .js .mobile-contact {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
+      background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer;
+    }
+    .js .mobile-contact { margin-right: auto; color: var(--cyan); }
+    .js #section-links { display: none; }
+    .js #menu-toggle[aria-expanded="true"] ~ #section-links {
+      display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px 16px;
+      background: var(--panel); border: 1px solid var(--line); mask-image: none; -webkit-mask-image: none;
+    }
+    #section-links a { padding: 12px; }
+  }
+</style>
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
     <div class="brand">mehmet.akcin.net<span>:~$</span></div>
-    <nav class="nav" aria-label="Bölümler">
+    <button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="section-links" type="button">Menü</button>
+    <a class="mobile-contact" href="#contact">İletişim</a>
+    <nav id="section-links" class="nav" aria-label="Bölümler">
       <a href="#story">./hikaye</a>
       <a href="#now">./edgeuno</a>
       <a href="#lead">./liderlik</a>
@@ -697,7 +715,7 @@
         <li class="hop"><span class="n">3</span>
           <div class="card"><span class="rtt">10 patent</span>
             <h3>Microsoft</h3><p class="meta">Mühendislik liderliği · 2013–2016</p>
-            <p>Windows yazılımının CD’siz ilk dağıtımından sorumluydu. On patentimin hepsinin başvurusu da burada yapıldı.</p>
+            <p>Windows yazılımının CD’siz ilk dağıtımından sorumluydu.</p>
           </div>
         </li>
         <li class="hop"><span class="n">4</span>
@@ -758,7 +776,7 @@
         <ul class="pat">
           <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
         </ul>
-        <p class="meta" style="margin-top:18px">Microsoft’tayken tescil edildi. Hak sahibi Microsoft Technology Licensing. Patent adları, tescil edildikleri İngilizce hâliyle verilmiştir.</p>
+        <p class="meta" style="margin-top:18px">Hak sahibi Microsoft Technology Licensing olan 10 ABD patentinde buluş sahibi olarak adım geçiyor. Patent adları, tescil edildikleri İngilizce hâliyle verilmiştir.</p>
       </div>
     </section>
 
@@ -779,7 +797,7 @@
       <div class="sh"><span class="num">08</span><h2>Özgeçmiş</h2><span class="cmd">$ cat cv.txt</span></div>
       <div class="card bio" id="bio">
         <div class="k">// kısa biyografi · tanıtım ve etkinlik programlarında serbestçe kullanabilirsiniz</div>
-        <p id="biotext">Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. EdgeUno’yu 2018’de, bir Kolombiya yolculuğunda Latin Amerika’nın internet altyapısının ne kadar geride kaldığını gördükten sonra kurdu. Şirketin ağı AS7195, CAIDA AS Rank’te Latin Amerika’nın en üst sıradaki ağıdır (Aralık 2026 itibarıyla dünyada 19.). EdgeUno’dan önce Microsoft ve Yahoo’da mühendislik yöneticisi olarak çalıştı ve Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu. DNS güvenliği, ağ saldırılarının önlenmesi ve içerik dağıtımı alanlarında 10 ABD patentinin mucididir. Ayrıca AIB Data Centers’ın (NYSE American: AIB) CEO’su Jerry Tang’e danışmanlık yapıyor. İstanbul doğumlu Akcin, Miami’de yaşıyor; Türkçe, İngilizce ve İspanyolca konuşuyor. Evli ve iki çocuk babası.</p>
+        <p id="biotext">Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. EdgeUno’yu 2018’de, bir Kolombiya yolculuğunda Latin Amerika’nın internet altyapısının ne kadar geride kaldığını gördükten sonra kurdu. ICANN’de L-root’un işletilmesine katkıda bulundu ve DNS kök bölgesini imzalayan ekipte yer aldı. EdgeUno’dan önce Microsoft ve Yahoo’da mühendislik yöneticisi olarak çalıştı ve Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu. DNS güvenliği, ağ saldırılarının önlenmesi ve içerik dağıtımı alanlarında 10 ABD patentinin mucididir. Ayrıca AIB Data Centers’ın (NYSE American: AIB) CEO’su Jerry Tang’e danışmanlık yapıyor. İstanbul doğumlu Akcin, Miami’de yaşıyor; Türkçe, İngilizce ve İspanyolca konuşuyor. Evli ve iki çocuk babası.</p>
         <button class="kbd" id="biocopy" type="button">biyografiyi kopyala</button>
       </div>
       <div class="creds">
@@ -851,12 +869,12 @@
       <div class="sh"><span class="num">11</span><h2>Tanışalım</h2></div>
       <p class="intro">Aşağıdakilerden biri size uyuyorsa konuşalım.</p>
       <div class="who-grid">
-        <div class="card"><h3>Amerika kıtasını birbirine bağlamak</h3><p>Latin Amerika’ya giriş ya da çıkış için hızlı ve güvenilir bağlantıya ihtiyacınız var.</p></div>
-        <div class="card"><h3>Yapay zekâ ile ürün geliştirmek</h3><p>Bölgedeki kullanıcılara yakın işlem gücüne ya da GPU’ya ihtiyacınız var.</p></div>
-        <div class="card"><h3>Ağınızı korumak</h3><p>DNS’ten kuantum sonrası kriptografiye, güvenlik üzerine konuşmak istiyorsunuz.</p></div>
-        <div class="card"><h3>Konuşmacı davet etmek</h3><p>Üniversite, konferans ya da ders: internetin nasıl çalıştığını anlatmamı istiyorsunuz.</p></div>
-        <div class="card"><h3>Şirket kurmak</h3><p>Altyapı alanında bir girişim kuruyorsunuz ve açık sözlü bir sohbet istiyorsunuz.</p></div>
-        <div class="card"><h3>Futbol sohbeti</h3><p>Hele konu Beşiktaş’sa.</p></div>
+        <a class="card" href="https://edgeuno.com/contact/"><h3>Amerika kıtasını birbirine bağlamak</h3><p>Latin Amerika’ya giriş ya da çıkış için hızlı ve güvenilir bağlantıya ihtiyacınız var.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
+        <a class="card" href="https://edgeuno.com/contact/"><h3>Yapay zekâ ile ürün geliştirmek</h3><p>Bölgedeki kullanıcılara yakın işlem gücüne ya da GPU’ya ihtiyacınız var.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
+        <a class="card" href="https://edgeuno.com/contact/"><h3>Ağınızı korumak</h3><p>DNS’ten kuantum sonrası kriptografiye, güvenlik üzerine konuşmak istiyorsunuz.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
+        <a class="card" href="https://mehmet.edgeuno.com"><h3>Konuşmacı davet etmek</h3><p>Üniversite, konferans ya da ders: internetin nasıl çalıştığını anlatmamı istiyorsunuz.</p><strong>Beni konuşmacı olarak davet et ↗</strong></a>
+        <a class="card" href="https://mehmet.edgeuno.com"><h3>Şirket kurmak</h3><p>Altyapı alanında bir girişim kuruyorsunuz ve açık sözlü bir sohbet istiyorsunuz.</p><strong>Görüşme planla ↗</strong></a>
+        <a class="card" href="https://www.linkedin.com/in/mehmet"><h3>Futbol sohbeti</h3><p>Hele konu Beşiktaş’sa.</p><strong>LinkedIn üzerinden bağlantı kur ↗</strong></a>
       </div>
       <div class="term">
         <div class="term-h"><i></i><i></i><i></i><span>bash — ping mehmet</span></div>
@@ -890,6 +908,20 @@
 
 <script>
 (function () {
+  var menu = document.getElementById('menu-toggle');
+  var nav = document.getElementById('section-links');
+  menu.addEventListener('click', function () {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('click', function (event) {
+    if (!menu.contains(event.target)) menu.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      if (nav.contains(document.activeElement)) menu.focus();
+    }
+  });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   try { document.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {}

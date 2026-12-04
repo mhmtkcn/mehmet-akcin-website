@@ -8,7 +8,7 @@ PRIVACY = {
 "en": dict(
   path="/privacy/", link="Privacy", title="Privacy", meta_title="Privacy | Mehmet Akcin",
   desc="How mehmet.akcin.net handles your data: no forms, no analytics, no tracking. What the host and embedded services receive, and how to reach me.",
-  dek="The short version: this site doesn't collect anything about you. Here is the longer version, in plain language.",
+  dek="I don’t use analytics or advertising on this site. Below is what your browser stores and what the services that deliver this site receive.",
   body="""
 <h2>Who runs this site</h2>
 <p>This is my personal website. I'm Mehmet Akcin, and I'm responsible for it. It is not an EdgeUno website. You can reach me at %%EMAIL%%.</p>
@@ -41,7 +41,7 @@ PRIVACY = {
 "tr": dict(
   path="/tr/gizlilik/", link="Gizlilik", title="Gizlilik", meta_title="Gizlilik | Mehmet Akcin",
   desc="mehmet.akcin.net verilerinizi nasıl ele alıyor: form yok, analitik yok, takip yok. Barındırma ve gömülü hizmetlerin ne aldığı ve bana nasıl ulaşacağınız.",
-  dek="Kısacası: bu site hakkınızda hiçbir bilgi toplamaz. Ayrıntılarını aşağıda sade bir dille anlattım.",
+  dek="Bu sitede analiz araçları veya reklam kullanmıyorum. Aşağıda tarayıcınızın neleri sakladığını ve siteyi sunan hizmetlerin hangi bilgileri aldığını açıklıyorum.",
   body="""
 <h2>Siteyi kim yönetiyor</h2>
 <p>Bu benim kişisel web sitem. Ben Mehmet Akcin, siteden ben sorumluyum. Bu bir EdgeUno sitesi değildir. Bana %%EMAIL%% adresinden ulaşabilirsiniz.</p>
@@ -74,7 +74,7 @@ PRIVACY = {
 "es": dict(
   path="/es/privacidad/", link="Privacidad", title="Privacidad", meta_title="Privacidad | Mehmet Akcin",
   desc="Cómo maneja sus datos mehmet.akcin.net: sin formularios, sin analítica, sin rastreo. Qué reciben el hosting y los servicios integrados, y cómo contactarme.",
-  dek="En pocas palabras: este sitio no recoge ningún dato suyo. Aquí va la versión completa, sin letra pequeña.",
+  dek="En este sitio no uso herramientas de analítica ni publicidad. A continuación explico qué guarda su navegador y qué información reciben los servicios que hacen posible el sitio.",
   body="""
 <h2>Quién está detrás de este sitio</h2>
 <p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puede escribirme a %%EMAIL%%.</p>
@@ -107,7 +107,7 @@ PRIVACY = {
 "pt": dict(
   path="/pt/privacidade/", link="Privacidade", title="Privacidade", meta_title="Privacidade | Mehmet Akcin",
   desc="Como o mehmet.akcin.net trata seus dados: sem formulários, sem analytics, sem rastreamento. O que a hospedagem e os serviços incorporados recebem e como falar comigo.",
-  dek="Resumindo: este site não coleta nenhum dado seu. Abaixo está a versão completa, sem letra miúda.",
+  dek="Não uso ferramentas de análise de visitas nem publicidade neste site. Abaixo explico o que seu navegador armazena e quais informações os serviços que disponibilizam o site recebem.",
   body="""
 <h2>Quem é o responsável</h2>
 <p>Este é o meu site pessoal. Sou Mehmet Akcin e sou o responsável por ele. Não é um site da EdgeUno. Você pode falar comigo pelo %%EMAIL%%.</p>
