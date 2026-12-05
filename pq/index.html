@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ Ready | Mehmet Akcin</title>
+<meta name="author" content="Mehmet Akcin">
+<meta name="description" content="Check whether a domain's website, email and DNS are ready for post-quantum cryptography. Free and open source.">
+<link rel="canonical" href="https://mehmet.akcin.net/pq/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehmet Akcin">
+<meta property="og:title" content="PQ Ready: is your domain post-quantum ready?">
+<meta property="og:description" content="Check a domain's website, email and DNS for post-quantum cryptography. Free and open source.">
+<meta property="og:url" content="https://mehmet.akcin.net/pq/">
+<meta property="og:image" content="https://mehmet.akcin.net/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Same theme handling as the rest of the site.
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #f6f9fe; --panel: #ffffff; --panel-2: #eef4fd; --line: #dde6f3;
+    --ink: #0b1b33; --muted: #46597a; --dim: #66789a;
+    --signal: #1f5fe0; --signal-2: #0ea5e9; --signal-soft: rgba(31,95,224,.09); --on-signal: #ffffff;
+    --cyan: #1a56db; --grid: rgba(20,60,140,.035);
+    --ok: #0f7a4a; --ok-bg: #e3f5ec; --warn: #9a5b00; --warn-bg: #fdf0d9;
+    --bad: #b42318; --bad-bg: #fde8e6; --wait: #46597a; --wait-bg: #eef2f8;
+    --shadow: 0 1px 2px rgba(11,27,51,.04), 0 6px 24px rgba(11,27,51,.05);
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #08111f; --panel: #0d1a2e; --panel-2: #12233d; --line: #1c2f4d;
+    --ink: #e7eefb; --muted: #a2b3cf; --dim: #7d91b2;
+    --signal: #5ea2ff; --signal-2: #38bdf8; --signal-soft: rgba(94,162,255,.14); --on-signal: #061226;
+    --cyan: #7cc4ff; --grid: rgba(120,170,255,.035);
+    --ok: #5fd39a; --ok-bg: #11301f; --warn: #f2b84b; --warn-bg: #33260c;
+    --bad: #ff8b80; --bad-bg: #3a1613; --wait: #a2b3cf; --wait-bg: #16253d; --shadow: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #08111f; --panel: #0d1a2e; --panel-2: #12233d; --line: #1c2f4d;
+      --ink: #e7eefb; --muted: #a2b3cf; --dim: #7d91b2;
+      --signal: #5ea2ff; --signal-2: #38bdf8; --signal-soft: rgba(94,162,255,.14); --on-signal: #061226;
+      --cyan: #7cc4ff; --grid: rgba(120,170,255,.035);
+      --ok: #5fd39a; --ok-bg: #11301f; --warn: #f2b84b; --warn-bg: #33260c;
+      --bad: #ff8b80; --bad-bg: #3a1613; --wait: #a2b3cf; --wait-bg: #16253d; --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; overflow-x: hidden;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .brand { font-family: var(--mono); font-size: 13px; color: var(--signal); white-space: nowrap; }
+  .brand span { color: var(--dim); }
+  .bar nav { margin-left: auto; display: flex; gap: 2px; }
+  .bar nav a { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding: 6px 10px; border-radius: 6px; }
+  .bar nav a:hover { color: var(--ink); background: var(--panel-2); text-decoration: none; }
+  .kicker { font-family: var(--mono); font-size: 12.5px; color: var(--signal); margin: 56px 0 10px; }
+  h1 { font-family: var(--display); font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -1.2px; margin: 0 0 14px; }
+  h2 { font-family: var(--display); font-size: 24px; letter-spacing: -.4px; margin: 0 0 10px; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 640px; margin: 0 0 30px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input { flex: 1 1 260px; font: 16px var(--mono); padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+  button { font: 600 15px var(--body); padding: 12px 22px; border: 0; border-radius: 10px; background: var(--signal); color: var(--on-signal); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .err { color: var(--bad); margin-top: 12px; font-size: 15px; }
+  pre { margin: 12px 0 0; padding: 14px 16px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto;
+    font: 14px/1.7 var(--mono); color: var(--ink); }
+  pre .c { color: var(--dim); }
+  .small { font-size: 14px; color: var(--muted); }
+  .pill { display: inline-block; font: 700 11.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+  .ready { color: var(--ok); background: var(--ok-bg); } .partial { color: var(--warn); background: var(--warn-bg); }
+  .not_ready { color: var(--bad); background: var(--bad-bg); } .waiting, .na, .error { color: var(--wait); background: var(--wait-bg); }
+  #out .card { margin-top: 16px; }
+  .sec header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .sec h3 { font-family: var(--display); font-size: 19px; margin: 0; }
+  .why { color: var(--muted); font-size: 14.5px; margin: 8px 0 0; }
+  .item { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  .item .t { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .item code { font: 14px var(--mono); }
+  .item p { margin: 6px 0; font-size: 15.5px; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; margin: 8px 0 0; font-size: 14px; }
+  dt { color: var(--dim); } dd { margin: 0; font: 13px var(--mono); overflow-wrap: anywhere; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .grid .card h3 { font-family: var(--display); font-size: 17px; margin: 0 0 6px; }
+  .grid .card p { margin: 0; font-size: 15px; color: var(--muted); }
+  section { margin-top: 48px; }
+  section p { color: var(--muted); }
+  footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--dim); }
+  .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; margin-right: 7px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .opts input[type=checkbox] { flex: none; width: 16px; height: 16px; padding: 0; accent-color: var(--signal); }
+  details.more { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  details.more summary { cursor: pointer; }
+  details.more .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  details.more input { flex: 1 1 220px; padding: 9px 12px; font-size: 14px; }
+  .warn { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+  .fix { margin: 10px 0 0; padding: 10px 12px 10px 30px; border-left: 3px solid var(--signal); background: var(--panel-2); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink); }
+  .fix li { margin: 3px 0; }
+  .fix code { font: 12.5px var(--mono); }
+  .badge { margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .badge code { display: block; margin-top: 6px; padding: 8px 10px; background: var(--panel-2); border-radius: 8px; font: 12px var(--mono); overflow-wrap: anywhere; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/">mehmet.akcin.net<span>/pq</span></a>
+  <nav><a href="/blog/">blog</a><a href="https://github.com/mhmtkcn/pqready">github</a></nav>
+</div></header>
+
+<main class="wrap">
+  <p class="kicker">// pq ready</p>
+  <h1>Is your domain post-quantum ready?</h1>
+  <p class="lede">Checks a domain's website, every server behind it, subdomains, mail servers, third-party scripts and DNS, gives it a readiness score from 0 to 100, and tells you what to fix. Free and open source.</p>
+
+  <div class="card" id="live" hidden>
+    <form id="f">
+      <input id="d" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Domain name">
+      <button id="b" type="submit">Check</button>
+    </form>
+    <div class="opts">
+      <label><input type="checkbox" id="o-subs" checked> Subdomains from certificate logs</label>
+      <label><input type="checkbox" id="o-ext"> Also probe SSH, mail-client ports and name servers</label>
+    </div>
+    <details class="more">
+      <summary>Also test a time server or a DNS resolver</summary>
+      <div class="row">
+        <input id="o-nts" placeholder="NTS time server, e.g. time.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="NTS time server">
+        <input id="o-res" placeholder="DoT/DoH resolver, e.g. dns.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="DNS resolver">
+      </div>
+    </details>
+    <div id="err" class="err" role="alert"></div>
+  </div>
+  <div id="out" aria-live="polite"></div>
+
+  <div class="card" id="diy">
+    <h2>Run the check yourself</h2>
+    <p class="small" style="margin:0">One command on any machine with Go 1.25 or newer. It runs on your own computer, so the results stay with you.</p>
+<pre><span class="c"># install</span>
+go install github.com/mhmtkcn/pqready@latest
+
+<span class="c"># check one or more domains</span>
+pqready check yourdomain.com
+
+<span class="c"># add SSH, mail clients and name servers; save as CSV</span>
+pqready check -extended -format csv yourdomain.com > report.csv
+
+<span class="c"># or run the web version locally</span>
+pqready serve -listen :8080</pre>
+  </div>
+
+  <section>
+    <h2>What it checks</h2>
+    <div class="grid">
+      <div class="card"><h3>Website</h3><p>Connects like a browser, offering post-quantum and classical key exchange together, and sees which one the server picks. Supported but not chosen counts as partly ready.</p></div>
+      <div class="card"><h3>Subdomains</h3><p>Reads public certificate logs and tests up to ten subdomains, login, API, VPN and mail first. That's often where the sensitive traffic is.</p></div>
+      <div class="card"><h3>Email</h3><p>Tests STARTTLS on port 25 for up to three MX servers, and checks MTA-STS and DANE, without which an attacker can strip encryption entirely.</p></div>
+      <div class="card"><h3>CNSA 2.0</h3><p>Tests whether the site also accepts ML-KEM-1024, pure or with P-384, which the NSA's CNSA 2.0 requires. Shown for information.</p></div>
+      <div class="card"><h3>DNS</h3><p>Reads your DNSSEC keys and flags SHA-1 algorithms, short RSA keys and NSEC3 iterations. No post-quantum DNSSEC algorithm exists yet, so it doesn't affect the verdict.</p></div>
+      <div class="card"><h3>Every server</h3><p>Tests each IPv4 and IPv6 address behind the name on its own, so one load-balancer node that was never upgraded can't hide behind a good one.</p></div>
+      <div class="card"><h3>RSA key exchange</h3><p>Flags old TLS 1.2 suites with no forward secrecy. Whoever later breaks the certificate's RSA key, as a quantum computer can, decrypts every recorded session.</p></div>
+      <div class="card"><h3>Third parties</h3><p>Tests the outside hosts your homepage loads scripts, fonts and analytics from. Shown for information, since other companies run them.</p></div>
+      <div class="card"><h3>Opt-in</h3><p>SSH key exchange on port 22, IMAP, POP3 and submission servers, DNS over TLS on your name servers, and any time server (NTS) or resolver (DoT, DoH) you name.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The readiness score</h2>
+    <p>Every domain gets a score from 0 to 100 and a grade. Key exchange carries the most weight, because recorded traffic is the risk today: website 35, subdomains 15, email 15, TLS configuration 15 (TLS 1.3, old TLS off, no RSA key exchange, HSTS), and 5 each for email downgrade protection, DNSSEC, third parties and every optional probe you run. Parts that don't apply to a domain are left out and the score is scaled to 100. A+ is 95 and up, A 85, B 70, C 50, D 30.</p>
+  </section>
+
+  <section>
+    <h2>Why key exchange comes first</h2>
+    <p>Someone can record encrypted traffic today and decrypt it once a large enough quantum computer exists. That's called harvest now, decrypt later. The defense is post-quantum key exchange, and you can turn it on today: current versions of Chrome, Edge, Firefox and Safari already offer it. Certificates and signatures need to move too, but a signature can't be forged after the fact, so they're the next step, not the first.</p>
+    <p>Every problem in a report comes with what to change, for the software it detects: nginx, Apache, IIS, Caddy, Postfix, Exim, Exchange or OpenSSH. If a CDN or mail provider handles your TLS, it tells you to ask them instead.</p>
+    <p>I wrote more about what to do now in <a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">my post on the NSA's post-quantum guidance</a>.</p>
+  </section>
+
+  <footer>
+    PQ Ready by <a href="/">Mehmet Akcin</a> · <a href="https://github.com/mhmtkcn/pqready">source on GitHub</a> · Apache 2.0 · no tracking · no analytics
+  </footer>
+</main>
+
+<script>
+// Address of a running "pqready serve -cors-origin https://mehmet.akcin.net".
+// Leave empty to show only the run-it-yourself instructions.
+const PQ_API = "";
+
+const $ = s => document.querySelector(s);
+const label = {ready:"Ready", partial:"Partly ready", not_ready:"Not ready", waiting:"Waiting on standards", na:"Not present", error:"Couldn't check"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pill = st => `<span class="pill ${esc(st)}">${esc(label[st] || st)}</span>`;
+const order = ["Key exchange","TLS version","Cipher","CNSA 2.0 (ML-KEM-1024)","Old TLS (1.0/1.1)","HSTS","TLS handled by","Server","Certificate key","Certificate signed with","Certificate valid","Certificate expires","Provider","MTA-STS","DANE (TLSA)","DNSSEC","Algorithm","Smallest RSA key","Denial of existence","Chain of trust","Name servers"];
+// fix text uses `backticks` for config; show them as code, everything else escaped
+const code = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+function render(r) {
+  const sc = r.score ? ` · ${esc(r.score.value)}/100 (${esc(r.score.grade)})` : "";
+  let h = `<div class="card">${pill(r.overall)}<h2 style="margin:8px 0 4px">${esc(r.domain)}${sc}</h2><p class="small" style="margin:0">${esc(r.headline)}</p>`;
+  for (const w of (r.warnings || [])) h += `<p class="warn">${esc(w)}</p>`;
+  h += `</div>`;
+  for (const s of r.sections) {
+    h += `<div class="card sec"><header><h3>${esc(s.title)}</h3>${pill(s.status)}</header><p class="why">${esc(s.why)}</p>`;
+    for (const it of s.items) {
+      h += `<div class="item"><div class="t"><code>${esc(it.target)}</code>${pill(it.status)}</div><p>${esc(it.summary)}</p>`;
+      const f = it.facts || {};
+      const keys = Object.keys(f).sort((a, b) => { const i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+      if (keys.length) h += "<dl>" + keys.map(k => `<dt>${esc(k)}</dt><dd>${esc(f[k])}</dd>`).join("") + "</dl>";
+      if ((it.fix || []).length) h += `<ul class="fix">${it.fix.map(x => `<li>${code(x)}</li>`).join("")}</ul>`;
+      h += "</div>";
+    }
+    h += "</div>";
+  }
+  const api = PQ_API.replace(/\/$/, "");
+  h += `<div class="badge">Show your result on your own site (updates from the latest standard check):<code>${esc(`<a href="https://mehmet.akcin.net/pq/?d=${r.domain}"><img src="${api}/badge/${r.domain}.svg" alt="post-quantum readiness"></a>`)}</code></div>`;
+  $("#out").innerHTML = h;
+}
+
+// SHA-256 for the proof-of-work puzzle (sync, so the loop stays fast).
+const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const W = new Uint32Array(64);
+function sha256first(bytes){ // returns the first 32 bits of the hash
+  const len = bytes.length, nb = ((len + 9 + 63) >> 6) << 6, m = new Uint8Array(nb);
+  m.set(bytes); m[len] = 0x80;
+  const bl = len * 8; m[nb - 4] = bl >>> 24; m[nb - 3] = bl >>> 16; m[nb - 2] = bl >>> 8; m[nb - 1] = bl;
+  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+  for (let o = 0; o < nb; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = (m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for (let i = 16; i < 64; i++) { const a=W[i-15], b=W[i-2]; W[i] = (((a>>>7|a<<25)^(a>>>18|a<<14)^(a>>>3)) + W[i-7] + ((b>>>17|b<<15)^(b>>>19|b<<13)^(b>>>10)) + W[i-16]) | 0; }
+    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + ((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7)) + ((e&f)^(~e&g)) + K[i] + W[i]) | 0;
+      const t2 = (((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10)) + ((a&b)^(a&c)^(b&c))) | 0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+    }
+    h0=(h0+a)|0; h1=(h1+b)|0; h2=(h2+c)|0; h3=(h3+d)|0; h4=(h4+e)|0; h5=(h5+f)|0; h6=(h6+g)|0; h7=(h7+h)|0;
+  }
+  return h0 >>> 0;
+}
+async function solvePow(challenge, bits){
+  const enc = new TextEncoder(), prefix = challenge + ":", limit = 2 ** (32 - bits);
+  for (let n = 0; ; n++) {
+    if (sha256first(enc.encode(prefix + n.toString(36))) < limit) return n.toString(36);
+    if (n % 20000 === 0) await new Promise(r => setTimeout(r)); // keep the page responsive
+  }
+}
+async function run(domain) {
+  $("#err").textContent = ""; $("#out").innerHTML = "";
+  const b = $("#b"); b.disabled = true; b.innerHTML = '<span class="spin"></span>Checking';
+  try {
+    const q = new URLSearchParams({domain});
+    if (!$("#o-subs").checked) q.set("subdomains", "0");
+    if ($("#o-ext").checked) q.set("extended", "1");
+    if ($("#o-nts").value.trim()) q.set("nts", $("#o-nts").value.trim());
+    if ($("#o-res").value.trim()) q.set("resolver", $("#o-res").value.trim());
+    let res = await fetch(PQ_API.replace(/\/$/, "") + "/api/check?" + q);
+    let j = await res.json();
+    // New checks need a small proof-of-work puzzle (saved results don't).
+    if (res.status === 428 && j.challenge) {
+      b.innerHTML = '<span class="spin"></span>Solving a small puzzle';
+      q.set("challenge", j.challenge); q.set("nonce", await solvePow(j.challenge, j.bits));
+      b.innerHTML = '<span class="spin"></span>Checking';
+      res = await fetch(PQ_API.replace(/\/$/, "") + "/api/check?" + q);
+      j = await res.json();
+    }
+    if (!res.ok) throw new Error(j.error || "Something went wrong.");
+    render(j);
+    history.replaceState(null, "", "?d=" + encodeURIComponent(j.domain));
+  } catch (e) {
+    $("#err").textContent = e.message === "Failed to fetch" ? "The checker is offline right now. You can run it yourself with the command below." : e.message;
+  } finally { b.disabled = false; b.textContent = "Check"; }
+}
+
+if (PQ_API) {
+  $("#live").hidden = false;
+  $("#f").addEventListener("submit", e => { e.preventDefault(); run($("#d").value); });
+  const q = new URLSearchParams(location.search).get("d");
+  if (q) { $("#d").value = q; run(q); }
+  $("#diy").style.marginTop = "28px";
+}
+</script>
+</body>
+</html>

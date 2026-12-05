@@ -634,6 +634,7 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells 
 - Published Peyk DNS, a small open-source recursive DNS resolver for Linux: https://github.com/mhmtkcn/peyk-dns
 - Published Zamantp, a small open-source NTP server for Linux: https://github.com/mhmtkcn/zamantp
 - Published Menzil, an open-source visual traceroute that maps every hop: https://github.com/mhmtkcn/menzil (live at https://miami.akcin.net/mtr/)
+- Published Sancak, a small open-source BGP speaker for Linux that announces anycast DNS and NTP prefixes with health checks: https://github.com/mhmtkcn/sancak
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018)
 - Member of YPO (Miami)
 - Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
