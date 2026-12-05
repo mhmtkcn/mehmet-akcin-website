@@ -544,6 +544,7 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells 
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
 - Published Ferman DNS, a small open-source authoritative DNS server for Linux: https://github.com/mhmtkcn/ferman-dns
+- Published Peyk DNS, a small open-source recursive DNS resolver for Linux: https://github.com/mhmtkcn/peyk-dns
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018)
 - Member of YPO (Miami)
 - Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
