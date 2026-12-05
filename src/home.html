@@ -392,6 +392,7 @@
   .clients span { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .side > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -752,6 +753,10 @@
           <h3>Infrapedia</h3>
           <p>Created Infrapedia, a map of the world's internet infrastructure.</p>
           <p class="note">// no longer affiliated</p>
+        </div>
+        <div class="card">
+          <h3>akdns</h3>
+          <p>A small open-source authoritative DNS server for Linux. One static binary, no dependencies. <a href="https://github.com/mhmtkcn/akdns">Source on GitHub ↗</a></p>
         </div>
       </div>
     </section>

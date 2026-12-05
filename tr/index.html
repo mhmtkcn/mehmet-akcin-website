@@ -401,6 +401,7 @@
   .clients span { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .side > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -762,6 +763,10 @@
           <p>Dünyanın internet altyapısını haritalayan Infrapedia’yı kurdu.</p>
           <p class="note">// artık projede değil</p>
         </div>
+        <div class="card">
+          <h3>akdns</h3>
+          <p>Linux için küçük, açık kaynaklı bir yetkili DNS sunucusu. Tek bir statik çalıştırılabilir dosya, hiçbir bağımlılığı yok. <a href="https://github.com/mhmtkcn/akdns">Kaynak kodu GitHub’da ↗</a></p>
+        </div>
       </div>
     </section>
 
@@ -904,7 +909,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-04T12:45+00:00">2026-12-04 12:45 UTC</time> · v1.23</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-05T01:13+00:00">2026-12-05 01:13 UTC</time> · v1.24</span>
   </div>
 </footer>
 
