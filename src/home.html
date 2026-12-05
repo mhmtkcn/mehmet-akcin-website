@@ -392,8 +392,11 @@
   .clients span { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
 
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .side > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .side:not(:has(> .card.new)) > .card:last-child:nth-child(odd),
+  .side:has(> .card.new) > .card:last-child:nth-child(even) { grid-column: 1 / -1; }  /* a featured card takes the first row */
   .note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .card.new { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); box-shadow: 0 0 0 1px var(--signal-soft), 0 0 28px var(--signal-soft); }
+  .newtag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #04140b; background: var(--signal); border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 3px; letter-spacing: .02em; }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   ul.rows { list-style: none; margin: 0; padding: 0; }
@@ -710,17 +713,30 @@
     <section id="projects" class="reveal">
       <div class="sh"><span class="num">04</span><h2>Projects &amp; patents</h2></div>
       <div class="side">
+        <div class="card new">
+          <h3>PQ Ready<span class="newtag">new</span></h3>
+          <p>Type in a domain and see whether its website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography. It gives a readiness score from 0 to 100 and the fix for each gap. <a href="/pq/">Try it ↗</a> · <a href="https://github.com/mhmtkcn/pqready">Source on GitHub ↗</a></p>
+          <p class="note">// post-quantum ready · serves HTTPS with X25519MLKEM768</p>
+        </div>
         <div class="card">
           <h3>Ferman DNS</h3>
           <p>A small open-source authoritative DNS server for Linux. One static binary, no dependencies. <a href="https://github.com/mhmtkcn/ferman-dns">Source on GitHub ↗</a></p>
+          <p class="note">// post-quantum ready · serves DNSSEC</p>
         </div>
         <div class="card">
           <h3>Peyk DNS</h3>
           <p>A small open-source recursive DNS resolver for Linux, and the companion to Ferman DNS. One static binary, no dependencies. <a href="https://github.com/mhmtkcn/peyk-dns">Source on GitHub ↗</a></p>
+          <p class="note">// post-quantum ready (DoT, DoH) · validates DNSSEC</p>
         </div>
         <div class="card">
           <h3>Zamantp</h3>
           <p>A small open-source NTP server for Linux. It serves the host's clock and tells clients whether it can be trusted. One static binary, no dependencies. <a href="https://github.com/mhmtkcn/zamantp">Source on GitHub ↗</a></p>
+          <p class="note">// post-quantum ready (NTS)</p>
+        </div>
+        <div class="card">
+          <h3>Sancak</h3>
+          <p>A small open-source BGP speaker for Linux that announces anycast DNS and NTP prefixes while their health checks pass, and withdraws them when they fail. One static binary, no dependencies. <a href="https://github.com/mhmtkcn/sancak">Source on GitHub ↗</a></p>
+          <p class="note">// post-quantum ready with TCP-AO</p>
         </div>
         <div class="card">
           <h3>Menzil</h3>
