@@ -510,6 +510,25 @@
   }
 </style>
 <style>
+  /* scannable layout */
+  .intent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -18px 0 8px; }
+  .intent-k { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-right: 4px; }
+  .intent a { font-size: 14.5px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .intent a:hover { border-color: var(--signal); text-decoration: none; }
+  section { padding-top: 72px; }
+  .nav a { font-family: var(--body); font-size: 14px; }
+  #projects .side { margin-top: 0; }
+  .patents { margin-top: 14px; }
+  .patents details { margin-top: 14px; }
+  .patents summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--signal); margin-bottom: 18px; width: max-content; }
+  .life3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .life3 .vol ul { list-style: none; padding: 0; margin: 0; }
+  .life3 .vol li { padding: 10px 0; border-top: 1px dashed var(--line); }
+  .life3 .vol li:first-child { border-top: 0; padding-top: 0; }
+  .geekline h3 { font-size: 18px; }
+  #contact .who-grid + .cta { margin-top: 18px; }
+  @media (max-width: 860px) { .life3 { grid-template-columns: 1fr; } }
+  @media print { .intent { display: none !important; } .patents details > * { display: block; } }
   .mobile-menu, .mobile-contact { display: none; }
   @media screen and (max-width: 560px) {
     .js .mobile-menu, .js .mobile-contact {
@@ -534,13 +553,12 @@
     <button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="section-links" type="button">Menu</button>
     <a class="mobile-contact" href="#contact">Contato</a>
     <nav id="section-links" class="nav" aria-label="Seções">
-      <a href="#story">./historia</a>
-      <a href="#now">./edgeuno</a>
-      <a href="#lead">./lideranca</a>
-      <a href="#path">./trajetoria</a>
-      <a href="#patents">./patentes</a>
-      <a href="/pt/blog/">./blog</a>
-      <a href="#contact">./contato</a>
+      <a href="#now">EdgeUno</a>
+      <a href="#path">Carreira</a>
+      <a href="#projects">Projetos</a>
+      <a href="/pt/blog/">Blog</a>
+      <a href="#about">Sobre mim</a>
+      <a href="#contact">Contato</a>
     </nav>
     <details class="lang"><summary aria-label="Escolher idioma"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span><span class="lcode">PT</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="kbd" id="palbtn" type="button" aria-label="Abrir navegação rápida">⌘K</button>
@@ -565,7 +583,7 @@
         <p class="role">Fundador e CEO, EdgeUno · <span class="as">AS7195</span></p>
         <p class="lede">Desenvolvo tecnologia que conecta, acelera e protege a internet nas Américas. Passei a carreira inteira <em>nos bastidores da internet, onde quase ninguém olha</em>.</p>
         <div class="cta">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">agendar_conversa() →</a>
+          <a class="btn primary" href="https://mehmet.edgeuno.com">Agende uma reunião →</a>
           <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
           <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
           <a class="btn" href="https://edgeuno.com/">edgeuno.com ↗</a>
@@ -584,29 +602,21 @@
       <a href="https://asrank.caida.org/asns/7195"><b>#19</b><span>no ranking mundial de redes<small>CAIDA AS Rank · a nº 1 da América Latina · dez. 2026</small></span></a>
       <a href="#patents"><b>10</b><span>patentes concedidas nos EUA<small>DNS · segurança · entrega de conteúdo</small></span></a>
       <a href="#now"><b>8</b><span>países<small>uma única plataforma nas Américas</small></span></a>
-      <a href="#giving"><b>200+</b><span>cirurgias oculares patrocinadas<small>com a SEE International</small></span></a>
+      <a href="#life"><b>200+</b><span>cirurgias oculares patrocinadas<small>com a SEE International</small></span></a>
     </div>
+    <nav class="intent" aria-label="Atalhos">
+      <span class="intent-k">O que você procura?</span>
+      <a href="https://edgeuno.com/contact/">trabalhar com a EdgeUno ↗</a>
+      <a href="https://mehmet.edgeuno.com">convidar Mehmet para uma palestra ↗</a>
+      <a href="#bio">a biografia curta ↓</a>
+      <a href="/pt/blog/">ler o blog →</a>
+    </nav>
   </div>
 
   <div class="wrap">
 
-    <section id="story" class="reveal">
-      <div class="sh"><span class="num">01</span><h2>Por que fundei a EdgeUno</h2><span class="cmd">$ cat origin-story.md</span></div>
-      <div class="story">
-        <div class="card">
-          <p>Tenho ceratocone, uma condição que afina e deforma a córnea. Anos atrás fui à Colômbia em busca de uma cura. Enquanto procurava respostas, eu esbarrava o tempo todo em outra coisa: a internet era lentíssima.</p>
-          <p>Sou engenheiro, então fui atrás do porquê. A resposta era simples e frustrante: as empresas da América Latina pagavam mais caro por uma internet pior que a do resto do mundo, e quase ninguém construía pensando nelas em primeiro lugar.</p>
-          <p>Assim nasceu a EdgeUno. Compramos quatro empresas e fechamos parceria com muitas outras para construir uma empresa de tecnologia para as Américas. Hoje o AS7195 é a rede latino-americana mais bem posicionada no <a href="https://asrank.caida.org/asns/7195">AS Rank da CAIDA</a>: 19ª do mundo em dezembro de 2026.</p>
-          <p>Devo muito à América Latina. Fiz faculdade em Porto Rico, e foi na Colômbia que fui buscar ajuda para os meus olhos. A EdgeUno é o meu jeito de retribuir. E é por isso também que o nosso time patrocina cirurgias oculares com a SEE International.</p>
-        </div>
-        <div>
-          <p class="quote">Todo mundo na América Latina merece <span>uma internet tão rápida e segura</span> quanto a de qualquer outro lugar do mundo.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="now" class="reveal">
-      <div class="sh"><span class="num">02</span><h2>No que estou trabalhando</h2><span class="cmd">$ cat edgeuno.txt</span></div>
+      <div class="sh"><span class="num">01</span><h2>No que estou trabalhando</h2></div>
       <div class="feature">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -650,70 +660,21 @@
       </div>
     </section>
 
-    <section id="lead" class="reveal">
-      <div class="sh"><span class="num">03</span><h2>Meu jeito de liderar</h2><span class="cmd">$ cat principles.md</span></div>
-      <p class="intro">Mais de vinte anos construindo empresas, mais o que aprendi no OPM da Harvard Business School e no Executive Program de Stanford, me deixaram algumas regras que tento seguir. Nem sempre consigo, mas me cobro por elas.</p>
-      <div class="principles">
-        <div class="card principle">
-          <h3>Primeiro a confiança, depois a velocidade.</h3>
-          <p>Velocidade só funciona quando as pessoas confiam no plano e umas nas outras. Primeiro resolvo a confiança, depois a gente acelera o máximo possível.</p>
-          <div class="src">// Frances Frei, HBS: ir rápido e consertar as coisas</div>
-        </div>
-        <div class="card principle">
-          <h3>Exigência alta, apoio visível.</h3>
-          <p>Cobro muito do meu time, e eles precisam ver que eu entrego o mesmo de volta: tempo, ferramentas e respaldo.</p>
-          <div class="src">// Frei: padrões altos × dedicação profunda</div>
-        </div>
-        <div class="card principle">
-          <h3>Assumir é melhor que pedir permissão.</h3>
-          <p>Quem está mais perto do problema deve assumir. Meu papel é garantir que a pessoa consiga, queira e saiba que pode.</p>
-          <div class="src">// capacidade · motivação · licença</div>
-        </div>
-        <div class="card principle">
-          <h3>Erro novo faz parte do aprendizado.</h3>
-          <p>Um erro novo ensina. O mesmo erro duas vezes é problema de processo, e resolver isso é papel da liderança.</p>
-          <div class="src">// erro novo vs. erro repetido</div>
-        </div>
-        <div class="card principle wide">
-          <h3>Ser referência mundial no que o cliente mais valoriza.</h3>
-          <p>Ninguém é o melhor em tudo. Escolhemos onde precisamos ser excepcionais para os nossos clientes, e nunca abrimos mão de segurança ou confiabilidade para chegar lá.</p>
-          <div class="src">// mapas de atributos · lógica, empatia, autenticidade</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="interests" class="reveal">
-      <div class="sh"><span class="num">04</span><h2>O que me fascina</h2><span class="cmd">$ cat ~/.obsessions</span></div>
-      <div class="geek">
+    <section id="story" class="reveal">
+      <div class="sh"><span class="num">02</span><h2>Por que fundei a EdgeUno</h2></div>
+      <div class="story">
         <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/><path d="M7 5.5h.01M7 12.5h.01M7 19h.01"/></svg>
-          <h3>Data centers</h3><p>Onde a internet mora de verdade: energia, refrigeração, interconexão e onde construir o próximo.</p>
+          <p>Tenho ceratocone, uma condição que afina e deforma a córnea. Anos atrás fui à Colômbia em busca de uma cura. Enquanto procurava respostas, eu esbarrava o tempo todo em outra coisa: a internet era lentíssima.</p>
+          <p>Sou engenheiro, então fui atrás do porquê. A resposta era simples e frustrante: as empresas da América Latina pagavam mais caro por uma internet pior que a do resto do mundo, e quase ninguém construía pensando nelas em primeiro lugar.</p>
         </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
-          <h3>Computação com GPU</h3><p>Levar as cargas de IA para perto de quem usa, e as redes de que esses clusters precisam.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          <h3>Cibersegurança</h3><p>Manter seguras as redes e as pessoas que as usam, do DNS à criptografia pós-quântica.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><path d="M19.5 5.5l.01 0"/></svg>
-          <h3>Comunicações espaciais</h3><p>Satélites, fibra e como os dois vão levar a internet na próxima década.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="1.6"/><circle cx="20" cy="5" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/><path d="M5.2 6.2l4.6 3.9M18.8 6.2l-4.6 3.9M5.2 17.8l4.6-3.9M18.8 17.8l-4.6-3.9"/></svg>
-          <h3>Entrega de conteúdo</h3><p>Cache, edge e todos os truques para o conteúdo parecer local, onde quer que você esteja.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/><path d="M2 14c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/><circle cx="12" cy="20" r="1.2"/></svg>
-          <h3>Cabos submarinos e DNS</h3><p>A infraestrutura por baixo de todo o resto, e ainda o meu assunto preferido.</p>
+        <div>
+          <p class="quote">Todo mundo na América Latina merece <span>uma internet tão rápida e segura</span> quanto a de qualquer outro lugar do mundo.</p>
         </div>
       </div>
     </section>
 
     <section id="path" class="reveal">
-      <div class="sh"><span class="num">05</span><h2>O caminho até aqui</h2><span class="cmd">$ traceroute mehmet</span></div>
+      <div class="sh"><span class="num">03</span><h2>Carreira</h2></div>
       <ol class="hops" id="hops">
         <li class="hop"><span class="n">1</span>
           <div class="card"><span class="rtt">peering</span>
@@ -749,20 +710,15 @@
         <li class="hop"><span class="n">6</span>
           <div class="card"><span class="rtt">2018 →</span>
             <h3>EdgeUno</h3><p class="meta">Fundador e CEO</p>
-            <p>E aqui estamos. <a href="#now">Veja ./edgeuno</a>.</p>
+            <p>Onde estou hoje. <a href="#now">Ver a EdgeUno ↑</a></p>
           </div>
         </li>
       </ol>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="sh"><span class="num">04</span><h2>Projetos e patentes</h2></div>
       <div class="side">
-        <div class="card">
-          <h3>10 patentes concedidas nos EUA</h3>
-          <p>Segurança de DNS, mitigação de ataques de rede e entrega de conteúdo. <a href="#patents">Ver a lista ↓</a></p>
-        </div>
-        <div class="card">
-          <h3>Infrapedia</h3>
-          <p>Criou a Infrapedia, um mapa da infraestrutura da internet no mundo.</p>
-          <p class="note">// não está mais vinculado</p>
-        </div>
         <div class="card">
           <h3>Ferman DNS</h3>
           <p>Um servidor DNS autoritativo para Linux, pequeno e de código aberto. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/ferman-dns">Código-fonte no GitHub ↗</a></p>
@@ -775,40 +731,45 @@
           <h3>Zamantp</h3>
           <p>Um servidor NTP para Linux, pequeno e de código aberto. Distribui a hora do servidor e informa aos clientes se ela é confiável. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/zamantp">Código-fonte no GitHub ↗</a></p>
         </div>
+        <div class="card">
+          <h3>Infrapedia</h3>
+          <p>Criou a Infrapedia, um mapa da infraestrutura da internet no mundo.</p>
+          <p class="note">// não está mais vinculado</p>
+        </div>
       </div>
-    </section>
-
-    <section id="patents" class="reveal">
-      <div class="sh"><span class="num">06</span><h2>Patentes</h2><span class="cmd">$ grep -c granted patents.txt → 10</span></div>
-      <div class="card">
-        <div class="pat-group">// mitigação de ataques de rede</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
-        </ul>
-        <div class="pat-group">// segurança dns</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
-        </ul>
-        <div class="pat-group">// operações dns</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
-        </ul>
-        <div class="pat-group">// entrega de conteúdo</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
-        </ul>
-        <p class="meta" style="margin-top:18px">Meu nome consta como inventor em 10 patentes dos Estados Unidos de titularidade da Microsoft Technology Licensing. Os títulos aparecem em inglês, como foram registrados.</p>
+      <div class="card patents" id="patents">
+        <h3>10 patentes concedidas nos EUA</h3>
+        <p class="meta">Meu nome consta como inventor em 10 patentes dos Estados Unidos de titularidade da Microsoft Technology Licensing. Os títulos aparecem em inglês, como foram registrados.</p>
+        <details>
+          <summary>Ver as 10 patentes</summary>
+          <div class="pat-group">// mitigação de ataques de rede</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
+          </ul>
+          <div class="pat-group">// segurança dns</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
+          </ul>
+          <div class="pat-group">// operações dns</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
+          </ul>
+          <div class="pat-group">// entrega de conteúdo</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="writing-latest" class="reveal">
-      <div class="sh"><span class="num">07</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
+      <div class="sh"><span class="num">05</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/">
           <time datetime="2026-12-03">3 de dezembro de 2026 · 8 min de leitura</time>
@@ -820,14 +781,40 @@
       <a class="allposts" href="/pt/blog/">Todos os textos →</a>
     </section>
 
-    <section id="edu" class="reveal">
-      <div class="sh"><span class="num">08</span><h2>Perfil</h2><span class="cmd">$ cat cv.txt</span></div>
+    <section id="lead" class="reveal">
+      <div class="sh"><span class="num">06</span><h2>Meu jeito de liderar</h2></div>
+      <div class="principles">
+        <div class="card principle">
+          <h3>Primeiro a confiança, depois a velocidade.</h3>
+          <p>Velocidade só funciona quando as pessoas confiam no plano e umas nas outras. Primeiro resolvo a confiança, depois a gente acelera o máximo possível.</p>
+        </div>
+        <div class="card principle">
+          <h3>Exigência alta, apoio visível.</h3>
+          <p>Cobro muito do meu time, e eles precisam ver que eu entrego o mesmo de volta: tempo, ferramentas e respaldo.</p>
+        </div>
+        <div class="card principle">
+          <h3>Assumir é melhor que pedir permissão.</h3>
+          <p>Quem está mais perto do problema deve assumir. Meu papel é garantir que a pessoa consiga, queira e saiba que pode.</p>
+        </div>
+        <div class="card principle">
+          <h3>Erro novo faz parte do aprendizado.</h3>
+          <p>Um erro novo ensina. O mesmo erro duas vezes é problema de processo, e resolver isso é papel da liderança.</p>
+        </div>
+        <div class="card principle wide">
+          <h3>Ser referência mundial no que o cliente mais valoriza.</h3>
+          <p>Ninguém é o melhor em tudo. Escolhemos onde precisamos ser excepcionais para os nossos clientes, e nunca abrimos mão de segurança ou confiabilidade para chegar lá.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="sh"><span class="num">07</span><h2>Perfil</h2></div>
       <div class="card bio" id="bio">
         <div class="k">// biografia curta · fique à vontade para usar em apresentações e programas de eventos</div>
         <p id="biotext">Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. Fundou a EdgeUno em 2018, depois que uma viagem à Colômbia mostrou a ele o quanto a internet na América Latina estava para trás. Na ICANN, Mehmet ajudou a operar o L-root e integrou a equipe que assinou a zona raiz do DNS. Antes da EdgeUno, liderou equipes de engenharia na Microsoft e no Yahoo e fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe. É inventor de 10 patentes concedidas nos Estados Unidos em segurança de DNS, mitigação de ataques de rede e entrega de conteúdo. Também é conselheiro de Jerry Tang, CEO da AIB Data Centers (NYSE American: AIB). Nasceu em Istambul, mora em Miami e fala inglês, turco e espanhol. É casado e pai de dois filhos.</p>
         <button class="kbd" id="biocopy" type="button">copiar biografia</button>
       </div>
-      <div class="creds">
+      <div class="creds" id="edu">
         <div class="card">
           <div class="k">// educação</div>
           <ul class="rows">
@@ -849,9 +836,13 @@
       </div>
     </section>
 
-    <section id="pitch" class="reveal">
-      <div class="sh"><span class="num">09</span><h2>Desconectado</h2><span class="cmd">$ whistle --kickoff</span></div>
-      <div class="pitch">
+    <section id="life" class="reveal">
+      <div class="sh"><span class="num">08</span><h2>Desconectado</h2></div>
+      <div class="card impact" id="giving">
+        <div class="big">200+</div>
+        <p>Desde 2023, a EdgeUno é parceira da SEE International. Junto com o nosso time, já patrocinamos cirurgias oculares para mais de 200 pessoas na América do Sul.</p>
+      </div>
+      <div class="life3">
         <div class="card ref">
           <div class="cards-ico" aria-hidden="true"><i></i><i></i></div>
           <h3>Ex-árbitro nacional de futebol</h3>
@@ -863,17 +854,7 @@
           <p class="meta">Preto e branco desde sempre</p>
           <p>Torcedor do Beşiktaş desde sempre. E não importa a liga nem o fuso: se tem jogo bom passando, eu estou assistindo.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="giving" class="reveal">
-      <div class="sh"><span class="num">10</span><h2>Retribuir</h2></div>
-      <div class="card impact">
-        <div class="big">200+</div>
-        <p>Desde 2023, a EdgeUno é parceira da SEE International. Junto com o nosso time, já patrocinamos cirurgias oculares para mais de 200 pessoas na América do Sul.</p>
-      </div>
-      <div class="give" style="margin-top:14px">
-        <div class="card">
+        <div class="card vol">
           <h3>Voluntariado</h3>
           <p class="meta">Tempo, em pessoa</p>
           <ul>
@@ -881,32 +862,25 @@
             <li>Voluntário das Special Olympics</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Por que importa</h3>
-          <p>Meu trabalho conecta pessoas pela internet. O voluntariado é o meu jeito de estar presente, em pessoa, na minha comunidade.</p>
-        </div>
+      </div>
+      <div class="card geekline" id="interests">
+        <h3>O que me fascina</h3>
+        <div class="clients"><span>Data centers</span><span>Computação com GPU</span><span>Cibersegurança</span><span>Comunicações espaciais</span><span>Entrega de conteúdo</span><span>Cabos submarinos e DNS</span></div>
       </div>
     </section>
 
     <section id="contact" class="reveal">
-      <div class="sh"><span class="num">11</span><h2>Vamos conversar</h2></div>
+      <div class="sh"><span class="num">09</span><h2>Vamos conversar</h2></div>
       <p class="intro">Se você se encaixa em algum destes casos, vamos conversar.</p>
       <div class="who-grid">
         <a class="card" href="https://edgeuno.com/contact/"><h3>Conectar as Américas</h3><p>Você precisa de conectividade rápida e confiável para dentro ou fora da América Latina.</p><strong>Fale com a EdgeUno ↗</strong></a>
-        <a class="card" href="https://edgeuno.com/contact/"><h3>Desenvolver com IA</h3><p>Você precisa de computação ou GPUs perto dos usuários na região.</p><strong>Fale com a EdgeUno ↗</strong></a>
-        <a class="card" href="https://edgeuno.com/contact/"><h3>Proteger sua rede</h3><p>Você quer falar de segurança, do DNS à criptografia pós-quântica.</p><strong>Fale com a EdgeUno ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Me convidar para uma palestra</h3><p>Uma universidade, um congresso ou uma aula sobre como a internet funciona.</p><strong>Convide-me para uma palestra ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Empreender</h3><p>Você está empreendendo em infraestrutura e quer uma conversa franca.</p><strong>Agende uma conversa ↗</strong></a>
-        <a class="card" href="https://www.linkedin.com/in/mehmet"><h3>Falar de futebol</h3><p>Principalmente se for sobre o Beşiktaş.</p><strong>Conecte-se pelo LinkedIn ↗</strong></a>
       </div>
-      <div class="term">
-        <div class="term-h"><i></i><i></i><i></i><span>bash — ping mehmet</span></div>
-        <pre id="term"><span class="pr">$</span> ping mehmet</pre>
-        <div class="cta">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">agendar_conversa() →</a>
-          <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
-          <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
-        </div>
+      <div class="cta">
+        <a class="btn primary" href="https://mehmet.edgeuno.com">Agende uma reunião →</a>
+        <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
+        <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
       </div>
     </section>
 
@@ -917,7 +891,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-05T01:57+00:00">2026-12-05 01:57 UTC</time> · v1.27</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-05T02:32+00:00">2026-12-05 02:32 UTC</time> · v1.28</span>
   </div>
 </footer>
 
@@ -1051,18 +1025,17 @@
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
     { t: 'Agendar uma conversa com Mehmet', k: 'meet calendar call contact schedule', h: 'https://mehmet.edgeuno.com', s: 'calendar' },
-    { t: 'Por que fundei a EdgeUno', k: 'story origin keratoconus colombia', h: '#story', s: './story' },
-    { t: "No que estou trabalhando", k: 'edgeuno now connectivity edge compute bare metal cloud gpu security ddos countries', h: '#now', s: './edgeuno' },
-    { t: 'Meu jeito de liderar', k: 'leadership principles harvard stanford frei trust', h: '#lead', s: './lead' },
-    { t: 'O que me fascina', k: 'interests data centers gpu security space cdn subsea dns', h: '#interests', s: './interests' },
-    { t: 'O caminho até aqui', k: 'career path icann microsoft yahoo ix.pr consulting traceroute', h: '#path', s: './path' },
-    { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: './patents' },
-    { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: './blog' },
-    { t: 'Biografia curta', k: 'about who is press intro speaker copy', h: '#bio', s: './bio' },
-    { t: 'Perfil', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#edu', s: './cv' },
-    { t: 'Desconectado', k: 'soccer referee besiktas football life', h: '#pitch', s: './life' },
-    { t: 'Retribuir', k: 'see international volunteering special olympics charity', h: '#giving', s: './giving' },
-    { t: 'Vamos conversar', k: 'contact reach talk', h: '#contact', s: './contact' },
+    { t: "No que estou trabalhando", k: 'edgeuno now connectivity edge compute bare metal cloud gpu security ddos countries aib', h: '#now', s: '#now' },
+    { t: 'Por que fundei a EdgeUno', k: 'story origin keratoconus colombia', h: '#story', s: '#story' },
+    { t: 'Carreira', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
+    { t: 'Projetos e patentes', k: 'projects open source ferman peyk zamantp infrapedia github', h: '#projects', s: '#projects' },
+    { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
+    { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: '/blog' },
+    { t: 'Meu jeito de liderar', k: 'leadership principles harvard stanford frei trust', h: '#lead', s: '#lead' },
+    { t: 'Biografia curta', k: 'about who is press intro speaker copy', h: '#bio', s: '#bio' },
+    { t: 'Perfil', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#about', s: '#about' },
+    { t: 'Desconectado', k: 'soccer referee besiktas football life giving see international volunteering interests', h: '#life', s: '#life' },
+    { t: 'Vamos conversar', k: 'contact reach talk', h: '#contact', s: '#contact' },
     { t: 'LinkedIn', k: 'social', h: 'https://www.linkedin.com/in/mehmet', s: '↗' },
     { t: 'X @mhmdatx', k: 'twitter social', h: 'https://x.com/mhmdatx', s: '↗' },
     { t: 'EdgeUno', k: 'company website', h: 'https://edgeuno.com/', s: '↗' },
@@ -1108,25 +1081,6 @@
   });
   try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
 
-  /* ---------- contact terminal types itself once ---------- */
-  var term = document.getElementById('term'), typed = false;
-  var lines = [
-    '<span class="ok">PING mehmet (AS7195): 56 data bytes</span>',
-    '64 bytes de Miami: icmp_seq=0 ttl=64 status=<span class="pr">disponível</span>',
-    '64 bytes da América Latina: icmp_seq=1 ttl=64 status=<span class="pr">disponível</span>',
-    '<span class="ok">--- o caminho mais rápido: marque um horário na minha agenda ---</span>'
-  ];
-  function typeOut() {
-    if (typed) return; typed = true;
-    var i = 0;
-    (function next() {
-      if (i < lines.length) { term.innerHTML += '\n' + lines[i++]; setTimeout(next, reduce ? 0 : 420); }
-      else { term.innerHTML += '\n<span class="pr">$</span> <span class="cursor"></span>'; }
-    })();
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) typeOut(); }, { threshold: 0.4 }).observe(term);
-  } else { typeOut(); }
 })();
 </script>
 </body>
