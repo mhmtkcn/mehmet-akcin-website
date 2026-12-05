@@ -105,6 +105,19 @@
   footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--dim); }
   .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: s .8s linear infinite; vertical-align: -2px; margin-right: 7px; }
   @keyframes s { to { transform: rotate(360deg); } }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .opts label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .opts input[type=checkbox] { flex: none; width: 16px; height: 16px; padding: 0; accent-color: var(--signal); }
+  details.more { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  details.more summary { cursor: pointer; }
+  details.more .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  details.more input { flex: 1 1 220px; padding: 9px 12px; font-size: 14px; }
+  .warn { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); font-size: 14px; }
+  .fix { margin: 10px 0 0; padding: 10px 12px 10px 30px; border-left: 3px solid var(--signal); background: var(--panel-2); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--ink); }
+  .fix li { margin: 3px 0; }
+  .fix code { font: 12.5px var(--mono); }
+  .badge { margin-top: 16px; font-size: 13px; color: var(--muted); }
+  .badge code { display: block; margin-top: 6px; padding: 8px 10px; background: var(--panel-2); border-radius: 8px; font: 12px var(--mono); overflow-wrap: anywhere; }
   @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
 </style>
 </head>
@@ -124,18 +137,32 @@
       <input id="d" placeholder="example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-label="Domain name">
       <button id="b" type="submit">Check</button>
     </form>
+    <div class="opts">
+      <label><input type="checkbox" id="o-subs" checked> Subdomains from certificate logs</label>
+      <label><input type="checkbox" id="o-ext"> Also probe SSH, mail-client ports and name servers</label>
+    </div>
+    <details class="more">
+      <summary>Also test a time server or a DNS resolver</summary>
+      <div class="row">
+        <input id="o-nts" placeholder="NTS time server, e.g. time.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="NTS time server">
+        <input id="o-res" placeholder="DoT/DoH resolver, e.g. dns.example.com" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="DNS resolver">
+      </div>
+    </details>
     <div id="err" class="err" role="alert"></div>
   </div>
   <div id="out" aria-live="polite"></div>
 
   <div class="card" id="diy">
     <h2>Run the check yourself</h2>
-    <p class="small" style="margin:0">One command on any machine with Go 1.24 or newer. It runs on your own computer, so the results stay with you.</p>
+    <p class="small" style="margin:0">One command on any machine with Go 1.25 or newer. It runs on your own computer, so the results stay with you.</p>
 <pre><span class="c"># install</span>
 go install github.com/mhmtkcn/pqready@latest
 
 <span class="c"># check one or more domains</span>
 pqready check yourdomain.com
+
+<span class="c"># add SSH, mail clients and name servers; save as CSV</span>
+pqready check -extended -format csv yourdomain.com > report.csv
 
 <span class="c"># or run the web version locally</span>
 pqready serve -listen :8080</pre>
@@ -144,15 +171,19 @@ pqready serve -listen :8080</pre>
   <section>
     <h2>What it checks</h2>
     <div class="grid">
-      <div class="card"><h3>Website</h3><p>Opens a TLS connection to the domain and to www, offering only the hybrid post-quantum key exchange X25519MLKEM768. If the server accepts it, visits are protected.</p></div>
-      <div class="card"><h3>Email</h3><p>Does the same over STARTTLS on port 25 for up to three mail servers from your MX records.</p></div>
-      <div class="card"><h3>DNS</h3><p>Reads your DNSSEC keys. No post-quantum DNSSEC algorithm is in production yet, so this is shown for context and doesn't affect the verdict.</p></div>
+      <div class="card"><h3>Website</h3><p>Connects like a browser, offering post-quantum and classical key exchange together, and sees which one the server picks. Supported but not chosen counts as partly ready.</p></div>
+      <div class="card"><h3>Subdomains</h3><p>Reads public certificate logs and tests up to ten subdomains, login, API, VPN and mail first. That's often where the sensitive traffic is.</p></div>
+      <div class="card"><h3>Email</h3><p>Tests STARTTLS on port 25 for up to three MX servers, and checks MTA-STS and DANE, without which an attacker can strip encryption entirely.</p></div>
+      <div class="card"><h3>CNSA 2.0</h3><p>Tests whether the site also accepts ML-KEM-1024, pure or with P-384, which the NSA's CNSA 2.0 requires. Shown for information.</p></div>
+      <div class="card"><h3>DNS</h3><p>Reads your DNSSEC keys and flags SHA-1 algorithms, short RSA keys and NSEC3 iterations. No post-quantum DNSSEC algorithm exists yet, so it doesn't affect the verdict.</p></div>
+      <div class="card"><h3>Opt-in</h3><p>SSH key exchange on port 22, IMAP, POP3 and submission servers, DNS over TLS on your name servers, and any time server (NTS) or resolver (DoT, DoH) you name.</p></div>
     </div>
   </section>
 
   <section>
     <h2>Why key exchange comes first</h2>
     <p>Someone can record encrypted traffic today and decrypt it once a large enough quantum computer exists. That's called harvest now, decrypt later. The defense is post-quantum key exchange, and you can turn it on today: current versions of Chrome, Edge, Firefox and Safari already offer it. Certificates and signatures need to move too, but a signature can't be forged after the fact, so they're the next step, not the first.</p>
+    <p>Every problem in a report comes with what to change, for the software it detects: nginx, Apache, IIS, Caddy, Postfix, Exim, Exchange or OpenSSH. If a CDN or mail provider handles your TLS, it tells you to ask them instead.</p>
     <p>I wrote more about what to do now in <a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">my post on the NSA's post-quantum guidance</a>.</p>
   </section>
 
@@ -170,10 +201,14 @@ const $ = s => document.querySelector(s);
 const label = {ready:"Ready", partial:"Partly ready", not_ready:"Not ready", waiting:"Waiting on standards", na:"Not present", error:"Couldn't check"};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pill = st => `<span class="pill ${esc(st)}">${esc(label[st] || st)}</span>`;
-const order = ["Key exchange","TLS version","Cipher","Certificate key","Certificate signed with","Certificate valid","Certificate expires","Provider","DNSSEC","Algorithm","Chain of trust","Name servers"];
+const order = ["Key exchange","TLS version","Cipher","CNSA 2.0 (ML-KEM-1024)","Old TLS (1.0/1.1)","HSTS","TLS handled by","Server","Certificate key","Certificate signed with","Certificate valid","Certificate expires","Provider","MTA-STS","DANE (TLSA)","DNSSEC","Algorithm","Smallest RSA key","Denial of existence","Chain of trust","Name servers"];
+// fix text uses `backticks` for config; show them as code, everything else escaped
+const code = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
 function render(r) {
-  let h = `<div class="card">${pill(r.overall)}<h2 style="margin:8px 0 4px">${esc(r.domain)}</h2><p class="small" style="margin:0">${esc(r.headline)}</p></div>`;
+  let h = `<div class="card">${pill(r.overall)}<h2 style="margin:8px 0 4px">${esc(r.domain)}</h2><p class="small" style="margin:0">${esc(r.headline)}</p>`;
+  for (const w of (r.warnings || [])) h += `<p class="warn">${esc(w)}</p>`;
+  h += `</div>`;
   for (const s of r.sections) {
     h += `<div class="card sec"><header><h3>${esc(s.title)}</h3>${pill(s.status)}</header><p class="why">${esc(s.why)}</p>`;
     for (const it of s.items) {
@@ -181,10 +216,13 @@ function render(r) {
       const f = it.facts || {};
       const keys = Object.keys(f).sort((a, b) => { const i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
       if (keys.length) h += "<dl>" + keys.map(k => `<dt>${esc(k)}</dt><dd>${esc(f[k])}</dd>`).join("") + "</dl>";
+      if ((it.fix || []).length) h += `<ul class="fix">${it.fix.map(x => `<li>${code(x)}</li>`).join("")}</ul>`;
       h += "</div>";
     }
     h += "</div>";
   }
+  const api = PQ_API.replace(/\/$/, "");
+  h += `<div class="badge">Show your result on your own site (updates from the latest standard check):<code>${esc(`<a href="https://mehmet.akcin.net/pq/?d=${r.domain}"><img src="${api}/badge/${r.domain}.svg" alt="post-quantum readiness"></a>`)}</code></div>`;
   $("#out").innerHTML = h;
 }
 
@@ -192,7 +230,12 @@ async function run(domain) {
   $("#err").textContent = ""; $("#out").innerHTML = "";
   const b = $("#b"); b.disabled = true; b.innerHTML = '<span class="spin"></span>Checking';
   try {
-    const res = await fetch(PQ_API.replace(/\/$/, "") + "/api/check?domain=" + encodeURIComponent(domain));
+    const q = new URLSearchParams({domain});
+    if (!$("#o-subs").checked) q.set("subdomains", "0");
+    if ($("#o-ext").checked) q.set("extended", "1");
+    if ($("#o-nts").value.trim()) q.set("nts", $("#o-nts").value.trim());
+    if ($("#o-res").value.trim()) q.set("resolver", $("#o-res").value.trim());
+    const res = await fetch(PQ_API.replace(/\/$/, "") + "/api/check?" + q);
     const j = await res.json();
     if (!res.ok) throw new Error(j.error || "Something went wrong.");
     render(j);
