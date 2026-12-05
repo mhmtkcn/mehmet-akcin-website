@@ -403,6 +403,8 @@
   .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
   .side > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .card.new { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); box-shadow: 0 0 0 1px var(--signal-soft), 0 0 28px var(--signal-soft); }
+  .newtag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #04140b; background: var(--signal); border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 3px; letter-spacing: .02em; }
 
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   ul.rows { list-style: none; margin: 0; padding: 0; }
@@ -763,6 +765,11 @@
           <p>Creó Infrapedia, un mapa de la infraestructura de internet en el mundo.</p>
           <p class="note">// ya no está vinculado</p>
         </div>
+        <div class="card new">
+          <h3>PQ Ready<span class="newtag">nuevo</span></h3>
+          <p>Escriba un dominio y vea si su sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha. <a href="/pq/">Pruébelo ↗</a> · <a href="https://github.com/mhmtkcn/pqready">Código fuente en GitHub ↗</a></p>
+          <p class="note">// listo para la era poscuántica · sirve HTTPS con X25519MLKEM768</p>
+        </div>
         <div class="card">
           <h3>Ferman DNS</h3>
           <p>Un servidor DNS autoritativo para Linux, pequeño y de código abierto. Un solo binario estático, sin dependencias. <a href="https://github.com/mhmtkcn/ferman-dns">Código fuente en GitHub ↗</a></p>
@@ -925,7 +932,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-05T18:58+00:00">2026-12-05 18:58 UTC</time> · v1.31</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-05T21:03+00:00">2026-12-05 21:03 UTC</time> · v1.33</span>
   </div>
 </footer>
 
