@@ -510,6 +510,25 @@
   }
 </style>
 <style>
+  /* scannable layout */
+  .intent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -18px 0 8px; }
+  .intent-k { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-right: 4px; }
+  .intent a { font-size: 14.5px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .intent a:hover { border-color: var(--signal); text-decoration: none; }
+  section { padding-top: 72px; }
+  .nav a { font-family: var(--body); font-size: 14px; }
+  #projects .side { margin-top: 0; }
+  .patents { margin-top: 14px; }
+  .patents details { margin-top: 14px; }
+  .patents summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--signal); margin-bottom: 18px; width: max-content; }
+  .life3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
+  .life3 .vol ul { list-style: none; padding: 0; margin: 0; }
+  .life3 .vol li { padding: 10px 0; border-top: 1px dashed var(--line); }
+  .life3 .vol li:first-child { border-top: 0; padding-top: 0; }
+  .geekline h3 { font-size: 18px; }
+  #contact .who-grid + .cta { margin-top: 18px; }
+  @media (max-width: 860px) { .life3 { grid-template-columns: 1fr; } }
+  @media print { .intent { display: none !important; } .patents details > * { display: block; } }
   .mobile-menu, .mobile-contact { display: none; }
   @media screen and (max-width: 560px) {
     .js .mobile-menu, .js .mobile-contact {
@@ -534,13 +553,12 @@
     <button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="section-links" type="button">Menü</button>
     <a class="mobile-contact" href="#contact">İletişim</a>
     <nav id="section-links" class="nav" aria-label="Bölümler">
-      <a href="#story">./hikaye</a>
-      <a href="#now">./edgeuno</a>
-      <a href="#lead">./liderlik</a>
-      <a href="#path">./yol</a>
-      <a href="#patents">./patentler</a>
-      <a href="/tr/blog/">./blog</a>
-      <a href="#contact">./iletisim</a>
+      <a href="#now">EdgeUno</a>
+      <a href="#path">Kariyer</a>
+      <a href="#projects">Projeler</a>
+      <a href="/tr/blog/">Blog</a>
+      <a href="#about">Hakkımda</a>
+      <a href="#contact">İletişim</a>
     </nav>
     <details class="lang"><summary aria-label="Dil seçin"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span><span class="lcode">TR</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="kbd" id="palbtn" type="button" aria-label="Hızlı gezinmeyi aç">⌘K</button>
@@ -565,7 +583,7 @@
         <p class="role">Kurucu ve CEO, EdgeUno · <span class="as">AS7195</span></p>
         <p class="lede">Amerika kıtasında interneti bağlayan, hızlandıran ve koruyan teknolojiler geliştiriyorum. Kariyerimi <em>internetin perde arkasına, çoğu insanın hiç görmediği tarafına</em> adadım.</p>
         <div class="cta">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">randevu_al() →</a>
+          <a class="btn primary" href="https://mehmet.edgeuno.com">Görüşme planlayın →</a>
           <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
           <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
           <a class="btn" href="https://edgeuno.com/">edgeuno.com ↗</a>
@@ -584,29 +602,21 @@
       <a href="https://asrank.caida.org/asns/7195"><b>#19</b><span>dünya ağ sıralamasında<small>CAIDA AS Rank · Latin Amerika’nın 1 numarası · Aralık 2026</small></span></a>
       <a href="#patents"><b>10</b><span>tescilli ABD patenti<small>DNS · güvenlik · içerik dağıtımı</small></span></a>
       <a href="#now"><b>8</b><span>ülkede hizmet<small>Amerika kıtasında tek platform</small></span></a>
-      <a href="#giving"><b>200+</b><span>kişiye göz ameliyatı desteği<small>SEE International ile</small></span></a>
+      <a href="#life"><b>200+</b><span>kişiye göz ameliyatı desteği<small>SEE International ile</small></span></a>
     </div>
+    <nav class="intent" aria-label="Kısayollar">
+      <span class="intent-k">Ne arıyorsunuz?</span>
+      <a href="https://edgeuno.com/contact/">EdgeUno ile çalışmak ↗</a>
+      <a href="https://mehmet.edgeuno.com">Mehmet’i konuşmacı olarak davet etmek ↗</a>
+      <a href="#bio">kısa biyografi ↓</a>
+      <a href="/tr/blog/">blog yazıları →</a>
+    </nav>
   </div>
 
   <div class="wrap">
 
-    <section id="story" class="reveal">
-      <div class="sh"><span class="num">01</span><h2>EdgeUno’yu neden kurdum</h2><span class="cmd">$ cat origin-story.md</span></div>
-      <div class="story">
-        <div class="card">
-          <p>Bende keratokonus var; korneayı incelten ve şeklini bozan bir göz hastalığı. Yıllar önce tedavi aramak için Kolombiya’ya gittim. Orada cevap ararken sürekli başka bir şeyle karşılaştım: internet inanılmaz yavaştı.</p>
-          <p>Mühendisim; doğal olarak nedenini sorgulamaya başladım. Cevap basit ama can sıkıcıydı. Latin Amerika’daki şirketler, dünyanın başka yerlerindeki benzerlerinden daha kötü internete daha fazla para ödüyordu ve bu bölgeyi önceliğine alan şirket yok denecek kadar azdı.</p>
-          <p>EdgeUno böyle doğdu. Dört şirketi bünyemize kattık, pek çok şirketle de ortaklık kurarak Amerika kıtasına hizmet veren bir teknoloji şirketi inşa ettik. Bugün AS7195, <a href="https://asrank.caida.org/asns/7195">CAIDA AS Rank</a>’te Latin Amerika’nın en üst sıradaki ağı; Aralık 2026 itibarıyla dünyada 19. sırada.</p>
-          <p>Latin Amerika’ya çok şey borçluyum. Üniversiteyi Porto Riko’da okudum; gözlerim için çareyi Kolombiya’da aradım. EdgeUno, bu vefa borcunu ödeme şeklim. Ekibimizin SEE International ile göz ameliyatlarına destek olmasının sebebi de bu.</p>
-        </div>
-        <div>
-          <p class="quote">Latin Amerika’daki herkes, dünyanın her yerindeki kadar <span>hızlı ve güvenli bir interneti</span> hak ediyor.</p>
-        </div>
-      </div>
-    </section>
-
     <section id="now" class="reveal">
-      <div class="sh"><span class="num">02</span><h2>Bugün ne yapıyorum</h2><span class="cmd">$ cat edgeuno.txt</span></div>
+      <div class="sh"><span class="num">01</span><h2>Bugün ne yapıyorum</h2></div>
       <div class="feature">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -650,70 +660,21 @@
       </div>
     </section>
 
-    <section id="lead" class="reveal">
-      <div class="sh"><span class="num">03</span><h2>Liderlik anlayışım</h2><span class="cmd">$ cat principles.md</span></div>
-      <p class="intro">Yirmi yılı aşkın tecrübem, Harvard Business School’daki OPM ve Stanford’daki Executive Program ile birleşince bana birkaç kural bıraktı. Her zaman uyamıyorum ama kendimi bu kurallarla ölçüyorum.</p>
-      <div class="principles">
-        <div class="card principle">
-          <h3>Önce güven, sonra hız.</h3>
-          <p>Hız ancak insanlar plana ve birbirine güvendiğinde işe yarar. Önce güveni sağlarım, sonra olabildiğince hızlı ilerleriz.</p>
-          <div class="src">// Frances Frei, HBS: hızlı git, sorunları çöz</div>
-        </div>
-        <div class="card principle">
-          <h3>Yüksek standart, görünür destek.</h3>
-          <p>Ekibimden çok şey beklerim. Karşılığında zamanımı, imkânları ve desteğimi en az o kadar verdiğimi görebilmeliler.</p>
-          <div class="src">// Frei: yüksek standart × derin bağlılık</div>
-        </div>
-        <div class="card principle">
-          <h3>Sahiplenmek, izin beklemekten iyidir.</h3>
-          <p>Sorunun en yakınındaki kişi o sorunun sahibi olmalı. Benim işim, bunu yapabilecek donanımda olmalarını, istekli olmalarını ve buna yetkileri olduğunu bilmelerini sağlamak.</p>
-          <div class="src">// yetkinlik · motivasyon · yetki</div>
-        </div>
-        <div class="card principle">
-          <h3>Yeni hatalar öğrenmenin bedelidir.</h3>
-          <p>İlk kez yapılan hata öğrenmenin parçasıdır. Aynı hata iki kez yapılıyorsa sorun süreçtedir ve onu düzeltmek liderliğin işidir.</p>
-          <div class="src">// yeni hata mı, tekrarlayan hata mı</div>
-        </div>
-        <div class="card principle wide">
-          <h3>Müşterinin en çok önemsediği konuda dünya standardında ol.</h3>
-          <p>Kimse her şeyde en iyi olamaz. Müşterilerimiz için nerede fark yaratmamız gerektiğini seçeriz; bunu yaparken güvenlikten ve kesintisiz hizmetten asla ödün vermeyiz.</p>
-          <div class="src">// özellik haritaları · mantık, empati, samimiyet</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="interests" class="reveal">
-      <div class="sh"><span class="num">04</span><h2>Tutkuyla takip ettiklerim</h2><span class="cmd">$ cat ~/.obsessions</span></div>
-      <div class="geek">
+    <section id="story" class="reveal">
+      <div class="sh"><span class="num">02</span><h2>EdgeUno’yu neden kurdum</h2></div>
+      <div class="story">
         <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/><path d="M7 5.5h.01M7 12.5h.01M7 19h.01"/></svg>
-          <h3>Veri merkezleri</h3><p>İnternetin fiziksel evi: enerji, soğutma, ara bağlantı ve sıradaki tesisin nereye kurulacağı.</p>
+          <p>Bende keratokonus var; korneayı incelten ve şeklini bozan bir göz hastalığı. Yıllar önce tedavi aramak için Kolombiya’ya gittim. Orada cevap ararken sürekli başka bir şeyle karşılaştım: internet inanılmaz yavaştı.</p>
+          <p>Mühendisim; doğal olarak nedenini sorgulamaya başladım. Cevap basit ama can sıkıcıydı. Latin Amerika’daki şirketler, dünyanın başka yerlerindeki benzerlerinden daha kötü internete daha fazla para ödüyordu ve bu bölgeyi önceliğine alan şirket yok denecek kadar azdı.</p>
         </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
-          <h3>GPU işlem gücü</h3><p>Yapay zekâ iş yüklerini kullanıcılarına yaklaştırmak ve bu kümelerin ihtiyaç duyduğu ağlar.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-          <h3>Siber güvenlik</h3><p>DNS’ten kuantum sonrası kriptografiye kadar ağları ve üzerindeki insanları güvende tutmak.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><path d="M19.5 5.5l.01 0"/></svg>
-          <h3>Uzay iletişimi</h3><p>Uydular, fiber ve önümüzdeki on yılda interneti ikisinin birlikte nasıl taşıyacağı.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="1.6"/><circle cx="20" cy="5" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/><path d="M5.2 6.2l4.6 3.9M18.8 6.2l-4.6 3.9M5.2 17.8l4.6-3.9M18.8 17.8l-4.6-3.9"/></svg>
-          <h3>İçerik dağıtımı</h3><p>Önbellek, edge ve nerede olursanız olun içeriği yanı başınızdaymış gibi hissettiren her yöntem.</p>
-        </div>
-        <div class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/><path d="M2 14c3 0 3 2 6 2s3-2 6-2 3 2 6 2"/><circle cx="12" cy="20" r="1.2"/></svg>
-          <h3>Denizaltı kabloları ve DNS</h3><p>Her şeyin altındaki tesisat; hâlâ en sevdiğim sohbet konusu.</p>
+        <div>
+          <p class="quote">Latin Amerika’daki herkes, dünyanın her yerindeki kadar <span>hızlı ve güvenli bir interneti</span> hak ediyor.</p>
         </div>
       </div>
     </section>
 
     <section id="path" class="reveal">
-      <div class="sh"><span class="num">05</span><h2>Buraya nasıl geldim</h2><span class="cmd">$ traceroute mehmet</span></div>
+      <div class="sh"><span class="num">03</span><h2>Kariyer</h2></div>
       <ol class="hops" id="hops">
         <li class="hop"><span class="n">1</span>
           <div class="card"><span class="rtt">peering</span>
@@ -749,20 +710,15 @@
         <li class="hop"><span class="n">6</span>
           <div class="card"><span class="rtt">2018 →</span>
             <h3>EdgeUno</h3><p class="meta">Kurucu ve CEO</p>
-            <p>Ve son durak. <a href="#now">./edgeuno’ya göz atın</a>.</p>
+            <p>Bugün buradayım. <a href="#now">EdgeUno’ya bakın ↑</a></p>
           </div>
         </li>
       </ol>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="sh"><span class="num">04</span><h2>Projeler ve patentler</h2></div>
       <div class="side">
-        <div class="card">
-          <h3>Tescilli 10 ABD patenti</h3>
-          <p>DNS güvenliği, ağ saldırılarının azaltılması ve içerik dağıtımı. <a href="#patents">Listeyi görün ↓</a></p>
-        </div>
-        <div class="card">
-          <h3>Infrapedia</h3>
-          <p>Dünyanın internet altyapısını haritalayan Infrapedia’yı kurdu.</p>
-          <p class="note">// artık projede değil</p>
-        </div>
         <div class="card">
           <h3>Ferman DNS</h3>
           <p>Linux için küçük, açık kaynaklı bir yetkili DNS sunucusu. Tek bir statik çalıştırılabilir dosya, hiçbir bağımlılığı yok. <a href="https://github.com/mhmtkcn/ferman-dns">Kaynak kodu GitHub’da ↗</a></p>
@@ -775,40 +731,45 @@
           <h3>Zamantp</h3>
           <p>Linux için küçük, açık kaynaklı bir NTP sunucusu. Sunucunun saatini dağıtır ve bu saate güvenilip güvenilemeyeceğini istemcilere açıkça bildirir. Tek bir statik çalıştırılabilir dosya, hiçbir bağımlılığı yok. <a href="https://github.com/mhmtkcn/zamantp">Kaynak kodu GitHub’da ↗</a></p>
         </div>
+        <div class="card">
+          <h3>Infrapedia</h3>
+          <p>Dünyanın internet altyapısını haritalayan Infrapedia’yı kurdu.</p>
+          <p class="note">// artık projede değil</p>
+        </div>
       </div>
-    </section>
-
-    <section id="patents" class="reveal">
-      <div class="sh"><span class="num">06</span><h2>Patentler</h2><span class="cmd">$ grep -c granted patents.txt → 10</span></div>
-      <div class="card">
-        <div class="pat-group">// ağ saldırılarının azaltılması</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
-        </ul>
-        <div class="pat-group">// dns güvenliği</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
-        </ul>
-        <div class="pat-group">// dns operasyonları</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-          <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
-        </ul>
-        <div class="pat-group">// içerik dağıtımı</div>
-        <ul class="pat">
-          <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
-        </ul>
-        <p class="meta" style="margin-top:18px">Hak sahibi Microsoft Technology Licensing olan 10 ABD patentinde buluş sahibi olarak adım geçiyor. Patent adları, tescil edildikleri İngilizce hâliyle verilmiştir.</p>
+      <div class="card patents" id="patents">
+        <h3>Tescilli 10 ABD patenti</h3>
+        <p class="meta">Hak sahibi Microsoft Technology Licensing olan 10 ABD patentinde buluş sahibi olarak adım geçiyor. Patent adları, tescil edildikleri İngilizce hâliyle verilmiştir.</p>
+        <details>
+          <summary>10 patentin tamamını görün</summary>
+          <div class="pat-group">// ağ saldırılarının azaltılması</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
+          </ul>
+          <div class="pat-group">// dns güvenliği</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
+          </ul>
+          <div class="pat-group">// dns operasyonları</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
+            <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
+          </ul>
+          <div class="pat-group">// içerik dağıtımı</div>
+          <ul class="pat">
+            <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
+          </ul>
+        </details>
       </div>
     </section>
 
     <section id="writing-latest" class="reveal">
-      <div class="sh"><span class="num">07</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
+      <div class="sh"><span class="num">05</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">
           <time datetime="2026-12-03">3 Aralık 2026 · 6 dk okuma</time>
@@ -820,14 +781,40 @@
       <a class="allposts" href="/tr/blog/">Tüm yazılar →</a>
     </section>
 
-    <section id="edu" class="reveal">
-      <div class="sh"><span class="num">08</span><h2>Özgeçmiş</h2><span class="cmd">$ cat cv.txt</span></div>
+    <section id="lead" class="reveal">
+      <div class="sh"><span class="num">06</span><h2>Liderlik anlayışım</h2></div>
+      <div class="principles">
+        <div class="card principle">
+          <h3>Önce güven, sonra hız.</h3>
+          <p>Hız ancak insanlar plana ve birbirine güvendiğinde işe yarar. Önce güveni sağlarım, sonra olabildiğince hızlı ilerleriz.</p>
+        </div>
+        <div class="card principle">
+          <h3>Yüksek standart, görünür destek.</h3>
+          <p>Ekibimden çok şey beklerim. Karşılığında zamanımı, imkânları ve desteğimi en az o kadar verdiğimi görebilmeliler.</p>
+        </div>
+        <div class="card principle">
+          <h3>Sahiplenmek, izin beklemekten iyidir.</h3>
+          <p>Sorunun en yakınındaki kişi o sorunun sahibi olmalı. Benim işim, bunu yapabilecek donanımda olmalarını, istekli olmalarını ve buna yetkileri olduğunu bilmelerini sağlamak.</p>
+        </div>
+        <div class="card principle">
+          <h3>Yeni hatalar öğrenmenin bedelidir.</h3>
+          <p>İlk kez yapılan hata öğrenmenin parçasıdır. Aynı hata iki kez yapılıyorsa sorun süreçtedir ve onu düzeltmek liderliğin işidir.</p>
+        </div>
+        <div class="card principle wide">
+          <h3>Müşterinin en çok önemsediği konuda dünya standardında ol.</h3>
+          <p>Kimse her şeyde en iyi olamaz. Müşterilerimiz için nerede fark yaratmamız gerektiğini seçeriz; bunu yaparken güvenlikten ve kesintisiz hizmetten asla ödün vermeyiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="sh"><span class="num">07</span><h2>Özgeçmiş</h2></div>
       <div class="card bio" id="bio">
         <div class="k">// kısa biyografi · tanıtım ve etkinlik programlarında serbestçe kullanabilirsiniz</div>
         <p id="biotext">Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. EdgeUno’yu 2018’de, bir Kolombiya yolculuğunda Latin Amerika’nın internet altyapısının ne kadar geride kaldığını gördükten sonra kurdu. ICANN’de L-root’un işletilmesine katkıda bulundu ve DNS kök bölgesini imzalayan ekipte yer aldı. EdgeUno’dan önce Microsoft ve Yahoo’da mühendislik yöneticisi olarak çalıştı ve Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu. DNS güvenliği, ağ saldırılarının önlenmesi ve içerik dağıtımı alanlarında 10 ABD patentinin mucididir. Ayrıca AIB Data Centers’ın (NYSE American: AIB) CEO’su Jerry Tang’e danışmanlık yapıyor. İstanbul doğumlu Akcin, Miami’de yaşıyor; Türkçe, İngilizce ve İspanyolca konuşuyor. Evli ve iki çocuk babası.</p>
         <button class="kbd" id="biocopy" type="button">biyografiyi kopyala</button>
       </div>
-      <div class="creds">
+      <div class="creds" id="edu">
         <div class="card">
           <div class="k">// eğitim</div>
           <ul class="rows">
@@ -849,9 +836,13 @@
       </div>
     </section>
 
-    <section id="pitch" class="reveal">
-      <div class="sh"><span class="num">09</span><h2>Çevrimdışı</h2><span class="cmd">$ whistle --kickoff</span></div>
-      <div class="pitch">
+    <section id="life" class="reveal">
+      <div class="sh"><span class="num">08</span><h2>Çevrimdışı</h2></div>
+      <div class="card impact" id="giving">
+        <div class="big">200+</div>
+        <p>EdgeUno 2023’ten bu yana SEE International ile birlikte çalışıyor. Ekibimizle birlikte Güney Amerika’da 200’den fazla kişinin göz ameliyatı masraflarını karşıladık.</p>
+      </div>
+      <div class="life3">
         <div class="card ref">
           <div class="cards-ico" aria-hidden="true"><i></i><i></i></div>
           <h3>Eski ulusal futbol hakemi</h3>
@@ -863,17 +854,7 @@
           <p class="meta">İlk günden beri siyah-beyaz</p>
           <p>Doğuştan Beşiktaşlıyım. Lig ne olursa olsun, saat kaç olursa olsun, güzel bir maç varsa izliyorum.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="giving" class="reveal">
-      <div class="sh"><span class="num">10</span><h2>Topluma katkı</h2></div>
-      <div class="card impact">
-        <div class="big">200+</div>
-        <p>EdgeUno 2023’ten bu yana SEE International ile birlikte çalışıyor. Ekibimizle birlikte Güney Amerika’da 200’den fazla kişinin göz ameliyatı masraflarını karşıladık.</p>
-      </div>
-      <div class="give" style="margin-top:14px">
-        <div class="card">
+        <div class="card vol">
           <h3>Gönüllülük</h3>
           <p class="meta">Bizzat sahada</p>
           <ul>
@@ -881,32 +862,25 @@
             <li>Special Olympics gönüllüsü</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Neden önemli</h3>
-          <p>İşim insanları internet üzerinden birbirine bağlamak. Gönüllülük ise topluma bizzat destek olma şeklim.</p>
-        </div>
+      </div>
+      <div class="card geekline" id="interests">
+        <h3>Tutkuyla takip ettiklerim</h3>
+        <div class="clients"><span>Veri merkezleri</span><span>GPU işlem gücü</span><span>Siber güvenlik</span><span>Uzay iletişimi</span><span>İçerik dağıtımı</span><span>Denizaltı kabloları ve DNS</span></div>
       </div>
     </section>
 
     <section id="contact" class="reveal">
-      <div class="sh"><span class="num">11</span><h2>Tanışalım</h2></div>
+      <div class="sh"><span class="num">09</span><h2>Tanışalım</h2></div>
       <p class="intro">Aşağıdakilerden biri size uyuyorsa konuşalım.</p>
       <div class="who-grid">
         <a class="card" href="https://edgeuno.com/contact/"><h3>Amerika kıtasını birbirine bağlamak</h3><p>Latin Amerika’ya giriş ya da çıkış için hızlı ve güvenilir bağlantıya ihtiyacınız var.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
-        <a class="card" href="https://edgeuno.com/contact/"><h3>Yapay zekâ ile ürün geliştirmek</h3><p>Bölgedeki kullanıcılara yakın işlem gücüne ya da GPU’ya ihtiyacınız var.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
-        <a class="card" href="https://edgeuno.com/contact/"><h3>Ağınızı korumak</h3><p>DNS’ten kuantum sonrası kriptografiye, güvenlik üzerine konuşmak istiyorsunuz.</p><strong>EdgeUno ile iletişime geç ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Konuşmacı davet etmek</h3><p>Üniversite, konferans ya da ders: internetin nasıl çalıştığını anlatmamı istiyorsunuz.</p><strong>Beni konuşmacı olarak davet et ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Şirket kurmak</h3><p>Altyapı alanında bir girişim kuruyorsunuz ve açık sözlü bir sohbet istiyorsunuz.</p><strong>Görüşme planla ↗</strong></a>
-        <a class="card" href="https://www.linkedin.com/in/mehmet"><h3>Futbol sohbeti</h3><p>Hele konu Beşiktaş’sa.</p><strong>LinkedIn üzerinden bağlantı kur ↗</strong></a>
       </div>
-      <div class="term">
-        <div class="term-h"><i></i><i></i><i></i><span>bash — ping mehmet</span></div>
-        <pre id="term"><span class="pr">$</span> ping mehmet</pre>
-        <div class="cta">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">randevu_al() →</a>
-          <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
-          <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
-        </div>
+      <div class="cta">
+        <a class="btn primary" href="https://mehmet.edgeuno.com">Görüşme planlayın →</a>
+        <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
+        <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
       </div>
     </section>
 
@@ -917,7 +891,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-05T01:57+00:00">2026-12-05 01:57 UTC</time> · v1.27</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-05T02:32+00:00">2026-12-05 02:32 UTC</time> · v1.28</span>
   </div>
 </footer>
 
@@ -1051,18 +1025,17 @@
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
     { t: 'Mehmet ile görüşme ayarla', k: 'meet calendar call contact schedule', h: 'https://mehmet.edgeuno.com', s: 'calendar' },
-    { t: 'EdgeUno’yu neden kurdum', k: 'story origin keratoconus colombia', h: '#story', s: './story' },
-    { t: "Bugün ne yapıyorum", k: 'edgeuno now connectivity edge compute bare metal cloud gpu security ddos countries', h: '#now', s: './edgeuno' },
-    { t: 'Liderlik anlayışım', k: 'leadership principles harvard stanford frei trust', h: '#lead', s: './lead' },
-    { t: 'Tutkuyla takip ettiklerim', k: 'interests data centers gpu security space cdn subsea dns', h: '#interests', s: './interests' },
-    { t: 'Buraya nasıl geldim', k: 'career path icann microsoft yahoo ix.pr consulting traceroute', h: '#path', s: './path' },
-    { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: './patents' },
-    { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: './blog' },
-    { t: 'Kısa biyografi', k: 'about who is press intro speaker copy', h: '#bio', s: './bio' },
-    { t: 'Özgeçmiş', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#edu', s: './cv' },
-    { t: 'Çevrimdışı', k: 'soccer referee besiktas football life', h: '#pitch', s: './life' },
-    { t: 'Topluma katkı', k: 'see international volunteering special olympics charity', h: '#giving', s: './giving' },
-    { t: 'Tanışalım', k: 'contact reach talk', h: '#contact', s: './contact' },
+    { t: "Bugün ne yapıyorum", k: 'edgeuno now connectivity edge compute bare metal cloud gpu security ddos countries aib', h: '#now', s: '#now' },
+    { t: 'EdgeUno’yu neden kurdum', k: 'story origin keratoconus colombia', h: '#story', s: '#story' },
+    { t: 'Kariyer', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
+    { t: 'Projeler ve patentler', k: 'projects open source ferman peyk zamantp infrapedia github', h: '#projects', s: '#projects' },
+    { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
+    { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: '/blog' },
+    { t: 'Liderlik anlayışım', k: 'leadership principles harvard stanford frei trust', h: '#lead', s: '#lead' },
+    { t: 'Kısa biyografi', k: 'about who is press intro speaker copy', h: '#bio', s: '#bio' },
+    { t: 'Özgeçmiş', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#about', s: '#about' },
+    { t: 'Çevrimdışı', k: 'soccer referee besiktas football life giving see international volunteering interests', h: '#life', s: '#life' },
+    { t: 'Tanışalım', k: 'contact reach talk', h: '#contact', s: '#contact' },
     { t: 'LinkedIn', k: 'social', h: 'https://www.linkedin.com/in/mehmet', s: '↗' },
     { t: 'X @mhmdatx', k: 'twitter social', h: 'https://x.com/mhmdatx', s: '↗' },
     { t: 'EdgeUno', k: 'company website', h: 'https://edgeuno.com/', s: '↗' },
@@ -1108,25 +1081,6 @@
   });
   try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
 
-  /* ---------- contact terminal types itself once ---------- */
-  var term = document.getElementById('term'), typed = false;
-  var lines = [
-    '<span class="ok">PING mehmet (AS7195): 56 data bytes</span>',
-    'Miami’den 64 bayt: icmp_seq=0 ttl=64 durum=<span class="pr">ulaşılabilir</span>',
-    'Latin Amerika’dan 64 bayt: icmp_seq=1 ttl=64 durum=<span class="pr">ulaşılabilir</span>',
-    '<span class="ok">--- en hızlı yol: takvimimden bir saat seçin ---</span>'
-  ];
-  function typeOut() {
-    if (typed) return; typed = true;
-    var i = 0;
-    (function next() {
-      if (i < lines.length) { term.innerHTML += '\n' + lines[i++]; setTimeout(next, reduce ? 0 : 420); }
-      else { term.innerHTML += '\n<span class="pr">$</span> <span class="cursor"></span>'; }
-    })();
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { if (e[0].isIntersecting) typeOut(); }, { threshold: 0.4 }).observe(term);
-  } else { typeOut(); }
 })();
 </script>
 </body>
