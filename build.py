@@ -263,6 +263,74 @@ ARTICLE_CSS = """
   @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
 """
 
+# Post page (hero facts strip and share toolbar)
+for _l, _x in {
+    "en": dict(copy_summary="Copy summary", summary_copied="Summary copied", sections="Sections", languages="Languages", reading="Reading time", link_copied="Link copied"),
+    "tr": dict(copy_summary="Özeti kopyala", summary_copied="Özet kopyalandı", sections="Bölüm", languages="Dil", reading="Okuma süresi", link_copied="Bağlantı kopyalandı"),
+    "es": dict(copy_summary="Copiar resumen", summary_copied="Resumen copiado", sections="Secciones", languages="Idiomas", reading="Lectura", link_copied="Enlace copiado"),
+    "pt": dict(copy_summary="Copiar resumo", summary_copied="Resumo copiado", sections="Seções", languages="Idiomas", reading="Leitura", link_copied="Link copiado"),
+}.items():
+    UI[_l].update(_x)
+
+POST_CSS = """
+  body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
+  .post .crumbs { margin-top: 30px; }
+  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
+  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+  .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
+  .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
+  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
+  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
+  .post .facts > div:first-child { border-left: 0; }
+  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
+  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
+  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
+  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
+  .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
+  .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
+  .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
+  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
+  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
+  .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
+  .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
+  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
+  .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+"""
+
+POST_JS = """
+(function () {
+  var t = document.getElementById('ptoast');
+  function toast(m) { t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 1600); }
+  function copy(text, msg) {
+    function ok() { toast(msg); }
+    function fb() { var a = document.createElement('textarea'); a.value = text; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  var url = location.href.split('#')[0], title = document.querySelector('.post-head h1').textContent.trim();
+  document.querySelectorAll('[data-pact]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-pact');
+      if (a === 'link') copy(url, PT.link);
+      if (a === 'summary') {
+        var h = document.querySelector('.prose > h2'), ul = h && h.nextElementSibling, lines = [title, ''];
+        if (ul && ul.tagName === 'UL') [].forEach.call(ul.children, function (li) { lines.push('- ' + li.textContent.replace(/\\s+/g, ' ').trim()); });
+        lines.push('', url); copy(lines.join('\\n'), PT.summary);
+      }
+    });
+  });
+})();
+"""
+
 PAGE_JS = """
 (function () {
   var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
@@ -329,7 +397,7 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <script type="application/ld+json">
 {json.dumps(extra_ld, ensure_ascii=False, indent=2)}
 </script>
-<style>{STYLE}{ARTICLE_CSS}</style>
+<style>{STYLE}{ARTICLE_CSS}{POST_CSS}</style>
 </head>"""
 
 def bar(l, paths, active_blog=True):
@@ -413,15 +481,32 @@ def build_post(p, l):
     srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
     tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
+    first, dot, rest = P["title"].partition(". ")
+    h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
     page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra) + bar(l, paths) + f"""
-  <article itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
     <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
     <header class="post-head">
-      <h1 itemprop="headline">{esc(P['title'])}</h1>
+      <span class="eyebrow"><i></i>{u['blog']} · {esc(P['keywords'][0]) if P['keywords'] else ''}</span>
+      <h1 itemprop="headline">{h1}</h1>
       <p class="dek">{esc(P['subtitle'])}</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
         <time itemprop="datePublished" datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
     </header>
+    <div class="facts">
+      <div><div class="k">{u['published']}</div><div class="v date">{fdate(p['date'], l)}</div></div>
+      <div><div class="k">{u['reading']}</div><div class="v">{P['minutes']} <small>min</small></div></div>
+      <div><div class="k">{u['sections']}</div><div class="v">{len(toc)}</div></div>
+      <div><div class="k">{u['sources']}</div><div class="v">{len(p['sources'])}</div></div>
+      <div><div class="k">{u['languages']}</div><div class="v">{len(ORDER)} <small>EN · TR · ES · PT</small></div></div>
+    </div>
+    <div class="ptools">
+      <span class="label">{u['share']}:</span>
+      <button class="pbtn primary" type="button" data-pact="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>{u['copy']}</button>
+      <button class="pbtn" type="button" data-pact="summary"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>{u['copy_summary']}</button>
+      <a class="pbtn" href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a>
+      <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a>
+    </div>
     <div class="post-wrap">
       <div class="prose" itemprop="articleBody">
 {body}
@@ -435,6 +520,8 @@ def build_post(p, l):
         <div class="k">// {u['share'].lower()}</div><div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
+  <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
+  <script>var PT={{link: {json.dumps(u['link_copied'])}, summary: {json.dumps(u['summary_copied'])}}};{POST_JS}</script>
 """ + foot(l, paths)
     write(P["path"] + "index.html", page)
 
@@ -546,6 +633,7 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells 
 - Published Ferman DNS, a small open-source authoritative DNS server for Linux: https://github.com/mhmtkcn/ferman-dns
 - Published Peyk DNS, a small open-source recursive DNS resolver for Linux: https://github.com/mhmtkcn/peyk-dns
 - Published Zamantp, a small open-source NTP server for Linux: https://github.com/mhmtkcn/zamantp
+- Published Menzil, an open-source visual traceroute that maps every hop: https://github.com/mhmtkcn/menzil (live at https://miami.akcin.net/mtr/)
 - Published Sancak, a small open-source BGP speaker for Linux that announces anycast DNS and NTP prefixes with health checks: https://github.com/mhmtkcn/sancak
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018)
 - Member of YPO (Miami)
