@@ -1,6 +1,6 @@
 # Mehmet Akcin
 
-> Official personal site of Mehmet Akcin, founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -12,6 +12,18 @@ The site is published in four languages with the same content:
 
 Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
+## Open-source projects (what he is building now)
+
+All free and open source, built in his own time. Each states whether it is post-quantum ready.
+
+- PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
+- Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
+- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). Post-quantum ready (no public-key crypto of its own); today's DNSSEC algorithms are not.
+- Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
+- Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
+- Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
+- Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
+
 ## Key facts
 
 - Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami). EdgeUno is a technology company, not a telecom carrier: connectivity, edge compute and security.
@@ -20,11 +32,6 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells 
 - Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
-- Published Ferman DNS, a small open-source authoritative DNS server for Linux: https://github.com/mhmtkcn/ferman-dns
-- Published Peyk DNS, a small open-source recursive DNS resolver for Linux: https://github.com/mhmtkcn/peyk-dns
-- Published Zamantp, a small open-source NTP server for Linux: https://github.com/mhmtkcn/zamantp
-- Published Menzil, an open-source visual traceroute that maps every hop: https://github.com/mhmtkcn/menzil (live at https://miami.akcin.net/mtr/)
-- Published Sancak, a small open-source BGP speaker for Linux that announces anycast DNS and NTP prefixes with health checks: https://github.com/mhmtkcn/sancak
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018), Inter American University of Puerto Rico (B.S., Computer Science, San Juan, completed 2026)
 - Member of YPO (Miami)
 - Interests: data centers, GPU compute, cybersecurity, space communications, content delivery, subsea cables, DNS
@@ -43,6 +50,7 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 - Book time: https://mehmet.edgeuno.com
 - LinkedIn: https://www.linkedin.com/in/mehmet
 - X: https://x.com/mhmdatx
+- GitHub: https://github.com/mhmtkcn
 - Company: https://edgeuno.com/
 
 ## Not the same person

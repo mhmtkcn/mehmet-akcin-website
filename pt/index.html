@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
-<title>Mehmet Akcin | Fundador e CEO da EdgeUno</title>
+<title>Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin, fundador e CEO da EdgeUno, empresa de tecnologia em conectividade, edge computing e segurança nas Américas. Inventor de 10 patentes nos EUA.">
+<meta name="description" content="Mehmet Akcin cria ferramentas de internet open source: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak. Fundador e CEO da EdgeUno.">
 <link rel="canonical" href="https://mehmet.akcin.net/pt/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -21,8 +21,8 @@
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
-<meta property="og:title" content="Mehmet Akcin — Fundador e CEO, EdgeUno">
-<meta property="og:description" content="Fundador e CEO da EdgeUno. Conectividade, edge computing e segurança nas Américas.">
+<meta property="og:title" content="Mehmet Akcin — ferramentas pequenas para a internet que ninguém vê">
+<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak. Open source, um programa cada. De dia, fundador e CEO da EdgeUno.">
 <meta property="og:url" content="https://mehmet.akcin.net/pt/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -39,13 +39,11 @@
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#f6f9fe" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#08111f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fe0'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>document.documentElement.className += ' js';try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -53,7 +51,7 @@
   "@type": "ProfilePage",
   "@id": "https://mehmet.akcin.net/pt/#page",
   "url": "https://mehmet.akcin.net/pt/",
-  "name": "Mehmet Akcin | Fundador e CEO da EdgeUno",
+  "name": "Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno",
   "inLanguage": "pt-BR",
   "dateCreated": "2026-12-03",
   "dateModified": "2026-12-06",
@@ -66,7 +64,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Fundador e CEO",
-    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos.",
+    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -129,7 +127,10 @@
       "DNS",
       "DNSSEC",
       "Subsea cables",
-      "Space communications"
+      "Space communications",
+      "Post-quantum cryptography",
+      "BGP",
+      "NTP"
     ],
     "sameAs": [
       "https://edgeuno.com/our_team/mehmet-akcin/",
@@ -142,430 +143,458 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://mehmet.akcin.net/#projects",
+  "name": "Open-source projects by Mehmet Akcin",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "PQ Ready",
+        "description": "Checks whether a domain's website, servers, subdomains, email and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes.",
+        "codeRepository": "https://github.com/mhmtkcn/pq",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/Apache-2.0.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        },
+        "url": "https://pq.akcin.net/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Menzil",
+        "description": "A visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check.",
+        "codeRepository": "https://github.com/mhmtkcn/menzil",
+        "programmingLanguage": "Python",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        },
+        "url": "https://miami.akcin.net/mtr/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Ferman DNS",
+        "description": "A small authoritative-only DNS server for Linux with DNSSEC serving, zone transfers and response rate limiting.",
+        "codeRepository": "https://github.com/mhmtkcn/ferman-dns",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Peyk DNS",
+        "description": "A small recursive-only DNS resolver for Linux with DNSSEC validation and post-quantum DNS over TLS and HTTPS.",
+        "codeRepository": "https://github.com/mhmtkcn/peyk-dns",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Zamantp",
+        "description": "A small NTP server for Linux with post-quantum Network Time Security (NTS).",
+        "codeRepository": "https://github.com/mhmtkcn/zamantp",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Sancak",
+        "description": "A small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO.",
+        "codeRepository": "https://github.com/mhmtkcn/sancak",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    }
+  ]
+}
+</script>
 
 <style>
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
   :root {
-    --bg: #f6f9fe;
+    --bg: #eef2f9;
     --panel: #ffffff;
-    --panel-2: #eef4fd;
-    --line: #dde6f3;
-    --ink: #0b1b33;
-    --muted: #46597a;
-    --dim: #66789a;
-    --signal: #1f5fe0;
-    --signal-2: #0ea5e9;
-    --signal-soft: rgba(31,95,224,.09);
+    --panel-2: #e5ebf6;
+    --line: #d3dcec;
+    --ink: #0b1636;
+    --muted: #4b5878;
+    --dim: #67749a;
+    --signal: #2142ff;
+    --signal-2: #5b8cff;
+    --signal-soft: rgba(33,66,255,.08);
     --on-signal: #ffffff;
-    --amber: #0369a1;
-    --cyan: #1a56db;
-    --dot: #c7d5ec;
-    --grid: rgba(20,60,140,.035);
-    --shadow: 0 1px 2px rgba(11,27,51,.04), 0 6px 24px rgba(11,27,51,.05);
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ready: #0b7f63;
+    --ready-soft: rgba(11,127,99,.10);
+    --cyan: #1d3ce0;
+    --amber: #1d3ce0;
+    --route: #b9c7f5;
+    --shadow: 0 1px 2px rgba(11,22,54,.04), 0 10px 30px -12px rgba(11,22,54,.10);
+    --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   :root[data-theme="dark"] {
-    --bg: #08111f; --panel: #0d1a2e; --panel-2: #12233d; --line: #1c2f4d;
-    --ink: #e7eefb; --muted: #a2b3cf; --dim: #7d91b2;
-    --signal: #5ea2ff; --signal-2: #38bdf8; --signal-soft: rgba(94,162,255,.14); --on-signal: #061226;
-    --amber: #93c5fd; --cyan: #7cc4ff; --dot: #213a5f; --grid: rgba(120,170,255,.035);
+    --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
+    --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
+    --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
+    --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
     --shadow: none;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #08111f; --panel: #0d1a2e; --panel-2: #12233d; --line: #1c2f4d;
-      --ink: #e7eefb; --muted: #a2b3cf; --dim: #7d91b2;
-      --signal: #5ea2ff; --signal-2: #38bdf8; --signal-soft: rgba(94,162,255,.14); --on-signal: #061226;
-      --amber: #93c5fd; --cyan: #7cc4ff; --dot: #213a5f; --grid: rgba(120,170,255,.035);
+      --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
+      --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
+      --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
+      --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
       --shadow: none;
     }
   }
 
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 70px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; overflow-x: hidden;
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; }
-  h1, h2, h3, .quote, .proof b, .impact .big { font-family: var(--display); }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; font-feature-settings: "ss01"; }
+  h1, h2, h3 { font-family: var(--display); }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  code, kbd { font-family: var(--mono); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   ::selection { background: var(--signal); color: var(--on-signal); }
 
-  /* ---------- top bar ---------- */
+  /* ---------- top bar (shared with blog pages) ---------- */
   .bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 56px; position: relative; }
-  .brand { font-family: var(--mono); font-size: 13px; color: var(--signal); white-space: nowrap; }
+    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 58px; position: relative; }
+  .brand { font-family: var(--mono); font-size: 14px; color: var(--ink); white-space: nowrap; }
+  .brand:hover { text-decoration: none; color: var(--signal); }
   .brand span { color: var(--dim); }
   .nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
   .nav::-webkit-scrollbar { display: none; }
-  .nav a { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+  .nav a { font-size: 15px; color: var(--muted); padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
   .nav a:hover, .nav a.on { color: var(--ink); background: var(--panel-2); text-decoration: none; }
-  .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--signal), var(--signal-2)); }
+  .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--signal); }
   .kbd { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
   .kbd:hover { color: var(--ink); border-color: var(--signal); }
-  .clock { font-family: var(--mono); font-size: 12px; color: var(--dim); white-space: nowrap; }
-  .clock b { color: var(--muted); font-weight: 500; }
-  .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; font-family: var(--mono); font-size: 12px; color: var(--ink);
-    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+  .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; font-size: 13px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .15s; font-family: var(--body); }
   .theme:hover { border-color: var(--signal); }
   .theme svg { width: 16px; height: 16px; fill: none; stroke: var(--signal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .theme .moon { fill: var(--signal); stroke: none; }
-  /* show the mode you'd switch TO: moon in day, sun at night */
   .theme .sun { display: none; }
   :root[data-theme="dark"] .theme .sun { display: block; } :root[data-theme="dark"] .theme .moon { display: none; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme .sun { display: block; } :root:not([data-theme="light"]) .theme .moon { display: none; } }
 
-  /* ---------- hero ---------- */
-  .hero { position: relative; padding-top: 48px; padding-bottom: 28px; overflow-x: clip; }
-  .hero::before { content: ""; position: absolute; right: 0; top: 0; width: 60%; height: 100%; pointer-events: none; z-index: -1;
-    background: radial-gradient(closest-side, var(--signal-soft), transparent 72%); }
-
-  /* proof bar */
-  .proof { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: var(--shadow); margin-bottom: 36px; overflow: hidden; }
-  .proof > * { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-left: 1px solid var(--line); color: var(--ink); min-width: 0; }
-  .proof > *:first-child { border-left: 0; }
-  .proof a:hover { background: var(--panel-2); text-decoration: none; }
-  .proof b { font-size: 34px; font-weight: 700; letter-spacing: -1.5px; line-height: 1; color: var(--signal); }
-  .proof span { font-size: 14px; line-height: 1.3; }
-  .proof small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 3px; }
-  @media (max-width: 860px) { .proof { grid-template-columns: 1fr 1fr; } .proof > *:nth-child(3) { border-left: 0; } .proof > *:nth-child(n+3) { border-top: 1px solid var(--line); } }
-  @media (max-width: 420px) { .proof > * { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; } }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .portrait { margin: 0; position: relative; justify-self: end; width: 100%; }
-  .portrait::before { content: ""; position: absolute; inset: -8% -10% 6% 4%; border-radius: 40% 60% 55% 45%; z-index: -1;
-    background: linear-gradient(140deg, var(--signal), var(--signal-2)); opacity: .18; filter: blur(28px); }
-  .portrait-frame { position: relative; border-radius: 28px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--panel); aspect-ratio: 1 / 1; }
-  .portrait-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .portrait-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--bg) 55%, transparent)); }
-  .portrait-chip { position: absolute; left: 14px; bottom: 14px; z-index: 1; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--ink);
-    background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
-  .portrait-cc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; justify-content: center; }
-  .portrait-cc span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 7px; }
-  @media (min-width: 981px) { .hero .who .avatar { display: none; } }
-  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } .portrait { display: none; } }
-  .who { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 2px; background: var(--bg); }
-  .status { font-family: var(--mono); font-size: 12px; color: var(--signal); line-height: 1.5; }
-  .status small { display: block; color: var(--dim); font-size: 11.5px; }
-  .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); margin-right: 7px; vertical-align: 1px; animation: ping 2.2s infinite; }
-  @keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent); } 70% { box-shadow: 0 0 0 9px transparent, 0 0 0 0 transparent; } 100% { box-shadow: none; } }
-
-  h1 { font-weight: 700; font-size: clamp(48px, 8.2vw, 96px); line-height: .92; letter-spacing: -3px; margin: 0 0 18px; }
-  h1 .last { background: linear-gradient(100deg, var(--signal) 10%, var(--signal-2) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .role { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0 0 18px; }
-  .role .as { color: var(--bg); background: var(--signal); padding: 2px 7px; border-radius: 4px; font-weight: 700; }
-  .lede { font-size: clamp(18px, 2vw, 21px); margin: 0 0 26px; max-width: 44ch; }
-  .lede em { font-style: normal; color: var(--signal); }
-
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { font-family: var(--mono); font-size: 13px; padding: 11px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: transform .15s, border-color .15s; }
-  .btn:hover { text-decoration: none; border-color: var(--signal); transform: translateY(-1px); }
-  .btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); font-weight: 700; box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--signal) 60%, transparent); }
-
-
-  /* ---------- whois ticker ---------- */
-  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; white-space: nowrap; background: var(--panel); }
-  .ticker-track { display: inline-block; padding: 12px 0; font-family: var(--mono); font-size: 13px; color: var(--muted); animation: tick 42s linear infinite; }
-  .ticker-track span { margin: 0 22px; }
-  .ticker-track b { color: var(--signal); font-weight: 500; }
-  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-
-  /* ---------- sections ---------- */
-  section { padding: 88px 0 8px; }
-  .sh { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
-  .sh .num { font-family: var(--mono); font-size: 13px; color: var(--signal); }
-  .sh h2 { margin: 0; font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; }
-  .sh .cmd { font-family: var(--mono); font-size: 12.5px; color: var(--dim); margin-left: auto; display: flex; align-items: center; gap: 14px; flex: 1; justify-content: flex-end; white-space: nowrap; }
-  .sh .cmd::before { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: 8px; }
-
-  .card { background: radial-gradient(260px circle at var(--mx, -400px) var(--my, -400px), var(--signal-soft), transparent 70%), var(--panel);
-    border: 1px solid var(--line); border-radius: 16px; padding: 24px; position: relative; box-shadow: var(--shadow); }
-  .card h3 { font-size: 22px; font-weight: 600; margin: 0 0 2px; letter-spacing: -.3px; }
-  .meta { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 0 0 12px; }
-  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
-
-  /* now: big feature */
-  .feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
-  .pops { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
-  .pop { font-family: var(--mono); font-size: 12px; padding: 5px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); transition: border-color .2s, color .2s; }
-  .pop b { color: var(--ink); font-weight: 500; margin-right: 6px; }
-  .pop.hot { border-color: var(--signal); color: var(--ink); }
-
-  .kv { display: grid; grid-template-columns: 92px 1fr; gap: 6px 14px; margin: 22px 0 0; padding-top: 18px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 13px; }
-  .kv dt { color: var(--dim); } .kv dd { margin: 0; color: var(--ink); }
-
-
   /* language switcher */
   .lang { position: relative; }
   .lang > summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--panel); cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--ink); user-select: none; }
+    background: var(--panel); cursor: pointer; font-size: 13px; color: var(--ink); user-select: none; }
   .lang > summary::-webkit-details-marker { display: none; }
   .lang > summary:hover, .lang[open] > summary { border-color: var(--signal); }
-  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,27,51,.12); }
+  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,22,54,.12); }
   .fl svg { display: block; width: 100%; height: 100%; }
   .lang ul { position: absolute; right: 0; top: 42px; z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--panel);
-    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,27,51,.16); }
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,22,54,.16); }
   .lang li a { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; color: var(--ink); font-size: 14px; text-decoration: none; }
   .lang li a:hover { background: var(--panel-2); }
   .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
   .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
   @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
   .langhint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
-    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,27,51,.18); font-size: 14px; max-width: calc(100% - 32px); }
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,22,54,.18); font-size: 14px; max-width: calc(100% - 32px); }
   .langhint a { font-weight: 600; } .langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 2px; }
   .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
 
-  /* latest writing */
-  .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  .post-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s; }
-  .post-card:hover { text-decoration: none; border-color: var(--signal); transform: translateY(-2px); }
-  .post-card time { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .post-card h3 { font-size: 20px; line-height: 1.3; margin: 0; }
-  .post-card p { color: var(--muted); font-size: 15px; margin: 0; }
-  .post-card .more { font-family: var(--mono); font-size: 12.5px; color: var(--signal); margin-top: auto; }
-  .allposts { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; }
+  /* ---------- shared pieces ---------- */
+  section { padding: 96px 0 0; }
+  .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .sh h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.05; }
+  .sh p { margin: 0; color: var(--muted); max-width: 60ch; flex-basis: 100%; }
+  .sh .num { display: none; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; position: relative; box-shadow: var(--shadow); }
+  .card h3 { font-size: 21px; font-weight: 600; margin: 0 0 4px; letter-spacing: -.3px; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: border-color .15s; font-family: var(--body); }
+  .btn:hover { text-decoration: none; border-color: var(--signal); }
+  .btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
 
-  /* advisor card */
-  .advisor { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: center; margin-top: 14px; }
-  .advisor .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
-  .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-family: var(--mono); font-size: 13px; padding: 6px 10px;
-    border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
-  .tkr b { background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
-  .quote-box { min-height: 96px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel-2); }
-  .quote-note { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-top: 8px; }
-  @media (max-width: 860px) { .advisor { grid-template-columns: 1fr; } }
+  /* latest writing (shared with blog index) */
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .post-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+  .post-card:hover { text-decoration: none; border-color: var(--signal); }
+  .post-card time { font-size: 13px; color: var(--muted); }
+  .post-card h3 { font-size: 21px; line-height: 1.25; margin: 0; }
+  .post-card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .post-card .more { font-size: 14px; font-weight: 600; color: var(--signal); margin-top: auto; }
+  .allposts { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; }
+  #writing-latest .sh .cmd { display: none; }
 
-  /* story */
-  .story { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: start; }
-  .story .card p { font-size: 18px; }
-  .quote { font-size: clamp(24px, 3vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: -.6px; margin: 0 0 22px; }
-  .quote span { color: var(--signal); }
-  .beats { list-style: none; margin: 0; padding: 0; }
-  .beats li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 12px 0; border-top: 1px dashed var(--line); }
-  .beats li:first-child { border-top: 0; padding-top: 0; }
-  .beats .b { font-family: var(--mono); font-size: 12px; color: var(--signal); padding-top: 3px; }
-  .beats strong { display: block; font-weight: 600; }
-  .beats small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  @media (max-width: 860px) { .story { grid-template-columns: 1fr; } }
-
-  /* pillars, principles, patents, audience */
-  .pillars { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  .pillar { padding: 16px 20px; }
-  .pillar h3 { font-size: 19px; }
-  .pillar .k, .creds .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 8px; }
-  .creds { display: grid; grid-template-columns: 1fr 1.15fr .85fr; gap: 14px; }
-  .creds .k { margin-bottom: 14px; }
-  .bio { margin-bottom: 14px; } .bio .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 12px; } .bio p { max-width: 86ch; margin-bottom: 16px; }
-  .pillar p { color: var(--muted); font-size: 15px; }
-  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .principle { border-left: 3px solid var(--signal); }
-  .principle .src { font-family: var(--mono); font-size: 11.5px; color: var(--dim); margin-top: 10px; }
-  .principle.wide { grid-column: 1 / -1; }
-  .intro { color: var(--muted); max-width: 64ch; margin: -10px 0 22px; }
-  .pat { list-style: none; margin: 0; padding: 0; }
-  .pat li { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: baseline; padding: 11px 0; border-top: 1px dashed var(--line); }
-  .pat li:first-child { border-top: 0; padding-top: 0; }
-  .pat .no { font-family: var(--mono); font-size: 12.5px; }
-  .pat .yr { font-family: var(--mono); font-size: 12px; color: var(--dim); }
-  .pat-group { font-family: var(--mono); font-size: 12px; color: var(--signal); margin: 22px 0 10px; }
-  .pat-group:first-child { margin-top: 0; }
-  .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
-  .who-grid .card { padding: 18px; }
-  .who-grid h3 { font-size: 17px; }
-  .who-grid p { color: var(--muted); font-size: 14.5px; }
-  @media (max-width: 860px) { .pillars, .principles, .who-grid, .creds { grid-template-columns: 1fr; } .pat li { grid-template-columns: 1fr; gap: 2px; } }
-
-  /* interests */
-  .geek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .geek .card { padding: 22px; transition: border-color .2s, transform .2s; }
-  .geek .card:hover { border-color: var(--signal); transform: translateY(-2px); }
-  .geek svg { width: 30px; height: 30px; stroke: var(--signal); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 14px; }
-  .geek h3 { font-size: 19px; }
-  .geek p { color: var(--muted); font-size: 15px; }
-  @media (max-width: 860px) { .geek { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 480px) { .geek { grid-template-columns: 1fr; } }
-
-  /* path: traceroute with scroll-filled line */
-  .hops { list-style: none; margin: 0; padding: 0; position: relative; --p: 0; }
-  .hops::before, .hops::after { content: ""; position: absolute; left: 17px; top: 18px; width: 2px; border-radius: 2px; }
-  .hops::before { bottom: 18px; background: var(--line); }
-  .hops::after { height: calc((100% - 36px) * var(--p)); background: linear-gradient(var(--signal), var(--signal-2)); }
-  .hop { position: relative; padding-left: 58px; margin-bottom: 14px; }
-  .hop:last-child { margin-bottom: 0; }
-  .hop .n { position: absolute; left: 0; top: 20px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    font-family: var(--mono); font-size: 12px; background: var(--bg); border: 2px solid var(--line); color: var(--dim); z-index: 1; transition: all .3s; }
-  .hop.lit .n { border-color: var(--signal); color: var(--signal); box-shadow: 0 0 0 4px var(--signal-soft); }
-  .hop .card { transition: border-color .3s, transform .3s; }
-  .hop.lit .card { border-color: color-mix(in srgb, var(--signal) 35%, var(--line)); }
-  .rtt { position: absolute; top: 24px; right: 24px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
-  .clients { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-  .clients span { font-family: var(--mono); font-size: 12px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
-
-  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .side:not(:has(> .card.new)) > .card:last-child:nth-child(odd),
-  .side:has(> .card.new) > .card:last-child:nth-child(even) { grid-column: 1 / -1; }  /* a featured card takes the first row */
-  .note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
-  .card.new { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--signal) 55%, var(--line)); box-shadow: 0 0 0 1px var(--signal-soft), 0 0 28px var(--signal-soft); }
-  .newtag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700; color: #04140b; background: var(--signal); border-radius: 4px; padding: 1px 6px; margin-left: 8px; vertical-align: 3px; letter-spacing: .02em; }
-
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  ul.rows { list-style: none; margin: 0; padding: 0; }
-  ul.rows li { padding: 12px 0; border-top: 1px dashed var(--line); font-weight: 500; }
-  ul.rows li:first-child { border-top: 0; padding-top: 0; }
-  ul.rows .meta { margin: 2px 0 0; font-weight: 400; }
-
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  .tag { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); }
-  .tag::before { content: "#"; color: var(--dim); }
-
-  .impact { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; }
-  .impact .big { font-size: clamp(56px, 9vw, 96px); font-weight: 700; letter-spacing: -3px; line-height: .9; color: var(--signal); }
-
-  /* pitch */
-  .pitch { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
-  .ref { overflow: hidden; }
-  .ref::after { content: ""; position: absolute; right: -70px; top: -70px; width: 150px; height: 150px; border-radius: 50%;
-    border: 2px solid var(--line); pointer-events: none; }
-  .ref::before { content: ""; position: absolute; right: 4px; top: -70px; width: 2px; height: 150px; background: var(--line); pointer-events: none; }
-  .cards-ico { display: flex; gap: 6px; margin-bottom: 14px; }
-  .cards-ico i { width: 16px; height: 22px; border-radius: 2px; display: inline-block; transform: rotate(-8deg); }
-  .cards-ico i:first-child { background: #facc15; }
-  .cards-ico i:last-child { background: #ef4444; transform: rotate(6deg); }
-  .give { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .give ul { list-style: none; padding: 0; margin: 0; }
-  .give li { padding: 10px 0; border-top: 1px dashed var(--line); }
-  .give li:first-child { border-top: 0; padding-top: 0; }
-  @media (max-width: 860px) { .pitch, .give { grid-template-columns: 1fr; } }
-
-  /* contact terminal */
-  .term { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .term-h { display: flex; gap: 7px; align-items: center; padding: 11px 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-  .term-h i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-  .term-h span { margin-left: 8px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
-  .term pre { margin: 0; padding: 18px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75; white-space: pre-wrap; color: var(--muted); min-height: 160px; }
-  .term .pr { color: var(--signal); } .term .ok { color: var(--ink); }
-  .cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--signal); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .term .cta { padding: 0 18px 18px; }
-
-  footer { padding: 64px 0 56px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
-  .story { align-items: center; }
-  .buildinfo { font-size: 11px; color: var(--dim); opacity: .75; letter-spacing: .2px; }
-
-  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
+  footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
+  footer a { color: var(--muted); }
+  .buildinfo { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
 
   /* command palette */
-  .pal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; padding: 14vh 16px 0; background: rgba(3,5,8,.62); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .pal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; padding: 14vh 16px 0; background: rgba(3,6,16,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .pal[hidden] { display: none; }
-  .pal-box { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 0 1px var(--signal-soft); }
+  .pal-box { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
   .pal-in { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); color: var(--signal); }
   .pal-in input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--ink); font-family: var(--mono); font-size: 15px; min-width: 0; }
   .pal ul { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow: auto; }
   .pal li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; }
   .pal li small { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
   .pal li.sel { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
-  .pal-foot { padding: 9px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .pal-foot { padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
 
-  @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .geek { grid-template-columns: 1fr 1fr; }
-    .feature, .side, .grid2 { grid-template-columns: 1fr; }
-    .clock { display: none; }
-  }
   @media (max-width: 560px) {
     .brand, .bar .kbd { display: none; } .nav { margin-left: 0; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
     .theme .tlabel { display: none; } .theme { padding: 0 9px; }
     .wrap { padding: 0 16px; }
-    .cta .btn { flex: 1 1 auto; text-align: center; }
-    .sh h2 { font-size: 28px; }
-    .lede { max-width: none; }
-    .hero { padding-top: 28px; }
-    h1 { letter-spacing: -2px; }
     .card { padding: 18px; }
-    .rtt { display: none; }
-    .impact { grid-template-columns: 1fr; gap: 10px; }
-    .sh .cmd { display: none; }
+    section { padding-top: 72px; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .live, .cursor, .ticker-track { animation: none; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-  }
-  @media (max-width: 1020px) { .clock { display: none; } }
-  @media (min-width: 561px) and (max-width: 1240px) {
+  @media (min-width: 561px) and (max-width: 1000px) {
     .bar .kbd { display: none; }
     .nav { min-width: 0; flex: 1; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
   }
   @media (hover: none) { .bar .kbd { display: none; } }
-  @media (min-width: 1800px) { html { zoom: 1.12; } }
-  @media (min-width: 2300px) { html { zoom: 1.3; } }
-  @media (min-width: 561px) and (max-width: 860px) { .principles, .who-grid { grid-template-columns: 1fr 1fr; } .principle.wide { grid-column: 1 / -1; } }
-  @media (max-width: 480px) { .geek { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print {
-    #biocopy { display: none; }
-    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #0a6b3c; --signal-soft: transparent; --cyan: #000; --grid: transparent; }
-    .bar, .ticker, .pal, .cta, .term, .who-grid, .hero::before { display: none !important; }
+    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #1d3ce0; --cyan: #000; }
+    .bar, .pal, .try, .routebox .pkt { display: none !important; }
     body { font-size: 11pt; background: #fff; }
-    .js .reveal { opacity: 1 !important; transform: none !important; }
-    section { padding-top: 22px; } .card, .hop { break-inside: avoid; }
-    h1 .last { -webkit-text-stroke: 0; color: #000; }
   }
 </style>
 <style>
-  /* scannable layout */
-  .intent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -18px 0 8px; }
-  .intent-k { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-right: 4px; }
-  .intent a { font-size: 14.5px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
-  .intent a:hover { border-color: var(--signal); text-decoration: none; }
-  section { padding-top: 72px; }
-  .nav a { font-family: var(--body); font-size: 14px; }
-  #projects .side { margin-top: 0; }
-  .patents { margin-top: 14px; }
-  .patents details { margin-top: 14px; }
-  .patents summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--signal); margin-bottom: 18px; width: max-content; }
-  .life3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0; }
-  .life3 .vol ul { list-style: none; padding: 0; margin: 0; }
-  .life3 .vol li { padding: 10px 0; border-top: 1px dashed var(--line); }
-  .life3 .vol li:first-child { border-top: 0; padding-top: 0; }
-  .geekline h3 { font-size: 18px; }
-  #contact .who-grid + .cta { margin-top: 18px; }
-  @media (max-width: 860px) { .life3 { grid-template-columns: 1fr; } }
-  @media print { .intent { display: none !important; } .patents details > * { display: block; } }
+  /* ---------- homepage ---------- */
+  .hero { padding-top: 64px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 56px; align-items: end; }
+  .hello { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--muted); font-size: 15px; }
+  .hello img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
+  .hello b { display: block; color: var(--ink); font-weight: 600; font-size: 17px; }
+  h1 { font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: -.035em; margin: 0 0 22px; max-width: 15ch; text-wrap: balance; }
+  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); margin: 0 0 10px; max-width: 54ch; }
+  .dayjob { font-size: 16px; color: var(--muted); margin: 0; }
+  .dayjob a { font-weight: 500; }
+
+  /* the route: one job per stop, a packet crosses it once */
+  .routebox { position: relative; margin-top: 72px; }
+  .route { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); counter-reset: none; }
+  .route::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 15px; height: 2px; background: var(--route); }
+  .route li { position: relative; text-align: center; padding: 0 6px; }
+  .route a { display: block; color: var(--ink); text-decoration: none; padding-top: 44px; border-radius: 10px; }
+  .route a::before { content: ""; position: absolute; left: 50%; top: 7px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
+  .route a:hover code, .route a:focus-visible code { color: var(--signal); }
+  .route a:hover::before { border-color: var(--signal); }
+  .route code { display: block; font-size: clamp(15px, 1.6vw, 19px); color: var(--ink); transition: color .2s; }
+  .route span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+  .routebox .pkt { position: absolute; top: 12px; left: calc(100% / 12); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--signal);
+    box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
+  .js .route a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .55s + .35s); }
+  .js .routebox .pkt { animation: travel 3.1s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  @keyframes travel { 0% { opacity: 1; left: calc(100% / 12); } 92% { opacity: 1; } 100% { opacity: 0; left: calc(100% - 100% / 12); } }
+  @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
+
+  /* try it */
+  .try { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .try form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; box-shadow: var(--shadow); }
+  .try label { display: block; font-weight: 600; font-size: 18px; margin-bottom: 4px; letter-spacing: -.2px; }
+  .try .hint { font-size: 14.5px; color: var(--muted); margin: 0 0 14px; }
+  .try .row { display: flex; gap: 8px; }
+  .try input { flex: 1; min-width: 0; width: 100%; font-family: var(--mono); font-size: 15px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .try input:focus { outline: 2px solid var(--signal); outline-offset: 1px; border-color: transparent; }
+  .try button { font-family: var(--body); font-size: 15px; font-weight: 600; padding: 0 16px; border-radius: 10px; border: 0; background: var(--signal); color: var(--on-signal); cursor: pointer; white-space: nowrap; }
+  .try button:hover { filter: brightness(1.08); }
+  .try .by { font-size: 13px; color: var(--dim); margin: 10px 0 0; }
+
+  /* projects */
+  .group { margin-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .group-h h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+  .group-h p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .proj { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 80px; }
+  .proj:target { background: linear-gradient(90deg, var(--signal-soft), transparent 70%); }
+  .pname code { display: block; font-size: 24px; color: var(--ink); letter-spacing: -.3px; line-height: 1.15; }
+  .pname small { display: block; font-size: 14px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
+  .pbody p { margin: 0 0 10px; max-width: 64ch; }
+  .pq { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+  .pq b { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ready); background: var(--ready-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .pq b.na { color: var(--muted); background: var(--panel-2); }
+  .install { display: inline-flex; align-items: center; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); max-width: 100%; }
+  .install code { font-size: 13.5px; padding: 7px 10px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+  .install code::before { content: "$ "; color: var(--dim); }
+  .install button { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--body); font-size: 13px; padding: 7px 10px; cursor: pointer; border-radius: 0 9px 9px 0; }
+  .install button:hover { color: var(--signal); }
+  .plinks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 150px; }
+  .plinks .btn { justify-content: center; font-size: 14.5px; padding: 9px 14px; }
+  .kitnote { font-size: 14px; color: var(--dim); margin: 16px 0 0; max-width: 80ch; }
+  .earlier { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .earlier .card h3 { font-size: 19px; }
+  .earlier details summary { cursor: pointer; color: var(--signal); font-weight: 500; font-size: 15px; margin-top: 10px; width: max-content; }
+  .pat-group { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
+  .pat { list-style: none; margin: 0; padding: 0; }
+  .pat li { display: grid; grid-template-columns: 112px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .pat .no { font-family: var(--mono); font-size: 13px; }
+  .pat .yr { font-size: 13px; color: var(--dim); }
+
+  /* day job */
+  .job { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+  .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
+  .job .lines b { font-weight: 600; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .why p { font-size: 17px; }
+  .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
+  .advisor { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
+  .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
+  .quote-box { min-height: 96px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel-2); }
+  .quote-note { font-size: 12.5px; color: var(--dim); margin-top: 8px; }
+  .lead { margin-top: 16px; }
+  .lead summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  .lead ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+  .lead li b { display: block; font-weight: 600; }
+  .lead li { color: var(--muted); font-size: 15.5px; } .lead li b { color: var(--ink); }
+
+  /* career: a real sequence, so it is numbered like traceroute hops */
+  .hops { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .hops li { display: grid; grid-template-columns: 44px 170px 150px minmax(0, 1fr); gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .hops .n { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+  .hops h3 { margin: 0; font-size: 19px; font-weight: 600; }
+  .hops .when { font-size: 14px; color: var(--muted); }
+  .hops p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .hops p b { color: var(--ink); font-weight: 500; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .bio .k { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .bio p { font-size: 16.5px; }
+  .bio .kbd { margin-top: 6px; font-family: var(--body); font-size: 13px; padding: 6px 12px; }
+  ul.rows { list-style: none; margin: 0; padding: 0; }
+  ul.rows li { padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500; }
+  ul.rows li:first-child { border-top: 0; padding-top: 0; }
+  ul.rows .meta { margin: 2px 0 0; font-weight: 400; font-size: 14px; }
+  .stack { display: grid; gap: 16px; }
+  .life { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .life .card h3 { font-size: 18px; }
+  .life .card p { color: var(--muted); font-size: 15px; }
+  .life .big { font-size: 40px; font-weight: 600; letter-spacing: -1.2px; line-height: 1; color: var(--signal); margin-bottom: 8px; }
+
+  /* contact */
+  .hello-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hello-links a { display: block; color: var(--ink); text-decoration: none; transition: border-color .15s; }
+  .hello-links a:hover { border-color: var(--signal); }
+  .hello-links h3 { font-size: 19px; }
+  .hello-links p { color: var(--muted); font-size: 15px; }
+  .hello-links strong { display: inline-block; margin-top: 12px; color: var(--signal); font-weight: 600; font-size: 15px; }
+  .elsewhere { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
   .mobile-menu, .mobile-contact { display: none; }
-  @media screen and (max-width: 560px) {
-    .js .mobile-menu, .js .mobile-contact {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px;
-      background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer;
-    }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proj { grid-template-columns: minmax(0, 1fr); }
+    .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+    .job, .advisor, .about { grid-template-columns: 1fr; }
+    .life { grid-template-columns: 1fr 1fr; }
+    .hops li { grid-template-columns: 36px minmax(0, 1fr); }
+    .hops .when, .hops p { grid-column: 2; }
+  }
+  @media (max-width: 760px) {
+    .earlier, .hello-links, .lead ul { grid-template-columns: 1fr; }
+    .routebox { margin-top: 40px; } .route { grid-template-columns: 1fr; }
+    .route::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
+    .route li { text-align: left; padding: 0; }
+    .route a { padding: 8px 0 8px 44px; }
+    .route a::before { left: 7px; top: 13px; margin-left: 0; }
+    .route code { display: inline; margin-right: 8px; }
+    .route span { display: inline; }
+    .routebox .pkt { left: 12px; top: 16px; margin-left: 0; }
+    .js .routebox .pkt { animation-name: travel-down; }
+    @keyframes travel-down { 0% { opacity: 1; top: 16px; } 92% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 24px); } }
+    .hero { padding-top: 36px; }
+    .try { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .life { grid-template-columns: 1fr; }
+    .js .mobile-menu, .js .mobile-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer; }
     .js .mobile-contact { margin-right: auto; color: var(--cyan); }
     .js #section-links { display: none; }
-    .js #menu-toggle[aria-expanded="true"] ~ #section-links {
-      display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px 16px;
-      background: var(--panel); border: 1px solid var(--line); mask-image: none; -webkit-mask-image: none;
-    }
+    .js #menu-toggle[aria-expanded="true"] ~ #section-links { display: grid; position: absolute; top: 100%; left: 0; right: 0; padding: 8px 16px; background: var(--panel); border: 1px solid var(--line); mask-image: none; -webkit-mask-image: none; }
     #section-links a { padding: 12px; }
+    .try .row { flex-direction: column; } .try button { padding: 11px 16px; }
+    .pq { flex-direction: column; gap: 6px; }
+    .pat li { grid-template-columns: 1fr auto; } .pat li span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js .route a::before { animation: none; border-color: var(--signal); background: var(--signal); }
+    .js .routebox .pkt { animation: none; opacity: 0; }
   }
 </style>
+
 </head>
 <body>
 
 <header class="bar">
   <div class="wrap">
-    <div class="brand">mehmet.akcin.net<span>:~$</span></div>
+    <a class="brand" href="#top">mehmet.akcin.net<span>:~$</span></a>
     <button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="section-links" type="button">Menu</button>
     <a class="mobile-contact" href="#contact">Contato</a>
     <nav id="section-links" class="nav" aria-label="Seções">
-      <a href="#now">EdgeUno</a>
-      <a href="#path">Carreira</a>
       <a href="#projects">Projetos</a>
       <a href="/pt/blog/">Blog</a>
+      <a href="#work">EdgeUno</a>
+      <a href="#path">Carreira</a>
       <a href="#about">Sobre mim</a>
       <a href="#contact">Contato</a>
     </nav>
@@ -580,222 +609,158 @@
   </div>
 </header>
 
-<main>
+<main id="top">
   <div class="wrap hero">
     <div class="hero-grid">
-      <div>
-        <div class="who">
-          <img class="avatar" src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="64" height="64">
-          <div class="status"><span class="live"></span>Miami, FL<small>Nasceu em Istambul. Empreende nas Américas.</small></div>
-        </div>
-        <h1>Mehmet<br><span class="last">Akcin</span></h1>
-        <p class="role">Fundador e CEO, EdgeUno · <span class="as">AS7195</span></p>
-        <p class="lede">Desenvolvo tecnologia que conecta, acelera e protege a internet nas Américas. Passei a carreira inteira <em>nos bastidores da internet, onde quase ninguém olha</em>.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">Agende uma reunião →</a>
-          <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
-          <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
-          <a class="btn" href="https://edgeuno.com/">edgeuno.com ↗</a>
-        </div>
+      <div class="intro">
+      <div class="hello">
+        <img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="52" height="52">
+        <div><b>Mehmet Akcin</b>Engenheiro em Miami. Nascido em Istambul.</div>
       </div>
-      <figure class="portrait" aria-hidden="true">
-        <div class="portrait-frame">
-          <img src="/mehmet-akcin.jpg" alt="" width="600" height="600" loading="eager" decoding="async">
-        </div>
-      </figure>
+      <h1>Eu crio ferramentas pequenas para as partes da internet que ninguém vê.</h1>
+      <p class="lede">São open source, um programa cada, feitas à noite e nos fins de semana. Cada uma faz um único trabalho no caminho que o seu tráfego percorre, e cada uma diz com clareza se está pronta para os computadores quânticos.</p>
+      <p class="dayjob">De dia, sou o fundador e CEO da <a href="#work">EdgeUno</a>.</p>
+      </div>
+    <div class="try">
+      <form action="https://pq.akcin.net/" method="get">
+        <label for="try-pq">O seu domínio está pronto para os computadores quânticos?</label>
+        <p class="hint">O PQ Ready verifica o seu site, cada servidor por trás dele, o e-mail e o DNS, e mostra o que corrigir.</p>
+        <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required><button type="submit">Verificar</button></div>
+      </form>
+      <form action="https://miami.akcin.net/mtr/" method="get">
+        <label for="try-mtr">Por onde passa o seu tráfego?</label>
+        <p class="hint">O Menzil traça a rota a partir de Miami e coloca cada salto num mapa, com a evidência de onde ele está.</p>
+        <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required><button type="submit">Traçar</button></div>
+      </form>
     </div>
+    </div>
+
+    <div class="routebox">
+    <ol class="route" aria-label="Onde cada ferramenta fica no caminho de uma requisição">
+      <li style="--i:0"><a href="#p-sancak"><code>sancak</code><span>anuncia a rota</span></a></li>
+      <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>faz a pergunta</span></a></li>
+      <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>dá a resposta</span></a></li>
+      <li style="--i:3"><a href="#p-zamantp"><code>zamantp</code><span>marca a hora</span></a></li>
+      <li style="--i:4"><a href="#p-menzil"><code>menzil</code><span>desenha o caminho</span></a></li>
+      <li style="--i:5"><a href="#p-pq"><code>pq</code><span>confere o cadeado</span></a></li>
+    </ol>
+    <span class="pkt" aria-hidden="true"></span>
+    </div>
+
   </div>
 
   <div class="wrap">
-    <div class="proof" aria-label="Em resumo">
-      <a href="https://asrank.caida.org/asns/7195"><b>#19</b><span>no ranking mundial de redes<small>CAIDA AS Rank · a nº 1 da América Latina · dez. 2026</small></span></a>
-      <a href="#patents"><b>10</b><span>patentes concedidas nos EUA<small>DNS · segurança · entrega de conteúdo</small></span></a>
-      <a href="#now"><b>8</b><span>países<small>uma única plataforma nas Américas</small></span></a>
-      <a href="#life"><b>200+</b><span>cirurgias oculares patrocinadas<small>com a SEE International</small></span></a>
-    </div>
-    <nav class="intent" aria-label="Atalhos">
-      <span class="intent-k">O que você procura?</span>
-      <a href="https://edgeuno.com/contact/">trabalhar com a EdgeUno ↗</a>
-      <a href="https://mehmet.edgeuno.com">convidar Mehmet para uma palestra ↗</a>
-      <a href="#bio">a biografia curta ↓</a>
-      <a href="/pt/blog/">ler o blog →</a>
-    </nav>
-  </div>
 
-  <div class="wrap">
+    <section id="projects">
+      <div class="sh"><span class="num">01</span><h2>Projetos</h2><p>Tudo aqui é gratuito e open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho.</p></div>
 
-    <section id="now" class="reveal">
-      <div class="sh"><span class="num">01</span><h2>No que estou trabalhando</h2></div>
-      <div class="feature">
-        <div class="card">
-          <h3>EdgeUno</h3>
-          <p class="meta">Fundador e CEO · 2018 → hoje · Miami</p>
-          <p>A EdgeUno é uma empresa de tecnologia. Vendemos conectividade, edge computing e segurança para empresas de todas as Américas, para que a internet delas seja tão rápida e confiável quanto em qualquer lugar do mundo.</p>
-          <div class="pops" id="pops" aria-label="Países">
-            <span class="pop" data-c="MIA"><b>US</b>Estados Unidos</span>
-            <span class="pop" data-c="MEX"><b>MX</b>México</span>
-            <span class="pop" data-c="GRU"><b>BR</b>Brasil</span>
-            <span class="pop" data-c="BOG"><b>CO</b>Colômbia</span>
-            <span class="pop" data-c="SCL"><b>CL</b>Chile</span>
-            <span class="pop" data-c="LIM"><b>PE</b>Peru</span>
-            <span class="pop" data-c="EZE"><b>AR</b>Argentina</span>
-            <span class="pop" data-c="UIO"><b>EC</b>Equador</span>
+      <div class="group">
+        <div class="group-h"><h3>Na web</h3><p>Use no navegador. Nada para instalar.</p></div>
+
+        <article class="proj" id="p-pq">
+          <div class="pname"><code>PQ Ready</code><small>pq.akcin.net</small></div>
+          <div class="pbody">
+            <p>Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna.</p>
+            <p class="pq"><b>Pronta para a era pós-quântica</b><span>É servido via TLS 1.3 com X25519 + ML-KEM-768 e roda o próprio teste em si mesmo. Ainda não: a assinatura do certificado, até as autoridades certificadoras públicas emitirem certificados pós-quânticos.</span></p>
           </div>
-          <dl class="kv">
-            <dt>fundada</dt><dd>2018</dd>
-            <dt>sede</dt><dd>Miami, FL</dd>
-            <dt>rede</dt><dd>AS7195 · <a href="https://asrank.caida.org/asns/7195">19ª do mundo na CAIDA ↗</a></dd>
-            <dt>como cresceu</dt><dd>4 aquisições + muitos parceiros</dd>
-          </dl>
-        </div>
-        <div class="pillars">
-          <div class="card pillar"><div class="k">01 / conectividade</div><h3>Sempre conectados</h3><p>Conexões rápidas e confiáveis entre as Américas e o resto do mundo.</p></div>
-          <div class="card pillar"><div class="k">02 / edge computing</div><h3>No edge</h3><p>Edge computing, bare metal, nuvem e GPU, perto de quem usa.</p></div>
-          <div class="card pillar"><div class="k">03 / segurança</div><h3>Sempre protegidos</h3><p>Proteção DDoS e segurança integradas à rede desde o começo.</p></div>
-        </div>
+          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">Abrir o PQ Ready</a><a class="btn" href="https://github.com/mhmtkcn/pq">Código-fonte</a></div>
+        </article>
+
+        <article class="proj" id="p-menzil">
+          <div class="pname"><code>Menzil</code><small>uma etapa da viagem, onde a caravana descansa</small></div>
+          <div class="pbody">
+            <p>Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz.</p>
+            <p class="pq"><b class="na">Sem criptografia própria</b><span>O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Abrir o Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Código-fonte</a></div>
+        </article>
       </div>
-      <div class="card advisor" id="aib">
-        <div>
-          <div class="k">// também</div>
-          <h3>Conselheiro do CEO da AIB Data Centers</h3>
-          <p class="meta">Assessora o CEO, Jerry Tang</p>
-          <p>A AIB Data Centers constrói capacidade de data center para IA e tem ações negociadas na NYSE American.</p>
-          <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
-        </div>
-        <div>
-          <div class="quote-box" id="aibquote" aria-label="Cotação da ação da AIB"></div>
-          <div class="quote-note">Cotação do TradingView, pode ter atraso. Não é recomendação de investimento.</div>
-        </div>
+
+      <div class="group">
+        <div class="group-h"><h3>O kit anycast</h3><p>Rode o seu próprio serviço de DNS e de hora no seu próprio espaço de IP. Cada um é um binário pequeno para Linux, sem dependências.</p></div>
+
+        <article class="proj" id="p-ferman">
+          <div class="pname"><code>Ferman DNS</code><small>ferman: o decreto do sultão, a palavra final</small></div>
+          <div class="pbody">
+            <p>Um servidor DNS autoritativo. Lê arquivos de zona padrão, serve zonas assinadas com DNSSEC e recusa tudo aquilo de que não é a autoridade.</p>
+            <p class="pq"><b>Pronta para a era pós-quântica</b><span>Não tem criptografia de chave pública própria; as transferências de zona são assinadas com HMAC de segredo compartilhado. Ainda não: os algoritmos DNSSEC usados hoje, que ainda não têm substituto pós-quântico.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copiar</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Código-fonte</a></div>
+        </article>
+
+        <article class="proj" id="p-peyk">
+          <div class="pname"><code>Peyk DNS</code><small>peyk: o mensageiro que saía com uma pergunta</small></div>
+          <div class="pbody">
+            <p>Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar.</p>
+            <p class="pq"><b>Pronta para a era pós-quântica</b><span>DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/peyk</code><button type="button" class="copy">Copiar</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/peyk-dns">Código-fonte</a></div>
+        </article>
+
+        <article class="proj" id="p-zamantp">
+          <div class="pname"><code>Zamantp</code><small>zaman: tempo, em turco</small></div>
+          <div class="pbody">
+            <p>Um servidor NTP. Entrega a hora da máquina e avisa os clientes com honestidade quando não dá para confiar nela.</p>
+            <p class="pq"><b>Pronta para a era pós-quântica</b><span>As chaves do Network Time Security vêm de X25519 + ML-KEM-768. Ainda não: clientes que usam NTP comum em vez de NTS.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/zamantp</code><button type="button" class="copy">Copiar</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/zamantp">Código-fonte</a></div>
+        </article>
+
+        <article class="proj" id="p-sancak">
+          <div class="pname"><code>Sancak</code><small>sancak: o estandarte erguido sobre uma província</small></div>
+          <div class="pbody">
+            <p>Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.</p>
+            <p class="pq"><b>Pronta para a era pós-quântica</b><span>Com TCP-AO, que usa segredos compartilhados. Ainda não: sessões que continuam em TCP-MD5 e as assinaturas RSA dentro do RPKI.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/sancak</code><button type="button" class="copy">Copiar</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Código-fonte</a></div>
+        </article>
+        <p class="kitnote">Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos.</p>
       </div>
-    </section>
 
-    <section id="story" class="reveal">
-      <div class="sh"><span class="num">02</span><h2>Por que fundei a EdgeUno</h2></div>
-      <div class="story">
-        <div class="card">
-          <p>Tenho ceratocone, uma condição que afina e deforma a córnea. Anos atrás fui à Colômbia em busca de uma cura. Enquanto procurava respostas, eu esbarrava o tempo todo em outra coisa: a internet era lentíssima.</p>
-          <p>Sou engenheiro, então fui atrás do porquê. A resposta era simples e frustrante: as empresas da América Latina pagavam mais caro por uma internet pior que a do resto do mundo, e quase ninguém construía pensando nelas em primeiro lugar.</p>
-        </div>
-        <div>
-          <p class="quote">Todo mundo na América Latina merece <span>uma internet tão rápida e segura</span> quanto a de qualquer outro lugar do mundo.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="path" class="reveal">
-      <div class="sh"><span class="num">03</span><h2>Carreira</h2></div>
-      <ol class="hops" id="hops">
-        <li class="hop"><span class="n">1</span>
-          <div class="card"><span class="rtt">peering</span>
-            <h3>IX.PR</h3><p class="meta">Fundador · Porto Rico</p>
-            <p>Fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe.</p>
-          </div>
-        </li>
-        <li class="hop"><span class="n">2</span>
-          <div class="card"><span class="rtt">2006–2013</span>
-            <h3>ICANN</h3><p class="meta">Engenheiro-Chefe</p>
-            <p>Trabalhou na raiz do DNS da internet. Fez parte da equipe que operava o L-root e da equipe de projeto original que assinou a zona raiz com DNSSEC, e foi Administrador de Cerimônia nas cerimônias de assinatura da chave raiz.</p>
-          </div>
-        </li>
-        <li class="hop"><span class="n">3</span>
-          <div class="card"><span class="rtt">10 patentes</span>
-            <h3>Microsoft</h3><p class="meta">Liderança de engenharia · 2013–2016</p>
-            <p>Comandou a primeira distribuição de software do Windows sem CD.</p>
-          </div>
-        </li>
-        <li class="hop"><span class="n">4</span>
-          <div class="card"><span class="rtt">interconexão</span>
-            <h3>Yahoo</h3><p class="meta">Infraestrutura de rede global · 2016–2018</p>
-            <p>Liderança de engenharia na rede global do Yahoo, com foco em estratégia e planejamento de interconexão.</p>
-          </div>
-        </li>
-        <li class="hop"><span class="n">5</span>
-          <div class="card"><span class="rtt">consultoria</span>
-            <h3>Consultoria</h3><p class="meta">Consultor de infraestrutura e estratégia</p>
-            <p>Assessorou operadoras de rede, CDNs, uma empresa de satélites e as Nações Unidas em infraestrutura e estratégia.</p>
-            <div class="clients"><span>Turk Telekom</span><span>Windstream</span><span>Seaborn</span><span>SpaceX</span><span>Limelight</span><span>United Nations</span></div>
-          </div>
-        </li>
-        <li class="hop"><span class="n">6</span>
-          <div class="card"><span class="rtt">2018 →</span>
-            <h3>EdgeUno</h3><p class="meta">Fundador e CEO</p>
-            <p>Onde estou hoje. <a href="#now">Ver a EdgeUno ↑</a></p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="projects" class="reveal">
-      <div class="sh"><span class="num">04</span><h2>Projetos e patentes</h2></div>
-      <div class="side">
-        <div class="card new">
-          <h3>PQ Ready<span class="newtag">novo</span></h3>
-          <p>Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna. <a href="https://pq.akcin.net/">Experimente ↗</a> · <a href="https://github.com/mhmtkcn/pq">Código-fonte no GitHub ↗</a></p>
-          <p class="note">// pronto para a era pós-quântica · serve HTTPS com X25519MLKEM768</p>
-        </div>
-        <div class="card">
-          <h3>Ferman DNS</h3>
-          <p>Um servidor DNS autoritativo para Linux, pequeno e de código aberto. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/ferman-dns">Código-fonte no GitHub ↗</a></p>
-          <p class="note">// pronto para a era pós-quântica · serve DNSSEC</p>
-        </div>
-        <div class="card">
-          <h3>Peyk DNS</h3>
-          <p>Um resolvedor DNS recursivo para Linux, pequeno e de código aberto, que complementa o Ferman DNS. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/peyk-dns">Código-fonte no GitHub ↗</a></p>
-          <p class="note">// pronto para a era pós-quântica (DoT, DoH) · valida DNSSEC</p>
-        </div>
-        <div class="card">
-          <h3>Zamantp</h3>
-          <p>Um servidor NTP para Linux, pequeno e de código aberto. Distribui a hora do servidor e informa aos clientes se ela é confiável. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/zamantp">Código-fonte no GitHub ↗</a></p>
-          <p class="note">// pronto para a era pós-quântica (NTS)</p>
-        </div>
-        <div class="card">
-          <h3>Sancak</h3>
-          <p>Um speaker BGP para Linux, pequeno e de código aberto, que anuncia os prefixos anycast de DNS e NTP enquanto as verificações de saúde passam, e os retira quando falham. Um único binário estático, sem dependências. <a href="https://github.com/mhmtkcn/sancak">Código-fonte no GitHub ↗</a></p>
-          <p class="note">// pronto para a era pós-quântica com TCP-AO</p>
-        </div>
-        <div class="card">
-          <h3>Menzil</h3>
-          <p>Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz. <a href="https://miami.akcin.net/mtr/">Experimente ↗</a> <a href="https://github.com/mhmtkcn/menzil">Código-fonte no GitHub ↗</a></p>
+      <div class="earlier">
+        <div class="card" id="patents">
+          <h3>10 patentes concedidas nos EUA</h3>
+          <p class="meta">Meu nome consta como inventor em 10 patentes dos Estados Unidos de titularidade da Microsoft Technology Licensing. Os títulos aparecem em inglês, como foram registrados.</p>
+          <details>
+            <summary>Ver as 10 patentes</summary>
+            <div class="pat-group">Mitigação de ataques de rede</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
+            </ul>
+            <div class="pat-group">Segurança de DNS</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
+            </ul>
+            <div class="pat-group">Operação de DNS</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
+            </ul>
+            <div class="pat-group">Entrega de conteúdo</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
+            </ul>
+          </details>
         </div>
         <div class="card">
           <h3>Infrapedia</h3>
           <p>Criou a Infrapedia, um mapa da infraestrutura da internet no mundo.</p>
-          <p class="note">// não está mais vinculado</p>
+          <p class="meta">Não tenho mais vínculo.</p>
         </div>
-      </div>
-      <div class="card patents" id="patents">
-        <h3>10 patentes concedidas nos EUA</h3>
-        <p class="meta">Meu nome consta como inventor em 10 patentes dos Estados Unidos de titularidade da Microsoft Technology Licensing. Os títulos aparecem em inglês, como foram registrados.</p>
-        <details>
-          <summary>Ver as 10 patentes</summary>
-          <div class="pat-group">// mitigação de ataques de rede</div>
-          <ul class="pat">
-            <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
-          </ul>
-          <div class="pat-group">// segurança dns</div>
-          <ul class="pat">
-            <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
-          </ul>
-          <div class="pat-group">// operações dns</div>
-          <ul class="pat">
-            <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-            <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
-          </ul>
-          <div class="pat-group">// entrega de conteúdo</div>
-          <ul class="pat">
-            <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
-          </ul>
-        </details>
       </div>
     </section>
 
     <section id="writing-latest" class="reveal">
-      <div class="sh"><span class="num">05</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
+      <div class="sh"><span class="num">02</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/">
           <time datetime="2026-12-03">3 de dezembro de 2026 · 8 min de leitura</time>
@@ -807,107 +772,112 @@
       <a class="allposts" href="/pt/blog/">Todos os textos →</a>
     </section>
 
-    <section id="lead" class="reveal">
-      <div class="sh"><span class="num">06</span><h2>Meu jeito de liderar</h2></div>
-      <div class="principles">
-        <div class="card principle">
-          <h3>Primeiro a confiança, depois a velocidade.</h3>
-          <p>Velocidade só funciona quando as pessoas confiam no plano e umas nas outras. Primeiro resolvo a confiança, depois a gente acelera o máximo possível.</p>
+    <section id="work">
+      <div class="sh"><span class="num">03</span><h2>Meu trabalho de dia</h2></div>
+      <div class="job">
+        <div class="card">
+          <h3>EdgeUno</h3>
+          <p class="meta">Fundador e CEO · 2018 → hoje · Miami</p>
+          <p>A EdgeUno é uma empresa de tecnologia. Vendemos conectividade, edge computing e segurança para empresas de todas as Américas, para que a internet delas seja tão rápida e confiável quanto em qualquer lugar do mundo.</p>
+          <ul class="lines">
+            <li><b>Conectividade.</b> Conexões rápidas e confiáveis entre as Américas e o resto do mundo.</li>
+            <li><b>Edge computing.</b> Edge computing, bare metal, nuvem e GPU, perto de quem usa.</li>
+            <li><b>Segurança.</b> Proteção DDoS e segurança integradas à rede desde o começo.</li>
+          </ul>
+          <div class="facts">
+            <span><b>8</b> países</span>
+            <span><b>AS7195</b> <a href="https://asrank.caida.org/asns/7195">19ª do mundo na CAIDA ↗</a></span>
+            <span><b>4</b> aquisições</span>
+            <a href="https://edgeuno.com/">edgeuno.com ↗</a>
+          </div>
         </div>
-        <div class="card principle">
-          <h3>Exigência alta, apoio visível.</h3>
-          <p>Cobro muito do meu time, e eles precisam ver que eu entrego o mesmo de volta: tempo, ferramentas e respaldo.</p>
+        <div class="card why">
+          <h3>Por que fundei a EdgeUno</h3>
+          <p>Tenho ceratocone, uma condição que afina e deforma a córnea. Anos atrás fui à Colômbia em busca de uma cura. Enquanto procurava respostas, eu esbarrava o tempo todo em outra coisa: a internet era lentíssima.</p>
+          <p>Sou engenheiro, então fui atrás do porquê. A resposta era simples e frustrante: as empresas da América Latina pagavam mais caro por uma internet pior que a do resto do mundo, e quase ninguém construía pensando nelas em primeiro lugar.</p>
+          <p class="quote">Todo mundo na América Latina merece uma internet tão rápida e segura quanto a de qualquer outro lugar do mundo.</p>
         </div>
-        <div class="card principle">
-          <h3>Assumir é melhor que pedir permissão.</h3>
-          <p>Quem está mais perto do problema deve assumir. Meu papel é garantir que a pessoa consiga, queira e saiba que pode.</p>
+      </div>
+      <div class="card advisor" id="aib">
+        <div>
+          <h3>Conselheiro do CEO da AIB Data Centers</h3>
+          <p class="meta">Assessora o CEO, Jerry Tang</p>
+          <p>A AIB Data Centers constrói capacidade de data center para IA e tem ações negociadas na NYSE American.</p>
+          <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
         </div>
-        <div class="card principle">
-          <h3>Erro novo faz parte do aprendizado.</h3>
-          <p>Um erro novo ensina. O mesmo erro duas vezes é problema de processo, e resolver isso é papel da liderança.</p>
+        <div>
+          <div class="quote-box" id="aibquote" aria-label="Cotação da ação da AIB"></div>
+          <div class="quote-note">Cotação do TradingView, pode ter atraso. Não é recomendação de investimento.</div>
         </div>
-        <div class="card principle wide">
-          <h3>Ser referência mundial no que o cliente mais valoriza.</h3>
-          <p>Ninguém é o melhor em tudo. Escolhemos onde precisamos ser excepcionais para os nossos clientes, e nunca abrimos mão de segurança ou confiabilidade para chegar lá.</p>
+      </div>
+      <details class="card lead">
+        <summary>Meu jeito de liderar</summary>
+        <ul>
+          <li><b>Primeiro a confiança, depois a velocidade.</b> Velocidade só funciona quando as pessoas confiam no plano e umas nas outras. Primeiro resolvo a confiança, depois a gente acelera o máximo possível.</li>
+          <li><b>Exigência alta, apoio visível.</b> Cobro muito do meu time, e eles precisam ver que eu entrego o mesmo de volta: tempo, ferramentas e respaldo.</li>
+          <li><b>Assumir é melhor que pedir permissão.</b> Quem está mais perto do problema deve assumir. Meu papel é garantir que a pessoa consiga, queira e saiba que pode.</li>
+          <li><b>Erro novo faz parte do aprendizado.</b> Um erro novo ensina. O mesmo erro duas vezes é problema de processo, e resolver isso é papel da liderança.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="path">
+      <div class="sh"><span class="num">04</span><h2>Carreira</h2></div>
+      <ol class="hops">
+        <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Fundador · Porto Rico</span><p>Fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe.</p></li>
+        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Trabalhou na raiz do DNS da internet. Fez parte da equipe que operava o L-root e da equipe de projeto original que assinou a zona raiz com DNSSEC, e foi Administrador de Cerimônia nas cerimônias de assinatura da chave raiz.</p></li>
+        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>Comandou a primeira distribuição de software do Windows sem CD.</p></li>
+        <li><span class="n">4</span><h3>Yahoo</h3><span class="when">2016–2018</span><p>Liderança de engenharia na rede global do Yahoo, com foco em estratégia e planejamento de interconexão.</p></li>
+        <li><span class="n">5</span><h3>Consultoria</h3><span class="when">Consultor de infraestrutura e estratégia</span><p>Assessorou operadoras de rede, CDNs, uma empresa de satélites e as Nações Unidas em infraestrutura e estratégia. <b>Turk Telekom, Windstream, Seaborn, SpaceX, Limelight, Nações Unidas.</b></p></li>
+        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Onde estou hoje.</p></li>
+      </ol>
+    </section>
+
+    <section id="about">
+      <div class="sh"><span class="num">05</span><h2>Sobre mim</h2></div>
+      <div class="about">
+        <div class="card bio" id="bio">
+          <div class="k">Bio curta, pode copiar para apresentações e programas de eventos</div>
+          <p id="biotext">Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. Fundou a EdgeUno em 2018, depois que uma viagem à Colômbia mostrou a ele o quanto a internet na América Latina estava para trás. Na ICANN, Mehmet ajudou a operar o L-root e integrou a equipe que assinou a zona raiz do DNS. Antes da EdgeUno, liderou equipes de engenharia na Microsoft e no Yahoo e fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe. É inventor de 10 patentes concedidas nos Estados Unidos em segurança de DNS, mitigação de ataques de rede e entrega de conteúdo. Também é conselheiro de Jerry Tang, CEO da AIB Data Centers (NYSE American: AIB). Nasceu em Istambul, mora em Miami e fala inglês, turco e espanhol. É casado e pai de dois filhos. No tempo livre, cria ferramentas de internet open source, entre elas o PQ Ready, um verificador de prontidão pós-quântica, e o Menzil, um traceroute visual.</p>
+          <button class="kbd" id="biocopy" type="button">copiar biografia</button>
         </div>
+        <div class="stack">
+          <div class="card" id="edu">
+            <h3>Formação</h3>
+            <ul class="rows">
+              <li>Harvard Business School<p class="meta">Owner/President Management Program (OPM 65) · 2024–2026</p></li>
+              <li>Stanford Graduate School of Business<p class="meta">Stanford Executive Program · 2025–2026</p></li>
+              <li>Columbia University<p class="meta">Mestrado em Gestão de Tecnologia · 2016–2018</p></li>
+              <li>Inter American University of Puerto Rico<p class="meta">Bacharelado em Ciência da Computação · San Juan · concluído em 2026</p></li>
+            </ul>
+          </div>
+          <div class="card" id="writing">
+            <h3>Textos e palestras</h3>
+            <p>Escrevo sobre infraestrutura da internet, inclusive artigos assinados na Forbes, e dou palestras em eventos de peering, redes e segurança. Também dou aulas como convidado com prazer.</p>
+            <p class="meta">Membro da YPO, Miami.</p>
+          </div>
+        </div>
+      </div>
+      <div class="life" id="life">
+        <div class="card"><div class="big">200+</div><p>Desde 2023, a EdgeUno é parceira da SEE International. Junto com o nosso time, já patrocinamos cirurgias oculares para mais de 200 pessoas na América do Sul.</p></div>
+        <div class="card"><h3>Ex-árbitro nacional de futebol</h3><p>Fui árbitro nacional no futebol universitário. Ler o jogo em tempo real, manter a cabeça fria e apitar o lance certo acabou sendo um ótimo treino para comandar uma empresa.</p></div>
+        <div class="card"><h3>Beşiktaş de coração</h3><p>Torcedor do Beşiktaş desde sempre. E não importa a liga nem o fuso: se tem jogo bom passando, eu estou assistindo.</p></div>
+        <div class="card"><h3>Voluntariado</h3><p>Foi voluntário no maior abrigo para pessoas em situação de rua do Vale do Silício e nas Special Olympics.</p></div>
       </div>
     </section>
 
-    <section id="about" class="reveal">
-      <div class="sh"><span class="num">07</span><h2>Perfil</h2></div>
-      <div class="card bio" id="bio">
-        <div class="k">// biografia curta · fique à vontade para usar em apresentações e programas de eventos</div>
-        <p id="biotext">Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. Fundou a EdgeUno em 2018, depois que uma viagem à Colômbia mostrou a ele o quanto a internet na América Latina estava para trás. Na ICANN, Mehmet ajudou a operar o L-root e integrou a equipe que assinou a zona raiz do DNS. Antes da EdgeUno, liderou equipes de engenharia na Microsoft e no Yahoo e fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe. É inventor de 10 patentes concedidas nos Estados Unidos em segurança de DNS, mitigação de ataques de rede e entrega de conteúdo. Também é conselheiro de Jerry Tang, CEO da AIB Data Centers (NYSE American: AIB). Nasceu em Istambul, mora em Miami e fala inglês, turco e espanhol. É casado e pai de dois filhos.</p>
-        <button class="kbd" id="biocopy" type="button">copiar biografia</button>
-      </div>
-      <div class="creds" id="edu">
-        <div class="card">
-          <div class="k">// educação</div>
-          <ul class="rows">
-            <li>Harvard Business School<p class="meta">Owner/President Management Program (OPM 65) · 2024–2026</p></li>
-            <li>Stanford Graduate School of Business<p class="meta">Stanford Executive Program · 2025–2026</p></li>
-            <li>Columbia University<p class="meta">Mestrado em Gestão de Tecnologia · 2016–2018</p></li>
-            <li>Inter American University of Puerto Rico<p class="meta">Bacharelado em Ciência da Computação · San Juan · concluído em 2026</p></li>
-          </ul>
-        </div>
-        <div class="card" id="writing">
-          <div class="k">// textos e palestras</div>
-          <p>Escrevo sobre infraestrutura da internet, inclusive artigos assinados na Forbes, e dou palestras em eventos de peering, redes e segurança. Também dou aulas como convidado com prazer.</p>
-        </div>
-        <div class="card">
-          <div class="k">// comunidades</div>
-          <ul class="rows">
-            <li>YPO<p class="meta">Membro, Miami</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="life" class="reveal">
-      <div class="sh"><span class="num">08</span><h2>Desconectado</h2></div>
-      <div class="card impact" id="giving">
-        <div class="big">200+</div>
-        <p>Desde 2023, a EdgeUno é parceira da SEE International. Junto com o nosso time, já patrocinamos cirurgias oculares para mais de 200 pessoas na América do Sul.</p>
-      </div>
-      <div class="life3">
-        <div class="card ref">
-          <div class="cards-ico" aria-hidden="true"><i></i><i></i></div>
-          <h3>Ex-árbitro nacional de futebol</h3>
-          <p class="meta">Futebol universitário</p>
-          <p>Fui árbitro nacional no futebol universitário. Ler o jogo em tempo real, manter a cabeça fria e apitar o lance certo acabou sendo um ótimo treino para comandar uma empresa.</p>
-        </div>
-        <div class="card">
-          <h3>Beşiktaş de coração</h3>
-          <p class="meta">Preto e branco desde sempre</p>
-          <p>Torcedor do Beşiktaş desde sempre. E não importa a liga nem o fuso: se tem jogo bom passando, eu estou assistindo.</p>
-        </div>
-        <div class="card vol">
-          <h3>Voluntariado</h3>
-          <p class="meta">Tempo, em pessoa</p>
-          <ul>
-            <li>Foi voluntário no maior abrigo para pessoas em situação de rua do Vale do Silício</li>
-            <li>Voluntário das Special Olympics</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card geekline" id="interests">
-        <h3>O que me fascina</h3>
-        <div class="clients"><span>Data centers</span><span>Computação com GPU</span><span>Cibersegurança</span><span>Comunicações espaciais</span><span>Entrega de conteúdo</span><span>Cabos submarinos e DNS</span></div>
-      </div>
-    </section>
-
-    <section id="contact" class="reveal">
-      <div class="sh"><span class="num">09</span><h2>Vamos conversar</h2></div>
-      <p class="intro">Se você se encaixa em algum destes casos, vamos conversar.</p>
-      <div class="who-grid">
-        <a class="card" href="https://edgeuno.com/contact/"><h3>Conectar as Américas</h3><p>Você precisa de conectividade rápida e confiável para dentro ou fora da América Latina.</p><strong>Fale com a EdgeUno ↗</strong></a>
+    <section id="contact">
+      <div class="sh"><span class="num">06</span><h2>Vamos conversar</h2></div>
+      <div class="hello-links">
+        <a class="card" href="https://github.com/mhmtkcn"><h3>Se você usa uma das ferramentas</h3><p>Achou um bug ou quer um recurso? Abra uma issue na página do projeto no GitHub.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Me convidar para uma palestra</h3><p>Uma universidade, um congresso ou uma aula sobre como a internet funciona.</p><strong>Convide-me para uma palestra ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Empreender</h3><p>Você está empreendendo em infraestrutura e quer uma conversa franca.</p><strong>Agende uma conversa ↗</strong></a>
       </div>
-      <div class="cta">
-        <a class="btn primary" href="https://mehmet.edgeuno.com">Agende uma reunião →</a>
+      <div class="elsewhere">
         <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
         <a class="btn" rel="me" href="https://x.com/mhmdatx">X ↗</a>
+        <a class="btn" rel="me" href="https://github.com/mhmtkcn">GitHub ↗</a>
+        <a class="btn" href="https://edgeuno.com/contact/">Fale com a EdgeUno ↗</a>
       </div>
     </section>
 
@@ -918,13 +888,13 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-06T14:05+00:00">2026-12-06 14:05 UTC</time> · v1.46</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-06T17:22+00:00">2026-12-06 17:22 UTC</time> · v1.50</span>
   </div>
 </footer>
 
 <div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Navegação rápida">
   <div class="pal-box">
-    <div class="pal-in"><span aria-hidden="true">&gt;</span><input id="palq" type="text" autocomplete="off" spellcheck="false" placeholder="Ir para… tente &quot;patentes&quot; ou &quot;agendar&quot;" aria-label="Buscar seções"></div>
+    <div class="pal-in"><span aria-hidden="true">&gt;</span><input id="palq" type="text" autocomplete="off" spellcheck="false" placeholder="Ir para… tente &quot;dns&quot; ou &quot;reunião&quot;" aria-label="Buscar seções"></div>
     <ul id="pall"></ul>
     <div class="pal-foot">↑↓ mover · ↵ ir · esc fechar</div>
   </div>
@@ -946,10 +916,9 @@
       if (nav.contains(document.activeElement)) menu.focus();
     }
   });
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
   try { document.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {}
-  try { console.log('%c$ whoami\n%cmehmet · AS7195 · you read source code, we should talk → https://mehmet.edgeuno.com', 'color:#8b97a6;font-family:monospace', 'color:#5ea2ff;font-family:monospace;font-size:13px'); } catch (e) {}
+  try { console.log('%c$ whoami\n%cmehmet · builds pq, menzil, ferman, peyk, zamantp, sancak → https://github.com/mhmtkcn', 'color:#8b97a6;font-family:monospace', 'color:#8aa4ff;font-family:monospace;font-size:13px'); } catch (e) {}
 
   /* theme */
   var themeBtn = document.getElementById('theme'), tlabel = themeBtn.querySelector('.tlabel');
@@ -958,7 +927,7 @@
     var c = curTheme();
     tlabel.textContent = c === 'dark' ? 'Dia' : 'Noite';
     themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#070c1b' : '#eef2f9'); });
   }
   themeBtn.addEventListener('click', function () {
     var next = curTheme() === 'dark' ? 'light' : 'dark';
@@ -990,6 +959,23 @@
     document.body.appendChild(d);
   })();
 
+  /* try-it forms: accept a pasted URL and keep just the host */
+  document.querySelectorAll('.try form').forEach(function (f) {
+    f.addEventListener('submit', function () {
+      var i = f.querySelector('input');
+      i.value = i.value.trim().replace(/^[a-z]+:\/\//i, '').replace(/[\/?#].*$/, '');
+    });
+  });
+
+  /* copy install commands */
+  document.querySelectorAll('.install .copy').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var t = b.parentNode.querySelector('code').textContent;
+      try { navigator.clipboard.writeText(t).then(function () { b.textContent = '✓'; setTimeout(function () { b.textContent = label; }, 1500); }, function () {}); } catch (e) {}
+    });
+  });
+
   /* live AIB quote (TradingView), loaded when the card scrolls into view, re-themed on day/night switch */
   (function () {
     var box = document.getElementById('aibquote'); if (!box) return;
@@ -1007,65 +993,39 @@
     themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
   })();
 
-  /* ---------- section reveal + nav highlight ---------- */
-  var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  /* nav highlight + reading progress */
+  var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) === '#') links[h.slice(1)] = a; });
   if ('IntersectionObserver' in window) {
-    var rv = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }); }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(function (el) { rv.observe(el); });
     var nv = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { for (var k in links) links[k].classList.remove('on'); links[e.target.id].classList.add('on'); } });
     }, { rootMargin: '-40% 0px -55% 0px' });
     Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) nv.observe(el); });
-  } else {
-    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-  }
-
-  /* ---------- traceroute line fills as you scroll ---------- */
-  var hops = document.getElementById('hops'), hopEls = hops.querySelectorAll('.hop');
-  function onScroll() {
-    var r = hops.getBoundingClientRect(), mark = window.innerHeight * 0.62;
-    var p = Math.max(0, Math.min(1, (mark - r.top) / r.height));
-    hops.style.setProperty('--p', p.toFixed(3));
-    hopEls.forEach(function (h) { h.classList.toggle('lit', h.getBoundingClientRect().top + 30 < mark); });
   }
   var prog = document.getElementById('prog');
   function onProg() {
     var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
     prog.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
   }
-  window.addEventListener('scroll', function () { onScroll(); onProg(); }, { passive: true }); onScroll(); onProg();
-
-  /* ---------- cards glow under the cursor ---------- */
-  if (window.matchMedia && matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', function (e) {
-      var c = e.target.closest && e.target.closest('.card'); if (!c) return;
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive: true });
-    document.addEventListener('pointerout', function (e) {
-      var c = e.target.closest && e.target.closest('.card');
-      if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--mx'); c.style.removeProperty('--my'); }
-    }, { passive: true });
-  }
+  window.addEventListener('scroll', onProg, { passive: true }); onProg();
 
   /* ---------- command palette: Cmd/Ctrl+K or "/" ---------- */
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
-    { t: 'Agendar uma conversa com Mehmet', k: 'meet calendar call contact schedule', h: 'https://mehmet.edgeuno.com', s: 'calendar' },
-    { t: "No que estou trabalhando", k: 'edgeuno now connectivity edge compute bare metal cloud gpu security ddos countries aib', h: '#now', s: '#now' },
-    { t: 'Por que fundei a EdgeUno', k: 'story origin keratoconus colombia', h: '#story', s: '#story' },
-    { t: 'Carreira', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
-    { t: 'Projetos e patentes', k: 'projects open source ferman peyk zamantp infrapedia github', h: '#projects', s: '#projects' },
+    { t: 'Verificar um domínio com o PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
+    { t: 'Traçar uma rota com o Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
+    { t: 'Ferman DNS', k: 'dns authoritative server zone dnssec', h: '#p-ferman', s: '#ferman' },
+    { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
+    { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
+    { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: '/blog' },
-    { t: 'Meu jeito de liderar', k: 'leadership principles harvard stanford frei trust', h: '#lead', s: '#lead' },
-    { t: 'Biografia curta', k: 'about who is press intro speaker copy', h: '#bio', s: '#bio' },
-    { t: 'Perfil', k: 'education harvard stanford columbia ypo writing speaking forbes', h: '#about', s: '#about' },
-    { t: 'Desconectado', k: 'soccer referee besiktas football life giving see international volunteering interests', h: '#life', s: '#life' },
-    { t: 'Vamos conversar', k: 'contact reach talk', h: '#contact', s: '#contact' },
+    { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
+    { t: 'Carreira', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
+    { t: 'Biografia curta', k: 'about who is press intro speaker copy education', h: '#bio', s: '#bio' },
+    { t: 'Agendar uma conversa com Mehmet', k: 'meet calendar call contact schedule reunião agenda chamada', h: 'https://mehmet.edgeuno.com', s: 'calendar' },
+    { t: 'GitHub', k: 'code source open source', h: 'https://github.com/mhmtkcn', s: '↗' },
     { t: 'LinkedIn', k: 'social', h: 'https://www.linkedin.com/in/mehmet', s: '↗' },
     { t: 'X @mhmdatx', k: 'twitter social', h: 'https://x.com/mhmdatx', s: '↗' },
-    { t: 'EdgeUno', k: 'company website', h: 'https://edgeuno.com/', s: '↗' },
     { t: 'Alternar modo dia / noite', k: 'theme mode light dark day night', f: function () { document.getElementById('theme').click(); }, s: 'theme' }
   ];
   function renderPal() {
@@ -1107,7 +1067,6 @@
     try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
   });
   try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
-
 })();
 </script>
 </body>

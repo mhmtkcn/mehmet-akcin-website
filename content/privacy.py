@@ -2,7 +2,7 @@
 # Privacy page, one localized version per language (not word-for-word translations).
 # %%EMAIL%% is replaced at build time with an entity-encoded mailto link.
 
-UPDATED = "2026-12-03"
+UPDATED = "2026-12-06"
 
 PRIVACY = {
 "en": dict(
@@ -24,8 +24,8 @@ PRIVACY = {
 
 <h2>Content from other services</h2>
 <ul>
-<li><b>Google Fonts.</b> The typefaces load from Google's servers, so Google receives your IP address when the page loads. See the <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.</li>
 <li><b>TradingView.</b> The AIB Data Centers stock quote on the home page comes from TradingView. It loads when you scroll to it, and TradingView then receives your IP address and may set its own cookies. See the <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">TradingView privacy policy</a>.</li>
+<li><b>PQ Ready and Menzil.</b> The two boxes at the top of the home page send the domain or host you type to PQ Ready (pq.akcin.net) or Menzil (miami.akcin.net). I run both. They use what you type only to run the check, and keep results for a few minutes so repeat checks are fast.</li>
 <li><b>Links.</b> Links to LinkedIn, X, my booking page and other sites take you to services with their own privacy policies.</li>
 </ul>
 
@@ -57,8 +57,8 @@ PRIVACY = {
 
 <h2>Başka hizmetlerden gelen içerik</h2>
 <ul>
-<li><b>Google Fonts.</b> Yazı tipleri Google’ın sunucularından yüklenir; bu nedenle sayfa açıldığında Google IP adresinizi görür. Bkz. <a href="https://policies.google.com/privacy?hl=tr" rel="noopener">Google gizlilik politikası</a>.</li>
 <li><b>TradingView.</b> Ana sayfadaki AIB Data Centers hisse fiyatı TradingView’dan gelir. Fiyat kutusuna geldiğinizde yüklenir; TradingView bu sırada IP adresinizi görür ve kendi çerezlerini kullanabilir. Bkz. <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">TradingView gizlilik politikası</a>.</li>
+<li><b>PQ Ready ve Menzil.</b> Ana sayfanın üstündeki iki kutu, yazdığınız alan adını ya da sunucuyu PQ Ready’ye (pq.akcin.net) veya Menzil’e (miami.akcin.net) gönderir. İkisini de ben çalıştırıyorum. Yazdığınızı yalnızca kontrolü yapmak için kullanırlar ve tekrar eden kontroller hızlı olsun diye sonuçları birkaç dakika saklarlar.</li>
 <li><b>Bağlantılar.</b> LinkedIn, X, randevu sayfam ve diğer sitelere verilen bağlantılar, kendi gizlilik politikaları olan hizmetlere gider.</li>
 </ul>
 
@@ -90,8 +90,8 @@ PRIVACY = {
 
 <h2>Contenido de otros servicios</h2>
 <ul>
-<li><b>Google Fonts.</b> Las fuentes se cargan desde los servidores de Google, así que Google recibe su dirección IP cuando se abre la página. Consulte la <a href="https://policies.google.com/privacy?hl=es-419" rel="noopener">política de privacidad de Google</a>.</li>
 <li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando usted llega a ella; en ese momento TradingView recibe su dirección IP y puede usar sus propias cookies. Consulte la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
+<li><b>PQ Ready y Menzil.</b> Las dos casillas de la parte superior de la página de inicio envían el dominio o host que usted escribe a PQ Ready (pq.akcin.net) o a Menzil (miami.akcin.net). Yo opero ambos. Usan lo que escribe solo para hacer la revisión y guardan los resultados unos minutos para que las revisiones repetidas sean rápidas.</li>
 <li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios lo llevan a servicios con sus propias políticas de privacidad.</li>
 </ul>
 
@@ -123,8 +123,8 @@ PRIVACY = {
 
 <h2>Conteúdo de outros serviços</h2>
 <ul>
-<li><b>Google Fonts.</b> As fontes são carregadas dos servidores do Google, então o Google recebe o seu endereço IP quando a página abre. Veja a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener">política de privacidade do Google</a>.</li>
 <li><b>TradingView.</b> A cotação da AIB Data Centers na página inicial vem do TradingView. Ela carrega quando você chega até ela; nesse momento o TradingView recebe o seu endereço IP e pode usar cookies próprios. Veja a <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidade do TradingView</a>.</li>
+<li><b>PQ Ready e Menzil.</b> As duas caixas no topo da página inicial enviam o domínio ou host que você digita para o PQ Ready (pq.akcin.net) ou para o Menzil (miami.akcin.net). Eu opero os dois. Eles usam o que você digita só para fazer a verificação e guardam os resultados por alguns minutos para que verificações repetidas sejam rápidas.</li>
 <li><b>Links.</b> Os links para LinkedIn, X, minha página de agendamento e outros sites levam a serviços com as suas próprias políticas de privacidade.</li>
 </ul>
 
