@@ -761,6 +761,7 @@ def build_images(posts):
     ic = Image.new("RGB", (180, 180), "#1f5fe0"); d = ImageDraw.Draw(ic)
     d.line([(52, 62), (90, 92), (52, 122)], fill="white", width=16, joint="curve"); d.line([(100, 128), (138, 128)], fill="white", width=16)
     ic.save(os.path.join(ROOT, "apple-touch-icon.png"))
+    ic.save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     write("/favicon.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#1f5fe0'/><path d='M16 22l12 10-12 10' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M34 44h14' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg>")
 
 # ---------------------------------------------------------------- io
