@@ -418,8 +418,8 @@
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 56px; align-items: end; }
   .hello { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--muted); font-size: 15px; }
   .hello img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
-  .hello b { display: block; color: var(--ink); font-weight: 600; font-size: 17px; }
-  h1 { font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: -.035em; margin: 0 0 22px; max-width: 15ch; text-wrap: balance; }
+  .hello .name { display: block; margin: 0; color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: 0; line-height: 1.4; }
+  .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: -.035em; margin: 0 0 22px; max-width: 15ch; text-wrap: balance; }
   .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); margin: 0 0 10px; max-width: 54ch; }
   .dayjob { font-size: 16px; color: var(--muted); margin: 0; }
   .dayjob a { font-weight: 500; }
@@ -615,9 +615,9 @@
       <div class="intro">
       <div class="hello">
         <img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="52" height="52">
-        <div><b>Mehmet Akcin</b>Engineer in Miami. Born in Istanbul.</div>
+        <div><h1 class="name">Mehmet Akcin</h1>Engineer in Miami. Born in Istanbul.</div>
       </div>
-      <h1>I build small tools for the parts of the internet nobody sees.</h1>
+      <p class="headline">I build small tools for the parts of the internet nobody sees.</p>
       <p class="lede">They're open source, one program each, and built on nights and weekends. Each one does a single job on the path your traffic takes, and each one tells you plainly whether it's ready for quantum computers.</p>
       <p class="dayjob">By day I'm the founder and CEO of <a href="#work">EdgeUno</a>.</p>
       </div>
@@ -773,7 +773,7 @@
     </section>
 
     <section id="work">
-      <div class="sh"><span class="num">03</span><h2>The day job</h2></div>
+      <div class="sh"><span class="num">03</span><h2>EdgeUno, my day job</h2></div>
       <div class="job">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -888,7 +888,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-06T17:24+00:00">2026-12-06 17:24 UTC</time> · v1.51</span>
+    <span class="buildinfo">updated <time datetime="2026-12-06T17:33+00:00">2026-12-06 17:33 UTC</time> · v1.52</span>
   </div>
 </footer>
 
