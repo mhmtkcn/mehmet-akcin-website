@@ -86,7 +86,7 @@ That is exactly what this advisory is about. It is a short document, and most of
 
 - December 2. The NSA told owners of national security systems to speed up, citing recent discoveries by frontier AI companies that affect some cryptographic systems in use. It did not publish the details. The joint government statement said recent advances "do not present an immediate and widespread threat," and warned that this could change as AI advances.
 
-- Also December 2. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle publicly backed the guidance.
+- Also December 2. Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and Oracle publicly backed the guidance.
 
 So there is no new algorithm, no new deadline, and no public evidence of a practical break. What changed is the tone. The message moved from "plan" to "do." Nobody outside those briefings knows exactly what was disclosed. Cryptography engineer Filippo Valsorda reads the advisory as a hint that common 256-bit elliptic curves (P-256, X25519, Ed25519) may be much weaker than assumed, possibly even without a quantum computer. The NSA has not confirmed that, and other cryptographers push back: the NSA has required P-384 for its own systems for about a decade, so leaving 256-bit curves off its list is not new. I am not going to guess. You do not need to know to act.
 
@@ -96,7 +96,7 @@ So there is no new algorithm, no new deadline, and no public evidence of a pract
 
 - Hardware lives a long time. A router, firewall or HSM you buy in 2027 will still be in the rack in 2034. If it cannot do post-quantum, you bought a problem.
 
-- AI is speeding up cryptanalysis research. This week's lattice papers were AI-assisted. Cloudflare's CEO suggested that "post-AI" may be the better name. New attacks may now be found faster than anyone planned for.
+- AI is speeding up cryptanalysis research. This week's lattice papers were AI-assisted. New attacks may now be found faster than anyone planned for.
 
 ## The six actions, in plain language
 
@@ -128,7 +128,7 @@ Build for agility. This week showed the recommended algorithms may change again.
 
 The advisory is written for US national security systems. If you run a bank in São Paulo, an ISP in Bogotá or a cloud platform in Mexico City, it does not bind you. Use it anyway. It is the best free checklist available, and customers who sell into the United States will start sending you questionnaires.
 
-The large clouds and CDNs are ahead. Cloudflare says 73% of human traffic on its network is already post-quantum encrypted. The gap in our region is in the middle: site-to-site VPNs, older firewalls, load balancers and management interfaces nobody has touched in years. That is where I would look first.
+The large clouds and CDNs are ahead. The gap in our region is in the middle: site-to-site VPNs, older firewalls, load balancers and management interfaces nobody has touched in years. That is where I would look first.
 
 ## A 30-day plan
 
@@ -159,7 +159,6 @@ If you are working through this migration too, tell me what is slowing you down.
 - Joint industry statement (Anthropic): https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 - Joint industry statement (OpenAI): https://openai.com/index/joint-statement-post-quantum-cryptography/
 - NSA press release, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
-- The Hacker News, December 3, 2026 (Cloudflare traffic figure): https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html
 - ICANN, DNSSEC deployment in the root zone begins, January 27, 2010: https://www.icann.org/en/announcements/details/dnssec-deployment-in-root-zone-of-dns-begins-at-icann-27-1-2010-en
 - VentureBeat, December 3, 2026 (Valsorda reading of the advisory): https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers
 - CSO Online, December 3, 2026 (Valsorda on P-256, X25519, Ed25519): https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html

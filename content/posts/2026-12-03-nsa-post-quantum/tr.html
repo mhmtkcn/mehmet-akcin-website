@@ -15,14 +15,14 @@
 <li><b>Ağustos.</b> IETF, TLS 1.3’te hibrit kuantum sonrası anahtar uzlaşması standardı olan RFC 10024’ü yayımladı.</li>
 <li><b>30 Kasım.</b> Anthropic, ML-KEM ve ML-DSA’nın altında yatan matematik olan kafes (lattice) kriptografisi üzerine dört araştırma makalesi yayımladı. Ana sonuç, belirli kafes problemleri için yeni bir kuantum algoritması. Şirket ve bağımsız kriptografi uzmanları, bunun bugünkü sistemler üzerinde pratik bir etkisi olmadığını söyledi. Bir uzman, saldırının galaksi büyüklüğünde bir bilgisayar gerektireceğini hesapladı. Her iki algoritma da önerilmeye devam ediyor.</li>
 <li><b>2 Aralık.</b> NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan geçişi hızlandırmalarını istedi ve öncü yapay zekâ şirketlerinin, kullanımdaki bazı kriptografik sistemleri etkileyen son keşiflerine atıfta bulundu. Ayrıntıları yayımlamadı. Hükümetin ortak açıklaması, son gelişmelerin "acil ve yaygın bir tehdit oluşturmadığını" söyledi ve yapay zekâ ilerledikçe bunun değişebileceği uyarısında bulundu.</li>
-<li><b>Yine 2 Aralık.</b> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.</li>
+<li><b>Yine 2 Aralık.</b> Amazon, Anthropic, Apple, Google, Microsoft, OpenAI ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.</li>
 </ul>
 <p>Yani yeni bir algoritma yok, yeni bir son tarih yok ve pratik bir kırılmaya dair kamuya açık bir kanıt yok. Değişen şey ton. Mesaj "planlayın"dan "yapın"a döndü. O brifinglerin dışında kimse tam olarak neyin açıklandığını bilmiyor. Kriptografi mühendisi Filippo Valsorda’ya göre uyarı, yaygın 256 bit eliptik eğrilerin (P-256, X25519, Ed25519) sanıldığından çok daha zayıf olabileceğine, belki de bunun için kuantum bilgisayar bile gerekmediğine işaret ediyor. NSA bunu doğrulamadı ve başka kriptografi uzmanları buna karşı çıkıyor: NSA kendi sistemleri için yaklaşık on yıldır P-384 şartı arıyor, dolayısıyla 256 bit eğrilerin listede olmaması yeni bir şey değil. Tahmin yürütmeyeceğim. Harekete geçmek için bunu bilmenize gerek yok.</p>
 <h2>Neden şimdi harekete geçmeli</h2>
 <ul>
 <li><b>Şimdi topla, sonra çöz.</b> Herhangi biri şifreli trafiğinizi bugün kaydedip bekleyebilir. Verilerinizin on yıl boyunca gizli kalması gerekiyorsa, saat çoktan işlemeye başladı.</li>
 <li><b>Donanım uzun yaşar.</b> 2027’de aldığınız bir yönlendirici, güvenlik duvarı ya da HSM 2034’te hâlâ rafta olacak. Kuantum sonrası kriptografiyi desteklemiyorsa, bir sorun satın almışsınız demektir.</li>
-<li><b>Yapay zekâ kriptanaliz araştırmalarını hızlandırıyor.</b> Bu haftaki kafes makaleleri yapay zekâ desteğiyle hazırlandı. Cloudflare’in CEO’su "yapay zekâ sonrası" ifadesinin daha doğru bir ad olabileceğini söyledi. Yeni saldırılar artık kimsenin öngördüğünden daha hızlı bulunabilir.</li>
+<li><b>Yapay zekâ kriptanaliz araştırmalarını hızlandırıyor.</b> Bu haftaki kafes makaleleri yapay zekâ desteğiyle hazırlandı. Yeni saldırılar artık kimsenin öngördüğünden daha hızlı bulunabilir.</li>
 </ul>
 <h2>Altı adım, sade bir dille</h2>
 <ol>
@@ -41,7 +41,7 @@
 <p><b>Çeviklik için tasarlayın.</b> Bu hafta, önerilen algoritmaların yeniden değişebileceğini gösterdi. İyi tasarımda algoritma değiştirmek, ekipman yenilemek değil, bir yapılandırma ayarını değiştirmektir.</p>
 <h2>Latin Amerika için ne anlama geliyor</h2>
 <p>Uyarı, ABD ulusal güvenlik sistemleri için yazıldı. São Paulo’da bir banka, Bogotá’da bir internet servis sağlayıcısı ya da Mexico City’de bir bulut platformu işletiyorsanız sizi bağlamıyor. Yine de kullanın. Elinizdeki en iyi ücretsiz kontrol listesi bu ve ABD’ye satış yapan müşterileriniz size anketler göndermeye başlayacak.</p>
-<p>Büyük bulutlar ve CDN’ler önde. Cloudflare, ağındaki insan trafiğinin %73’ünün zaten kuantum sonrası şifrelendiğini söylüyor. Bölgemizdeki asıl açık ara katmanda: siteden siteye VPN’ler, eski güvenlik duvarları, yük dengeleyiciler ve yıllardır kimsenin dokunmadığı yönetim arayüzleri. Ben ilk oraya bakardım.</p>
+<p>Büyük bulutlar ve CDN’ler önde. Bölgemizdeki asıl açık ara katmanda: siteden siteye VPN’ler, eski güvenlik duvarları, yük dengeleyiciler ve yıllardır kimsenin dokunmadığı yönetim arayüzleri. Ben ilk oraya bakardım.</p>
 <h2>30 günlük plan</h2>
 <ul>
 <li><b>1. hafta.</b> Geçiş için tek bir sorumlu belirleyin. Bir komite değil, tek bir kişi.</li>

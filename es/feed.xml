@@ -31,14 +31,14 @@
 <li><b>Agosto.</b> El IETF publicó el RFC 10024, el estándar para el acuerdo de claves híbrido poscuántico en TLS 1.3.</li>
 <li><b>30 de noviembre.</b> Anthropic publicó cuatro artículos de investigación sobre criptografía de retículos, la matemática detrás de ML-KEM y ML-DSA. El resultado principal es un nuevo algoritmo cuántico para ciertos problemas de retículos. La empresa y criptógrafos externos dijeron que no tiene efecto práctico en los sistemas de hoy. Un experto calculó que el ataque necesitaría un computador del tamaño de una galaxia. Ambos algoritmos siguen siendo la recomendación.</li>
 <li><b>2 de diciembre.</b> La NSA pidió a los responsables de sistemas de seguridad nacional que aceleren, y citó descubrimientos recientes de empresas de IA de frontera que afectan a algunos sistemas criptográficos en uso. No publicó los detalles. La declaración conjunta del gobierno dijo que los avances recientes no representan una amenaza inmediata y generalizada, y advirtió que esto podría cambiar a medida que avance la IA.</li>
-<li><b>También el 2 de diciembre.</b> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle respaldaron públicamente la orientación.</li>
+<li><b>También el 2 de diciembre.</b> Amazon, Anthropic, Apple, Google, Microsoft, OpenAI y Oracle respaldaron públicamente la orientación.</li>
 </ul>
 <p>Entonces: no hay algoritmo nuevo, no hay fecha nueva y no hay evidencia pública de una ruptura práctica. Lo que cambió es el tono. El mensaje pasó de "planeen" a "háganlo". Nadie fuera de esas reuniones sabe exactamente qué se informó. El ingeniero de criptografía Filippo Valsorda lee el aviso como una señal de que las curvas elípticas comunes de 256 bits (P-256, X25519, Ed25519) podrían ser mucho más débiles de lo que se creía, posiblemente incluso sin un computador cuántico. La NSA no lo ha confirmado, y otros criptógrafos no están de acuerdo: la NSA exige P-384 en sus propios sistemas desde hace cerca de una década, así que dejar por fuera las curvas de 256 bits no es nuevo. No voy a adivinar. No hace falta saberlo para actuar.</p>
 <h2>Por qué moverse ahora</h2>
 <ul>
 <li><b>Cosechar ahora, descifrar después.</b> Cualquiera puede grabar hoy su tráfico cifrado y esperar. Si sus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.</li>
 <li><b>El hardware dura mucho tiempo.</b> Un router, firewall o HSM que compre en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compró un problema.</li>
-<li><b>La IA está acelerando la investigación en criptoanálisis.</b> Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. El CEO de Cloudflare sugirió que "post-IA" quizá sea un mejor nombre. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.</li>
+<li><b>La IA está acelerando la investigación en criptoanálisis.</b> Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.</li>
 </ul>
 <h2>Las seis acciones, en lenguaje sencillo</h2>
 <ol>
@@ -57,7 +57,7 @@
 <p><b>Diseñe para la agilidad.</b> Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.</p>
 <h2>Qué significa esto para Latinoamérica</h2>
 <p>El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si usted opera un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no lo obliga. Úselo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarle cuestionarios.</p>
-<p>Las grandes nubes y CDN van adelante. Cloudflare dice que el 73% del tráfico humano en su red ya usa cifrado poscuántico. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.</p>
+<p>Las grandes nubes y CDN van adelante. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.</p>
 <h2>Un plan de 30 días</h2>
 <ul>
 <li><b>Semana 1.</b> Nombre un responsable de la migración. Una persona, no un comité.</li>
