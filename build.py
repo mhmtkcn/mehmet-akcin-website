@@ -206,7 +206,8 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
-              .replace("%%FOOTLANGS%%", build_info(l)))
+              .replace("%%FOOTLANGS%%", build_info(l))
+              .replace('"dateModified": "2026-12-03"', '"dateModified": "' + BUILD_TIME.strftime('%Y-%m-%d') + '"'))
         # renumber section labels after inserting/removing sections
         n = [0]
         def nx(m):
