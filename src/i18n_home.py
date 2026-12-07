@@ -547,4 +547,9 @@ T = [
  "k: 'meet calendar call contact schedule randevu toplantı görüşme'",
  "k: 'meet calendar call contact schedule reunión cita llamada'",
  "k: 'meet calendar call contact schedule reunião agenda chamada'"),
+('<h3>Buying or selling infrastructure</h3><p>Data center space, fiber, subsea capacity or wavelengths in the Americas. Whether you’re on the procurement side or the sales side, I can help you find the right people, ask the right questions and spot a fair deal.</p><strong>Talk it through with me ↗</strong>',
+ '<h3>Altyapı alıyor ya da satıyorsanız</h3><p>Amerika kıtasında veri merkezi alanı, fiber, denizaltı kablo kapasitesi ya da dalga boyu. Satın alma tarafında da olsanız satış tarafında da, doğru kişileri bulmanıza, doğru soruları sormanıza ve adil bir anlaşmayı tanımanıza yardımcı olabilirim.</p><strong>Birlikte konuşalım ↗</strong>',
+ '<h3>Si compra o vende infraestructura</h3><p>Espacio en data centers, fibra, capacidad submarina o longitudes de onda en las Américas. Ya sea que esté del lado de compras o del lado de ventas, le ayudo a encontrar a las personas indicadas, hacer las preguntas correctas y reconocer un trato justo.</p><strong>Hablemos ↗</strong>',
+ '<h3>Se você compra ou vende infraestrutura</h3><p>Espaço em data center, fibra, capacidade submarina ou comprimentos de onda nas Américas. Seja do lado de compras ou do lado de vendas, eu ajudo você a achar as pessoas certas, fazer as perguntas certas e reconhecer um acordo justo.</p><strong>Vamos conversar ↗</strong>'),
+("{ t: 'Data center and fiber deals',", "{ t: 'Veri merkezi ve fiber anlaşmaları',", "{ t: 'Negocios de data centers y fibra',", "{ t: 'Negócios de data center e fibra',"),
 ]
