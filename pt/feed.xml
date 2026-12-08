@@ -6,7 +6,55 @@
   <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
   <language>pt-br</language>
-  <lastBuildDate>Thu, 03 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>As 5 skills do Claude que eu uso toda semana</title>
+    <link>https://mehmet.akcin.net/pt/blog/skills-do-claude-que-uso/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/skills-do-claude-que-uso/</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>As cinco skills do Claude que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, Claude no Chrome e o criador de skills.</description>
+    <content:encoded><![CDATA[<p><i>Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.</i></p><h2>Resumo</h2>
+<ul>
+<li><b>O que é uma skill.</b> Uma pasta com instruções que ensina o Claude a fazer um tipo de trabalho do jeito que eu quero. O Claude só carrega essa pasta quando aquele trabalho aparece.</li>
+<li><b>Por que isso importa.</b> Sem skills, eu repetia as mesmas preferências em toda conversa. Com elas, meu jeito de trabalhar fica escrito uma vez e é usado sempre.</li>
+<li><b>As cinco que eu mais uso.</b> Duas eu mesmo escrevi (um conselho consultivo e uma rotina de primeiros princípios), uma deixa o texto da IA com cara de humano, uma trabalha no meu navegador e outra escreve novas skills.</li>
+<li><b>A regra que eu não abro mão.</b> A IA argumenta, eu decido. Nenhuma dessas skills toma decisão por mim.</li>
+</ul>
+
+<p>Quando conto que uso o Claude todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
+
+<p>Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o Claude lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.</p>
+
+<p>Estas são as cinco que eu mais uso, na ordem em que eu instalaria se começasse do zero.</p>
+
+<h2>1. Meu conselho consultivo</h2>
+<p>Eu escrevo "Board:" antes de uma pergunta difícil e seis conselheiros de IA respondem, cada um de um ângulo diferente. Um só olha o risco e o preço. Outro reduz a pergunta ao que é verdade do ponto de vista físico e financeiro. Outro pergunta qual jogada maior eu estou deixando passar. Outro olha como um cliente olharia. Outro pergunta quem é o dono e até quando. E outro pergunta o que aquilo faz com a confiança e com as pessoas envolvidas. Uma presidente, que eu chamei de Zulai, reúne os fatos primeiro e separa o que se sabe do que se supõe.</p>
+<p>Não tem votação. O conselho fecha com a divergência mais forte e com a única pergunta que eu preciso responder antes de decidir. Toda decisão fica registrada e, 90 dias depois, eu comparo o que aconteceu com o que o conselho previu. Se eu só pudesse manter um passo, seria esse. É ele que me mostra em quais assuntos meu julgamento é confiável e em quais não é.</p>
+
+<h2>2. Primeiros princípios</h2>
+<p>Quando escrevo "first principles:", o Claude lista cada premissa do jeito que eu formulei o problema, marca cada uma como fato ou inferência e confere os fatos com meus e-mails e arquivos. O que ele não consegue confirmar vira "não consigo ver", nunca "não aconteceu". Depois ele reconstrói a resposta com o que sobrou: no máximo duas opções, cada uma com custo, risco principal e nível de confiança.</p>
+<p>A maioria das decisões ruins que eu já tomei começou com uma premissa que eu nunca coloquei no papel. Essa skill me obriga a colocar.</p>
+
+<h2>3. Humanizer</h2>
+<p>Texto de IA tem sinais que entregam: "não é só X, é Y", frases que anunciam uma ideia em vez de dizer a ideia, tudo em grupos de três, travessão para todo lado. Essa skill se baseia no guia da Wikipedia para identificar texto escrito por IA e reescreve o texto para soar como se uma pessoa tivesse escrito, sem mudar o que ele diz. Tudo que sai com o meu nome passa por ela. Usei neste site também.</p>
+
+<h2>4. Claude no Chrome</h2>
+<p>Com essa skill o Claude trabalha no meu navegador de verdade: clica, preenche formulários, lê páginas. Nos últimos dias ele atualizou meu título no LinkedIn, verificou este site no Google Search Console e no Bing e adicionou um registro DNS para um dos meus projetos.</p>
+<p>Eu confio nele justamente por causa dos limites. Ele nunca digita minhas senhas nem meus códigos de verificação; isso fica comigo. Ele pergunta antes de enviar, comprar ou apagar qualquer coisa. Pense nele como um assistente competente sentado na sua mesa, não como um script.</p>
+
+<h2>5. Criador de skills</h2>
+<p>A skill que escreve skills. Você descreve como quer que algo seja feito, e ela escreve as instruções, testa e ajuda a deixar tudo mais preciso. Se for levar uma coisa só deste texto, leve esta: as skills mais úteis são as que descrevem como <i>você</i> trabalha, e ninguém consegue escrever essas por você.</p>
+
+<h2>O que eu aprendi</h2>
+<ul>
+<li><b>Escreva como você pensa.</b> Minhas duas skills mais valiosas não são prompts espertos. São meus próprios hábitos de decisão, escritos de forma simples o bastante para uma máquina seguir.</li>
+<li><b>A IA argumenta, eu decido.</b> O conselho pode discordar de mim, e muitas vezes deveria. A decisão continua sendo minha, e a responsabilidade também.</li>
+<li><b>Fatos primeiro, e diga o que você não consegue ver.</b> "Não consigo ver" é a frase mais útil de todo o meu sistema. Ela impede que um palpite vire fato.</li>
+<li><b>Não coloque segredos nas instruções.</b> Uma skill é um arquivo. Escreva como se outra pessoa fosse ler um dia.</li>
+</ul>
+<p>Se você também está criando suas próprias skills, quero saber quais funcionaram para você. Você me encontra no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> ou no <a href="https://x.com/mhmdatx">X</a>.</p>]]></content:encoded>
+  </item>
   <item>
     <title>A NSA diz que é hora de migrar para a criptografia pós-quântica. Veja o que eu faria primeiro.</title>
     <link>https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/</link>

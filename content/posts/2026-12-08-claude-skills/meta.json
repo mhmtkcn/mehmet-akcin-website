@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-08",
+  "updated": "2026-12-08",
+  "langs": {
+    "en": {
+      "slug": "claude-skills-i-use",
+      "title": "The 5 Claude Skills I Use Every Week",
+      "seo_title": "The 5 Claude Skills I Use Every Week | Mehmet Akcin",
+      "subtitle": "An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.",
+      "description": "The five Claude skills I use most: an AI advisory board, first principles, a humanizer, Claude in Chrome and skill creator. How I use each one.",
+      "keywords": [
+        "Claude skills",
+        "Agent Skills",
+        "AI advisory board",
+        "first principles",
+        "humanizer",
+        "Claude in Chrome",
+        "AI for CEOs",
+        "skill creator"
+      ],
+      "card": "The 5 Claude skills I use every week."
+    },
+    "tr": {
+      "slug": "kullandigim-claude-skilleri",
+      "title": "Her Hafta Kullandığım 5 Claude Skill’i",
+      "seo_title": "Her Hafta Kullandığım 5 Claude Skill’i | Mehmet Akcin",
+      "subtitle": "Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.",
+      "description": "En sık kullandığım beş Claude skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Chrome’da Claude ve skill oluşturucu. Her birini nasıl kullanıyorum.",
+      "keywords": [
+        "Claude skill",
+        "Agent Skills",
+        "yapay zekâ danışma kurulu",
+        "ilk prensipler",
+        "humanizer",
+        "Chrome’da Claude",
+        "CEO’lar için yapay zekâ",
+        "skill oluşturucu"
+      ],
+      "card": "Her hafta kullandığım 5 Claude skill’i."
+    },
+    "es": {
+      "slug": "skills-de-claude-que-uso",
+      "title": "Los 5 skills de Claude que uso cada semana",
+      "seo_title": "Los 5 skills de Claude que uso cada semana | Mehmet Akcin",
+      "subtitle": "Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y el skill que escribe skills. Qué hace cada uno y la regla que no negocio: la IA discute, yo decido.",
+      "description": "Los cinco skills de Claude que más uso: una junta asesora de IA, primeros principios, humanizer, Claude en Chrome y el creador de skills. Cómo uso cada uno.",
+      "keywords": [
+        "skills de Claude",
+        "Agent Skills",
+        "junta asesora de IA",
+        "primeros principios",
+        "humanizer",
+        "Claude en Chrome",
+        "IA para CEOs",
+        "creador de skills"
+      ],
+      "card": "Los 5 skills de Claude que uso cada semana."
+    },
+    "pt": {
+      "slug": "skills-do-claude-que-uso",
+      "title": "As 5 skills do Claude que eu uso toda semana",
+      "seo_title": "As 5 skills do Claude que eu uso toda semana | Mehmet Akcin",
+      "subtitle": "Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.",
+      "description": "As cinco skills do Claude que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, Claude no Chrome e o criador de skills.",
+      "keywords": [
+        "skills do Claude",
+        "Agent Skills",
+        "conselho consultivo de IA",
+        "primeiros princípios",
+        "humanizer",
+        "Claude no Chrome",
+        "IA para CEOs",
+        "criador de skills"
+      ],
+      "card": "As 5 skills do Claude que eu uso toda semana."
+    }
+  },
+  "sources": [
+    [
+      "Claude Help Center, What are skills?",
+      "https://support.claude.com/en/articles/12512176-what-are-skills"
+    ],
+    [
+      "Anthropic, Introducing Agent Skills",
+      "https://www.anthropic.com/news/skills"
+    ],
+    [
+      "Wikipedia, Signs of AI writing",
+      "https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing"
+    ]
+  ]
+}
