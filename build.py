@@ -241,6 +241,9 @@ ARTICLE_CSS = """
   .prose b { font-weight: 600; } .prose i { color: var(--muted); }
   .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
   .prose > h2:first-child { margin-top: 0; }
+  .prose code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
+  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
+  .prose pre code { background: none; padding: 0; font-size: 14.5px; }
   .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
   .toc { position: sticky; top: 84px; font-size: 14px; }
   .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
@@ -631,7 +634,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
 - Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
-- Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Partly post-quantum: feeds and email use TLS with X25519 + ML-KEM-768 when offered; SNMPv2c traps and distribution package signatures are not.
+- Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Post-quantum ready: feeds and email accept only TLS 1.3 with X25519 + ML-KEM-768, and SNMP traps use SNMPv3 with SHA-512 and AES-256; certificate signatures and distribution package signatures are not post-quantum yet.
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
 
 ## Key facts
