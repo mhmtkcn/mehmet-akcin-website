@@ -7,7 +7,7 @@
 <title>Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin cria ferramentas de internet open source: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak. Fundador e CEO da EdgeUno.">
+<meta name="description" content="Mehmet Akcin cria ferramentas de internet open source: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim. Fundador e CEO da EdgeUno.">
 <link rel="canonical" href="https://mehmet.akcin.net/pt/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -22,7 +22,7 @@
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
 <meta property="og:title" content="Mehmet Akcin — ferramentas pequenas para a internet que ninguém vê">
-<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak. Open source, um programa cada. De dia, fundador e CEO da EdgeUno.">
+<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim. Open source, um programa cada. De dia, fundador e CEO da EdgeUno.">
 <meta property="og:url" content="https://mehmet.akcin.net/pt/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -54,7 +54,7 @@
   "name": "Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno",
   "inLanguage": "pt-BR",
   "dateCreated": "2026-12-03",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-11",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -64,7 +64,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Fundador e CEO",
-    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp e Sancak.",
+    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -235,6 +235,21 @@
         "name": "Sancak",
         "description": "A small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO.",
         "codeRepository": "https://github.com/mhmtkcn/sancak",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Hekim",
+        "description": "Keeps Linux servers patched against critical CVEs, and reports what it could not fix by login notice, email and SNMP trap.",
+        "codeRepository": "https://github.com/mhmtkcn/hekim",
         "programmingLanguage": "Go",
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
@@ -740,6 +755,19 @@
         <p class="kitnote">Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos.</p>
       </div>
 
+      <div class="group">
+        <div class="group-h"><h3>Nos seus servidores</h3><p>Cuida das máquinas em que todo o resto roda.</p></div>
+
+        <article class="proj" id="p-hekim">
+          <div class="pname"><code>Hekim</code><small>hekim: o médico que cuidava do palácio todos os dias</small></div>
+          <div class="pbody">
+            <p>Um aplicador de patches de segurança para Linux. Duas vezes por dia ele lê os feeds de CVEs críticas, instala as atualizações de segurança da sua distribuição e, quando algo precisa de uma pessoa, avisa com uma mensagem no login, um e-mail e um trap SNMP.</p>
+            <p class="pq"><b class="na">Pós-quântico em parte</b><span>Os feeds e o e-mail usam TLS com X25519 + ML-KEM-768 quando o servidor oferece. Ainda não: os traps SNMPv2c, que não são criptografados, e as assinaturas de pacotes da sua distribuição.</span></p>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/hekim">Código-fonte</a></div>
+        </article>
+      </div>
+
       <div class="earlier">
         <div class="card" id="patents">
           <h3>10 patentes concedidas nos EUA</h3>
@@ -895,7 +923,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-08T13:45+00:00">2026-12-08 13:45 UTC</time> · v1.54</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-11T02:01+00:00">2026-12-11 02:01 UTC</time> · v1.55</span>
   </div>
 </footer>
 
@@ -1024,6 +1052,7 @@
     { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
+    { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
     { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: '/blog' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },

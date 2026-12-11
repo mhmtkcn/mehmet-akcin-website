@@ -7,7 +7,7 @@
 <title>Mehmet Akcin | Açık kaynak internet araçları, EdgeUno CEO’su</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin açık kaynak internet araçları geliştiriyor: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp ve Sancak. EdgeUno’nun kurucusu ve CEO’su.">
+<meta name="description" content="Mehmet Akcin açık kaynak internet araçları geliştiriyor: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim. EdgeUno’nun kurucusu ve CEO’su.">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -22,7 +22,7 @@
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
 <meta property="og:title" content="Mehmet Akcin — internetin görünmeyen tarafı için küçük araçlar">
-<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp ve Sancak. Açık kaynak, her biri tek bir program. Gündüzleri EdgeUno’nun kurucusu ve CEO’su.">
+<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim. Açık kaynak, her biri tek bir program. Gündüzleri EdgeUno’nun kurucusu ve CEO’su.">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -54,7 +54,7 @@
   "name": "Mehmet Akcin | Açık kaynak internet araçları, EdgeUno CEO’su",
   "inLanguage": "tr",
   "dateCreated": "2026-12-03",
-  "dateModified": "2026-12-08",
+  "dateModified": "2026-12-11",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -64,7 +64,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Kurucu ve CEO",
-    "description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp ve Sancak gibi açık kaynak internet araçları geliştirir.",
+    "description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim gibi açık kaynak internet araçları geliştirir.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -235,6 +235,21 @@
         "name": "Sancak",
         "description": "A small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO.",
         "codeRepository": "https://github.com/mhmtkcn/sancak",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Hekim",
+        "description": "Keeps Linux servers patched against critical CVEs, and reports what it could not fix by login notice, email and SNMP trap.",
+        "codeRepository": "https://github.com/mhmtkcn/hekim",
         "programmingLanguage": "Go",
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
@@ -740,6 +755,19 @@
         <p class="kitnote">Dördü de BSD lisanslı; .deb, .rpm ve Homebrew paketleri olarak geliyor. Sürüm imzaları hâlâ ECDSA kullanıyor; ML-DSA ile imzalama planlanıyor.</p>
       </div>
 
+      <div class="group">
+        <div class="group-h"><h3>Sunucularınızda</h3><p>Her şeyin üzerinde çalıştığı makinelerin sağlığına bakar.</p></div>
+
+        <article class="proj" id="p-hekim">
+          <div class="pname"><code>Hekim</code><small>hekim: sarayın sağlığına her gün bakan hekim</small></div>
+          <div class="pbody">
+            <p>Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur, dağıtımınızın güvenlik güncellemelerini kurar; kendi başına çözemediği bir şey olduğunda bunu giriş mesajı, e-posta ve SNMP trap ile size bildirir.</p>
+            <p class="pq"><b class="na">Kısmen post-kuantum</b><span>Sunucu destekliyorsa CVE kaynakları ve e-posta, X25519 + ML-KEM-768 ile TLS kullanır. Henüz değil: şifrelenmeyen SNMPv2c trap’leri ve dağıtımınızın paket imzaları.</span></p>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/hekim">Kaynak kodu</a></div>
+        </article>
+      </div>
+
       <div class="earlier">
         <div class="card" id="patents">
           <h3>Tescilli 10 ABD patenti</h3>
@@ -895,7 +923,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-08T13:45+00:00">2026-12-08 13:45 UTC</time> · v1.54</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-11T02:01+00:00">2026-12-11 02:01 UTC</time> · v1.55</span>
   </div>
 </footer>
 
@@ -1024,6 +1052,7 @@
     { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
+    { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
     { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: '/blog' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
