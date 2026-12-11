@@ -476,7 +476,7 @@ def build_post(p, l):
                   f'<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n'
                   f'<meta property="article:author" content="{SITE}/">\n'
                   + "".join(f'<meta property="article:tag" content="{esc(k)}">\n' for k in P["keywords"][:6]))
-    title = f'{P["seo_title"]} | Mehmet Akcin'
+    title = P["seo_title"] if P["seo_title"].endswith("| Mehmet Akcin") else f'{P["seo_title"]} | Mehmet Akcin'
     share_u = url(P["path"])
     from urllib.parse import quote
     others = "".join(f'<a href="{p["langs"][o]["path"]}" hreflang="{LANGS[o]["html"]}" lang="{LANGS[o]["html"]}" data-l="{o}"><span class="fl">{flag(LANGS[o]["flag"])}</span>{LANGS[o]["name"]}</a>' for o in ORDER if o != l)
