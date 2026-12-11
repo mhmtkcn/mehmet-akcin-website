@@ -27,7 +27,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 ## Free app (not open source)
 
-- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
+- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); updates are signed with ML-DSA-65 (FIPS 204). Not yet Apple code-signed.
 
 ## Key facts
 
@@ -83,7 +83,7 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 - Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
 
-Download Bekchi for Mac Version 0.23.1 · macOS 13 or later · 21 MB
+Download Bekchi for Mac Version 0.24.0 · macOS 13 or later · 21 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
@@ -97,7 +97,7 @@ Bekçi is Turkish for the night watchman. In Ottoman towns, and in Turkish neigh
 
 - Who’s on your network. It sweeps the network and listens for the names devices announce about themselves, then looks up each maker.
 
-- Exactly what each device is. Many devices will tell you their model and firmware if you ask politely: Roku, Chromecast, Sonos, Philips Hue, Samsung TVs, Apple TV and Shelly plugs among them. Bekchi only reads. It never logs in or changes anything.
+- Exactly what each device is. Many devices will tell you their model and firmware if you ask politely: Roku, Chromecast, Sonos, Philips Hue, Samsung and Sony TVs, Apple TV, Shelly and Kasa plugs, network printers, and every eero node among them. Bekchi only reads. It never logs in or changes anything.
 
 - Known bugs at that exact version. It checks NIST’s vulnerability database, the official CVE records, the EU’s vulnerability database, and the US and EU lists of bugs being exploited right now. When a bug was fixed before the firmware you’re running, Bekchi hides it instead of scaring you.
 
@@ -105,7 +105,7 @@ Bekçi is Turkish for the night watchman. In Ottoman towns, and in Turkish neigh
 
 - Privacy. Optionally, which companies each device talks to, including the services smart TVs use to report what’s on screen, with the setting that turns it off.
 
-The dashboard opens in your browser, ranks what needs attention, and shows the fix for each item. It also checks your Wi-Fi settings and your Matter and Thread smart-home devices.
+The dashboard opens in your browser, ranks what needs attention, and shows the fix for each item. Tick things off in the fix-it checklist as you go, and the next scan confirms each one really is fixed. One click gives you a home security report you can print or save as a PDF. It also checks your Wi-Fi settings and your Matter and Thread smart-home devices.
 
 ## What it can’t do
 
@@ -115,7 +115,7 @@ A network scan only sees what a device shows the network. Plenty of appliances p
 
 For the connections Bekchi makes itself, yes, and it’s on by default. When it looks up your device models, it only accepts TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, so what it sends can’t be recorded today and decrypted later. If a database can’t do that, Bekchi says so and you decide. It also checks every device on your network and tells you which ones still use classical encryption.
 
-Two things aren’t there yet. The app isn’t signed by Apple until I set up the developer account, and updates are checked against a SHA-256 checksum published here rather than a post-quantum signature.
+Updates are signed with ML-DSA-65, the post-quantum signature standard (FIPS 204). The app only installs a release signed with Bekchi’s own key, so a tampered download on this site would be refused. One thing isn’t there yet: the app isn’t signed by Apple until I set up the developer account.
 
 ## Install it
 

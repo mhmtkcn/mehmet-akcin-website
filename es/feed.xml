@@ -23,7 +23,7 @@
 <li><b>Gratis, pero no de código abierto.</b> A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.23.1 · macOS 13 o posterior · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.24.0 · macOS 13 o posterior · 21 MB</span></p>
 
 <p>Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.</p>
 
@@ -35,19 +35,19 @@
 <h2>Qué revisa</h2>
 <ol>
 <li><b>Quién está en tu red.</b> Recorre la red, escucha los nombres que los aparatos anuncian de sí mismos y busca el fabricante de cada uno.</li>
-<li><b>Qué es exactamente cada aparato.</b> Muchos te dicen su modelo y su firmware si les preguntas con buenos modales, entre ellos Roku, Chromecast, Sonos, Philips Hue, televisores Samsung, Apple TV y los enchufes Shelly. Bekchi solo lee. Nunca inicia sesión ni cambia nada.</li>
+<li><b>Qué es exactamente cada aparato.</b> Muchos te dicen su modelo y su firmware si les preguntas con buenos modales, entre ellos Roku, Chromecast, Sonos, Philips Hue, televisores Samsung y Sony, Apple TV, los enchufes Shelly y Kasa, las impresoras de red y cada nodo eero. Bekchi solo lee. Nunca inicia sesión ni cambia nada.</li>
 <li><b>Fallas conocidas en esa versión exacta.</b> Consulta la base de datos de vulnerabilidades del NIST, los registros oficiales de CVE, la base de datos de vulnerabilidades de la Unión Europea y las listas de Estados Unidos y la UE de fallas que se están explotando ahora. Si una falla se corrigió antes del firmware que tienes, Bekchi la oculta en vez de asustarte.</li>
 <li><b>Puertas abiertas.</b> Telnet, depuración de Android, cámaras que transmiten sin contraseña, páginas de administración por HTTP sin cifrar y puertos que tu router abrió a internet sin preguntarte.</li>
 <li><b>Privacidad.</b> Si quieres, con qué empresas habla cada aparato, incluidos los servicios que usan los televisores inteligentes para reportar lo que hay en pantalla, con el ajuste que lo apaga.</li>
 </ol>
-<p>El panel se abre en tu navegador, ordena lo que necesita atención y muestra cómo arreglar cada cosa. También revisa la configuración de tu wifi y tus aparatos de casa inteligente con Matter y Thread.</p>
+<p>El panel se abre en tu navegador, ordena lo que necesita atención y muestra cómo arreglar cada cosa. Ve marcando en la lista de arreglos lo que ya hiciste, y el siguiente escaneo confirma que de verdad quedó resuelto. Con un clic sacas un informe de seguridad de tu casa para imprimir o guardar en PDF. También revisa la configuración de tu wifi y tus aparatos de casa inteligente con Matter y Thread.</p>
 
 <h2>Lo que no puede hacer</h2>
 <p>Un escaneo de red solo ve lo que el aparato le muestra a la red. Muchísimos electrodomésticos no publican ninguna información de vulnerabilidades, así que un resultado limpio quiere decir que no se conoce nada, no que no haya nada. Actualizar el firmware sigue siendo la mejor defensa. Además, esta es una versión temprana. La probé en la red de mi casa y sé que habrá cosas por corregir a medida que más hogares la usen.</p>
 
 <h2>¿Está lista para las computadoras cuánticas?</h2>
 <p>Para las conexiones que Bekchi hace por su cuenta, sí, y viene activado. Cuando consulta los modelos de tus aparatos, solo acepta TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que lo que envía no se puede grabar hoy y descifrar después. Si una base de datos no lo soporta, Bekchi te lo dice y tú decides. También revisa cada aparato de tu red y te muestra cuáles siguen usando cifrado clásico.</p>
-<p>Hay dos cosas que todavía faltan. La app no está firmada por Apple hasta que configure la cuenta de desarrollador, y las actualizaciones se verifican con un checksum SHA-256 publicado aquí, no con una firma poscuántica.</p>
+<p>Las actualizaciones van firmadas con ML-DSA-65, el estándar de firma poscuántica (FIPS 204). La app solo instala una versión firmada con la llave propia de Bekchi, así que si alguien alterara el archivo de este sitio, la actualización se rechazaría. Lo único que falta: la app no está firmada por Apple hasta que configure la cuenta de desarrollador.</p>
 
 <h2>Cómo instalarla</h2>
 <p>No hay que instalar nada más: Bekchi trae su propio Python.</p>
