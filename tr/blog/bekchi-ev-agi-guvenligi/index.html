@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bekchi: Ev ve Akıllı Cihazların Güvenliğini Kontrol Eden Ücretsiz Mac Uygulaması | Mehmet Akcin</title>
+<meta name="description" content="Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.">
+<meta name="author" content="Mehmet Akcin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/">
+<link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/bekchi-home-network-security/">
+<link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/">
+<link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/">
+<link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/">
+<link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/">
+<link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/">
+<link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/bekchi-home-network-security/">
+<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehmet Akcin">
+<meta property="og:title" content="Bekchi: Ev ve Akıllı Cihazların Güvenliğini Kontrol Eden Ücretsiz Mac Uygulaması | Mehmet Akcin">
+<meta property="og:description" content="Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.">
+<meta property="og:url" content="https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://mehmet.akcin.net/og/2026-12-11-bekchi-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mhmdatx">
+<meta name="twitter:creator" content="@mhmdatx">
+<meta name="twitter:image" content="https://mehmet.akcin.net/og/2026-12-11-bekchi-tr.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="https://mehmet.akcin.net/">
+<meta property="article:tag" content="ev ağı güvenliği">
+<meta property="article:tag" content="IoT güvenliği">
+<meta property="article:tag" content="akıllı ev güvenliği">
+<meta property="article:tag" content="CVE">
+<meta property="article:tag" content="CISA KEV">
+<meta property="article:tag" content="akıllı TV takibi">
+<link rel="me" href="https://x.com/mhmdatx">
+<link rel="me" href="https://www.linkedin.com/in/mehmet">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/#post",
+      "headline": "Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi",
+      "alternativeHeadline": "Bekchi: Ev ve Akıllı Cihazların Güvenliğini Kontrol Eden Ücretsiz Mac Uygulaması | Mehmet Akcin",
+      "description": "Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.",
+      "inLanguage": "tr",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://edgeuno.com/our_team/mehmet-akcin/"
+        ]
+      },
+      "publisher": {
+        "@id": "https://mehmet.akcin.net/#person"
+      },
+      "mainEntityOfPage": "https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/",
+      "url": "https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/",
+      "image": "https://mehmet.akcin.net/og/2026-12-11-bekchi-tr.png",
+      "keywords": "ev ağı güvenliği, IoT güvenliği, akıllı ev güvenliği, CVE, CISA KEV, akıllı TV takibi, Mac uygulaması",
+      "wordCount": 701,
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://mehmet.akcin.net/tr/blog/#blog",
+        "name": "Blog | Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/tr/blog/"
+      },
+      "translationOfWork": {
+        "@id": "https://mehmet.akcin.net/blog/bekchi-home-network-security/#post"
+      },
+      "citation": [
+        "https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "https://nvd.nist.gov",
+        "https://www.cve.org",
+        "https://euvd.enisa.europa.eu",
+        "https://www.first.org/epss/",
+        "https://pq.akcin.net"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mehmet Akcin",
+          "item": "https://mehmet.akcin.net/tr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mehmet.akcin.net/tr/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi",
+          "item": "https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+  :root {
+    --bg: #eef2f9;
+    --panel: #ffffff;
+    --panel-2: #e5ebf6;
+    --line: #d3dcec;
+    --ink: #0b1636;
+    --muted: #4b5878;
+    --dim: #67749a;
+    --signal: #2142ff;
+    --signal-2: #5b8cff;
+    --signal-soft: rgba(33,66,255,.08);
+    --on-signal: #ffffff;
+    --ready: #0b7f63;
+    --ready-soft: rgba(11,127,99,.10);
+    --cyan: #1d3ce0;
+    --amber: #1d3ce0;
+    --route: #b9c7f5;
+    --shadow: 0 1px 2px rgba(11,22,54,.04), 0 10px 30px -12px rgba(11,22,54,.10);
+    --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
+    --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
+    --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
+    --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
+    --shadow: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
+      --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
+      --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
+      --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
+      --shadow: none;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; font-feature-settings: "ss01"; }
+  h1, h2, h3 { font-family: var(--display); }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  code, kbd { font-family: var(--mono); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  ::selection { background: var(--signal); color: var(--on-signal); }
+
+  /* ---------- top bar (shared with blog pages) ---------- */
+  .bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 58px; position: relative; }
+  .brand { font-family: var(--mono); font-size: 14px; color: var(--ink); white-space: nowrap; }
+  .brand:hover { text-decoration: none; color: var(--signal); }
+  .brand span { color: var(--dim); }
+  .nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 15px; color: var(--muted); padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
+  .nav a:hover, .nav a.on { color: var(--ink); background: var(--panel-2); text-decoration: none; }
+  .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--signal); }
+  .kbd { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
+  .kbd:hover { color: var(--ink); border-color: var(--signal); }
+  .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; font-size: 13px; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .15s; font-family: var(--body); }
+  .theme:hover { border-color: var(--signal); }
+  .theme svg { width: 16px; height: 16px; fill: none; stroke: var(--signal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .theme .moon { fill: var(--signal); stroke: none; }
+  .theme .sun { display: none; }
+  :root[data-theme="dark"] .theme .sun { display: block; } :root[data-theme="dark"] .theme .moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme .sun { display: block; } :root:not([data-theme="light"]) .theme .moon { display: none; } }
+
+  /* language switcher */
+  .lang { position: relative; }
+  .lang > summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--panel); cursor: pointer; font-size: 13px; color: var(--ink); user-select: none; }
+  .lang > summary::-webkit-details-marker { display: none; }
+  .lang > summary:hover, .lang[open] > summary { border-color: var(--signal); }
+  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,22,54,.12); }
+  .fl svg { display: block; width: 100%; height: 100%; }
+  .lang ul { position: absolute; right: 0; top: 42px; z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,22,54,.16); }
+  .lang li a { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; color: var(--ink); font-size: 14px; text-decoration: none; }
+  .lang li a:hover { background: var(--panel-2); }
+  .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
+  .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
+  .langhint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,22,54,.18); font-size: 14px; max-width: calc(100% - 32px); }
+  .langhint a { font-weight: 600; } .langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 2px; }
+  .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
+
+  /* ---------- shared pieces ---------- */
+  section { padding: 96px 0 0; }
+  .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .sh h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.05; }
+  .sh p { margin: 0; color: var(--muted); max-width: 60ch; flex-basis: 100%; }
+  .sh .num { display: none; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; position: relative; box-shadow: var(--shadow); }
+  .card h3 { font-size: 21px; font-weight: 600; margin: 0 0 4px; letter-spacing: -.3px; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: border-color .15s; font-family: var(--body); }
+  .btn:hover { text-decoration: none; border-color: var(--signal); }
+  .btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* latest writing (shared with blog index) */
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .post-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
+  .post-card:hover { text-decoration: none; border-color: var(--signal); }
+  .post-card time { font-size: 13px; color: var(--muted); }
+  .post-card h3 { font-size: 21px; line-height: 1.25; margin: 0; }
+  .post-card p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .post-card .more { font-size: 14px; font-weight: 600; color: var(--signal); margin-top: auto; }
+  .allposts { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; }
+  #writing-latest .sh .cmd { display: none; }
+
+  footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
+  footer a { color: var(--muted); }
+  .buildinfo { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+
+  /* command palette */
+  .pal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; padding: 14vh 16px 0; background: rgba(3,6,16,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .pal[hidden] { display: none; }
+  .pal-box { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .pal-in { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); color: var(--signal); }
+  .pal-in input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--ink); font-family: var(--mono); font-size: 15px; min-width: 0; }
+  .pal ul { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow: auto; }
+  .pal li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+  .pal li small { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
+  .pal li.sel { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
+  .pal-foot { padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+
+  @media (max-width: 560px) {
+    .brand, .bar .kbd { display: none; } .nav { margin-left: 0; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+    .theme .tlabel { display: none; } .theme { padding: 0 9px; }
+    .wrap { padding: 0 16px; }
+    .card { padding: 18px; }
+    section { padding-top: 72px; }
+  }
+  @media (min-width: 561px) and (max-width: 1000px) {
+    .bar .kbd { display: none; }
+    .nav { min-width: 0; flex: 1; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  }
+  @media (hover: none) { .bar .kbd { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #1d3ce0; --cyan: #000; }
+    .bar, .pal, .try, .routebox .pkt { display: none !important; }
+    body { font-size: 11pt; background: #fff; }
+  }
+
+  .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
+  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
+  .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
+  .prose { font-size: 18px; line-height: 1.75; max-width: 72ch; }
+  .prose h2 { font-family: var(--display); font-size: 27px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
+  .prose p { margin: 0 0 18px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
+  .prose li::marker { color: var(--signal); font-weight: 600; }
+  .prose b { font-weight: 600; } .prose i { color: var(--muted); }
+  .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+  .prose > h2:first-child { margin-top: 0; }
+  .prose code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
+  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
+  .prose pre code { background: none; padding: 0; font-size: 14.5px; }
+  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
+  .toc { position: sticky; top: 84px; font-size: 14px; }
+  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
+  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
+  .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .sharebar a:hover, .sharebar button:hover { border-color: var(--signal); text-decoration: none; }
+  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .alsoin a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .alsoin a:hover { border-color: var(--signal); text-decoration: none; }
+  .srcs { margin-top: 40px; font-size: 14px; } .srcs h2 { font-size: 20px; margin: 0 0 10px; }
+  .srcs ol { padding-left: 20px; color: var(--muted); } .srcs li { margin: 0 0 6px; }
+  .cta-end { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .blog-list { display: grid; gap: 14px; margin-top: 26px; }
+  .blog-list .post-card { flex-direction: column; }
+  .blog-empty { margin-top: 26px; color: var(--muted); }
+  .rsslink { font-family: var(--mono); font-size: 12.5px; }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
+
+  body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
+  .post .crumbs { margin-top: 30px; }
+  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
+  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+  .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
+  .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
+  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
+  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
+  .post .facts > div:first-child { border-left: 0; }
+  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
+  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
+  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
+  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
+  .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
+  .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
+  .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
+  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
+  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
+  .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
+  .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
+  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
+  .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+</style>
+</head><body>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/tr/">mehmet.akcin.net<span>:~$</span></a>
+    <nav class="nav" aria-label="Blog">
+      <a href="/tr/">./ana-sayfa</a>
+      <a href="/tr/blog/" class="on">./blog</a>
+      <a href="https://mehmet.edgeuno.com">./randevu</a>
+    </nav>
+    <details class="lang"><summary aria-label="Dil seçin"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span><span class="lcode">TR</span></summary><ul><li><a href="/blog/bekchi-home-network-security/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/blog/bekchi-ev-agi-guvenligi/" hreflang="tr" lang="tr" data-l="tr" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/blog/bekchi-seguridad-red-de-casa/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/blog/bekchi-seguranca-rede-de-casa/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
+    <button class="theme" id="theme" type="button" aria-label="Gündüz ve gece modu arasında geçiş yap">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      <span class="tlabel">Gece</span>
+    </button>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap">
+  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="crumbs"><a href="/tr/">mehmet.akcin.net</a> / <a href="/tr/blog/">blog</a></div>
+    <header class="post-head">
+      <span class="eyebrow"><i></i>Blog · ev ağı güvenliği</span>
+      <h1 itemprop="headline">Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi</h1>
+      <p class="dek">Ev ağınızdaki her cihazı kontrol eden, her birinin tam yazılım sürümünü şu anda istismar edilen açıklarla karşılaştıran ve neyi düzeltmeniz gerektiğini sade bir dille söyleyen ücretsiz bir Mac uygulaması. Varsayılan olarak kuantum sonrası.</p>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
+        <time itemprop="datePublished" datetime="2026-12-11">11 Aralık 2026</time> · 3 dk okuma</span></div>
+    </header>
+    <div class="facts">
+      <div><div class="k">Yayımlandı</div><div class="v date">11 Aralık 2026</div></div>
+      <div><div class="k">Okuma süresi</div><div class="v">3 <small>min</small></div></div>
+      <div><div class="k">Bölüm</div><div class="v">6</div></div>
+      <div><div class="k">Kaynaklar</div><div class="v">7</div></div>
+      <div><div class="k">Dil</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
+    </div>
+    <div class="ptools">
+      <span class="label">Paylaş:</span>
+      <button class="pbtn primary" type="button" data-pact="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Bağlantıyı kopyala</button>
+      <button class="pbtn" type="button" data-pact="summary"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Özeti kopyala</button>
+      <a class="pbtn" href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/&text=Bekchi%3A%20Evinizdeki%20Her%20Cihaz%20%C4%B0%C3%A7in%20Bir%20Gece%20Bek%C3%A7isi" rel="noopener">X ↗</a>
+      <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="post-wrap">
+      <div class="prose" itemprop="articleBody">
+<h2 id="ksaca">Kısaca</h2>
+<ul>
+<li><b>Ne işe yarar?</b> Bekchi, evinizdeki ağa bağlı her cihazı, televizyondan kameraya, akıllı prizden hoparlöre ve buzdolabına kadar kontrol eden ücretsiz bir Mac uygulaması. Neyin güvensiz olduğunu ve nasıl düzeltileceğini sade bir dille anlatıyor.</li>
+<li><b>Neye bakar?</b> Saldırganların şu anda kullandığı açıklara, Telnet ya da Android hata ayıklama gibi açık kalmış kapılara, isterseniz fabrika şifrelerine, bekleyen yazılım güncellemelerine ve ne izlediğinizi raporlayan televizyonlara.</li>
+<li><b>Nereden bilir?</b> Cihaz izin veriyorsa tam modelini ve yazılım sürümünü okuyor, sonra resmi açık kayıtlarına tam o sürüm için bakıyor. Böylece yanlış alarmlar azalıyor.</li>
+<li><b>Sonuçlar Mac’inizde kalır.</b> Hesap yok, bulut yok, üyelik yok.</li>
+<li><b>Ücretsiz ama açık kaynak değil.</b> Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.</li>
+</ul>
+
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-0.20.0-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.20.0 · macOS 13 ve sonrası · 0,8 MB</span></p>
+
+<p>Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.</p>
+
+<p>Her gün bakan ve bana, bir güvenlik mühendisinden duymak isteyeceğim şekilde haber veren bir şey istedim: hangi cihaz, sorun ne, ne kadar ciddi ve tam olarak hangi ayar değişmeli. Önce piyasaya baktım. Fing cihazları listelemekte iyi, birkaç yeni uygulama da güvenlik puanı ekliyor. Baktıklarımın hiçbiri cihazın gerçek yazılım sürümünü bu hafta istismar edilen açıklarla karşılaştırdığını söylemiyor, kuantum sonrası hazırlıktan da söz etmiyor. Ben de Bekchi’yi yazdım.</p>
+
+<h2 id="neden-bu-isim">Neden bu isim?</h2>
+<p>Osmanlı şehirlerinde, bugün de Türkiye’nin mahallelerinde, bekçi herkes uyusun diye gece sokakları dolaşır. Kapınızı tamir etmez, açık kaldığını söyler. Bu uygulamanın işi de bu.</p>
+
+<h2 id="neleri-kontrol-eder">Neleri kontrol eder?</h2>
+<ol>
+<li><b>Ağınızda kimler var?</b> Ağı tarıyor, cihazların kendileri hakkında duyurduğu isimleri dinliyor ve her birinin üreticisini buluyor.</li>
+<li><b>Her cihaz tam olarak ne?</b> Pek çok cihaz kibarca sorulduğunda modelini ve yazılım sürümünü söylüyor: aralarında Roku, Chromecast, Sonos, Philips Hue, Samsung televizyonlar, Apple TV ve Shelly prizler var. Bekchi sadece okuyor; asla giriş yapmıyor, hiçbir şeyi değiştirmiyor.</li>
+<li><b>Tam o sürümdeki bilinen açıklar.</b> NIST’in açık veritabanına, resmi CVE kayıtlarına, Avrupa Birliği’nin açık veritabanına, ABD ve AB’nin şu anda istismar edilen açıklar listelerine bakıyor. Bir açık sizin çalıştırdığınız yazılımdan önce kapatılmışsa, sizi korkutmak yerine onu gizliyor.</li>
+<li><b>Açık kalmış kapılar.</b> Telnet, Android hata ayıklama, şifresiz kamera yayınları, düz HTTP üzerinden yönetim sayfaları, modeminizin size sormadan internete açtığı portlar.</li>
+<li><b>Gizlilik.</b> İsterseniz her cihazın hangi şirketlerle konuştuğunu da gösteriyor; akıllı televizyonların ekranda ne olduğunu raporlamak için kullandığı servisler ve bunu kapatan ayar dahil.</li>
+</ol>
+<p>Kontrol paneli tarayıcınızda açılıyor, dikkat isteyen şeyleri önem sırasına koyuyor ve her biri için çözümü gösteriyor. Wi-Fi ayarlarınıza ve Matter ile Thread akıllı ev cihazlarınıza da bakıyor.</p>
+
+<h2 id="neleri-yapamaz">Neleri yapamaz?</h2>
+<p>Ağ taraması, bir cihazın ağa gösterdiği kadarını görür. Pek çok ev aleti hiç açık bilgisi yayımlamıyor; yani temiz bir sonuç “sorun yok” değil, “bilinen bir şey yok” demek. En iyi savunma hâlâ yazılım güncellemeleri. Bu aynı zamanda erken bir sürüm. Kendi ev ağımda test ettim ve daha çok evde çalıştıkça düzelteceğim şeyler çıkacağını biliyorum.</p>
+
+<h2 id="kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</h2>
+<p>Bekchi’nin kendi kurduğu bağlantılar için evet, hem de varsayılan olarak. Cihaz modellerinizi sorgularken sadece hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 kabul ediyor; yani gönderdiği bilgi bugün kaydedilip yarın çözülemez. Bir veritabanı bunu desteklemiyorsa Bekchi bunu söylüyor, karar sizin. Ayrıca ağınızdaki her cihazı kontrol edip hangilerinin hâlâ klasik şifreleme kullandığını gösteriyor.</p>
+<p>İki şey henüz hazır değil. Geliştirici hesabını kurana kadar uygulama Apple tarafından imzalı değil, güncellemeler de kuantum sonrası bir imza yerine burada yayımlanan bir SHA-256 özetiyle doğrulanıyor.</p>
+
+<h2 id="kurulum">Kurulum</h2>
+<ol>
+<li>Yoksa Homebrew’dan bir kez Python kurun: <code>brew install python</code>. Daha derin sürüm kontrolleri için <code>brew install nmap</code> de ekleyin.</li>
+<li>İndirdiğiniz dosyayı açın ve <b>Bekchi</b>’yi Uygulamalar klasörüne sürükleyin.</li>
+<li>İlk açtığınızda macOS, henüz imzalı olmadığı için uygulamayı engelleyecek. Sistem Ayarları › Gizlilik ve Güvenlik’e gidip <b>Yine de Aç</b>’a tıklayın.</li>
+<li>macOS yerel ağınızdaki cihazları sorduğunda <b>İzin Ver</b>’e, ardından <b>Scan now</b>’a tıklayın.</li>
+</ol>
+<p>Daha sonra güncellemek için Terminal’de <code>bekchi update</code> yazmanız yeterli. Yeni sürümü bu siteden indiriyor, özetini doğruluyor ve ancak ondan sonra yerine koyuyor.</p>
+<p>Bekchi, sahibi olduğunuz ya da test etmeye yetkili olduğunuz ağlarda ücretsiz kullanılabilir. Olduğu gibi, herhangi bir garanti olmadan sunuluyor; tüm koşullar <a href="/bekchi/License.txt">lisansta</a>. Ağınızda ne bulduğunu ve neyi yanlış yaptığını duymayı çok isterim. Bana <a href="https://x.com/mhmdatx">X</a> ya da <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşabilirsiniz.</p>
+        <section class="srcs"><h2 id="sources">Kaynaklar</h2><ol><li><a href="https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip" rel="noopener">Download Bekchi for Mac (version 0.20.0)</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
+        <div class="alsoin"><span>Diğer diller:</span><a href="/blog/bekchi-home-network-security/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/es/blog/bekchi-seguridad-red-de-casa/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/bekchi-seguranca-rede-de-casa/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
+        <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">randevu_al() →</a>
+          <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/&text=Bekchi%3A%20Evinizdeki%20Her%20Cihaz%20%C4%B0%C3%A7in%20Bir%20Gece%20Bek%C3%A7isi" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
+        </div>
+      </div>
+      <aside class="toc" aria-label="Bu sayfada"><div class="k">// bu sayfada</div><ol><li><a href="#ksaca">Kısaca</a></li><li><a href="#neden-bu-isim">Neden bu isim?</a></li><li><a href="#neleri-kontrol-eder">Neleri kontrol eder?</a></li><li><a href="#neleri-yapamaz">Neleri yapamaz?</a></li><li><a href="#kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</a></li><li><a href="#kurulum">Kurulum</a></li></ol>
+        <div class="k">// paylaş</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/&text=Bekchi%3A%20Evinizdeki%20Her%20Cihaz%20%C4%B0%C3%A7in%20Bir%20Gece%20Bek%C3%A7isi" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/" rel="noopener">LinkedIn</a></div></aside>
+    </div>
+  </article>
+  <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
+  <script>var PT={link: "Ba\u011flant\u0131 kopyaland\u0131", summary: "\u00d6zet kopyaland\u0131"};
+(function () {
+  var t = document.getElementById('ptoast');
+  function toast(m) { t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 1600); }
+  function copy(text, msg) {
+    function ok() { toast(msg); }
+    function fb() { var a = document.createElement('textarea'); a.value = text; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  var url = location.href.split('#')[0], title = document.querySelector('.post-head h1').textContent.trim();
+  document.querySelectorAll('[data-pact]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-pact');
+      if (a === 'link') copy(url, PT.link);
+      if (a === 'summary') {
+        var h = document.querySelector('.prose > h2'), ul = h && h.nextElementSibling, lines = [title, ''];
+        if (ul && ul.tagName === 'UL') [].forEach.call(ul.children, function (li) { lines.push('- ' + li.textContent.replace(/\s+/g, ' ').trim()); });
+        lines.push('', url); copy(lines.join('\n'), PT.summary);
+      }
+    });
+  });
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/tr/gizlilik/">Gizlilik</a></span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-11T22:21+00:00">2026-12-11 22:21 UTC</time> · v1.64</span>
+  </div>
+</footer>
+<script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
+  function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); }); }
+  if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || ''); } catch (err) {} }
+  });
+  var cp = document.getElementById('copylink');
+  if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { cp.textContent = COPIED; }); } catch (e) {} });
+  var prog = document.getElementById('prog');
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight; if (prog) prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    var on = null; links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 140) on = a; });
+    links.forEach(function (a) { a.classList.toggle('on', a === on); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>

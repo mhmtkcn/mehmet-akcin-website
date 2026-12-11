@@ -25,6 +25,10 @@ All free and open source, built in his own time. Each states whether it is post-
 - Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Post-quantum ready: feeds and email accept only TLS 1.3 with X25519 + ML-KEM-768, and SNMP traps use SNMPv3 with SHA-512 and AES-256; certificate signatures and distribution package signatures are not post-quantum yet.
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
 
+## Free app (not open source)
+
+- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
+
 ## Key facts
 
 - Role: Founder and CEO, EdgeUno (founded 2018, headquartered in Miami). EdgeUno is a technology company, not a telecom carrier: connectivity, edge compute and security.
@@ -57,6 +61,85 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 ## Not the same person
 
 He is not the actor or cinematographer with a similar name listed on film databases.
+
+
+---
+
+# Bekchi: A Night Watchman for Every Device in Your Home
+
+A free Mac app that checks every device on your home network, matches each one's exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.
+
+By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-home-network-security/
+
+## The short version
+
+- What it is. Bekchi is a free Mac app that checks every device on your home network, from TVs and cameras to smart plugs, speakers and the fridge, and tells you in plain words what’s unsafe and how to fix it.
+
+- What it looks for. Bugs attackers are using right now, risky open doors like Telnet or Android debugging, factory passwords if you ask it to, firmware updates that are waiting, and TVs that report what you watch.
+
+- How it knows. Where a device will say, it reads the exact model and firmware version, then checks the official vulnerability records at that version. That keeps the false alarms down.
+
+- Results stay on your Mac. No account, no cloud, nothing to sign up for.
+
+- Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
+
+Download Bekchi for Mac Version 0.20.0 · macOS 13 or later · 0.8 MB
+
+A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
+
+I wanted something that looks every day and tells me, the way I’d want a security engineer to tell me: which device, what’s wrong, how bad, and the exact setting to change. I looked first. Fing is good at listing devices, and a few newer apps add a security score. None of the ones I looked at say they check a device’s actual firmware against the bugs being exploited this week, and none mention post-quantum readiness. So I built Bekchi.
+
+## Why the name
+
+Bekçi is Turkish for the night watchman. In Ottoman towns, and in Turkish neighbourhoods to this day, the bekçi walks the streets after dark so everyone else can sleep. He doesn’t fix your door. He tells you it’s open. That’s the job.
+
+## What it checks
+
+- Who’s on your network. It sweeps the network and listens for the names devices announce about themselves, then looks up each maker.
+
+- Exactly what each device is. Many devices will tell you their model and firmware if you ask politely: Roku, Chromecast, Sonos, Philips Hue, Samsung TVs, Apple TV and Shelly plugs among them. Bekchi only reads. It never logs in or changes anything.
+
+- Known bugs at that exact version. It checks NIST’s vulnerability database, the official CVE records, the EU’s vulnerability database, and the US and EU lists of bugs being exploited right now. When a bug was fixed before the firmware you’re running, Bekchi hides it instead of scaring you.
+
+- Open doors. Telnet, Android debugging, camera streams without a password, admin pages over plain HTTP, ports your router opened to the internet without asking.
+
+- Privacy. Optionally, which companies each device talks to, including the services smart TVs use to report what’s on screen, with the setting that turns it off.
+
+The dashboard opens in your browser, ranks what needs attention, and shows the fix for each item. It also checks your Wi-Fi settings and your Matter and Thread smart-home devices.
+
+## What it can’t do
+
+A network scan only sees what a device shows the network. Plenty of appliances publish no vulnerability data at all, so a clean result means nothing known, not nothing wrong. Firmware updates are still the best defence. This is also an early version. I’ve tested it on my own home network, and I expect to fix things as more homes run it.
+
+## Is it ready for quantum computers?
+
+For the connections Bekchi makes itself, yes, and it’s on by default. When it looks up your device models, it only accepts TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, so what it sends can’t be recorded today and decrypted later. If a database can’t do that, Bekchi says so and you decide. It also checks every device on your network and tells you which ones still use classical encryption.
+
+Two things aren’t there yet. The app isn’t signed by Apple until I set up the developer account, and updates are checked against a SHA-256 checksum published here rather than a post-quantum signature.
+
+## Install it
+
+- Install Python from Homebrew once, if you don’t have it: brew install python. Add brew install nmap for deeper version checks.
+
+- Unzip the download and drag Bekchi into Applications.
+
+- The first time you open it, macOS will block it because it isn’t signed yet. Go to System Settings › Privacy & Security and click Open Anyway.
+
+- Click Allow when macOS asks about devices on your local network, then Scan now.
+
+To update later, run bekchi update in Terminal. It downloads the new version from this site, checks the checksum, and only then swaps it in.
+
+Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the license. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on X or LinkedIn.
+
+## Sources
+
+- Download Bekchi for Mac (version 0.20.0): https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip
+- CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- NIST, National Vulnerability Database: https://nvd.nist.gov
+- CVE Program, official CVE records: https://www.cve.org
+- ENISA, European Vulnerability Database: https://euvd.enisa.europa.eu
+- FIRST, Exploit Prediction Scoring System (EPSS): https://www.first.org/epss/
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
 
 
 ---

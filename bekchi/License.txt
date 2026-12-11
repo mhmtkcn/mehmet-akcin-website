@@ -1,0 +1,18 @@
+BEKCHI SOFTWARE LICENSE
+
+Copyright (c) 2026 Mehmet Akcin. All rights reserved.
+
+You may install and use Bekchi on computers you own or control, to check
+networks you own or are authorized to test. You may not copy, modify,
+redistribute, reverse-engineer or resell it.
+
+Bekchi scans devices on your local network and asks some of them for their
+model and firmware. It contacts public vulnerability databases (NIST NVD,
+CVE.org, CISA, ENISA EUVD, FIRST EPSS, IEEE, Shodan InternetDB), checks
+mehmet.akcin.net for updates when you run `bekchi update`, and, if you
+connect it, your eero account. Lookups send device makers, models and CVE
+numbers, never your passwords. Results stay on your computer unless you set
+up the weekly email or the multi-home shared folder.
+
+The software is provided "as is", without warranty of any kind. A scan that
+finds nothing does not guarantee a device is secure.
