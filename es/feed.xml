@@ -23,7 +23,7 @@
 <li><b>Gratis, pero no de código abierto.</b> A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.21.0 · macOS 13 o posterior · 0,8 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.22.0 · macOS 13 o posterior · 21 MB</span></p>
 
 <p>Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.</p>
 
@@ -50,10 +50,10 @@
 <p>Hay dos cosas que todavía faltan. La app no está firmada por Apple hasta que configure la cuenta de desarrollador, y las actualizaciones se verifican con un checksum SHA-256 publicado aquí, no con una firma poscuántica.</p>
 
 <h2>Cómo instalarla</h2>
+<p>No hay que instalar nada más: Bekchi trae su propio Python.</p>
 <ol>
-<li>Si no lo tienes, instala Python con Homebrew una sola vez: <code>brew install python</code>. Agrega <code>brew install nmap</code> para revisar versiones más a fondo.</li>
 <li>Descomprime la descarga y arrastra <b>Bekchi</b> a Aplicaciones.</li>
-<li>La primera vez que la abras, macOS la va a bloquear porque todavía no está firmada. Ve a Configuración del Sistema › Privacidad y seguridad y haz clic en <b>Abrir de todas formas</b>.</li>
+<li>La primera vez que la abras, macOS la va a bloquear porque todavía no está firmada. Ve a Configuración del Sistema › Privacidad y seguridad y haz clic en <b>Abrir de todas formas</b>. Si después macOS pregunta por <i>python3.13</i>, apruébalo igual: es el Python que trae Bekchi.</li>
 <li>Haz clic en <b>Permitir</b> cuando macOS pregunte por los dispositivos de tu red local, y luego en <b>Scan now</b>.</li>
 </ol>
 <p>Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra <b>Update now</b>: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe <code>bekchi config --auto-update on</code>.</p>

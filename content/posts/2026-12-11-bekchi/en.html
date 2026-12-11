@@ -7,7 +7,7 @@
 <li><b>Free, but not open source.</b> Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.21.0 · macOS 13 or later · 0.8 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.22.0 · macOS 13 or later · 21 MB</span></p>
 
 <p>A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.</p>
 
@@ -34,10 +34,10 @@
 <p>Two things aren’t there yet. The app isn’t signed by Apple until I set up the developer account, and updates are checked against a SHA-256 checksum published here rather than a post-quantum signature.</p>
 
 <h2>Install it</h2>
+<p>There’s nothing else to install: Bekchi carries its own Python.</p>
 <ol>
-<li>Install Python from Homebrew once, if you don’t have it: <code>brew install python</code>. Add <code>brew install nmap</code> for deeper version checks.</li>
 <li>Unzip the download and drag <b>Bekchi</b> into Applications.</li>
-<li>The first time you open it, macOS will block it because it isn’t signed yet. Go to System Settings › Privacy &amp; Security and click <b>Open Anyway</b>.</li>
+<li>The first time you open it, macOS will block it because it isn’t signed yet. Go to System Settings › Privacy &amp; Security and click <b>Open Anyway</b>. If macOS then asks about <i>python3.13</i>, approve it the same way: it’s Bekchi’s built-in Python.</li>
 <li>Click <b>Allow</b> when macOS asks about devices on your local network, then <b>Scan now</b>.</li>
 </ol>
 <p>Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows <b>Update now</b>: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run <code>bekchi config --auto-update on</code>.</p>

@@ -83,7 +83,7 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 - Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
 
-Download Bekchi for Mac Version 0.21.0 · macOS 13 or later · 0.8 MB
+Download Bekchi for Mac Version 0.22.0 · macOS 13 or later · 21 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
@@ -119,11 +119,11 @@ Two things aren’t there yet. The app isn’t signed by Apple until I set up th
 
 ## Install it
 
-- Install Python from Homebrew once, if you don’t have it: brew install python. Add brew install nmap for deeper version checks.
+There’s nothing else to install: Bekchi carries its own Python.
 
 - Unzip the download and drag Bekchi into Applications.
 
-- The first time you open it, macOS will block it because it isn’t signed yet. Go to System Settings › Privacy & Security and click Open Anyway.
+- The first time you open it, macOS will block it because it isn’t signed yet. Go to System Settings › Privacy & Security and click Open Anyway. If macOS then asks about python3.13, approve it the same way: it’s Bekchi’s built-in Python.
 
 - Click Allow when macOS asks about devices on your local network, then Scan now.
 
