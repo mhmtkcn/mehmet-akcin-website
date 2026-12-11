@@ -61,6 +61,111 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 ---
 
+# Where Latin America's Internet Meets: 665 Data Centers, Market by Market
+
+I mapped every interconnection data center PeeringDB lists in Latin America and the Caribbean. The region's internet runs through a few dozen buildings, and each market has its own shape.
+
+By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/
+
+## The short version
+
+- What I mapped. All 665 interconnection data centers that PeeringDB lists in Latin America and the Caribbean, each sized by how many networks are inside.
+
+- What it shows. The region's internet is concentrated. Only 22 buildings host 50 or more networks, and Brazil alone has 370 of the 665.
+
+- Market by market. São Paulo has the single most connected building, Querétaro has become Mexico's hub, Bogotá pairs with a landing on the Caribbean coast, and Lima runs through one site.
+
+- Where EdgeUno stands. We are on-net at 46 of these sites across eight markets, including 12 of the 20 most connected.
+
+I spend a lot of time explaining where the internet in Latin America actually lives. Not the cables or the towers, but the buildings where networks meet and hand traffic to each other. Where those buildings are, and who is inside them, decides how fast a page loads in Lima or how quickly a game server answers in Bogotá.
+
+So I mapped them. Every dot below is a data center listed in PeeringDB, the database network operators use to say where they are. The bigger the dot, the more networks have registered a presence there. The amber points are where EdgeUno, the company I run, is on-net.
+
+.lmap{width:100%;height:auto;display:block}.lmap .ld{fill:var(--panel-2);stroke:var(--line);stroke-width:.8}.lmap .lf{fill:var(--signal);fill-opacity:.5}.lmap .lh{fill:var(--signal);fill-opacity:.12}.lmap .le{fill:#f5a524;stroke:var(--bg);stroke-width:1.6}.lmap .lr{fill:none;stroke:#f5a524;stroke-opacity:.45;stroke-width:1.4}.lmap text{font-family:var(--body);fill:var(--ink)}.lmap .lt{font-size:19px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.lmap .ls{font-size:16px;fill:var(--muted)}.lmap .lb{fill:var(--panel);stroke:var(--line);stroke-width:1}.lmap .lk{font-family:var(--mono);font-size:14px;fill:var(--muted)}BogotáBarranquillaQuerétaroMexico CityGuadalajaraSantiagoLimaBuenos AiresQuitoSão PauloRio de JaneiroPorto AlegreCuritibaFortalezaBrasíliaSan JuanMiamiDallasLos Angeles↗ to Ashburn and New YorkGreater São Paulo604 networks at Equinix SP4EdgeUno on-net siteData center in PeeringDB, sized by networks present665 interconnection data centers in Latin America and the Caribbean, sized by the networks present in each, with EdgeUno's 46 on-net sites and US gateways in amber. Source: PeeringDB, December 2026.
+
+One note before the markets. "Networks present" is PeeringDB's own count, reported by the operators themselves. It is the best public measure of how connected a building is, but it misses private enterprise and hyperscale sites, so treat every number here as a floor.
+
+## Brazil: one building that outweighs most countries
+
+Brazil has 370 of the 665 facilities, more than every other country on the map combined. Part of that is scale and part is culture. Brazil has thousands of regional ISPs, and IX.br, run by NIC.br, operates public exchanges in dozens of cities. Brazilian operators register everything.
+
+The weight sits west of São Paulo. Equinix SP4 in Barueri has 604 networks present, the most of any building in Latin America. Equinix SP2 next door has 232. Add Equinix SP3, the Ascenty campus in Osasco and Cirion in Cotia, and a handful of sites carry more interconnection than most countries do.
+
+The second tier matters too. Rio de Janeiro has Equinix RJ2 at 183 networks. Fortaleza, where many of the subsea cables to North America, Europe and Africa land, has Tecto TFOR1/2 at 118 and AngoNAP at 60.
+
+EdgeUno is on-net at 12 Brazilian sites, including SP4, SP2, SP3, RJ2, Tecto and AngoNAP, plus Vinhedo, Porto Alegre, Curitiba and Brasília. We peer at IX.br in six cities. Brazil is our largest market, and the footprint shows it.
+
+## Mexico: Querétaro became the hub
+
+Mexico has 54 listed facilities, and its center of gravity has moved out of the capital. KIO Querétaro 1 is the country's most connected site, with 69 networks. Equinix, Ascenty and Triara have all built in Querétaro too. Land, power and lower seismic risk pulled operators north of Mexico City.
+
+Mexico City still matters: KIO México 5 has 30 networks and KIO México 2 has 25. Monterrey and Guadalajara come next, each with a few sites serving the north and the west.
+
+EdgeUno is on-net at 11 sites in Mexico, more than anywhere except Brazil. That includes KIO Querétaro 1, KIO México 1 and 5, Triara and Megacable, and our own Querétaro data centers. We peer at PIT MX.
+
+## Colombia: Bogotá plus a coastal landing
+
+Colombia has 24 listed facilities, and 15 of them are in Bogotá. Equinix BG1 leads with 82 networks and BG2 follows with 42. Outside the capital, the site that matters most is on the Caribbean coast: Tecto in Barranquilla, a cable landing station with 31 networks.
+
+That pairing is the shape of Colombian connectivity. Traffic lands on the coast and crosses the Andes to Bogotá, where most of the networks and content sit.
+
+Colombia is where EdgeUno started. We are on-net at seven sites there, including both Equinix buildings, Tecto in Barranquilla, Odata and our own BOG4, and we peer at NAP Colombia and PIT Colombia.
+
+## Chile: a deep bench in Santiago
+
+Chile has 49 listed facilities, and 32 of them are in Santiago. Cirion SAN1 leads with 71 networks, Ascenty has two buildings at 38 and 27, and Equinix, EdgeConneX, GTD and Entel all operate there.
+
+What stands out is depth. No single building dominates the way SP4 does in Brazil. Santiago has many mid-sized sites instead, which makes it a natural home for cloud build-outs serving the south of the continent.
+
+EdgeUno is on-net at five Santiago sites, including Cirion SAN1, Ascenty SCL01 and our own SCL1, and we peer at PIT Chile.
+
+## Argentina: an exchange that reaches the provinces
+
+Argentina has 70 listed facilities, second only to Brazil, and the reason is CABASE. The Argentine internet chamber lists exchange points in 27 cities, from Jujuy in the north to Río Gallegos in Patagonia, which spreads Argentina's map across the whole country.
+
+The busiest site is CABASE's Buenos Aires exchange, with 159 networks, fourth in the region. Cirion BUE1 follows at 79 and Telecom Argentina's Pacheco data center at 44.
+
+EdgeUno is on-net at four Buenos Aires sites, including Cirion BUE1 and Pacheco, and we peer at AR-IX. The provincial exchanges are where regional ISPs meet first, which makes them worth a closer look.
+
+## Peru: one building carries the market
+
+Peru has 15 listed facilities, and the market runs through one of them. Cirion LIM1 has 67 networks. Equinix LM1 is next at 25, and Telxius in Lurín, where cables land south of Lima, has 18.
+
+With more than twice the networks of any other Peruvian site, LIM1 is the one building a network serving Peru cannot skip. EdgeUno is on-net there, at GTD Peru and at our own LIM1, and we peer at both Lima exchanges.
+
+## Ecuador: split between two cities
+
+Ecuador has 16 listed facilities, but none hosts more than 13 networks. The market is split between Quito, the capital, and Guayaquil, the commercial port, with cables landing at Manta and Salinas. EdgeUno is on-net at three Quito sites, including our own UIO1, and we peer at NAP.EC.
+
+## Central America, the Caribbean and the rest
+
+The smaller markets together list 67 facilities, and most are thin. Puerto Rico has 11, led by FiberX with 17 networks. Panama has nine, all in Panama City, where cables cross between the Atlantic and the Pacific. Guatemala's KIO GTM1 is the strongest site in Central America, with 16. Further south, Paraguay has ten, Venezuela eight, Bolivia two and Uruguay one.
+
+EdgeUno's presence here is our SJU1 data center in San Juan, where we peer at PR-IX.
+
+## The US gateways
+
+A map of Latin America is not complete without the buildings in the United States where the region's traffic is handed to the rest of the world. Much of it passes through Miami. EdgeUno is on-net at five US gateways, in Miami, Ashburn, New York, Los Angeles and Dallas, and peers at exchanges in each. A customer in Lima or Querétaro reaches US content and clouds through them, on one network.
+
+## What it adds up to
+
+Latin America's internet is not spread evenly. Each market has one or two buildings that lead it: SP4 in Brazil, KIO Querétaro 1 in Mexico, Equinix BG1 in Colombia, Cirion in Santiago and Lima, CABASE and Cirion in Buenos Aires. Being in those buildings, and connected between them, is what lets a network serve the region as one place.
+
+That is what we have spent eight years building at EdgeUno. We are on-net in 12 of the region's 20 most connected facilities, and in 12 of the 22 that host 50 or more networks. Many markets, one network.
+
+The data comes from PeeringDB, retrieved on 10 and 11 December 2026. If you run a network in the region and see something I got wrong, tell me on LinkedIn or X.
+
+## Sources
+
+- PeeringDB, facility listings for Latin America and the Caribbean: https://www.peeringdb.com/
+- PeeringDB, EdgeUno (AS7195): https://www.peeringdb.com/asn/7195
+- IX.br, Brazil's internet exchange program run by NIC.br: https://ix.br/
+- CABASE, Argentine internet chamber: https://www.cabase.org.ar/
+- EdgeUno: https://edgeuno.com/
+
+
+---
+
 # Hekim: A Daily House Call for Every Linux Server
 
 A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.
