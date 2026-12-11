@@ -6,7 +6,52 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Hekim: A Daily House Call for Every Linux Server</title>
+    <link>https://mehmet.akcin.net/blog/hekim-linux-security-patching/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/hekim-linux-security-patching/</guid>
+    <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.</description>
+    <content:encoded><![CDATA[<p><i>A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</i></p><h2>The short version</h2>
+<ul>
+<li><b>What it is.</b> Hekim is a small open-source program that keeps Linux servers patched against critical vulnerabilities. One binary, no dependencies, free.</li>
+<li><b>What it does.</b> Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.</li>
+<li><b>Your choice per server.</b> Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it.</li>
+<li><b>When it needs a person,</b> you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.</li>
+<li><b>Post-quantum by default.</b> Every connection it makes uses ML-KEM or strong symmetric crypto, and it refuses anything weaker.</li>
+</ul>
+
+<p>Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.</p>
+
+<p>I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim.</p>
+
+<h2>Why the name</h2>
+<p><i>Hekim</i> is Turkish for physician. The Ottoman palace kept a <i>hekimbaşı</i>, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. That’s the job here. It sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.</p>
+
+<h2>What happens at each visit</h2>
+<ol>
+<li><b>It reads the news.</b> Hekim pulls critical entries from <a href="https://cve.now">cve.now</a>, which merges the CVE List, NVD, GitHub, OSV, CISA’s exploited-vulnerabilities catalogue and EPSS. It also reads the CISA catalogue directly, as a second source. Then it checks which of those entries touch software installed on that server.</li>
+<li><b>It treats, or it reports.</b> On a server set to patch, it installs the security updates your distribution has published, using whatever that server already has: apt, dnf, yum, zypper, apk or pacman. Fixes only ever come from your own repositories. On a server set to notify, it installs nothing.</li>
+<li><b>It checks its work.</b> Anything still pending, anything you told it to leave alone, any critical bug your distribution hasn’t fixed yet, and any reboot that’s needed becomes an open item.</li>
+<li><b>It tells you.</b> Open items show up in the login notice, in an email (only when the list changes, so twice a day doesn’t become spam), and in a trap your monitoring tool can alert on. When it’s all fixed, the notice goes away and you get one “all clear”.</li>
+</ol>
+
+<h2>Patch it, or just tell me</h2>
+<p>Automatic patching is a trade-off. An update can restart a database at the wrong moment. So the choice is one line per server: <code>action = patch</code> or <code>action = notify</code>. The installer asks you when you set it up. On a notify server, whoever reads the notice runs <code>sudo hekim apply</code>, and it’s done.</p>
+<p>My own rule: let it patch the machines you can rebuild in minutes, and keep a person in the loop on anything that holds state or carries traffic. The defaults lean careful, too. It installs security updates only, never reboots unless you allow it inside a window you choose, and keeps your configuration files.</p>
+
+<h2>Is it ready for quantum computers?</h2>
+<p>Yes, for everything Hekim controls, and it’s on by default. It only talks to the CVE feeds and to your mail server over TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, so traffic recorded today can’t be decrypted later. If a server can’t do that, Hekim refuses the connection and tells you, rather than quietly falling back. I checked both feeds with <a href="https://pq.akcin.net">PQ Ready</a> first; both support it. SNMP traps go out as SNMPv3, signed with SHA-512 and encrypted with AES-256. Those are symmetric algorithms, which quantum computers don’t break.</p>
+<p>Two things aren’t there yet, and neither is in Hekim’s hands. Servers still prove their identity with classical certificates until certificate authorities issue post-quantum ones. Your distribution still signs its packages with classical keys.</p>
+
+<h2>Try it</h2>
+<pre><code>git clone https://github.com/mhmtkcn/hekim
+cd hekim &amp;&amp; make &amp;&amp; sudo make install
+sudo hekim -dry-run run</code></pre>
+<p>The last line shows everything it would do and changes nothing. It’s BSD-licensed and lives at <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a>. I’ve tested it end to end on Ubuntu. If you run it on RHEL, SUSE, Alpine or Arch, I’d really like to hear how it goes. Open an issue, or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
   <item>
     <title>The 5 Claude Skills I Use Every Week</title>
     <link>https://mehmet.akcin.net/blog/claude-skills-i-use/</link>

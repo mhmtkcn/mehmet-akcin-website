@@ -1,0 +1,37 @@
+<h2>En pocas palabras</h2>
+<ul>
+<li><b>Qué es.</b> Hekim es un programa pequeño y de código abierto que mantiene los servidores Linux al día frente a vulnerabilidades críticas. Un solo binario, sin dependencias y gratis.</li>
+<li><b>Qué hace.</b> Dos veces al día revisa las fuentes de CVE críticas, instala las actualizaciones de seguridad de tu distribución y luego verifica su propio trabajo.</li>
+<li><b>Tú decides en cada servidor.</b> Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando.</li>
+<li><b>Cuando necesita a una persona,</b> te enteras por tres vías: un aviso al iniciar sesión, un correo y un trap SNMP a tu sistema de monitoreo.</li>
+<li><b>Post-cuántica por defecto.</b> Cada conexión que abre usa ML-KEM o cifrado simétrico fuerte, y rechaza cualquier cosa más débil.</li>
+</ul>
+
+<p>La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.</p>
+
+<p>Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim.</p>
+
+<h2>Por qué el nombre</h2>
+<p><i>Hekim</i> significa médico en turco. El palacio otomano tenía un <i>hekimbaşı</i>, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Ese es el trabajo aquí. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.</p>
+
+<h2>Qué pasa en cada visita</h2>
+<ol>
+<li><b>Se pone al día.</b> Hekim toma las entradas críticas de <a href="https://cve.now">cve.now</a>, que reúne la lista CVE, NVD, GitHub, OSV, el catálogo de vulnerabilidades explotadas de CISA y EPSS. También lee directamente el catálogo de CISA como segunda fuente. Luego revisa cuáles de esas entradas afectan el software instalado en ese servidor.</li>
+<li><b>Trata o informa.</b> En un servidor configurado para parchar, instala las actualizaciones de seguridad que tu distribución ya publicó, con lo que ese servidor ya tenga: apt, dnf, yum, zypper, apk o pacman. Las correcciones solo vienen de tus propios repositorios. En un servidor configurado para notificar, no instala nada.</li>
+<li><b>Revisa su trabajo.</b> Todo lo que siga pendiente, cada paquete que le pediste no tocar, cada falla crítica que tu distribución todavía no corrige y cada reinicio necesario se convierte en un pendiente abierto.</li>
+<li><b>Te avisa.</b> Los pendientes aparecen en el aviso de inicio de sesión, en un correo (solo cuando la lista cambia, para que dos revisiones al día no se vuelvan spam) y en un trap que tu herramienta de monitoreo puede convertir en alerta. Cuando todo queda resuelto, el aviso desaparece y te llega un solo correo de “todo en orden”.</li>
+</ol>
+
+<h2>Parcha, o solo avísame</h2>
+<p>Parchar automáticamente tiene sus riesgos. Una actualización puede reiniciar una base de datos en el peor momento. Por eso la decisión es una sola línea por servidor: <code>action = patch</code> o <code>action = notify</code>. El instalador te lo pregunta cuando lo configuras. En un servidor que solo notifica, quien lea el aviso ejecuta <code>sudo hekim apply</code> y listo.</p>
+<p>Mi regla: deja que parche solo las máquinas que puedes reconstruir en minutos, y deja a una persona pendiente de todo lo que guarda datos o mueve tráfico. Los valores por defecto también son prudentes: instala solo actualizaciones de seguridad, nunca reinicia a menos que lo permitas dentro de una ventana que tú eliges, y respeta tus archivos de configuración.</p>
+
+<h2>¿Está listo para las computadoras cuánticas?</h2>
+<p>Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con <a href="https://pq.akcin.net">PQ Ready</a> y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.</p>
+<p>Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados post-cuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.</p>
+
+<h2>Pruébalo</h2>
+<pre><code>git clone https://github.com/mhmtkcn/hekim
+cd hekim &amp;&amp; make &amp;&amp; sudo make install
+sudo hekim -dry-run run</code></pre>
+<p>La última línea muestra todo lo que haría sin cambiar nada. Tiene licencia BSD y está en <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a>. Lo probé de punta a punta en Ubuntu. Si lo corres en RHEL, SUSE, Alpine o Arch, me encantaría saber cómo te fue. Abre un issue o escríbeme por <a href="https://x.com/mhmdatx">X</a> o <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>

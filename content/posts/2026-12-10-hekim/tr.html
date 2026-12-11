@@ -1,0 +1,37 @@
+<h2>Kısaca</h2>
+<ul>
+<li><b>Ne?</b> Hekim, Linux sunucuları kritik güvenlik açıklarına karşı güncel tutan küçük, açık kaynaklı bir program. Tek bir dosya, hiçbir bağımlılık yok, ücretsiz.</li>
+<li><b>Ne yapıyor?</b> Günde iki kez kritik CVE kaynaklarını okuyor, dağıtımınızın güvenlik güncellemelerini kuruyor ve sonra kendi işini kontrol ediyor.</li>
+<li><b>Her sunucu için seçim sizde.</b> İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız.</li>
+<li><b>Bir insana ihtiyaç olduğunda</b> üç yoldan haberiniz olur: sunucuya girdiğinizde çıkan mesaj, e-posta ve izleme sisteminize giden bir SNMP trap’i.</li>
+<li><b>Varsayılan olarak post-kuantum.</b> Kurduğu her bağlantı ML-KEM ya da güçlü simetrik şifreleme kullanıyor; daha zayıfını kabul etmiyor.</li>
+</ul>
+
+<p>Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.</p>
+
+<p>Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım.</p>
+
+<h2>Neden bu isim?</h2>
+<p>Osmanlı sarayında bir <i>hekimbaşı</i> bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Buradaki iş de tam olarak bu. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.</p>
+
+<h2>Her vizitede ne oluyor?</h2>
+<ol>
+<li><b>Haberleri okuyor.</b> Hekim kritik kayıtları, CVE Listesi, NVD, GitHub, OSV, CISA’nın istismar edilen açıklar kataloğu ve EPSS’i tek yerde toplayan <a href="https://cve.now">cve.now</a>’dan alıyor. İkinci bir kaynak olarak CISA kataloğunu doğrudan da okuyor. Sonra bu kayıtlardan hangilerinin o sunucuda kurulu yazılımı etkilediğine bakıyor.</li>
+<li><b>Ya tedavi ediyor ya da rapor veriyor.</b> Yamaya ayarlı bir sunucuda, dağıtımınızın yayımladığı güvenlik güncellemelerini o sunucuda zaten ne varsa onunla kuruyor: apt, dnf, yum, zypper, apk ya da pacman. Düzeltmeler yalnızca sizin kendi depolarınızdan geliyor. Bildirime ayarlı bir sunucuda hiçbir şey kurmuyor.</li>
+<li><b>Kendi işini kontrol ediyor.</b> Hâlâ bekleyen her şey, dokunmamasını söylediğiniz her paket, dağıtımınızın henüz düzeltmediği her kritik hata ve gereken her yeniden başlatma açık bir madde oluyor.</li>
+<li><b>Size söylüyor.</b> Açık maddeler giriş mesajında, e-postada (yalnızca liste değiştiğinde; günde iki kontrol spama dönüşmesin diye) ve izleme aracınızın alarm verebileceği bir trap’te görünüyor. Her şey düzelince mesaj kayboluyor ve tek bir “her şey yolunda” e-postası geliyor.</li>
+</ol>
+
+<h2>Yamayı yap ya da sadece haber ver</h2>
+<p>Otomatik yama bir denge meselesi. Bir güncelleme, veritabanını tam yanlış anda yeniden başlatabilir. Bu yüzden seçim her sunucu için tek satır: <code>action = patch</code> ya da <code>action = notify</code>. Kurulum sırasında size soruluyor. Bildirime ayarlı bir sunucuda mesajı gören kişi <code>sudo hekim apply</code> yazıyor, iş bitiyor.</p>
+<p>Benim kuralım şu: dakikalar içinde yeniden kurabileceğiniz makineleri bırakın kendisi yamasın; veri tutan ya da trafik taşıyan her şeyde döngüde bir insan olsun. Varsayılanlar da temkinli: sadece güvenlik güncellemelerini kuruyor, siz izin vermedikçe ve seçtiğiniz zaman aralığı dışında asla yeniden başlatmıyor, yapılandırma dosyalarınıza dokunmuyor.</p>
+
+<h2>Kuantum bilgisayarlara hazır mı?</h2>
+<p>Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da <a href="https://pq.akcin.net">PQ Ready</a> ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.</p>
+<p>Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri post-kuantum sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.</p>
+
+<h2>Deneyin</h2>
+<pre><code>git clone https://github.com/mhmtkcn/hekim
+cd hekim &amp;&amp; make &amp;&amp; sudo make install
+sudo hekim -dry-run run</code></pre>
+<p>Son satır, hiçbir şeyi değiştirmeden yapacağı her şeyi gösteriyor. BSD lisanslı ve <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a> adresinde. Ubuntu’da baştan sona test ettim. RHEL, SUSE, Alpine ya da Arch’ta çalıştırırsanız nasıl gittiğini gerçekten duymak isterim. Bir issue açın ya da bana <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>

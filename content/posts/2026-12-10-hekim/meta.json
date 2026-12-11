@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-10",
+  "updated": "2026-12-10",
+  "langs": {
+    "en": {
+      "slug": "hekim-linux-security-patching",
+      "title": "Hekim: A Daily House Call for Every Linux Server",
+      "seo_title": "Hekim: Automatic Linux Security Patching, Open Source | Mehmet Akcin",
+      "subtitle": "A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.",
+      "description": "Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.",
+      "keywords": [
+        "Linux security patching",
+        "automatic updates",
+        "CVE",
+        "CISA KEV",
+        "cve.now",
+        "unattended upgrades",
+        "SNMP trap",
+        "open source",
+        "post-quantum"
+      ],
+      "card": "Hekim: a daily house call for every Linux server."
+    },
+    "tr": {
+      "slug": "hekim-linux-guvenlik-yamasi",
+      "title": "Hekim: Her Linux Sunucusuna Günlük Vizite",
+      "seo_title": "Hekim: Açık Kaynak, Otomatik Linux Güvenlik Yaması | Mehmet Akcin",
+      "subtitle": "Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak post-kuantum.",
+      "description": "Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.",
+      "keywords": [
+        "Linux güvenlik yaması",
+        "otomatik güncelleme",
+        "CVE",
+        "CISA KEV",
+        "cve.now",
+        "SNMP trap",
+        "açık kaynak"
+      ],
+      "card": "Hekim: her Linux sunucusuna günlük vizite."
+    },
+    "es": {
+      "slug": "hekim-parches-de-seguridad-linux",
+      "title": "Hekim: una visita médica diaria para cada servidor Linux",
+      "seo_title": "Hekim: parches de seguridad automáticos para Linux, código abierto | Mehmet Akcin",
+      "subtitle": "Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Post-cuántica por defecto.",
+      "description": "Hekim mantiene tus servidores Linux al día frente a CVE críticas: cve.now y CISA KEV, apt/dnf/zypper/apk/pacman, parchar o solo notificar, MOTD, correo y SNMP.",
+      "keywords": [
+        "parches de seguridad Linux",
+        "actualizaciones automáticas",
+        "CVE",
+        "CISA KEV",
+        "cve.now",
+        "trap SNMP",
+        "código abierto"
+      ],
+      "card": "Hekim: una visita médica diaria para cada servidor Linux."
+    },
+    "pt": {
+      "slug": "hekim-patches-de-seguranca-linux",
+      "title": "Hekim: uma visita médica diária para cada servidor Linux",
+      "seo_title": "Hekim: patches de segurança automáticos para Linux, open source | Mehmet Akcin",
+      "subtitle": "Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vezes por dia, aplica os patches ou só avisa o que está pendente, e chama uma pessoa quando precisa. Pós-quântica por padrão.",
+      "description": "O Hekim mantém servidores Linux em dia contra CVEs críticas: cve.now e CISA KEV, apt/dnf/zypper/apk/pacman, aplicar ou só avisar, MOTD, e-mail e SNMP.",
+      "keywords": [
+        "patches de segurança Linux",
+        "atualizações automáticas",
+        "CVE",
+        "CISA KEV",
+        "cve.now",
+        "trap SNMP",
+        "open source"
+      ],
+      "card": "Hekim: uma visita médica diária para cada servidor Linux."
+    }
+  },
+  "sources": [
+    [
+      "Hekim on GitHub",
+      "https://github.com/mhmtkcn/hekim"
+    ],
+    [
+      "cve.now, a merged feed of CVE, NVD, GitHub, OSV, CISA KEV and EPSS data",
+      "https://cve.now"
+    ],
+    [
+      "PQ Ready, a post-quantum readiness checker",
+      "https://pq.akcin.net"
+    ],
+    [
+      "CISA, Known Exploited Vulnerabilities Catalog",
+      "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    ],
+    [
+      "Vuls, an agentless vulnerability scanner",
+      "https://github.com/future-architect/vuls"
+    ]
+  ]
+}
