@@ -660,7 +660,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 ## Free app (not open source)
 
-- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
+- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
 
 ## Key facts
 

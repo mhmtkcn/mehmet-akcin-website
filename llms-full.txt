@@ -27,7 +27,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 ## Free app (not open source)
 
-- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
+- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); Apple code signing and update signatures are not post-quantum yet.
 
 ## Key facts
 
@@ -83,7 +83,7 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 - Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
 
-Download Bekchi for Mac Version 0.20.0 · macOS 13 or later · 0.8 MB
+Download Bekchi for Mac Version 0.21.0 · macOS 13 or later · 0.8 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
@@ -127,13 +127,13 @@ Two things aren’t there yet. The app isn’t signed by Apple until I set up th
 
 - Click Allow when macOS asks about devices on your local network, then Scan now.
 
-To update later, run bekchi update in Terminal. It downloads the new version from this site, checks the checksum, and only then swaps it in.
+Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows Update now: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run bekchi config --auto-update on.
 
 Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the license. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on X or LinkedIn.
 
 ## Sources
 
-- Download Bekchi for Mac (version 0.20.0): https://mehmet.akcin.net/bekchi/Bekchi-0.20.0-mac.zip
+- Download Bekchi for Mac (latest version): https://mehmet.akcin.net/bekchi/Bekchi-mac.zip
 - CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - NIST, National Vulnerability Database: https://nvd.nist.gov
 - CVE Program, official CVE records: https://www.cve.org
