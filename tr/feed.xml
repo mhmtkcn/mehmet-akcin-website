@@ -23,7 +23,7 @@
 <li><b>Ücretsiz ama açık kaynak değil.</b> Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.23.1 · macOS 13 ve sonrası · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.24.0 · macOS 13 ve sonrası · 21 MB</span></p>
 
 <p>Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.</p>
 
@@ -35,19 +35,19 @@
 <h2>Neleri kontrol eder?</h2>
 <ol>
 <li><b>Ağınızda kimler var?</b> Ağı tarıyor, cihazların kendileri hakkında duyurduğu isimleri dinliyor ve her birinin üreticisini buluyor.</li>
-<li><b>Her cihaz tam olarak ne?</b> Pek çok cihaz kibarca sorulduğunda modelini ve yazılım sürümünü söylüyor: aralarında Roku, Chromecast, Sonos, Philips Hue, Samsung televizyonlar, Apple TV ve Shelly prizler var. Bekchi sadece okuyor; asla giriş yapmıyor, hiçbir şeyi değiştirmiyor.</li>
+<li><b>Her cihaz tam olarak ne?</b> Pek çok cihaz kibarca sorulduğunda modelini ve yazılım sürümünü söylüyor: aralarında Roku, Chromecast, Sonos, Philips Hue, Samsung ve Sony televizyonlar, Apple TV, Shelly ve Kasa prizler, ağ yazıcıları ve her eero cihazı var. Bekchi sadece okuyor; asla giriş yapmıyor, hiçbir şeyi değiştirmiyor.</li>
 <li><b>Tam o sürümdeki bilinen açıklar.</b> NIST’in açık veritabanına, resmi CVE kayıtlarına, Avrupa Birliği’nin açık veritabanına, ABD ve AB’nin şu anda istismar edilen açıklar listelerine bakıyor. Bir açık sizin çalıştırdığınız yazılımdan önce kapatılmışsa, sizi korkutmak yerine onu gizliyor.</li>
 <li><b>Açık kalmış kapılar.</b> Telnet, Android hata ayıklama, şifresiz kamera yayınları, düz HTTP üzerinden yönetim sayfaları, modeminizin size sormadan internete açtığı portlar.</li>
 <li><b>Gizlilik.</b> İsterseniz her cihazın hangi şirketlerle konuştuğunu da gösteriyor; akıllı televizyonların ekranda ne olduğunu raporlamak için kullandığı servisler ve bunu kapatan ayar dahil.</li>
 </ol>
-<p>Kontrol paneli tarayıcınızda açılıyor, dikkat isteyen şeyleri önem sırasına koyuyor ve her biri için çözümü gösteriyor. Wi-Fi ayarlarınıza ve Matter ile Thread akıllı ev cihazlarınıza da bakıyor.</p>
+<p>Kontrol paneli tarayıcınızda açılıyor, dikkat isteyen şeyleri önem sırasına koyuyor ve her biri için çözümü gösteriyor. Yaptıklarınızı düzeltme listesinde işaretleyin; bir sonraki tarama her birinin gerçekten düzeldiğini doğruluyor. Tek tıkla yazdırabileceğiniz ya da PDF olarak kaydedebileceğiniz bir ev güvenliği raporu da alıyorsunuz. Wi-Fi ayarlarınıza ve Matter ile Thread akıllı ev cihazlarınıza da bakıyor.</p>
 
 <h2>Neleri yapamaz?</h2>
 <p>Ağ taraması, bir cihazın ağa gösterdiği kadarını görür. Pek çok ev aleti hiç açık bilgisi yayımlamıyor; yani temiz bir sonuç “sorun yok” değil, “bilinen bir şey yok” demek. En iyi savunma hâlâ yazılım güncellemeleri. Bu aynı zamanda erken bir sürüm. Kendi ev ağımda test ettim ve daha çok evde çalıştıkça düzelteceğim şeyler çıkacağını biliyorum.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
 <p>Bekchi’nin kendi kurduğu bağlantılar için evet, hem de varsayılan olarak. Cihaz modellerinizi sorgularken sadece hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 kabul ediyor; yani gönderdiği bilgi bugün kaydedilip yarın çözülemez. Bir veritabanı bunu desteklemiyorsa Bekchi bunu söylüyor, karar sizin. Ayrıca ağınızdaki her cihazı kontrol edip hangilerinin hâlâ klasik şifreleme kullandığını gösteriyor.</p>
-<p>İki şey henüz hazır değil. Geliştirici hesabını kurana kadar uygulama Apple tarafından imzalı değil, güncellemeler de kuantum sonrası bir imza yerine burada yayımlanan bir SHA-256 özetiyle doğrulanıyor.</p>
+<p>Güncellemeler kuantum sonrası imza standardı ML-DSA-65 (FIPS 204) ile imzalanıyor. Uygulama yalnızca Bekchi’nin kendi anahtarıyla imzalanmış bir sürümü kuruyor; bu sitedeki dosyayla biri oynarsa güncelleme reddediliyor. Henüz hazır olmayan tek şey: geliştirici hesabını kurana kadar uygulama Apple tarafından imzalı değil.</p>
 
 <h2>Kurulum</h2>
 <p>Başka bir şey kurmanıza gerek yok; Bekchi kendi Python’unu içinde taşıyor.</p>
