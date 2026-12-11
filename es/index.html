@@ -426,6 +426,57 @@
     .bar, .pal, .try, .routebox .pkt { display: none !important; }
     body { font-size: 11pt; background: #fff; }
   }
+
+  /* refresh: project cards */
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .group-h { border-bottom: 0; padding-bottom: 0; }
+  .proj { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); position: relative; transition: border-color .2s, transform .2s; }
+  .proj:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
+  .proj:target { background: var(--panel); border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft), var(--shadow); }
+  .pname { padding-right: 168px; min-height: 30px; margin-bottom: 14px; }
+  .pname code { font-size: 22px; }
+  .pname small { font-size: 13.5px; margin-top: 4px; }
+  .pbody { display: flex; flex-direction: column; flex: 1; }
+  .pbody p { font-size: 16px; }
+  .pbody .pq { font-size: 14px; line-height: 1.55; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); max-width: none; display: block; }
+  .pq b { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; gap: 7px; }
+  .pq b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+  .js .pq b:not(.na)::before { animation: led 2.8s ease-in-out infinite; }
+  @keyframes led { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 10%, transparent); } }
+  .proj, .pbody { min-width: 0; }
+  .install { margin-top: 14px; align-self: flex-start; }
+  .install code { min-width: 0; }
+  .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: auto; padding-top: 16px; }
+  .plinks .btn { flex: 0 0 auto; }
+  .kitnote { margin-top: 14px; }
+
+  /* refresh: section permalinks, current job */
+  .sh h2 { position: relative; }
+  .hlink { position: absolute; left: -0.9em; top: 0; padding-right: .2em; color: var(--dim); font-family: var(--mono); font-weight: 400; opacity: 0; text-decoration: none; transition: opacity .15s; }
+  .sh:hover .hlink, .hlink:focus-visible { opacity: 1; }
+  .hlink:hover { color: var(--signal); text-decoration: none; }
+  .hops li:last-child h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
+
+  /* refresh: bio expand */
+  .biomore { display: none; }
+
+  @media (max-width: 720px) {
+    .pgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .proj { padding: 20px 18px; }
+    .pname { padding-right: 0; }
+    .pq b { position: static; margin-bottom: 6px; }
+    .pbody .pq { display: flex; }
+    .hlink { display: none; }
+    /* swipe rows instead of long stacks */
+    .posts, .life { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none; }
+    .posts::-webkit-scrollbar, .life::-webkit-scrollbar { display: none; }
+    .posts > *, .life > * { scroll-snap-align: start; }
+    .js .bio.clamp #biotext { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+    .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
 </style>
 <style>
   /* ---------- homepage ---------- */
@@ -595,6 +646,57 @@
     .js .route a::before { animation: none; border-color: var(--signal); background: var(--signal); }
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
+
+  /* refresh: project cards */
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .group-h { border-bottom: 0; padding-bottom: 0; }
+  .proj { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); position: relative; transition: border-color .2s, transform .2s; }
+  .proj:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
+  .proj:target { background: var(--panel); border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft), var(--shadow); }
+  .pname { padding-right: 168px; min-height: 30px; margin-bottom: 14px; }
+  .pname code { font-size: 22px; }
+  .pname small { font-size: 13.5px; margin-top: 4px; }
+  .pbody { display: flex; flex-direction: column; flex: 1; }
+  .pbody p { font-size: 16px; }
+  .pbody .pq { font-size: 14px; line-height: 1.55; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); max-width: none; display: block; }
+  .pq b { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; gap: 7px; }
+  .pq b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+  .js .pq b:not(.na)::before { animation: led 2.8s ease-in-out infinite; }
+  @keyframes led { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 10%, transparent); } }
+  .proj, .pbody { min-width: 0; }
+  .install { margin-top: 14px; align-self: flex-start; }
+  .install code { min-width: 0; }
+  .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: auto; padding-top: 16px; }
+  .plinks .btn { flex: 0 0 auto; }
+  .kitnote { margin-top: 14px; }
+
+  /* refresh: section permalinks, current job */
+  .sh h2 { position: relative; }
+  .hlink { position: absolute; left: -0.9em; top: 0; padding-right: .2em; color: var(--dim); font-family: var(--mono); font-weight: 400; opacity: 0; text-decoration: none; transition: opacity .15s; }
+  .sh:hover .hlink, .hlink:focus-visible { opacity: 1; }
+  .hlink:hover { color: var(--signal); text-decoration: none; }
+  .hops li:last-child h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
+
+  /* refresh: bio expand */
+  .biomore { display: none; }
+
+  @media (max-width: 720px) {
+    .pgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .proj { padding: 20px 18px; }
+    .pname { padding-right: 0; }
+    .pq b { position: static; margin-bottom: 6px; }
+    .pbody .pq { display: flex; }
+    .hlink { display: none; }
+    /* swipe rows instead of long stacks */
+    .posts, .life { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none; }
+    .posts::-webkit-scrollbar, .life::-webkit-scrollbar { display: none; }
+    .posts > *, .life > * { scroll-snap-align: start; }
+    .js .bio.clamp #biotext { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+    .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
 </style>
 
 </head>
@@ -696,6 +798,7 @@
 
       <div class="group">
         <div class="group-h"><h3>En la web</h3><p>Úselas en su navegador. No hay nada que instalar.</p></div>
+        <div class="pgrid">
 
         <article class="proj" id="p-pq">
           <div class="pname"><code>PQ Ready</code><small>pq.akcin.net</small></div>
@@ -714,10 +817,12 @@
           </div>
           <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Abrir Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Código fuente</a></div>
         </article>
+        </div>
       </div>
 
       <div class="group">
         <div class="group-h"><h3>El kit anycast</h3><p>Opere su propio servicio de DNS y de hora en su propio espacio de IP. Cada uno es un binario pequeño para Linux, sin dependencias.</p></div>
+        <div class="pgrid">
 
         <article class="proj" id="p-ferman">
           <div class="pname"><code>Ferman DNS</code><small>ferman: el decreto del sultán, la última palabra</small></div>
@@ -758,11 +863,13 @@
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Código fuente</a></div>
         </article>
+        </div>
         <p class="kitnote">Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.</p>
       </div>
 
       <div class="group">
         <div class="group-h"><h3>En tus servidores</h3><p>Cuida las máquinas sobre las que corre todo lo demás.</p></div>
+        <div class="pgrid">
 
         <article class="proj" id="p-hekim">
           <div class="pname"><code>Hekim</code><small>hekim: el médico que cuidaba el palacio todos los días</small></div>
@@ -780,6 +887,7 @@
           </div>
           <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar para Mac</a><a class="btn" href="/es/blog/bekchi-seguridad-red-de-casa/">Leer más</a></div>
         </article>
+        </div>
       </div>
 
       <div class="earlier">
@@ -884,9 +992,10 @@
     <section id="about">
       <div class="sh"><span class="num">05</span><h2>Sobre mí</h2></div>
       <div class="about">
-        <div class="card bio" id="bio">
+        <div class="card bio clamp" id="bio">
           <div class="k">Biografía corta, puede copiarla para presentaciones y programas de eventos</div>
           <p id="biotext">Mehmet Akcin es el fundador y CEO de EdgeUno, una compañía de tecnología que ofrece soluciones de conectividad, edge computing y seguridad en ocho países de las Américas. Fundó EdgeUno en 2018, después de que un viaje a Colombia le mostrara lo rezagado que estaba internet en Latinoamérica. En ICANN, Mehmet ayudó a operar L-root y formó parte del equipo que firmó la zona raíz del DNS. Antes de EdgeUno lideró equipos de ingeniería en Microsoft y Yahoo, y fundó IX.PR, el primer punto de intercambio de internet del Caribe. Es inventor de 10 patentes otorgadas en Estados Unidos en seguridad DNS, mitigación de ataques de red y distribución de contenido. También asesora a Jerry Tang, CEO de AIB Data Centers (NYSE American: AIB). Nació en Estambul, vive en Miami y habla inglés, turco y español. Está casado y es padre de dos hijos. En su tiempo libre crea herramientas de internet de código abierto, entre ellas PQ Ready, un verificador de preparación poscuántica, y Menzil, un traceroute visual.</p>
+          <button class="kbd biomore" id="biomore" type="button">Ver la biografía completa</button>
           <button class="kbd" id="biocopy" type="button">copiar biografía</button>
         </div>
         <div class="stack">
@@ -937,7 +1046,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-11T22:32+00:00">2026-12-11 22:32 UTC</time> · v1.66</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-11T22:35+00:00">2026-12-11 22:35 UTC</time> · v1.67</span>
   </div>
 </footer>
 
@@ -1116,6 +1225,12 @@
     var t = document.getElementById('biotext').textContent;
     function done() { bc.textContent = 'copiada ✓'; setTimeout(function () { bc.textContent = 'copiar biografía'; }, 1600); }
     try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
+  });
+  var bm = document.getElementById('biomore');
+  if (bm) bm.addEventListener('click', function () { document.getElementById('bio').classList.remove('clamp'); bc.focus(); });
+  document.querySelectorAll('main section[id] > .sh h2').forEach(function (h) {
+    var a = document.createElement('a'); a.className = 'hlink'; a.href = '#' + h.closest('section').id;
+    a.textContent = '#'; a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; h.prepend(a);
   });
   try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
 })();
