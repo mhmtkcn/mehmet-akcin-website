@@ -18,7 +18,7 @@
 <ul>
 <li><b>Ne?</b> Hekim, Linux sunucuları kritik güvenlik açıklarına karşı güncel tutan küçük, açık kaynaklı bir program. Tek bir dosya, hiçbir bağımlılık yok, ücretsiz.</li>
 <li><b>Ne yapıyor?</b> Günde iki kez kritik CVE kaynaklarını okuyor, dağıtımınızın güvenlik güncellemelerini kuruyor ve sonra kendi işini kontrol ediyor.</li>
-<li><b>Her sunucu için seçim sizde.</b> İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız.</li>
+<li><b>Her sunucu için seçim sizde.</b> İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız. Kurulduğu haliyle sadece haber verir.</li>
 <li><b>Bir insana ihtiyaç olduğunda</b> üç yoldan haberiniz olur: sunucuya girdiğinizde çıkan mesaj, e-posta ve izleme sisteminize giden bir SNMP trap’i.</li>
 <li><b>Varsayılan olarak post-kuantum.</b> Kurduğu her bağlantı ML-KEM ya da güçlü simetrik şifreleme kullanıyor; daha zayıfını kabul etmiyor.</li>
 </ul>
@@ -41,6 +41,12 @@
 <h2>Yamayı yap ya da sadece haber ver</h2>
 <p>Otomatik yama bir denge meselesi. Bir güncelleme, veritabanını tam yanlış anda yeniden başlatabilir. Bu yüzden seçim her sunucu için tek satır: <code>action = patch</code> ya da <code>action = notify</code>. Kurulum sırasında size soruluyor. Bildirime ayarlı bir sunucuda mesajı gören kişi <code>sudo hekim apply</code> yazıyor, iş bitiyor.</p>
 <p>Benim kuralım şu: dakikalar içinde yeniden kurabileceğiniz makineleri bırakın kendisi yamasın; veri tutan ya da trafik taşıyan her şeyde döngüde bir insan olsun. Varsayılanlar da temkinli: sadece güvenlik güncellemelerini kuruyor, siz izin vermedikçe ve seçtiğiniz zaman aralığı dışında asla yeniden başlatmıyor, yapılandırma dosyalarınıza dokunmuyor.</p>
+
+<h2>Güncelleme: varsayılan olarak güvenli (sürüm 1.3)</h2>
+<p>Bu yazıyı yayımladıktan birkaç saat sonra varsayılanları değiştirdim. <b>Hekim artık kurulduğu haliyle hiçbir şeyi değiştirmiyor.</b> Kaynakları okuyor ve bulduklarını size söylüyor. Otomatik yama, otomatik yeniden başlatma ve yeni gelen önlemler siz açana kadar kapalı; kurulum programı da kendi başına yama yapmadan önce sizden “yes” yazmanızı istiyor.</p>
+<p><b>Düzeltme gelene kadar geçen süre için önlemler.</b> Bir açık aktif olarak istismar ediliyorsa ve dağıtımınızda henüz düzeltmesi yoksa, Hekim bir ayarı değiştirebilir, bir portu kendi ağlarınız dışındaki herkese kapatabilir, bir servisi durdurabilir ya da sizin yazdığınız bir komutu çalıştırabilir. Sadece o sunucuda root yetkisiyle yazılmış kuralları kullanıyor; bir kaynağın söylediği hiçbir şeyi uygulamıyor. SSH’ı, veritabanlarını, DNS’i, yönlendirmeyi ya da web sunucularını asla durdurmuyor, 22. portu asla kapatmıyor ve kendi oluşturmadığı bir dosyanın üzerine asla yazmıyor. Dağıtım düzeltmeyi yayımladığında her değişiklik otomatik olarak geri alınıyor. Başlangıç için <a href="https://github.com/mhmtkcn/hekim/tree/main/packaging/mitigations.d.example">örnek kurallar</a> var.</p>
+<p><b>Geliştiricinin yayımladığı ama dağıtımınıza henüz gelmemiş düzeltmeler.</b> Hekim üreticinin güvenlik bildirimini ya da yama bağlantısını ve CISA’nın önerdiği adımı gösteriyor; ama paket yöneticiniz dışından hâlâ hiçbir kod indirmiyor. Üreticinin kendi deposunu eklerseniz, Hekim onu da diğerleri gibi kullanıyor.</p>
+<p>Hekim ücretsiz bir yazılım; olduğu gibi, hiçbir garanti verilmeden sunuluyor. Otomatik bir özelliği açarsanız riski size ait. Lütfen önce <a href="https://github.com/mhmtkcn/hekim/blob/main/DISCLAIMER.md">sorumluluk reddi metnini</a> okuyun.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
 <p>Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da <a href="https://pq.akcin.net">PQ Ready</a> ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.</p>

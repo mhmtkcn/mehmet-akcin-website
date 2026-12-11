@@ -18,7 +18,7 @@
 <ul>
 <li><b>Qué es.</b> Hekim es un programa pequeño y de código abierto que mantiene los servidores Linux al día frente a vulnerabilidades críticas. Un solo binario, sin dependencias y gratis.</li>
 <li><b>Qué hace.</b> Dos veces al día revisa las fuentes de CVE críticas, instala las actualizaciones de seguridad de tu distribución y luego verifica su propio trabajo.</li>
-<li><b>Tú decides en cada servidor.</b> Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando.</li>
+<li><b>Tú decides en cada servidor.</b> Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando. Recién instalado, solo te avisa.</li>
 <li><b>Cuando necesita a una persona,</b> te enteras por tres vías: un aviso al iniciar sesión, un correo y un trap SNMP a tu sistema de monitoreo.</li>
 <li><b>Post-cuántica por defecto.</b> Cada conexión que abre usa ML-KEM o cifrado simétrico fuerte, y rechaza cualquier cosa más débil.</li>
 </ul>
@@ -41,6 +41,12 @@
 <h2>Parcha, o solo avísame</h2>
 <p>Parchar automáticamente tiene sus riesgos. Una actualización puede reiniciar una base de datos en el peor momento. Por eso la decisión es una sola línea por servidor: <code>action = patch</code> o <code>action = notify</code>. El instalador te lo pregunta cuando lo configuras. En un servidor que solo notifica, quien lea el aviso ejecuta <code>sudo hekim apply</code> y listo.</p>
 <p>Mi regla: deja que parche solo las máquinas que puedes reconstruir en minutos, y deja a una persona pendiente de todo lo que guarda datos o mueve tráfico. Los valores por defecto también son prudentes: instala solo actualizaciones de seguridad, nunca reinicia a menos que lo permitas dentro de una ventana que tú eliges, y respeta tus archivos de configuración.</p>
+
+<h2>Actualización: seguro por defecto (versión 1.3)</h2>
+<p>Unas horas después de publicar esto cambié los valores por defecto. <b>Recién instalado, Hekim ya no cambia nada.</b> Revisa las fuentes y te cuenta lo que encuentra. El parcheo automático, los reinicios automáticos y las nuevas mitigaciones quedan apagados hasta que tú los enciendas, y el instalador te pide escribir “yes” antes de parchar por su cuenta.</p>
+<p><b>Mitigaciones, para el tiempo en que todavía no hay corrección.</b> Si una falla se está explotando y tu distribución aún no tiene la corrección, Hekim puede cambiar un ajuste, cerrar un puerto a todos menos a tus propias redes, detener un servicio o ejecutar un comando que tú escribiste. Solo usa reglas que un usuario root escribió en ese servidor, nunca lo que diga una fuente. Nunca detiene SSH, bases de datos, DNS, enrutamiento ni servidores web, nunca bloquea el puerto 22 y nunca sobrescribe un archivo que no haya creado. Cada cambio se deshace solo cuando la distribución publica la corrección. Hay <a href="https://github.com/mhmtkcn/hekim/tree/main/packaging/mitigations.d.example">reglas de ejemplo</a> para empezar.</p>
+<p><b>Correcciones que ya existen en el proyecto original pero no en tu distribución.</b> Hekim muestra el aviso o el parche del fabricante y la acción que recomienda CISA, pero sigue sin descargar código de fuera de tu gestor de paquetes. Si agregas el repositorio propio del fabricante, Hekim lo usa como cualquier otro.</p>
+<p>Hekim es software gratuito, entregado tal cual, sin ninguna garantía. Si activas algo automático, lo haces bajo tu propio riesgo. Lee primero el <a href="https://github.com/mhmtkcn/hekim/blob/main/DISCLAIMER.md">descargo de responsabilidad</a>.</p>
 
 <h2>¿Está listo para las computadoras cuánticas?</h2>
 <p>Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con <a href="https://pq.akcin.net">PQ Ready</a> y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.</p>

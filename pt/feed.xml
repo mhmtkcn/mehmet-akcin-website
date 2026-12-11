@@ -18,7 +18,7 @@
 <ul>
 <li><b>O que é.</b> O Hekim é um programa pequeno e open source que mantém servidores Linux em dia contra vulnerabilidades críticas. Um único binário, sem dependências, de graça.</li>
 <li><b>O que ele faz.</b> Duas vezes por dia ele lê os feeds de CVEs críticas, instala as atualizações de segurança da sua distribuição e depois confere o próprio trabalho.</li>
-<li><b>Você escolhe em cada servidor.</b> Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando.</li>
+<li><b>Você escolhe em cada servidor.</b> Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando. Recém-instalado, ele só avisa.</li>
 <li><b>Quando precisa de uma pessoa,</b> você fica sabendo de três jeitos: um aviso no login, um e-mail e um trap SNMP para o seu sistema de monitoramento.</li>
 <li><b>Pós-quântica por padrão.</b> Toda conexão que ele abre usa ML-KEM ou criptografia simétrica forte, e recusa qualquer coisa mais fraca.</li>
 </ul>
@@ -41,6 +41,12 @@
 <h2>Aplica o patch, ou só me avisa</h2>
 <p>Patch automático tem seus riscos. Uma atualização pode reiniciar um banco de dados na pior hora. Por isso a escolha é uma linha por servidor: <code>action = patch</code> ou <code>action = notify</code>. O instalador pergunta na hora da configuração. Num servidor que só avisa, quem lê o aviso roda <code>sudo hekim apply</code> e pronto.</p>
 <p>Minha regra: deixe ele aplicar sozinho nas máquinas que você recria em minutos, e mantenha uma pessoa no circuito em tudo que guarda dados ou carrega tráfego. Os padrões também são cuidadosos: só atualizações de segurança, nunca reinicia a não ser que você permita dentro de uma janela que você escolhe, e mantém os seus arquivos de configuração.</p>
+
+<h2>Atualização: seguro por padrão (versão 1.3)</h2>
+<p>Algumas horas depois de publicar este texto, mudei os padrões. <b>Recém-instalado, o Hekim agora não muda nada.</b> Ele lê os feeds e conta o que encontrou. Patch automático, reboot automático e as novas mitigações ficam desligados até você ligar, e o instalador pede para você digitar “yes” antes de aplicar patches por conta própria.</p>
+<p><b>Mitigações, para o intervalo antes de existir correção.</b> Quando uma falha está sendo explorada e a sua distribuição ainda não tem correção, o Hekim pode mudar uma configuração, fechar uma porta para todo mundo fora das suas redes, parar um serviço ou rodar um comando que você escreveu. Ele só usa regras escritas por um usuário root naquele servidor, nunca o que um feed diz. Nunca para SSH, bancos de dados, DNS, roteamento ou servidores web, nunca bloqueia a porta 22 e nunca sobrescreve um arquivo que não criou. Cada mudança é desfeita sozinha quando a distribuição publica a correção. Há <a href="https://github.com/mhmtkcn/hekim/tree/main/packaging/mitigations.d.example">regras de exemplo</a> para começar.</p>
+<p><b>Correções que já existem no projeto original, mas ainda não na sua distribuição.</b> O Hekim mostra o boletim ou o patch do fabricante e a ação que a CISA recomenda, mas continua sem baixar código de fora do seu gerenciador de pacotes. Se você adicionar o repositório oficial do fabricante, o Hekim usa como qualquer outro.</p>
+<p>O Hekim é software gratuito, fornecido como está, sem garantia de nenhum tipo. Se você ligar algo automático, é por sua conta e risco. Leia antes o <a href="https://github.com/mhmtkcn/hekim/blob/main/DISCLAIMER.md">aviso de isenção de responsabilidade</a>.</p>
 
 <h2>Está pronto para os computadores quânticos?</h2>
 <p>Sim, em tudo que depende do Hekim, e já vem ligado. Ele só conversa com os feeds de CVE e com o seu servidor de e-mail por TLS 1.3 com a troca de chaves híbrida X25519 + ML-KEM-768, então o tráfego gravado hoje não vai poder ser decifrado depois. Se um servidor não suporta isso, o Hekim recusa a conexão e avisa, em vez de voltar em silêncio para o clássico. Antes conferi os dois feeds com o <a href="https://pq.akcin.net">PQ Ready</a>, e os dois suportam. Os traps SNMP saem por SNMPv3, assinados com SHA-512 e criptografados com AES-256. São algoritmos simétricos, que computadores quânticos não quebram.</p>

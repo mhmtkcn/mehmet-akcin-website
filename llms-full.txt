@@ -73,7 +73,7 @@ By Mehmet Akcin, December 10, 2026. URL: https://mehmet.akcin.net/blog/hekim-lin
 
 - What it does. Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.
 
-- Your choice per server. Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it.
+- Your choice per server. Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it. Out of the box, it only tells you.
 
 - When it needs a person, you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.
 
@@ -102,6 +102,16 @@ Hekim is Turkish for physician. The Ottoman palace kept a hekimbaşı, a chief p
 Automatic patching is a trade-off. An update can restart a database at the wrong moment. So the choice is one line per server: action = patch or action = notify. The installer asks you when you set it up. On a notify server, whoever reads the notice runs sudo hekim apply, and it’s done.
 
 My own rule: let it patch the machines you can rebuild in minutes, and keep a person in the loop on anything that holds state or carries traffic. The defaults lean careful, too. It installs security updates only, never reboots unless you allow it inside a window you choose, and keeps your configuration files.
+
+## Update: safe by default (version 1.3)
+
+A few hours after I published this, I changed the defaults. Out of the box, Hekim now changes nothing. It reads the feeds and tells you what it finds. Automatic patching, automatic reboots and the new mitigations are all off until you turn them on, and the installer makes you type “yes” before it patches on its own.
+
+Mitigations, for the gap before a fix exists. When a bug is being exploited and your distribution has no fix yet, Hekim can change a setting, close a port to everyone but your own networks, stop a service, or run a command you wrote. It only uses rules a root user wrote on that server, never anything a feed says. It will never stop SSH, databases, DNS, routing or web servers, never firewall port 22, and never overwrite a file it didn’t create. Each change is undone automatically once the distribution ships the fix. There are example rules to start from.
+
+Fixes that exist upstream but not in your distribution yet. Hekim shows the vendor’s advisory or patch link and CISA’s recommended action, but it still never downloads code from outside your package manager. If you add the vendor’s own repository, Hekim uses it like any other.
+
+Hekim is free software, provided as is, without warranty of any kind. If you turn on anything automatic, you do it at your own risk. Please read the disclaimer first.
 
 ## Is it ready for quantum computers?
 

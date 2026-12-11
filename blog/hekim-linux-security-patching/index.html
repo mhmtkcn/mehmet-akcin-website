@@ -88,7 +88,7 @@
       "url": "https://mehmet.akcin.net/blog/hekim-linux-security-patching/",
       "image": "https://mehmet.akcin.net/og/2026-12-10-hekim-en.png",
       "keywords": "Linux security patching, automatic updates, CVE, CISA KEV, cve.now, unattended upgrades, SNMP trap, open source, post-quantum",
-      "wordCount": 812,
+      "wordCount": 1061,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -406,12 +406,12 @@
       <h1 itemprop="headline">Hekim: A Daily House Call for Every Linux Server</h1>
       <p class="dek">A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-10">December 10, 2026</time> · 4 min read</span></div>
+        <time itemprop="datePublished" datetime="2026-12-10">December 10, 2026</time> · 5 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 10, 2026</div></div>
-      <div><div class="k">Reading time</div><div class="v">4 <small>min</small></div></div>
-      <div><div class="k">Sections</div><div class="v">6</div></div>
+      <div><div class="k">Reading time</div><div class="v">5 <small>min</small></div></div>
+      <div><div class="k">Sections</div><div class="v">7</div></div>
       <div><div class="k">Sources</div><div class="v">5</div></div>
       <div><div class="k">Languages</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
@@ -428,7 +428,7 @@
 <ul>
 <li><b>What it is.</b> Hekim is a small open-source program that keeps Linux servers patched against critical vulnerabilities. One binary, no dependencies, free.</li>
 <li><b>What it does.</b> Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.</li>
-<li><b>Your choice per server.</b> Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it.</li>
+<li><b>Your choice per server.</b> Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it. Out of the box, it only tells you.</li>
 <li><b>When it needs a person,</b> you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.</li>
 <li><b>Post-quantum by default.</b> Every connection it makes uses ML-KEM or strong symmetric crypto, and it refuses anything weaker.</li>
 </ul>
@@ -452,6 +452,12 @@
 <p>Automatic patching is a trade-off. An update can restart a database at the wrong moment. So the choice is one line per server: <code>action = patch</code> or <code>action = notify</code>. The installer asks you when you set it up. On a notify server, whoever reads the notice runs <code>sudo hekim apply</code>, and it’s done.</p>
 <p>My own rule: let it patch the machines you can rebuild in minutes, and keep a person in the loop on anything that holds state or carries traffic. The defaults lean careful, too. It installs security updates only, never reboots unless you allow it inside a window you choose, and keeps your configuration files.</p>
 
+<h2 id="update-safe-by-default-version-1-3">Update: safe by default (version 1.3)</h2>
+<p>A few hours after I published this, I changed the defaults. <b>Out of the box, Hekim now changes nothing.</b> It reads the feeds and tells you what it finds. Automatic patching, automatic reboots and the new mitigations are all off until you turn them on, and the installer makes you type “yes” before it patches on its own.</p>
+<p><b>Mitigations, for the gap before a fix exists.</b> When a bug is being exploited and your distribution has no fix yet, Hekim can change a setting, close a port to everyone but your own networks, stop a service, or run a command you wrote. It only uses rules a root user wrote on that server, never anything a feed says. It will never stop SSH, databases, DNS, routing or web servers, never firewall port 22, and never overwrite a file it didn’t create. Each change is undone automatically once the distribution ships the fix. There are <a href="https://github.com/mhmtkcn/hekim/tree/main/packaging/mitigations.d.example">example rules</a> to start from.</p>
+<p><b>Fixes that exist upstream but not in your distribution yet.</b> Hekim shows the vendor’s advisory or patch link and CISA’s recommended action, but it still never downloads code from outside your package manager. If you add the vendor’s own repository, Hekim uses it like any other.</p>
+<p>Hekim is free software, provided as is, without warranty of any kind. If you turn on anything automatic, you do it at your own risk. Please read the <a href="https://github.com/mhmtkcn/hekim/blob/main/DISCLAIMER.md">disclaimer</a> first.</p>
+
 <h2 id="is-it-ready-for-quantum-computers">Is it ready for quantum computers?</h2>
 <p>Yes, for everything Hekim controls, and it’s on by default. It only talks to the CVE feeds and to your mail server over TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, so traffic recorded today can’t be decrypted later. If a server can’t do that, Hekim refuses the connection and tells you, rather than quietly falling back. I checked both feeds with <a href="https://pq.akcin.net">PQ Ready</a> first; both support it. SNMP traps go out as SNMPv3, signed with SHA-512 and encrypted with AES-256. Those are symmetric algorithms, which quantum computers don’t break.</p>
 <p>Two things aren’t there yet, and neither is in Hekim’s hands. Servers still prove their identity with classical certificates until certificate authorities issue post-quantum ones. Your distribution still signs its packages with classical keys.</p>
@@ -467,7 +473,7 @@ sudo hekim -dry-run run</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/hekim-linux-security-patching/&text=Hekim%3A%20A%20Daily%20House%20Call%20for%20Every%20Linux%20Server" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/hekim-linux-security-patching/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="On this page"><div class="k">// on this page</div><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#what-happens-at-each-visit">What happens at each visit</a></li><li><a href="#patch-it-or-just-tell-me">Patch it, or just tell me</a></li><li><a href="#is-it-ready-for-quantum-computers">Is it ready for quantum computers?</a></li><li><a href="#try-it">Try it</a></li></ol>
+      <aside class="toc" aria-label="On this page"><div class="k">// on this page</div><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#what-happens-at-each-visit">What happens at each visit</a></li><li><a href="#patch-it-or-just-tell-me">Patch it, or just tell me</a></li><li><a href="#update-safe-by-default-version-1-3">Update: safe by default (version 1.3)</a></li><li><a href="#is-it-ready-for-quantum-computers">Is it ready for quantum computers?</a></li><li><a href="#try-it">Try it</a></li></ol>
         <div class="k">// share</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/hekim-linux-security-patching/&text=Hekim%3A%20A%20Daily%20House%20Call%20for%20Every%20Linux%20Server" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/hekim-linux-security-patching/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
@@ -500,7 +506,7 @@ sudo hekim -dry-run run</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-11T02:22+00:00">2026-12-11 02:22 UTC</time> · v1.59</span>
+    <span class="buildinfo">updated <time datetime="2026-12-11T02:29+00:00">2026-12-11 02:29 UTC</time> · v1.60</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

@@ -88,7 +88,7 @@
       "url": "https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/",
       "image": "https://mehmet.akcin.net/og/2026-12-10-hekim-pt.png",
       "keywords": "patches de segurança Linux, atualizações automáticas, CVE, CISA KEV, cve.now, trap SNMP, open source",
-      "wordCount": 880,
+      "wordCount": 1139,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/pt/blog/#blog",
@@ -398,12 +398,12 @@
       <h1 itemprop="headline">Hekim: uma visita médica diária para cada servidor Linux</h1>
       <p class="dek">Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vezes por dia, aplica os patches ou só avisa o que está pendente, e chama uma pessoa quando precisa. Pós-quântica por padrão.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-10">10 de dezembro de 2026</time> · 4 min de leitura</span></div>
+        <time itemprop="datePublished" datetime="2026-12-10">10 de dezembro de 2026</time> · 5 min de leitura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">10 de dezembro de 2026</div></div>
-      <div><div class="k">Leitura</div><div class="v">4 <small>min</small></div></div>
-      <div><div class="k">Seções</div><div class="v">6</div></div>
+      <div><div class="k">Leitura</div><div class="v">5 <small>min</small></div></div>
+      <div><div class="k">Seções</div><div class="v">7</div></div>
       <div><div class="k">Fontes</div><div class="v">5</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
@@ -420,7 +420,7 @@
 <ul>
 <li><b>O que é.</b> O Hekim é um programa pequeno e open source que mantém servidores Linux em dia contra vulnerabilidades críticas. Um único binário, sem dependências, de graça.</li>
 <li><b>O que ele faz.</b> Duas vezes por dia ele lê os feeds de CVEs críticas, instala as atualizações de segurança da sua distribuição e depois confere o próprio trabalho.</li>
-<li><b>Você escolhe em cada servidor.</b> Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando.</li>
+<li><b>Você escolhe em cada servidor.</b> Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando. Recém-instalado, ele só avisa.</li>
 <li><b>Quando precisa de uma pessoa,</b> você fica sabendo de três jeitos: um aviso no login, um e-mail e um trap SNMP para o seu sistema de monitoramento.</li>
 <li><b>Pós-quântica por padrão.</b> Toda conexão que ele abre usa ML-KEM ou criptografia simétrica forte, e recusa qualquer coisa mais fraca.</li>
 </ul>
@@ -444,6 +444,12 @@
 <p>Patch automático tem seus riscos. Uma atualização pode reiniciar um banco de dados na pior hora. Por isso a escolha é uma linha por servidor: <code>action = patch</code> ou <code>action = notify</code>. O instalador pergunta na hora da configuração. Num servidor que só avisa, quem lê o aviso roda <code>sudo hekim apply</code> e pronto.</p>
 <p>Minha regra: deixe ele aplicar sozinho nas máquinas que você recria em minutos, e mantenha uma pessoa no circuito em tudo que guarda dados ou carrega tráfego. Os padrões também são cuidadosos: só atualizações de segurança, nunca reinicia a não ser que você permita dentro de uma janela que você escolhe, e mantém os seus arquivos de configuração.</p>
 
+<h2 id="atualizao-seguro-por-padro-verso-1-3">Atualização: seguro por padrão (versão 1.3)</h2>
+<p>Algumas horas depois de publicar este texto, mudei os padrões. <b>Recém-instalado, o Hekim agora não muda nada.</b> Ele lê os feeds e conta o que encontrou. Patch automático, reboot automático e as novas mitigações ficam desligados até você ligar, e o instalador pede para você digitar “yes” antes de aplicar patches por conta própria.</p>
+<p><b>Mitigações, para o intervalo antes de existir correção.</b> Quando uma falha está sendo explorada e a sua distribuição ainda não tem correção, o Hekim pode mudar uma configuração, fechar uma porta para todo mundo fora das suas redes, parar um serviço ou rodar um comando que você escreveu. Ele só usa regras escritas por um usuário root naquele servidor, nunca o que um feed diz. Nunca para SSH, bancos de dados, DNS, roteamento ou servidores web, nunca bloqueia a porta 22 e nunca sobrescreve um arquivo que não criou. Cada mudança é desfeita sozinha quando a distribuição publica a correção. Há <a href="https://github.com/mhmtkcn/hekim/tree/main/packaging/mitigations.d.example">regras de exemplo</a> para começar.</p>
+<p><b>Correções que já existem no projeto original, mas ainda não na sua distribuição.</b> O Hekim mostra o boletim ou o patch do fabricante e a ação que a CISA recomenda, mas continua sem baixar código de fora do seu gerenciador de pacotes. Se você adicionar o repositório oficial do fabricante, o Hekim usa como qualquer outro.</p>
+<p>O Hekim é software gratuito, fornecido como está, sem garantia de nenhum tipo. Se você ligar algo automático, é por sua conta e risco. Leia antes o <a href="https://github.com/mhmtkcn/hekim/blob/main/DISCLAIMER.md">aviso de isenção de responsabilidade</a>.</p>
+
 <h2 id="est-pronto-para-os-computadores-qunticos">Está pronto para os computadores quânticos?</h2>
 <p>Sim, em tudo que depende do Hekim, e já vem ligado. Ele só conversa com os feeds de CVE e com o seu servidor de e-mail por TLS 1.3 com a troca de chaves híbrida X25519 + ML-KEM-768, então o tráfego gravado hoje não vai poder ser decifrado depois. Se um servidor não suporta isso, o Hekim recusa a conexão e avisa, em vez de voltar em silêncio para o clássico. Antes conferi os dois feeds com o <a href="https://pq.akcin.net">PQ Ready</a>, e os dois suportam. Os traps SNMP saem por SNMPv3, assinados com SHA-512 e criptografados com AES-256. São algoritmos simétricos, que computadores quânticos não quebram.</p>
 <p>Duas coisas ainda faltam, e nenhuma está nas mãos do Hekim. Os servidores continuam provando quem são com certificados clássicos até as autoridades certificadoras emitirem certificados pós-quânticos. E a sua distribuição ainda assina os pacotes com chaves clássicas.</p>
@@ -459,7 +465,7 @@ sudo hekim -dry-run run</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/&text=Hekim%3A%20uma%20visita%20m%C3%A9dica%20di%C3%A1ria%20para%20cada%20servidor%20Linux" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar link</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="Nesta página"><div class="k">// nesta página</div><ol><li><a href="#resumindo">Resumindo</a></li><li><a href="#por-que-esse-nome">Por que esse nome</a></li><li><a href="#o-que-acontece-em-cada-visita">O que acontece em cada visita</a></li><li><a href="#aplica-o-patch-ou-s-me-avisa">Aplica o patch, ou só me avisa</a></li><li><a href="#est-pronto-para-os-computadores-qunticos">Está pronto para os computadores quânticos?</a></li><li><a href="#experimente">Experimente</a></li></ol>
+      <aside class="toc" aria-label="Nesta página"><div class="k">// nesta página</div><ol><li><a href="#resumindo">Resumindo</a></li><li><a href="#por-que-esse-nome">Por que esse nome</a></li><li><a href="#o-que-acontece-em-cada-visita">O que acontece em cada visita</a></li><li><a href="#aplica-o-patch-ou-s-me-avisa">Aplica o patch, ou só me avisa</a></li><li><a href="#atualizao-seguro-por-padro-verso-1-3">Atualização: seguro por padrão (versão 1.3)</a></li><li><a href="#est-pronto-para-os-computadores-qunticos">Está pronto para os computadores quânticos?</a></li><li><a href="#experimente">Experimente</a></li></ol>
         <div class="k">// compartilhar</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/&text=Hekim%3A%20uma%20visita%20m%C3%A9dica%20di%C3%A1ria%20para%20cada%20servidor%20Linux" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
@@ -492,7 +498,7 @@ sudo hekim -dry-run run</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-11T02:22+00:00">2026-12-11 02:22 UTC</time> · v1.59</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-11T02:29+00:00">2026-12-11 02:29 UTC</time> · v1.60</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";
