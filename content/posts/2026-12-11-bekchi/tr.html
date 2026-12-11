@@ -7,7 +7,7 @@
 <li><b>Ücretsiz ama açık kaynak değil.</b> Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.21.0 · macOS 13 ve sonrası · 0,8 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.22.0 · macOS 13 ve sonrası · 21 MB</span></p>
 
 <p>Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.</p>
 
@@ -34,10 +34,10 @@
 <p>İki şey henüz hazır değil. Geliştirici hesabını kurana kadar uygulama Apple tarafından imzalı değil, güncellemeler de kuantum sonrası bir imza yerine burada yayımlanan bir SHA-256 özetiyle doğrulanıyor.</p>
 
 <h2>Kurulum</h2>
+<p>Başka bir şey kurmanıza gerek yok; Bekchi kendi Python’unu içinde taşıyor.</p>
 <ol>
-<li>Yoksa Homebrew’dan bir kez Python kurun: <code>brew install python</code>. Daha derin sürüm kontrolleri için <code>brew install nmap</code> de ekleyin.</li>
 <li>İndirdiğiniz dosyayı açın ve <b>Bekchi</b>’yi Uygulamalar klasörüne sürükleyin.</li>
-<li>İlk açtığınızda macOS, henüz imzalı olmadığı için uygulamayı engelleyecek. Sistem Ayarları › Gizlilik ve Güvenlik’e gidip <b>Yine de Aç</b>’a tıklayın.</li>
+<li>İlk açtığınızda macOS, henüz imzalı olmadığı için uygulamayı engelleyecek. Sistem Ayarları › Gizlilik ve Güvenlik’e gidip <b>Yine de Aç</b>’a tıklayın. macOS ardından <i>python3.13</i> için sorarsa onu da aynı şekilde onaylayın; Bekchi’nin içindeki Python bu.</li>
 <li>macOS yerel ağınızdaki cihazları sorduğunda <b>İzin Ver</b>’e, ardından <b>Scan now</b>’a tıklayın.</li>
 </ol>
 <p>Güncellemeler size gelir. Bekchi’yi her açtığınızda, her taramadan sonra ve oturum açtığınızda bu sitede yeni sürüm olup olmadığına bakar. Varsa kontrol panelinde <b>Update now</b> düğmesi çıkar: tek tıkla indirir, özetini doğrular, eskisinin yerine koyar ve uygulamayı yeniden açar. Siteye gitmek ya da dosya silmek yok. Güncellemeleri kendisinin kurmasını isterseniz <code>bekchi config --auto-update on</code> yazın.</p>
