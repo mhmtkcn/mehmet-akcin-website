@@ -1,0 +1,173 @@
+<script>
+(function () {
+  var menu = document.getElementById('menu-toggle');
+  var nav = document.getElementById('section-links');
+  menu.addEventListener('click', function () {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  document.addEventListener('click', function (event) {
+    if (!menu.contains(event.target)) menu.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      if (nav.contains(document.activeElement)) menu.focus();
+    }
+  });
+  var root = document.documentElement;
+  try { document.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {}
+  try { console.log('%c$ whoami\n%cmehmet · builds pq, menzil, ferman, peyk, zamantp, sancak → https://github.com/mhmtkcn', 'color:#8b97a6;font-family:monospace', 'color:#8aa4ff;font-family:monospace;font-size:13px'); } catch (e) {}
+
+  /* theme */
+  var themeBtn = document.getElementById('theme'), tlabel = themeBtn.querySelector('.tlabel');
+  function curTheme() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function syncTheme() {
+    var c = curTheme();
+    tlabel.textContent = c === 'dark' ? 'Day' : 'Night';
+    themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#070c1b' : '#eef2f9'); });
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = curTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncTheme();
+  });
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { syncTheme(); }); } catch (e) {}
+  syncTheme();
+
+  /* language menu: close on outside click; remember choice */
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]');
+    if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || a.getAttribute('hreflang')); } catch (err) {} }
+  });
+  /* gentle language hint on the English page */
+  (function () {
+    if (document.documentElement.lang !== 'en') return;
+    try { if (localStorage.getItem('langpref')) return; } catch (e) { return; }
+    var H = { tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe oku', '/tr/'], es: ['Esta página también está en español.', 'Leer en español', '/es/'], pt: ['Esta página também está em português.', 'Ler em português', '/pt/'] };
+    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').slice(0, 2).toLowerCase(); });
+    var pick = null; for (var i = 0; i < langs.length; i++) { if (langs[i] === 'en') return; if (H[langs[i]]) { pick = langs[i]; break; } }
+    if (!pick) return;
+    var flag = document.querySelector('.lang a[data-l="' + pick + '"] .fl');
+    var d = document.createElement('div'); d.className = 'langhint'; d.setAttribute('role', 'status');
+    d.innerHTML = (flag ? flag.outerHTML : '') + '<span>' + H[pick][0] + '</span> <a href="' + H[pick][2] + '" hreflang="' + pick + '" data-l="' + pick + '">' + H[pick][1] + ' →</a><button type="button" aria-label="Close">×</button>';
+    d.querySelector('button').addEventListener('click', function () { d.remove(); try { localStorage.setItem('langpref', 'en'); } catch (e) {} });
+    document.body.appendChild(d);
+  })();
+
+  /* try-it forms: accept a pasted URL and keep just the host */
+  document.querySelectorAll('.try form').forEach(function (f) {
+    f.addEventListener('submit', function () {
+      var i = f.querySelector('input');
+      i.value = i.value.trim().replace(/^[a-z]+:\/\//i, '').replace(/[\/?#].*$/, '');
+    });
+  });
+
+  /* copy install commands */
+  document.querySelectorAll('.install .copy').forEach(function (b) {
+    var label = b.textContent;
+    b.addEventListener('click', function () {
+      var t = b.parentNode.querySelector('code').textContent;
+      try { navigator.clipboard.writeText(t).then(function () { b.textContent = '✓'; setTimeout(function () { b.textContent = label; }, 1500); }, function () {}); } catch (e) {}
+    });
+  });
+
+  /* live AIB quote (TradingView), loaded when the card scrolls into view, re-themed on day/night switch */
+  (function () {
+    var box = document.getElementById('aibquote'); if (!box) return;
+    var loaded = false;
+    function render() {
+      box.innerHTML = '';
+      var w = document.createElement('div'); w.className = 'tradingview-widget-container';
+      var inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; w.appendChild(inner);
+      var sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js'; sc.async = true;
+      sc.text = JSON.stringify({ symbol: 'AMEX:AIB', width: '100%', isTransparent: true, colorTheme: curTheme() === 'dark' ? 'dark' : 'light', locale: (document.documentElement.lang || 'en').slice(0, 2) });
+      w.appendChild(sc); box.appendChild(w);
+    }
+    function go() { if (!loaded) { loaded = true; render(); } }
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '200px' }).observe(box); } else { go(); }
+    themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
+  })();
+
+  /* nav highlight + reading progress */
+  var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) === '#') links[h.slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var nv = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { for (var k in links) links[k].classList.remove('on'); links[e.target.id].classList.add('on'); } });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) nv.observe(el); });
+  }
+  var prog = document.getElementById('prog');
+  function onProg() {
+    var d = document.documentElement, max = d.scrollHeight - window.innerHeight;
+    prog.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onProg, { passive: true }); onProg();
+
+  /* ---------- command palette: Cmd/Ctrl+K or "/" ---------- */
+  var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
+  var CMDS = [
+    { t: 'Check a domain with PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
+    { t: 'Trace a route with Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
+    { t: 'Ferman DNS', k: 'dns authoritative server zone dnssec', h: '#p-ferman', s: '#ferman' },
+    { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
+    { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
+    { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
+    { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
+    { t: 'Patents', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
+    { t: 'Blog', k: 'blog posts articles writing', h: '%%BLOGURL%%', s: '/blog' },
+    { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
+    { t: 'Career', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
+    { t: 'Short bio', k: 'about who is press intro speaker copy education', h: '#bio', s: '#bio' },
+    { t: 'Data center and fiber deals', k: 'datacenter data center fiber subsea capacity wavelength procurement buy sell colocation', h: '#contact', s: '#contact' },
+    { t: 'Book time with Mehmet', k: 'meet calendar call contact schedule', h: 'https://mehmet.edgeuno.com', s: 'calendar' },
+    { t: 'GitHub', k: 'code source open source', h: 'https://github.com/mhmtkcn', s: '↗' },
+    { t: 'LinkedIn', k: 'social', h: 'https://www.linkedin.com/in/mehmet', s: '↗' },
+    { t: 'X @mhmdatx', k: 'twitter social', h: 'https://x.com/mhmdatx', s: '↗' },
+    { t: 'Switch day / night mode', k: 'theme mode light dark day night', f: function () { document.getElementById('theme').click(); }, s: 'theme' }
+  ];
+  function renderPal() {
+    var q = palq.value.trim().toLowerCase();
+    shown = CMDS.filter(function (c) { return !q || (c.t + ' ' + c.k + ' ' + c.s).toLowerCase().indexOf(q) > -1; });
+    if (q) shown.sort(function (a, b) { return (a.t.toLowerCase().indexOf(q) > -1 ? 0 : 1) - (b.t.toLowerCase().indexOf(q) > -1 ? 0 : 1); });
+    if (sel >= shown.length) sel = Math.max(0, shown.length - 1);
+    pall.innerHTML = '';
+    shown.forEach(function (c, i) {
+      var li = document.createElement('li'); if (i === sel) li.className = 'sel';
+      var a = document.createElement('span'); a.textContent = c.t; var b = document.createElement('small'); b.textContent = c.s;
+      li.appendChild(a); li.appendChild(b);
+      li.addEventListener('click', function () { run(c); });
+      li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; renderPal(); } });
+      pall.appendChild(li);
+    });
+    var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+  }
+  function openPal() { pal.hidden = false; palq.value = ''; sel = 0; renderPal(); palq.focus(); }
+  function closePal() { pal.hidden = true; }
+  function run(c) { closePal(); if (!c) return; if (c.f) c.f(); else window.location.href = c.h; }
+  document.getElementById('palbtn').addEventListener('click', openPal);
+  pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
+  palq.addEventListener('input', function () { sel = 0; renderPal(); });
+  document.addEventListener('keydown', function (e) {
+    var typing = /^(input|textarea|select)$/i.test((e.target.tagName || ''));
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
+    if (e.key === '/' && pal.hidden && !typing) { e.preventDefault(); openPal(); return; }
+    if (pal.hidden) return;
+    if (e.key === 'Escape') closePal();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); renderPal(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); renderPal(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
+  });
+  var bc = document.getElementById('biocopy');
+  bc.addEventListener('click', function () {
+    var t = document.getElementById('biotext').textContent;
+    function done() { bc.textContent = 'copied ✓'; setTimeout(function () { bc.textContent = 'copy bio'; }, 1600); }
+    try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
+  });
+  try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
+})();
+</script>
+</body>
+</html>

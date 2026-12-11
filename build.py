@@ -2,8 +2,8 @@
 """Builds mehmet.akcin.net in English, Turkish, Spanish (Colombia) and Portuguese (Brazil).
 
 Sources
-  src/home.html            English homepage template
-  src/i18n_home.py         homepage translations (en -> tr, es, pt)
+  src/home/NN-name.html    English homepage, one file per section, joined in name order
+  src/home/NN-name.py      that section's translations (en -> tr, es, pt), optional
   content/posts/<id>/      meta.json + en.html, tr.html, es.html, pt.html
 
 Output (committed; GitHub Pages serves it as-is, .nojekyll)
@@ -18,7 +18,28 @@ from email.utils import format_datetime
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://mehmet.akcin.net"
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from i18n_home import T  # noqa
+
+HOME_DIR = os.path.join(ROOT, "src", "home")
+
+def load_home():
+    """Join the section files into the English page and collect their translation rows."""
+    names = sorted(f[:-5] for f in os.listdir(HOME_DIR) if f.endswith(".html"))
+    page, rows = "", []
+    for n in names:
+        part = open(os.path.join(HOME_DIR, n + ".html"), encoding="utf-8").read()
+        page += part
+        py = os.path.join(HOME_DIR, n + ".py")
+        if os.path.exists(py):
+            ns = {}
+            exec(compile(open(py, encoding="utf-8").read(), py, "exec"), ns)
+            for r in ns["T"]:
+                if len(r) != 4:
+                    raise SystemExit(f"{n}.py: row needs 4 strings (en, tr, es, pt): {r[0][:60]!r}")
+                if r[0] not in part:
+                    raise SystemExit(f"{n}.py: English text not found in {n}.html: {r[0][:80]!r}")
+                rows.append(r)
+    return page, rows
+
 
 import importlib.util as _ilu
 _spec = _ilu.spec_from_file_location("privacy", os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "privacy.py"))
@@ -186,7 +207,7 @@ def writing_block(l, posts):
 
 # ---------------------------------------------------------------- homepage
 def build_home(posts):
-    src = open(os.path.join(ROOT, "src", "home.html"), encoding="utf-8").read()
+    src, T = load_home()
     paths = {l: LANGS[l]["prefix"] for l in ORDER}
     pages = {}
     for l in ORDER:

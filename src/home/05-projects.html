@@ -1,0 +1,129 @@
+%%WRITING%%    <section id="projects">
+      <div class="sh"><span class="num">01</span><h2>Projects</h2><p>Everything here is free, and all of it except Bekchi is open source. The names come from Ottoman history, where each word did roughly the same job.</p></div>
+
+      <div class="group">
+        <div class="group-h"><h3>On the web</h3><p>Use them in your browser. Nothing to install.</p></div>
+
+        <article class="proj" id="p-pq">
+          <div class="pname"><code>PQ Ready</code><small>pq.akcin.net</small></div>
+          <div class="pbody">
+            <p>Type in a domain and see whether its website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography. It gives a readiness score from 0 to 100 and the fix for each gap.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>Served over TLS 1.3 with X25519 + ML-KEM-768, and it runs its own test on itself. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">Open PQ Ready</a><a class="btn" href="https://github.com/mhmtkcn/pq">Source</a></div>
+        </article>
+
+        <article class="proj" id="p-menzil">
+          <div class="pname"><code>Menzil</code><small>a stage of a journey, where the caravan rests</small></div>
+          <div class="pbody">
+            <p>A visual traceroute. Type a hostname and see every hop on a map, placed by router names, exchange records, RIPE measurements and the speed of light.</p>
+            <p class="pq"><b class="na">No crypto of its own</b><span>Menzil does no cryptography itself. Its post-quantum status is whatever the web server in front of it offers.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Open Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Source</a></div>
+        </article>
+      </div>
+
+      <div class="group">
+        <div class="group-h"><h3>The anycast kit</h3><p>Run your own DNS and time service on your own IP space. Each is a single small Linux binary with no dependencies.</p></div>
+
+        <article class="proj" id="p-ferman">
+          <div class="pname"><code>Ferman DNS</code><small>ferman: the sultan’s decree, the final word</small></div>
+          <div class="pbody">
+            <p>An authoritative DNS server. It reads standard zone files, serves DNSSEC-signed zones, and refuses anything it isn’t the authority for.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>No public-key cryptography of its own; zone transfers are signed with shared-secret HMAC. Not yet: the DNSSEC algorithms in use today, which nobody has a post-quantum replacement for yet.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Source</a></div>
+        </article>
+
+        <article class="proj" id="p-peyk">
+          <div class="pname"><code>Peyk DNS</code><small>peyk: the runner sent out with a question</small></div>
+          <div class="pbody">
+            <p>A recursive resolver. It starts at the root servers, follows the delegations itself, validates DNSSEC and answers only the clients you allow.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>DNS over TLS and DNS over HTTPS use X25519 + ML-KEM-768. Not yet: plain DNS on port 53 and today’s DNSSEC signatures.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/peyk</code><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/peyk-dns">Source</a></div>
+        </article>
+
+        <article class="proj" id="p-zamantp">
+          <div class="pname"><code>Zamantp</code><small>zaman: time</small></div>
+          <div class="pbody">
+            <p>An NTP server. It hands out the host’s clock and tells clients honestly when that clock shouldn’t be trusted.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>Network Time Security keys come from X25519 + ML-KEM-768. Not yet: clients that use plain NTP instead of NTS.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/zamantp</code><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/zamantp">Source</a></div>
+        </article>
+
+        <article class="proj" id="p-sancak">
+          <div class="pname"><code>Sancak</code><small>sancak: the banner raised over a province</small></div>
+          <div class="pbody">
+            <p>An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.</span></p>
+            <div class="install"><code>brew install mhmtkcn/tap/sancak</code><button type="button" class="copy">Copy</button></div>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Source</a></div>
+        </article>
+        <p class="kitnote">All four are BSD-licensed and ship as .deb, .rpm and Homebrew packages. Release signatures still use ECDSA; signing with ML-DSA is planned.</p>
+      </div>
+
+      <div class="group">
+        <div class="group-h"><h3>On your servers</h3><p>Looks after the machines everything else runs on.</p></div>
+
+        <article class="proj" id="p-hekim">
+          <div class="pname"><code>Hekim</code><small>hekim: the physician who looked after the palace every day</small></div>
+          <div class="pbody">
+            <p>A security patcher for Linux. Twice a day it reads the critical CVE feeds and installs your distribution’s security updates, or, if you’d rather decide yourself, just tells you what’s waiting. Either way, you hear about it by login notice, email and SNMP trap. Try it with <code>hekim scan</code>: no root, and it changes nothing.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Exploited this week</a><a class="btn" href="https://github.com/mhmtkcn/hekim">Source</a></div>
+        </article>
+        <article class="proj" id="p-bekchi">
+          <div class="pname"><code>Bekchi</code><small>bekçi: the night watchman who walks the streets so everyone can sleep</small></div>
+          <div class="pbody">
+            <p>A free Mac app that checks every device on your home network, from the TV and cameras to smart plugs and the fridge. It reads each device’s exact firmware where it can, matches it against the bugs being exploited right now, and tells you in plain words what to fix. Free to use, but not open source.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>Lookups about your devices accept only TLS 1.3 with X25519 + ML-KEM-768, and it shows which of your devices still use classical encryption. Not yet: Apple code signing and signed updates.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-0.20.0-mac.zip">Download for Mac</a><a class="btn" href="/blog/bekchi-home-network-security/">Read more</a></div>
+        </article>
+      </div>
+
+      <div class="earlier">
+        <div class="card" id="patents">
+          <h3>10 granted US patents</h3>
+          <p class="meta">Named inventor on 10 U.S. patents assigned to Microsoft Technology Licensing.</p>
+          <details>
+            <summary>See all 10 patents</summary>
+            <div class="pat-group">Network attack mitigation</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
+            </ul>
+            <div class="pat-group">DNS security</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
+            </ul>
+            <div class="pat-group">DNS operations</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
+            </ul>
+            <div class="pat-group">Content delivery</div>
+            <ul class="pat">
+              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
+            </ul>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Infrapedia</h3>
+          <p>Created Infrapedia, a map of the world's internet infrastructure.</p>
+          <p class="meta">No longer affiliated.</p>
+        </div>
+      </div>
+    </section>
+

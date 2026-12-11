@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# Translations for 01-head.html. Each row: English (exact text in that file), Turkish, Spanish (Colombia), Portuguese (Brazil).
+# In tr/es/pt use the typographic apostrophe ’, never a straight one.
+
+T = [
+('content="Portrait of Mehmet Akcin"',
+ 'content="Mehmet Akcin’in portresi"',
+ 'content="Retrato de Mehmet Akcin"',
+ 'content="Retrato de Mehmet Akcin"'),
+('"jobTitle": "Founder & CEO",',
+ '"jobTitle": "Kurucu ve CEO",',
+ '"jobTitle": "Fundador y CEO",',
+ '"jobTitle": "Fundador e CEO",'),
+('<title>Mehmet Akcin | Open-source internet tools, CEO of EdgeUno</title>',
+ '<title>Mehmet Akcin | Açık kaynak internet araçları, EdgeUno CEO’su</title>',
+ '<title>Mehmet Akcin | Herramientas de internet de código abierto, CEO de EdgeUno</title>',
+ '<title>Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno</title>'),
+('<meta name="description" content="Mehmet Akcin builds open-source internet tools: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim. Founder and CEO of EdgeUno.">',
+ '<meta name="description" content="Mehmet Akcin açık kaynak internet araçları geliştiriyor: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim. EdgeUno’nun kurucusu ve CEO’su.">',
+ '<meta name="description" content="Mehmet Akcin crea herramientas de internet de código abierto: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak y Hekim. Fundador y CEO de EdgeUno.">',
+ '<meta name="description" content="Mehmet Akcin cria ferramentas de internet open source: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim. Fundador e CEO da EdgeUno.">'),
+('<meta property="og:title" content="Mehmet Akcin — small tools for the internet nobody sees">',
+ '<meta property="og:title" content="Mehmet Akcin — internetin görünmeyen tarafı için küçük araçlar">',
+ '<meta property="og:title" content="Mehmet Akcin — herramientas pequeñas para el internet que nadie ve">',
+ '<meta property="og:title" content="Mehmet Akcin — ferramentas pequenas para a internet que ninguém vê">'),
+('<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim. Open source, one program each. By day, founder and CEO of EdgeUno.">',
+ '<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim. Açık kaynak, her biri tek bir program. Gündüzleri EdgeUno’nun kurucusu ve CEO’su.">',
+ '<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak y Hekim. Código abierto, un programa cada una. De día, fundador y CEO de EdgeUno.">',
+ '<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim. Open source, um programa cada. De dia, fundador e CEO da EdgeUno.">'),
+('"name": "Mehmet Akcin | Open-source internet tools, CEO of EdgeUno",',
+ '"name": "Mehmet Akcin | Açık kaynak internet araçları, EdgeUno CEO’su",',
+ '"name": "Mehmet Akcin | Herramientas de internet de código abierto, CEO de EdgeUno",',
+ '"name": "Mehmet Akcin | Ferramentas de internet open source, CEO da EdgeUno",'),
+('"description": "Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He is an engineer and the named inventor on 10 granted US patents. In his own time he builds open-source internet tools, including PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim.",',
+ '"description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak ve Hekim gibi açık kaynak internet araçları geliştirir.",',
+ '"description": "Mehmet Akcin es el fundador y CEO de EdgeUno, una empresa de tecnología que ofrece soluciones de conectividad, edge computing y seguridad en ocho países de las Américas. Es ingeniero e inventor de 10 patentes otorgadas en Estados Unidos. En su tiempo libre crea herramientas de internet de código abierto como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak y Hekim.",',
+ '"description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak e Hekim.",'),
+]

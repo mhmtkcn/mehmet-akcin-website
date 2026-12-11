@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# Translations for 09-contact.html. Each row: English (exact text in that file), Turkish, Spanish (Colombia), Portuguese (Brazil).
+# In tr/es/pt use the typographic apostrophe ’, never a straight one.
+
+T = [
+('Say hello',
+ 'Tanışalım',
+ 'Hablemos',
+ 'Vamos conversar'),
+('<h3>Hosting a talk</h3><p>A university, conference or class on how the internet works.</p>',
+ '<h3>Konuşmacı davet etmek</h3><p>Üniversite, konferans ya da ders: internetin nasıl çalıştığını anlatmamı istiyorsunuz.</p>',
+ '<h3>Invitarme a una charla</h3><p>Una universidad, un congreso o una clase sobre cómo funciona internet.</p>',
+ '<h3>Me convidar para uma palestra</h3><p>Uma universidade, um congresso ou uma aula sobre como a internet funciona.</p>'),
+("<h3>Founding something</h3><p>You're building in infrastructure and want a candid conversation.</p>",
+ '<h3>Şirket kurmak</h3><p>Altyapı alanında bir girişim kuruyorsunuz ve açık sözlü bir sohbet istiyorsunuz.</p>',
+ '<h3>Emprender</h3><p>Está emprendiendo en infraestructura y quiere una conversación franca.</p>',
+ '<h3>Empreender</h3><p>Você está empreendendo em infraestrutura e quer uma conversa franca.</p>'),
+('<strong>Invite me to speak ↗</strong>',
+ '<strong>Beni konuşmacı olarak davet et ↗</strong>',
+ '<strong>Invítame a dar una charla ↗</strong>',
+ '<strong>Convide-me para uma palestra ↗</strong>'),
+('<strong>Book a conversation ↗</strong>',
+ '<strong>Görüşme planla ↗</strong>',
+ '<strong>Agendar una conversación ↗</strong>',
+ '<strong>Agende uma conversa ↗</strong>'),
+('<h3>Using one of the tools</h3><p>Found a bug or want a feature? Open an issue on the project’s GitHub page.</p>',
+ '<h3>Araçlardan birini kullanıyorsanız</h3><p>Bir hata mı buldunuz, bir özellik mi istiyorsunuz? Projenin GitHub sayfasında bir issue açın.</p>',
+ '<h3>Si usa alguna de las herramientas</h3><p>¿Encontró un error o quiere una función nueva? Abra un issue en la página del proyecto en GitHub.</p>',
+ '<h3>Se você usa uma das ferramentas</h3><p>Achou um bug ou quer um recurso? Abra uma issue na página do projeto no GitHub.</p>'),
+('>Contact EdgeUno ↗</a>',
+ '>EdgeUno ile iletişime geç ↗</a>',
+ '>Contactar a EdgeUno ↗</a>',
+ '>Fale com a EdgeUno ↗</a>'),
+('<h3>Buying or selling infrastructure</h3><p>Data center space, fiber, subsea capacity or wavelengths in the Americas. Whether you’re on the procurement side or the sales side, I can help you find the right people, ask the right questions and spot a fair deal.</p><strong>Talk it through with me ↗</strong>',
+ '<h3>Altyapı alıyor ya da satıyorsanız</h3><p>Amerika kıtasında veri merkezi alanı, fiber, denizaltı kablo kapasitesi ya da dalga boyu. Satın alma tarafında da olsanız satış tarafında da, doğru kişileri bulmanıza, doğru soruları sormanıza ve adil bir anlaşmayı tanımanıza yardımcı olabilirim.</p><strong>Birlikte konuşalım ↗</strong>',
+ '<h3>Si compra o vende infraestructura</h3><p>Espacio en data centers, fibra, capacidad submarina o longitudes de onda en las Américas. Ya sea que esté del lado de compras o del lado de ventas, le ayudo a encontrar a las personas indicadas, hacer las preguntas correctas y reconocer un trato justo.</p><strong>Hablemos ↗</strong>',
+ '<h3>Se você compra ou vende infraestrutura</h3><p>Espaço em data center, fibra, capacidade submarina ou comprimentos de onda nas Américas. Seja do lado de compras ou do lado de vendas, eu ajudo você a achar as pessoas certas, fazer as perguntas certas e reconhecer um acordo justo.</p><strong>Vamos conversar ↗</strong>'),
+]
