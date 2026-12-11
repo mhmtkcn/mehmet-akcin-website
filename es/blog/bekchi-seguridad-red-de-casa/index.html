@@ -88,7 +88,7 @@
       "url": "https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/",
       "image": "https://mehmet.akcin.net/og/2026-12-11-bekchi-es.png",
       "keywords": "seguridad de la red de casa, seguridad IoT, casa inteligente, CVE, CISA KEV, rastreo de televisores inteligentes, app para Mac",
-      "wordCount": 1114,
+      "wordCount": 1315,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -451,12 +451,12 @@
       <h1 itemprop="headline">Bekchi: un sereno para cada aparato de tu casa</h1>
       <p class="dek">Una app gratuita para Mac que revisa cada aparato de la red de tu casa, compara el firmware exacto de cada uno con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Poscuántica por defecto.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-11">11 de diciembre de 2026</time> · 5 min de lectura</span></div>
+        <time itemprop="datePublished" datetime="2026-12-11">11 de diciembre de 2026</time> · 6 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">11 de diciembre de 2026</div></div>
-      <div><div class="k">Lectura</div><div class="v">5 <small>min</small></div></div>
-      <div><div class="k">Secciones</div><div class="v">6</div></div>
+      <div><div class="k">Lectura</div><div class="v">6 <small>min</small></div></div>
+      <div><div class="k">Secciones</div><div class="v">7</div></div>
       <div><div class="k">Fuentes</div><div class="v">7</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
@@ -512,6 +512,22 @@
 <li>Haz clic en <b>Permitir</b> cuando macOS pregunte por los dispositivos de tu red local, y luego en <b>Scan now</b>.</li>
 </ol>
 <p>Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra <b>Update now</b>: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe <code>bekchi config --auto-update on</code>.</p>
+<h2 id="qu-hay-de-nuevo">Qué hay de nuevo</h2>
+<p><b>0.24.0</b> (11 de diciembre de 2026)</p>
+<ul>
+<li><b>Actualizaciones con firma poscuántica.</b> Cada versión va firmada con ML-DSA-65 (FIPS 204), y Bekchi rechaza cualquier actualización que no esté firmada con su propia llave.</li>
+<li><b>Lista de arreglos.</b> Ve marcando lo que ya arreglaste. El siguiente escaneo confirma cada cosa o te avisa que sigue ahí.</li>
+<li><b>Informe de seguridad de tu casa.</b> Con un clic sacas un informe limpio para imprimir o guardar en PDF.</li>
+<li><b>Más aparatos dicen su versión.</b> Los enchufes Kasa, los televisores Sony y las impresoras de red ya informan su modelo y firmware exactos, y Bekchi te muestra cuándo eero tiene una actualización pendiente para cada nodo.</li>
+</ul>
+<p><b>0.23.1</b></p>
+<ul>
+<li>Se arregló un cierre inesperado de <code>bekchi update</code> en Macs que también tenían una copia de desarrollo del código.</li>
+</ul>
+<p><b>0.23.0</b></p>
+<ul>
+<li><b>Menos falsas alarmas.</b> Un eero podía salir como de alto riesgo por fallas de Python de 2014. Su servidor web menciona la versión de Python que usa, y la base de datos del NIST comparaba los números de versión como texto. Ahora Bekchi los compara como números de verdad y ya no toma un lenguaje que aparece en el encabezado del servidor como si fuera el software del aparato.</li>
+</ul>
 <p>Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revisar. Se entrega tal como está, sin garantía, y las condiciones completas están en la <a href="/bekchi/License.txt">licencia</a>. Me encantaría saber qué encuentra en tu red y en qué se equivoca. Me encuentras en <a href="https://x.com/mhmdatx">X</a> o en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
         <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://mehmet.akcin.net/bekchi/Bekchi-mac.zip" rel="noopener">Download Bekchi for Mac (latest version)</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
         <div class="alsoin"><span>También disponible en:</span><a href="/blog/bekchi-home-network-security/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/tr/blog/bekchi-ev-agi-guvenligi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/pt/blog/bekchi-seguranca-rede-de-casa/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
@@ -519,7 +535,7 @@
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/&text=Bekchi%3A%20un%20sereno%20para%20cada%20aparato%20de%20tu%20casa" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar enlace</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#por-qu-el-nombre">Por qué el nombre</a></li><li><a href="#qu-revisa">Qué revisa</a></li><li><a href="#lo-que-no-puede-hacer">Lo que no puede hacer</a></li><li><a href="#est-lista-para-las-computadoras-cunticas">¿Está lista para las computadoras cuánticas?</a></li><li><a href="#cmo-instalarla">Cómo instalarla</a></li></ol>
+      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#por-qu-el-nombre">Por qué el nombre</a></li><li><a href="#qu-revisa">Qué revisa</a></li><li><a href="#lo-que-no-puede-hacer">Lo que no puede hacer</a></li><li><a href="#est-lista-para-las-computadoras-cunticas">¿Está lista para las computadoras cuánticas?</a></li><li><a href="#cmo-instalarla">Cómo instalarla</a></li><li><a href="#qu-hay-de-nuevo">Qué hay de nuevo</a></li></ol>
         <div class="k">// compartir</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/&text=Bekchi%3A%20un%20sereno%20para%20cada%20aparato%20de%20tu%20casa" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
@@ -552,7 +568,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-11T23:34+00:00">2026-12-11 23:34 UTC</time> · v1.71</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-11T23:41+00:00">2026-12-11 23:41 UTC</time> · v1.72</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

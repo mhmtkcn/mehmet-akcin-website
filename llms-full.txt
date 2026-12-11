@@ -129,6 +129,26 @@ There’s nothing else to install: Bekchi carries its own Python.
 
 Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows Update now: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run bekchi config --auto-update on.
 
+## What’s new
+
+0.24.0 (December 11, 2026)
+
+- Post-quantum signed updates. Every release is signed with ML-DSA-65 (FIPS 204), and Bekchi refuses any update that isn’t signed with its own key.
+
+- Fix-it checklist. Tick things off as you fix them. The next scan confirms each one, or tells you it’s still there.
+
+- Home security report. One click gives you a clean report to print or save as a PDF.
+
+- More devices tell their version. Kasa plugs, Sony TVs and network printers now report their exact model and firmware, and Bekchi shows when eero has a firmware update waiting for each node.
+
+0.23.1
+
+- Fixed a crash in bekchi update on Macs that also had a developer copy of the code.
+
+0.23.0
+
+- Fewer false alarms. An eero could show up as high risk because of 2014 Python bugs. Its web server mentions the Python version it runs, and NIST’s database compared version numbers as text. Bekchi now compares them as real numbers and stops treating a language listed in a server banner as the device’s own software.
+
 Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the license. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on X or LinkedIn.
 
 ## Sources

@@ -41,4 +41,20 @@
 <li>Haz clic en <b>Permitir</b> cuando macOS pregunte por los dispositivos de tu red local, y luego en <b>Scan now</b>.</li>
 </ol>
 <p>Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra <b>Update now</b>: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe <code>bekchi config --auto-update on</code>.</p>
+<h2>Qué hay de nuevo</h2>
+<p><b>0.24.0</b> (11 de diciembre de 2026)</p>
+<ul>
+<li><b>Actualizaciones con firma poscuántica.</b> Cada versión va firmada con ML-DSA-65 (FIPS 204), y Bekchi rechaza cualquier actualización que no esté firmada con su propia llave.</li>
+<li><b>Lista de arreglos.</b> Ve marcando lo que ya arreglaste. El siguiente escaneo confirma cada cosa o te avisa que sigue ahí.</li>
+<li><b>Informe de seguridad de tu casa.</b> Con un clic sacas un informe limpio para imprimir o guardar en PDF.</li>
+<li><b>Más aparatos dicen su versión.</b> Los enchufes Kasa, los televisores Sony y las impresoras de red ya informan su modelo y firmware exactos, y Bekchi te muestra cuándo eero tiene una actualización pendiente para cada nodo.</li>
+</ul>
+<p><b>0.23.1</b></p>
+<ul>
+<li>Se arregló un cierre inesperado de <code>bekchi update</code> en Macs que también tenían una copia de desarrollo del código.</li>
+</ul>
+<p><b>0.23.0</b></p>
+<ul>
+<li><b>Menos falsas alarmas.</b> Un eero podía salir como de alto riesgo por fallas de Python de 2014. Su servidor web menciona la versión de Python que usa, y la base de datos del NIST comparaba los números de versión como texto. Ahora Bekchi los compara como números de verdad y ya no toma un lenguaje que aparece en el encabezado del servidor como si fuera el software del aparato.</li>
+</ul>
 <p>Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revisar. Se entrega tal como está, sin garantía, y las condiciones completas están en la <a href="/bekchi/License.txt">licencia</a>. Me encantaría saber qué encuentra en tu red y en qué se equivoca. Me encuentras en <a href="https://x.com/mhmdatx">X</a> o en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
