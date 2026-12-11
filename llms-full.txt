@@ -83,7 +83,7 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 - Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
 
-Download Bekchi for Mac Version 0.22.0 · macOS 13 or later · 21 MB
+Download Bekchi for Mac Version 0.23.0 · macOS 13 or later · 21 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
