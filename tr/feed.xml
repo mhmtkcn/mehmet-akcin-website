@@ -57,6 +57,22 @@
 <li>macOS yerel ağınızdaki cihazları sorduğunda <b>İzin Ver</b>’e, ardından <b>Scan now</b>’a tıklayın.</li>
 </ol>
 <p>Güncellemeler size gelir. Bekchi’yi her açtığınızda, her taramadan sonra ve oturum açtığınızda bu sitede yeni sürüm olup olmadığına bakar. Varsa kontrol panelinde <b>Update now</b> düğmesi çıkar: tek tıkla indirir, özetini doğrular, eskisinin yerine koyar ve uygulamayı yeniden açar. Siteye gitmek ya da dosya silmek yok. Güncellemeleri kendisinin kurmasını isterseniz <code>bekchi config --auto-update on</code> yazın.</p>
+<h2>Yenilikler</h2>
+<p><b>0.24.0</b> (11 Aralık 2026)</p>
+<ul>
+<li><b>Kuantum sonrası imzalı güncellemeler.</b> Her sürüm ML-DSA-65 (FIPS 204) ile imzalanıyor; Bekchi kendi anahtarıyla imzalanmamış hiçbir güncellemeyi kurmuyor.</li>
+<li><b>Düzeltme listesi.</b> Düzelttiklerinizi işaretleyin; bir sonraki tarama her birini doğruluyor ya da hâlâ durduğunu söylüyor.</li>
+<li><b>Ev güvenliği raporu.</b> Tek tıkla yazdırabileceğiniz ya da PDF olarak kaydedebileceğiniz temiz bir rapor.</li>
+<li><b>Sürümünü söyleyen daha çok cihaz.</b> Kasa prizler, Sony televizyonlar ve ağ yazıcıları artık tam modelini ve yazılım sürümünü bildiriyor. Bekchi, eero’nun her cihaz için bekleyen bir güncellemesi olduğunda da gösteriyor.</li>
+</ul>
+<p><b>0.23.1</b></p>
+<ul>
+<li>Kodun geliştirici kopyası da bulunan Mac’lerde <code>bekchi update</code> komutunun çökmesi düzeltildi.</li>
+</ul>
+<p><b>0.23.0</b></p>
+<ul>
+<li><b>Daha az yanlış alarm.</b> Bir eero, 2014’ten kalma Python açıkları yüzünden yüksek riskli görünebiliyordu. Web sunucusu çalıştığı Python sürümünü yazıyor, NIST’in veritabanı da sürüm numaralarını metin gibi karşılaştırıyordu. Bekchi artık bunları gerçek sayı olarak karşılaştırıyor ve sunucu başlığında geçen bir programlama dilini cihazın kendi yazılımı saymıyor.</li>
+</ul>
 <p>Bekchi, sahibi olduğunuz ya da test etmeye yetkili olduğunuz ağlarda ücretsiz kullanılabilir. Olduğu gibi, herhangi bir garanti olmadan sunuluyor; tüm koşullar <a href="/bekchi/License.txt">lisansta</a>. Ağınızda ne bulduğunu ve neyi yanlış yaptığını duymayı çok isterim. Bana <a href="https://x.com/mhmdatx">X</a> ya da <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşabilirsiniz.</p>]]></content:encoded>
   </item>
   <item>
