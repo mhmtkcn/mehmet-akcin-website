@@ -4,96 +4,110 @@
   "langs": {
     "en": {
       "slug": "latin-america-data-centers-market-by-market",
-      "title": "Where Latin America's Internet Meets: 665 Data Centers, Market by Market",
-      "seo_title": "Latin America Data Center Map: 665 Facilities, Market by Market | Mehmet Akcin",
-      "subtitle": "I mapped every interconnection data center PeeringDB lists in Latin America and the Caribbean. The region's internet runs through a few dozen buildings, and each market has its own shape.",
-      "description": "A map of 665 Latin American data centers from PeeringDB: Brazil, Mexico, Colombia, Chile, Argentina, Peru and Ecuador, and where EdgeUno is on-net.",
+      "title": "Latin America's Internet Lands on a Few Beaches. Is That Enough for What Comes Next?",
+      "seo_title": "Latin America Subsea Cables and Data Centers: A Map and a Five-Year Outlook | Mehmet Akcin",
+      "subtitle": "I mapped the subsea cables that land in Latin America and all 665 interconnection data centers. São Paulo is the front door, the Pacific is thin, and capacity could more than double by 2031.",
+      "description": "A map of Latin America's subsea cables and 665 data centers: São Paulo, Fortaleza, the Pacific coast, the Caribbean, and a capacity outlook to 2031.",
       "keywords": [
+        "Latin America subsea cables",
         "Latin America data centers",
+        "São Paulo",
+        "Fortaleza",
         "PeeringDB",
-        "interconnection",
-        "internet exchange",
-        "Brazil",
-        "Mexico",
-        "Colombia",
-        "EdgeUno",
-        "AS7195"
+        "TeleGeography",
+        "data center capacity",
+        "AI data centers"
       ],
-      "card": "Where Latin America's internet meets, market by market."
+      "card": "Latin America's internet lands on a few beaches. Is that enough?"
     },
     "tr": {
       "slug": "latin-amerika-veri-merkezleri-pazar-pazar",
-      "title": "Latin Amerika'nın İnterneti Nerede Buluşuyor: 665 Veri Merkezi, Pazar Pazar",
-      "seo_title": "Latin Amerika Veri Merkezi Haritası: 665 Tesis, Pazar Pazar | Mehmet Akcin",
-      "subtitle": "PeeringDB'nin Latin Amerika ve Karayipler'de listelediği bütün bağlantı veri merkezlerini haritaladım. Bölgenin interneti birkaç düzine binadan geçiyor ve her pazarın kendine özgü bir yapısı var.",
-      "description": "PeeringDB verisiyle 665 Latin Amerika veri merkezinin haritası: Brezilya, Meksika, Kolombiya, Şili, Arjantin, Peru, Ekvador ve EdgeUno'nun bulunduğu noktalar.",
+      "title": "Latin Amerika'nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?",
+      "seo_title": "Latin Amerika Denizaltı Kabloları ve Veri Merkezleri: Harita ve Beş Yıllık Görünüm | Mehmet Akcin",
+      "subtitle": "Latin Amerika'ya ulaşan denizaltı kablolarını ve 665 bağlantı veri merkezinin tamamını haritaladım. Ön kapı São Paulo, Pasifik ince ve kapasite 2031'e kadar iki katından fazlasına çıkabilir.",
+      "description": "Latin Amerika'nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031'e kadar kapasite görünümü.",
       "keywords": [
+        "Latin Amerika denizaltı kabloları",
         "Latin Amerika veri merkezleri",
+        "São Paulo",
+        "Fortaleza",
         "PeeringDB",
-        "ara bağlantı",
-        "internet değişim noktası",
-        "Brezilya",
-        "Meksika",
-        "EdgeUno"
+        "veri merkezi kapasitesi",
+        "yapay zekâ"
       ],
-      "card": "Latin Amerika'nın interneti nerede buluşuyor, pazar pazar."
+      "card": "Latin Amerika'nın interneti birkaç sahilden giriyor. Bu yeterli mi?"
     },
     "es": {
       "slug": "data-centers-america-latina-mercado-por-mercado",
-      "title": "Dónde se encuentra el internet de América Latina: 665 data centers, mercado por mercado",
-      "seo_title": "Mapa de data centers de América Latina: 665 sitios, mercado por mercado | Mehmet Akcin",
-      "subtitle": "Mapeé todos los data centers de interconexión que PeeringDB registra en América Latina y el Caribe. El internet de la región pasa por unas pocas decenas de edificios, y cada mercado tiene su propia forma.",
-      "description": "Mapa de 665 data centers de América Latina según PeeringDB: Brasil, México, Colombia, Chile, Argentina, Perú y Ecuador, y dónde está EdgeUno on-net.",
+      "title": "El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?",
+      "seo_title": "Cables submarinos y data centers de América Latina: un mapa y una mirada a cinco años | Mehmet Akcin",
+      "subtitle": "Mapeé los cables submarinos que llegan a América Latina y los 665 data centers de interconexión. São Paulo es la puerta de entrada, el Pacífico se queda corto y la capacidad podría más que duplicarse a 2031.",
+      "description": "Mapa de los cables submarinos y los 665 data centers de América Latina: São Paulo, Fortaleza, el Pacífico, el Caribe y la capacidad esperada a 2031.",
       "keywords": [
+        "cables submarinos América Latina",
         "data centers América Latina",
+        "São Paulo",
+        "Fortaleza",
         "PeeringDB",
-        "interconexión",
-        "punto de intercambio",
-        "Brasil",
-        "México",
-        "Colombia",
-        "EdgeUno"
+        "capacidad de data centers",
+        "IA"
       ],
-      "card": "Dónde se encuentra el internet de América Latina, mercado por mercado."
+      "card": "El internet de América Latina llega por unas pocas playas. ¿Alcanza?"
     },
     "pt": {
       "slug": "data-centers-america-latina-mercado-a-mercado",
-      "title": "Onde a internet da América Latina se encontra: 665 data centers, mercado a mercado",
-      "seo_title": "Mapa de data centers da América Latina: 665 sites, mercado a mercado | Mehmet Akcin",
-      "subtitle": "Mapeei todos os data centers de interconexão que o PeeringDB lista na América Latina e no Caribe. A internet da região passa por algumas dezenas de prédios, e cada mercado tem o seu próprio desenho.",
-      "description": "Mapa de 665 data centers da América Latina segundo o PeeringDB: Brasil, México, Colômbia, Chile, Argentina, Peru e Equador, e onde a EdgeUno está on-net.",
+      "title": "A internet da América Latina chega por poucas praias. Isso basta para o que vem aí?",
+      "seo_title": "Cabos submarinos e data centers da América Latina: um mapa e um olhar para os próximos cinco anos | Mehmet Akcin",
+      "subtitle": "Mapeei os cabos submarinos que chegam à América Latina e todos os 665 data centers de interconexão. São Paulo é a porta de entrada, o Pacífico é estreito e a capacidade pode mais que dobrar até 2031.",
+      "description": "Mapa dos cabos submarinos e dos 665 data centers da América Latina: São Paulo, Fortaleza, o Pacífico, o Caribe e a capacidade esperada até 2031.",
       "keywords": [
+        "cabos submarinos América Latina",
         "data centers América Latina",
+        "São Paulo",
+        "Fortaleza",
         "PeeringDB",
-        "interconexão",
-        "ponto de troca de tráfego",
-        "Brasil",
-        "México",
-        "EdgeUno"
+        "capacidade de data centers",
+        "IA"
       ],
-      "card": "Onde a internet da América Latina se encontra, mercado a mercado."
+      "card": "A internet da América Latina chega por poucas praias. Isso basta?"
     }
   },
   "sources": [
+    [
+      "TeleGeography, Submarine Cable Map",
+      "https://www.submarinecablemap.com/"
+    ],
     [
       "PeeringDB, facility listings for Latin America and the Caribbean",
       "https://www.peeringdb.com/"
     ],
     [
-      "PeeringDB, EdgeUno (AS7195)",
-      "https://www.peeringdb.com/asn/7195"
+      "JLL via Bloomberg Línea, Latin America data center inventory 2019 to 2025",
+      "https://www.bloomberglinea.com/economia/centros-de-datos-se-expanden-a-ritmo-record-en-latinoamerica-y-estos-cuatro-paises-dominan/"
     ],
     [
-      "IX.br, Brazil's internet exchange program run by NIC.br",
-      "https://ix.br/"
+      "JLL, Data Center Brasil 2026",
+      "https://www.jll.com/en-us/insights/brazil-data-center-report-shows-record-growth-in-2026"
     ],
     [
-      "CABASE, Argentine internet chamber",
-      "https://www.cabase.org.ar/"
+      "Mexico Business News, BNEF and MEXDC on Mexico's operating capacity",
+      "https://mexicobusiness.news/energy/news/ioa-data-center-race-depends-grid-not-generation"
     ],
     [
-      "EdgeUno",
-      "https://edgeuno.com/"
+      "Mexico Business News, MEXDC capacity outlook to 2030",
+      "https://mexicobusiness.news/energy/news/powering-manufacturing-and-data-center-boom"
+    ],
+    [
+      "Intelligent CIO, Colliers on Chile's 367.8 MW pipeline",
+      "https://www.intelligentcio.com/latam/?p=20083"
+    ],
+    [
+      "Industrial Info Resources, Colombia's data center pipeline",
+      "https://www.industrialinfo.com/iirenergy/industry-news/article/colombias-us343-billion-data-center-pipeline-could-add-more-than-400-mw-in-new-capacity--364784"
+    ],
+    [
+      "Industrial Info Resources, Latin American data center projects",
+      "https://www.industrialinfo.com/news/article/latin-american-data-center-projects-near-us200-billion--364354"
     ]
   ]
 }

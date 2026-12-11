@@ -62,7 +62,7 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt
 
-- [Where Latin America's Internet Meets: 665 Data Centers, Market by Market](https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/) (2026-12-11): A map of 665 Latin American data centers from PeeringDB: Brazil, Mexico, Colombia, Chile, Argentina, Peru and Ecuador, and where EdgeUno is on-net.
+- [Latin America's Internet Lands on a Few Beaches. Is That Enough for What Comes Next?](https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/) (2026-12-11): A map of Latin America's subsea cables and 665 data centers: São Paulo, Fortaleza, the Pacific coast, the Caribbean, and a capacity outlook to 2031.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/, Español https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/, Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/
 - [Hekim: A Daily House Call for Every Linux Server](https://mehmet.akcin.net/blog/hekim-linux-security-patching/) (2026-12-10): Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/, Español https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/, Português https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/

@@ -61,107 +61,101 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 ---
 
-# Where Latin America's Internet Meets: 665 Data Centers, Market by Market
+# Latin America's Internet Lands on a Few Beaches. Is That Enough for What Comes Next?
 
-I mapped every interconnection data center PeeringDB lists in Latin America and the Caribbean. The region's internet runs through a few dozen buildings, and each market has its own shape.
+I mapped the subsea cables that land in Latin America and all 665 interconnection data centers. São Paulo is the front door, the Pacific is thin, and capacity could more than double by 2031.
 
 By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/
 
 ## The short version
 
-- What I mapped. All 665 interconnection data centers that PeeringDB lists in Latin America and the Caribbean, each sized by how many networks are inside.
+- Most of the region's internet comes in by sea. I mapped 31 subsea cables that land in Latin America, and they come ashore on a surprisingly short list of beaches.
 
-- What it shows. The region's internet is concentrated. Only 22 buildings host 50 or more networks, and Brazil alone has 370 of the 665.
+- São Paulo is the front door. Seven cables in service land on its coast, a short haul from the most connected data center in Latin America. Fortaleza has even more landings. The Pacific coast has far fewer.
 
-- Market by market. São Paulo has the single most connected building, Querétaro has become Mexico's hub, Bogotá pairs with a landing on the Caribbean coast, and Lima runs through one site.
+- Data centers follow the cables. Of the 665 interconnection data centers listed in PeeringDB, 370 are in Brazil, and one building near São Paulo hosts 604 networks.
 
-- Where EdgeUno stands. We are on-net at 46 of these sites across eight markets, including 12 of the 20 most connected.
+- The next five years could more than double the region's capacity. My rough estimate is about 1.4 GW today and 3.5 to 4 GW by 2031. Power, not demand, decides whether it happens.
 
-I spend a lot of time explaining where the internet in Latin America actually lives. Not the cables or the towers, but the buildings where networks meet and hand traffic to each other. Where those buildings are, and who is inside them, decides how fast a page loads in Lima or how quickly a game server answers in Bogotá.
+When people picture the internet, they picture something weightless. In Latin America it is very physical. It arrives on a handful of beaches, in cables about as thick as a garden hose, and it lives in a few dozen buildings near those beaches. Where those cables land and where those buildings sit decides how fast a page loads in Lima, what a gigabit costs in Bogotá, and what happens when a ship drags its anchor off the coast of Chile.
 
-So I mapped them. Every dot below is a data center listed in PeeringDB, the database network operators use to say where they are. The bigger the dot, the more networks have registered a presence there. The amber points are where EdgeUno, the company I run, is on-net.
+So I put both on one map: the subsea cables, and every interconnection data center in the region.
 
-.lmap{width:100%;height:auto;display:block}.lmap .ld{fill:var(--panel-2);stroke:var(--line);stroke-width:.8}.lmap .lf{fill:var(--signal);fill-opacity:.5}.lmap .lh{fill:var(--signal);fill-opacity:.12}.lmap .le{fill:#f5a524;stroke:var(--bg);stroke-width:1.6}.lmap .lr{fill:none;stroke:#f5a524;stroke-opacity:.45;stroke-width:1.4}.lmap text{font-family:var(--body);fill:var(--ink)}.lmap .lt{font-size:19px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.lmap .ls{font-size:16px;fill:var(--muted)}.lmap .lb{fill:var(--panel);stroke:var(--line);stroke-width:1}.lmap .lk{font-family:var(--mono);font-size:14px;fill:var(--muted)}BogotáBarranquillaQuerétaroMexico CityGuadalajaraSantiagoLimaBuenos AiresQuitoSão PauloRio de JaneiroPorto AlegreCuritibaFortalezaBrasíliaSan JuanMiamiDallasLos Angeles↗ to Ashburn and New YorkGreater São Paulo604 networks at Equinix SP4EdgeUno on-net siteData center in PeeringDB, sized by networks present665 interconnection data centers in Latin America and the Caribbean, sized by the networks present in each, with EdgeUno's 46 on-net sites and US gateways in amber. Source: PeeringDB, December 2026.
+.cmap{width:100%;height:auto;display:block}.cmap .ld{fill:var(--panel-2);stroke:var(--line);stroke-width:.8}.cmap .cb{fill:none;stroke:#14a3ad;stroke-width:1.7;stroke-opacity:.85}.cmap .cp{fill:none;stroke:#14a3ad;stroke-width:1.5;stroke-opacity:.7;stroke-dasharray:5 5}.cmap .cl{fill:none;stroke:#14a3ad;stroke-width:1.3;stroke-opacity:.6;stroke-dasharray:2 3}.cmap .lp{fill:var(--ink)}.cmap .df{fill:var(--signal);fill-opacity:.45}.cmap text{font-family:var(--body);fill:var(--ink)}.cmap .lt{font-size:18px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.cmap .ls{font-size:16px;fill:var(--muted)}FortalezaLas ToninasValparaísoLimaCartagenaPanamaCancúnMiamiSão PauloSan JuanEurope, Africa →Subsea cable in servicePlanned cableData center, sized by networks presentSubsea cables landing in Latin America and 665 interconnection data centers, sized by the networks present in each. Cable routes are approximate. Sources: TeleGeography Submarine Cable Map and PeeringDB, December 2026.
 
-One note before the markets. "Networks present" is PeeringDB's own count, reported by the operators themselves. It is the best public measure of how connected a building is, but it misses private enterprise and hyperscale sites, so treat every number here as a floor.
+A note on the map. The cable list and landing points come from TeleGeography's Submarine Cable Map. I routed each cable through open sea between its real landing points, so the paths are close to, but not exactly, the surveyed routes. "Networks present" is PeeringDB's own count for each data center, reported by the operators, so treat it as a floor.
 
-## Brazil: one building that outweighs most countries
+## São Paulo is the front door
 
-Brazil has 370 of the 665 facilities, more than every other country on the map combined. Part of that is scale and part is culture. Brazil has thousands of regional ISPs, and IX.br, run by NIC.br, operates public exchanges in dozens of cities. Brazilian operators register everything.
+Seven cables in service land on the São Paulo coast, at Santos and Praia Grande: Seabras-1 and Monet to the United States, Malbec, Tannat and Firmina down to Uruguay and Argentina, and the older SAm-1 and SAC rings. From the beach to the data centers west of the city is a short haul. That is where the traffic actually goes in. Equinix SP4 in Barueri hosts 604 networks, more than any other building in Latin America, and greater São Paulo alone lists nearly as many data centers as all of Argentina.
 
-The weight sits west of São Paulo. Equinix SP4 in Barueri has 604 networks present, the most of any building in Latin America. Equinix SP2 next door has 232. Add Equinix SP3, the Ascenty campus in Osasco and Cirion in Cotia, and a handful of sites carry more interconnection than most countries do.
+## Fortaleza is the crossroads
 
-The second tier matters too. Rio de Janeiro has Equinix RJ2 at 183 networks. Fortaleza, where many of the subsea cables to North America, Europe and Africa land, has Tecto TFOR1/2 at 118 and AngoNAP at 60.
+Fortaleza, on Brazil's northeast tip, has the most landings on my list: nine cables in service. It is the shortest jump to Europe (EllaLink), to Africa (SACS to Angola, SAIL to Cameroon) and up to the US East Coast. A city that many people outside Brazil could not place on a map has become one of the most important interconnection points in the hemisphere, with Tecto, AngoNAP and Ascenty all operating there. Next door at Pecém, a 200 MW data center is going up for a single tenant.
 
-EdgeUno is on-net at 12 Brazilian sites, including SP4, SP2, SP3, RJ2, Tecto and AngoNAP, plus Vinhedo, Porto Alegre, Curitiba and Brasília. We peer at IX.br in six cities. Brazil is our largest market, and the footprint shows it.
+## The Pacific is thin
 
-## Mexico: Querétaro became the hub
+The west coast tells a different story. Peru's international capacity comes ashore at Lurín, south of Lima, and Chile's at Valparaíso and Arica, on a handful of systems: SAm-1, SAC, Mistral and Google's Curie. Chile has its own domestic cable, Prat, running down the coast. That is a short list for two countries with more than 50 million people and growing cloud markets. A single fault on the Pacific side matters more than one on the Atlantic, which is why new routes like Alisios, planned for 2028, and the trans-Pacific Halaihai matter so much.
 
-Mexico has 54 listed facilities, and its center of gravity has moved out of the capital. KIO Querétaro 1 is the country's most connected site, with 69 networks. Equinix, Ascenty and Triara have all built in Querétaro too. Land, power and lower seismic risk pulled operators north of Mexico City.
+## The Caribbean is a switchboard
 
-Mexico City still matters: KIO México 5 has 30 networks and KIO México 2 has 25. Monterrey and Guadalajara come next, each with a few sites serving the north and the west.
+North of the equator the map turns into a web. Cartagena, Barranquilla, Panama and Puerto Rico each sit on several systems, and almost everything eventually reaches Florida, at Boca Raton or Hollywood. Panama is the hinge: cables that land on its Caribbean side cross the isthmus by land to reach the Pacific. Mexico is the odd one out. Its biggest data center market, Querétaro, is inland, and much of its international traffic reaches the United States over land, not sea.
 
-EdgeUno is on-net at 11 sites in Mexico, more than anywhere except Brazil. That includes KIO Querétaro 1, KIO México 1 and 5, Triara and Megacable, and our own Querétaro data centers. We peer at PIT MX.
+## Where the data centers sit
 
-## Colombia: Bogotá plus a coastal landing
+Each market has one or two buildings that lead it:
 
-Colombia has 24 listed facilities, and 15 of them are in Bogotá. Equinix BG1 leads with 82 networks and BG2 follows with 42. Outside the capital, the site that matters most is on the Caribbean coast: Tecto in Barranquilla, a cable landing station with 31 networks.
+- Brazil: 370 listed facilities, led by Equinix SP4 (604 networks), SP2 (232) and RJ2 in Rio (183).
 
-That pairing is the shape of Colombian connectivity. Traffic lands on the coast and crosses the Andes to Bogotá, where most of the networks and content sit.
+- Argentina: 70, spread across the country by CABASE's exchanges in 27 cities. CABASE Buenos Aires has 159 networks.
 
-Colombia is where EdgeUno started. We are on-net at seven sites there, including both Equinix buildings, Tecto in Barranquilla, Odata and our own BOG4, and we peer at NAP Colombia and PIT Colombia.
+- Mexico: 54, with Querétaro now the hub. KIO Querétaro 1 leads with 69 networks.
 
-## Chile: a deep bench in Santiago
+- Chile: 49, 32 of them in Santiago, led by Cirion SAN1 (71).
 
-Chile has 49 listed facilities, and 32 of them are in Santiago. Cirion SAN1 leads with 71 networks, Ascenty has two buildings at 38 and 27, and Equinix, EdgeConneX, GTD and Entel all operate there.
+- Colombia: 24, mostly in Bogotá, led by Equinix BG1 (82), with Barranquilla as the coastal landing.
 
-What stands out is depth. No single building dominates the way SP4 does in Brazil. Santiago has many mid-sized sites instead, which makes it a natural home for cloud build-outs serving the south of the continent.
+- Peru: 15, and the market runs through Cirion LIM1 (67).
 
-EdgeUno is on-net at five Santiago sites, including Cirion SAN1, Ascenty SCL01 and our own SCL1, and we peer at PIT Chile.
+## The next five years
 
-## Argentina: an exchange that reaches the provinces
+How much capacity is there, and how much is coming? The honest answer depends on who is counting. JLL puts the region's data center inventory at 1,105 MW at the end of 2025, up from 384 MW in 2019. BNEF tracks about 1,183 MW of live capacity. Some surveys that include private enterprise sites reach 2.5 GW. My working number for today is about 1.4 GW.
 
-Argentina has 70 listed facilities, second only to Brazil, and the reason is CABASE. The Argentine internet chamber lists exchange points in 27 cities, from Jujuy in the north to Río Gallegos in Patagonia, which spreads Argentina's map across the whole country.
+For 2031, I put the most likely range at 3.5 to 4 GW, roughly two and a half to three times today. That is my own rough estimate, built from these forecasts:
 
-The busiest site is CABASE's Buenos Aires exchange, with 159 networks, fourth in the region. Cirion BUE1 follows at 79 and Telecom Argentina's Pacheco data center at 44.
+- Brazil: JLL expects the market to double by 2030, with 660 MW already under construction.
 
-EdgeUno is on-net at four Buenos Aires sites, including Cirion BUE1 and Pacheco, and we peer at AR-IX. The provincial exchanges are where regional ISPs meet first, which makes them worth a closer look.
+- Mexico: the Mexican Data Center Association projects 1,516 MW by 2030, up from 279 MW. I count only part of that, because Mexico's announced pipeline runs well ahead of what is actually operating.
 
-## Peru: one building carries the market
+- Chile: Colliers counts 367.8 MW of new capacity in the pipeline to 2031.
 
-Peru has 15 listed facilities, and the market runs through one of them. Cirion LIM1 has 67 networks. Equinix LM1 is next at 25, and Telxius in Lurín, where cables land south of Lima, has 18.
+- Colombia: more than 400 MW of projects, mostly around Bogotá.
 
-With more than twice the networks of any other Peruvian site, LIM1 is the one building a network serving Peru cannot skip. EdgeUno is on-net there, at GTD Peru and at our own LIM1, and we peer at both Lima exchanges.
+If only what is under construction gets finished, the region lands nearer 2.5 GW. If the AI campuses announced in Rio, Porto Alegre, Querétaro and Patagonia get built, 6 GW or more is possible. The tens of gigawatts that sometimes get quoted are lists of announcements, not forecasts.
 
-## Ecuador: split between two cities
+## The questions I keep asking
 
-Ecuador has 16 listed facilities, but none hosts more than 13 networks. The market is split between Quito, the capital, and Guayaquil, the commercial port, with cables landing at Manta and Salinas. EdgeUno is on-net at three Quito sites, including our own UIO1, and we peer at NAP.EC.
+- Will the cables keep up with the buildings? Eight new systems are planned on my list, but AI campuses are being designed in gigawatts. A 200 MW campus is only as useful as the routes that reach it.
 
-## Central America, the Caribbean and the rest
+- Is the Pacific coast one bad week away from a crisis? Chile and Peru depend on very few systems. Redundancy there is not a luxury.
 
-The smaller markets together list 67 facilities, and most are thin. Puerto Rico has 11, led by FiberX with 17 networks. Panama has nine, all in Panama City, where cables cross between the Atlantic and the Pacific. Guatemala's KIO GTM1 is the strongest site in Central America, with 16. Further south, Paraguay has ten, Venezuela eight, Bolivia two and Uruguay one.
+- Who gets the power? In Querétaro and Santiago the limit is the grid, not land or demand. The countries that connect data centers to power fastest will take the next wave.
 
-EdgeUno's presence here is our SJU1 data center in San Juan, where we peer at PR-IX.
+- Will the region build or just rent? Most of the new capacity is being built for a few global platforms. The interesting question is how much of it serves Latin American companies and users.
 
-## The US gateways
-
-A map of Latin America is not complete without the buildings in the United States where the region's traffic is handed to the rest of the world. Much of it passes through Miami. EdgeUno is on-net at five US gateways, in Miami, Ashburn, New York, Los Angeles and Dallas, and peers at exchanges in each. A customer in Lima or Querétaro reaches US content and clouds through them, on one network.
-
-## What it adds up to
-
-Latin America's internet is not spread evenly. Each market has one or two buildings that lead it: SP4 in Brazil, KIO Querétaro 1 in Mexico, Equinix BG1 in Colombia, Cirion in Santiago and Lima, CABASE and Cirion in Buenos Aires. Being in those buildings, and connected between them, is what lets a network serve the region as one place.
-
-That is what we have spent eight years building at EdgeUno. We are on-net in 12 of the region's 20 most connected facilities, and in 12 of the 22 that host 50 or more networks. Many markets, one network.
-
-The data comes from PeeringDB, retrieved on 10 and 11 December 2026. If you run a network in the region and see something I got wrong, tell me on LinkedIn or X.
+I work on this every day at EdgeUno, where we connect many of these buildings, but the map is bigger than any one company. I'll keep updating it as cables and campuses come online. If you see something I got wrong, tell me on LinkedIn or X.
 
 ## Sources
 
+- TeleGeography, Submarine Cable Map: https://www.submarinecablemap.com/
 - PeeringDB, facility listings for Latin America and the Caribbean: https://www.peeringdb.com/
-- PeeringDB, EdgeUno (AS7195): https://www.peeringdb.com/asn/7195
-- IX.br, Brazil's internet exchange program run by NIC.br: https://ix.br/
-- CABASE, Argentine internet chamber: https://www.cabase.org.ar/
-- EdgeUno: https://edgeuno.com/
+- JLL via Bloomberg Línea, Latin America data center inventory 2019 to 2025: https://www.bloomberglinea.com/economia/centros-de-datos-se-expanden-a-ritmo-record-en-latinoamerica-y-estos-cuatro-paises-dominan/
+- JLL, Data Center Brasil 2026: https://www.jll.com/en-us/insights/brazil-data-center-report-shows-record-growth-in-2026
+- Mexico Business News, BNEF and MEXDC on Mexico's operating capacity: https://mexicobusiness.news/energy/news/ioa-data-center-race-depends-grid-not-generation
+- Mexico Business News, MEXDC capacity outlook to 2030: https://mexicobusiness.news/energy/news/powering-manufacturing-and-data-center-boom
+- Intelligent CIO, Colliers on Chile's 367.8 MW pipeline: https://www.intelligentcio.com/latam/?p=20083
+- Industrial Info Resources, Colombia's data center pipeline: https://www.industrialinfo.com/iirenergy/industry-news/article/colombias-us343-billion-data-center-pipeline-could-add-more-than-400-mw-in-new-capacity--364784
+- Industrial Info Resources, Latin American data center projects: https://www.industrialinfo.com/news/article/latin-american-data-center-projects-near-us200-billion--364354
 
 
 ---
