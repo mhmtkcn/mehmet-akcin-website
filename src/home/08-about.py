@@ -79,4 +79,8 @@ T = [
  '<h3>Gönüllülük</h3><p>Silikon Vadisi’nin en büyük evsiz barınağında ve Special Olympics’te gönüllü çalıştı.</p>',
  '<h3>Voluntariado</h3><p>Fue voluntario en el refugio para personas sin hogar más grande de Silicon Valley y en Special Olympics.</p>',
  '<h3>Voluntariado</h3><p>Foi voluntário no maior abrigo para pessoas em situação de rua do Vale do Silício e nas Special Olympics.</p>'),
+('>Read full bio</button>',
+ '>Biyografinin tamamını oku</button>',
+ '>Ver la biografía completa</button>',
+ '>Ler a biografia completa</button>'),
 ]

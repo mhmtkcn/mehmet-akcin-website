@@ -298,6 +298,57 @@
     body { font-size: 11pt; background: #fff; }
   }
 
+  /* refresh: project cards */
+  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  .group-h { border-bottom: 0; padding-bottom: 0; }
+  .proj { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); position: relative; transition: border-color .2s, transform .2s; }
+  .proj:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
+  .proj:target { background: var(--panel); border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft), var(--shadow); }
+  .pname { padding-right: 168px; min-height: 30px; margin-bottom: 14px; }
+  .pname code { font-size: 22px; }
+  .pname small { font-size: 13.5px; margin-top: 4px; }
+  .pbody { display: flex; flex-direction: column; flex: 1; }
+  .pbody p { font-size: 16px; }
+  .pbody .pq { font-size: 14px; line-height: 1.55; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); max-width: none; display: block; }
+  .pq b { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; gap: 7px; }
+  .pq b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
+  .js .pq b:not(.na)::before { animation: led 2.8s ease-in-out infinite; }
+  @keyframes led { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 10%, transparent); } }
+  .proj, .pbody { min-width: 0; }
+  .install { margin-top: 14px; align-self: flex-start; }
+  .install code { min-width: 0; }
+  .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: auto; padding-top: 16px; }
+  .plinks .btn { flex: 0 0 auto; }
+  .kitnote { margin-top: 14px; }
+
+  /* refresh: section permalinks, current job */
+  .sh h2 { position: relative; }
+  .hlink { position: absolute; left: -0.9em; top: 0; padding-right: .2em; color: var(--dim); font-family: var(--mono); font-weight: 400; opacity: 0; text-decoration: none; transition: opacity .15s; }
+  .sh:hover .hlink, .hlink:focus-visible { opacity: 1; }
+  .hlink:hover { color: var(--signal); text-decoration: none; }
+  .hops li:last-child h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
+
+  /* refresh: bio expand */
+  .biomore { display: none; }
+
+  @media (max-width: 720px) {
+    .pgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .proj { padding: 20px 18px; }
+    .pname { padding-right: 0; }
+    .pq b { position: static; margin-bottom: 6px; }
+    .pbody .pq { display: flex; }
+    .hlink { display: none; }
+    /* swipe rows instead of long stacks */
+    .posts, .life { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none; }
+    .posts::-webkit-scrollbar, .life::-webkit-scrollbar { display: none; }
+    .posts > *, .life > * { scroll-snap-align: start; }
+    .js .bio.clamp #biotext { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+    .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
+
   .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
   .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
@@ -498,7 +549,7 @@ sudo hekim -dry-run run</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-11T22:32+00:00">2026-12-11 22:32 UTC</time> · v1.66</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-11T22:35+00:00">2026-12-11 22:35 UTC</time> · v1.67</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";
