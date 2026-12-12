@@ -851,7 +851,7 @@ def strip_html(h):
 def build_llms(posts):
     facts = """# Mehmet Akcin
 
-> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -869,6 +869,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
+- Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ . Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause)
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
