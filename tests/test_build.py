@@ -125,6 +125,14 @@ class SiteBuildTest(unittest.TestCase):
             for l in LANGS:
                 page = (self.site / post["langs"][l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
                 self.assertIn('class="post-visual"', page)
+                self.assertIn('rel="author" href="' + LANGS[l]["prefix"] + '"', page)
+                related = re.findall(r'<nav [^>]*class="srcs">(.*?)</nav>', page, re.S)
+                self.assertEqual(len(related), 1)
+                urls = re.findall(r'href="([^"]+)"', related[0])
+                self.assertEqual(len(set(urls)), 2)
+                for href in urls:
+                    self.assertTrue(href.startswith(LANGS[l]["prefix"] + "blog/"))
+                    self.assertTrue((self.site / href.lstrip("/") / "index.html").is_file())
                 self.assertIn('href="' + SITE + '/llms.txt"', page)
                 blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
                 article = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "BlogPosting")

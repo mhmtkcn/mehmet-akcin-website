@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/kalkan-server-hardening/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Kalkan: Linux ve BSD Sunucular için Temkinli, Açık Kaynak Sıkılaştırma | Mehmet Akcin">
@@ -93,7 +93,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
-        "name": "Blog | Mehmet Akcin",
+        "name": "DNS, Ağlar ve Yapay Zekâ | Mehmet Akcin",
         "url": "https://mehmet.akcin.net/tr/blog/"
       },
       "translationOfWork": {
@@ -464,14 +464,14 @@
   </div>
 </header>
 <main class="wrap">
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="/tr/">mehmet.akcin.net</a> / <a href="/tr/blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · sunucu sıkılaştırma</span>
-      <h1 itemprop="headline">Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h1>
+      <h1>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h1>
       <p class="dek">Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-12">12 Aralık 2026</time> · 3 dk okuma</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/tr/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-12">12 Aralık 2026</time> · 3 dk okuma</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Yayımlandı</div><div class="v date">12 Aralık 2026</div></div>
@@ -488,7 +488,7 @@
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 <h2 id="ksaca">Kısaca</h2>
 <ul>
 <li><b>Bu araçlar neden var?</b> Yıllardır kendi sunucularımda çalıştırdığım betik ve küçük programlarla dolu bir klasör tutuyorum. Şimdi onları toparlayıp ücretsiz ve açık kaynak olarak yayımlıyorum, başkaları sıfırdan yazmak zorunda kalmasın diye.</li>
@@ -525,6 +525,7 @@ sudo ./kalkan audit</code></pre>
 <p>Son satır sadece okur. Kalkan; Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD’yi hedefliyor ve Apache-2.0 lisansıyla <a href="https://github.com/mhmtkcn/kalkan">github.com/mhmtkcn/kalkan</a> adresinde. 0.1 sürümü deneysel ve bu sistemlerin hepsinde henüz tam olarak test edilmedi; lütfen önce bir sunucunun kopyasında çalıştırın.</p>
 <p>Bunları yayımlamamın bütün amacı bu. Biri size bir hafta sonu kazandırırsa, değmiş demektir. Bir şey bozulursa ya da araç olmayı hak eden kendi betiğiniz varsa, bir issue açın veya bana <a href="https://x.com/mhmdatx">X</a> ya da <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>
         <section class="srcs"><h2 id="sources">Kaynaklar</h2><ol><li><a href="https://github.com/mhmtkcn/kalkan" rel="noopener">Kalkan on GitHub</a></li><li><a href="https://man.openbsd.org/sshd_config" rel="noopener">OpenBSD manual: sshd_config, including Match blocks and authentication options</a></li><li><a href="https://netfilter.org/projects/nftables/" rel="noopener">nftables, the Linux packet filtering framework</a></li><li><a href="https://man.openbsd.org/pf.conf" rel="noopener">OpenBSD manual: pf.conf</a></li><li><a href="https://www.cisecurity.org/cis-benchmarks" rel="noopener">CIS Benchmarks, OS-specific hardening guidance</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
+        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/hekim-linux-guvenlik-yamasi/">Hekim: Her Linux Sunucusuna Günlük Vizite</a></li><li><a href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</a></li></ul></nav>
         <div class="alsoin"><span>Diğer diller:</span><a href="/blog/kalkan-server-hardening/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/es/blog/kalkan-endurecimiento-de-servidores/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/kalkan-hardening-de-servidores/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">randevu_al() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/&text=Kalkan%20ve%20Y%C4%B1llard%C4%B1r%20Biriktirdi%C4%9Fim%20Ara%C3%A7%20Kutusu" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
@@ -563,7 +564,7 @@ sudo ./kalkan audit</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.115</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

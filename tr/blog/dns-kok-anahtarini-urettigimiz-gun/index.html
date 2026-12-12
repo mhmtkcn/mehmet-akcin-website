@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="DNS kök anahtarını ürettiğimiz gün | Mehmet Akcin">
@@ -92,7 +92,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
-        "name": "Blog | Mehmet Akcin",
+        "name": "DNS, Ağlar ve Yapay Zekâ | Mehmet Akcin",
         "url": "https://mehmet.akcin.net/tr/blog/"
       },
       "translationOfWork": {
@@ -469,14 +469,14 @@
   </div>
 </header>
 <main class="wrap">
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="/tr/">mehmet.akcin.net</a> / <a href="/tr/blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · DNSSEC</span>
-      <h1 itemprop="headline">DNS kök anahtarını ürettiğimiz gün</h1>
+      <h1>DNS kök anahtarını ürettiğimiz gün</h1>
       <p class="dek">Kayıtlarda sekiz saniye, elimizde 35 sayfalık bir yönerge. İlk kök anahtarı töreninde ne yaptım, bugün mühendis ve CEO olarak o günden ne öğrendim?</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-12">12 Aralık 2026</time> · 2 dk okuma</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/tr/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-12">12 Aralık 2026</time> · 2 dk okuma</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Yayımlandı</div><div class="v date">12 Aralık 2026</div></div>
@@ -493,7 +493,7 @@
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 <p>16 Haziran 2010’dan kalan <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">işlem kaydında</a> iki satıra bakmanızı istiyorum. Makine saat <code>21:19:16 UTC</code>’de anahtar çiftini üretmeye başladı. <code>21:19:24</code>’te işlemin tamamlandığını bildirdi.</p><figure class="post-visual"><figcaption>İlk kök KSK töreni</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>16 Haziran 2010 · Culpeper</summary><p>İlk üretim kök KSK, tanıklar önünde oluşturuldu.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>12 Temmuz · El Segundo</summary><p>İkinci tören Kaliforniya’da yapıldı.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>15 Temmuz · Güven çapası</summary><p>Doğrulayıcı çözümleyiciler için kök güven çapası yayımlandı.</p></details></div></figure>
 
 <p>Sekiz saniye. O gün adım adım izlediğimiz <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">tören metni</a> ise 35 sayfa.</p>
@@ -532,6 +532,7 @@
 
 <p>Şimdi ilk kayda dönüp <code>19036</code> sayısını arayın. Bu, o anahtarın etiketiydi. Culpeper’daki sekiz saniyeden birkaç hafta sonra dünyanın dört bir yanındaki DNS operatörleri anahtarımızı bu numaradan tanıyabiliyordu.</p>
         <section class="srcs"><h2 id="sources">Kaynaklar</h2><ol><li><a href="https://www.iana.org/dnssec/ceremonies/1" rel="noopener">IANA · Root KSK Ceremony 1 · Recordings</a></li><li><a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf" rel="noopener">ICANN · Ceremony 1 · PDF</a></li><li><a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log" rel="noopener">IANA · kskgen · 2010-06-16</a></li><li><a href="https://www.iana.org/archive/root-dnssec-launch/launch-status-updates" rel="noopener">IANA · Root DNSSEC Launch Status Updates</a></li><li><a href="https://www.iana.org/dnssec/ceremonies/2" rel="noopener">IANA · Root KSK Ceremony 2</a></li><li><a href="https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/" rel="noopener">Webrazzi · Mehmet Akcin · 19.06.2010</a></li><li><a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13" rel="noopener">ICANN · Update on IANA · 2007, p. 13</a></li><li><a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3" rel="noopener">J. Abley · L-Root Anycast Node Identification · March 2013</a></li><li><a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks" rel="noopener">Ferman · DNSSEC</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7583.html" rel="noopener">IETF · RFC 7583 · DNSSEC Key Rollover Timing Considerations</a></li><li><a href="https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49" rel="noopener">ICANN 37 · Root DNSSEC Design Team · Nairobi, 2010, p. 49</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7108.html" rel="noopener">RFC 7108 · L-Root Anycast Nodes</a></li></ol></section>
+        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</a></li><li><a href="/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/">Latin Amerika&#x27;nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?</a></li></ul></nav>
         <div class="alsoin"><span>Diğer diller:</span><a href="/blog/the-day-we-generated-the-dns-root-key/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">randevu_al() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/&text=DNS%20k%C3%B6k%20anahtar%C4%B1n%C4%B1%20%C3%BCretti%C4%9Fimiz%20g%C3%BCn" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
@@ -570,7 +571,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.115</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

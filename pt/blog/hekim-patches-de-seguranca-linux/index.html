@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/hekim-linux-security-patching/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/pt/feed.xml">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Hekim: patches de segurança automáticos para Linux, open source | Mehmet Akcin">
@@ -93,7 +93,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/pt/blog/#blog",
-        "name": "Blog | Mehmet Akcin",
+        "name": "DNS, redes e IA na prática | Mehmet Akcin",
         "url": "https://mehmet.akcin.net/pt/blog/"
       },
       "translationOfWork": {
@@ -463,14 +463,14 @@
   </div>
 </header>
 <main class="wrap">
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="/pt/">mehmet.akcin.net</a> / <a href="/pt/blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · patches de segurança Linux</span>
-      <h1 itemprop="headline">Hekim: uma visita médica diária para cada servidor Linux</h1>
+      <h1>Hekim: uma visita médica diária para cada servidor Linux</h1>
       <p class="dek">Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vezes por dia, aplica os patches ou só avisa o que está pendente, e chama uma pessoa quando precisa. Pós-quântica por padrão.</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-10">10 de dezembro de 2026</time> · Atualizado <time datetime="2026-12-12">12 de dezembro de 2026</time> · 5 min de leitura</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/pt/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-10">10 de dezembro de 2026</time> · Atualizado <time datetime="2026-12-12">12 de dezembro de 2026</time> · 5 min de leitura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">10 de dezembro de 2026</div></div>
@@ -487,7 +487,7 @@
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 <h2 id="resumindo">Resumindo</h2>
 <ul>
 <li><b>O que é.</b> O Hekim é um programa pequeno e open source que mantém servidores Linux em dia contra vulnerabilidades críticas. Um único binário, sem dependências, de graça.</li>
@@ -532,6 +532,7 @@ cd hekim &amp;&amp; make &amp;&amp; sudo make install
 sudo hekim -dry-run run</code></pre>
 <p>A última linha mostra tudo que ele faria, sem mudar nada. Tem licença BSD e fica em <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a>. Testei de ponta a ponta no Ubuntu. Se você rodar no RHEL, SUSE, Alpine ou Arch, quero muito saber como foi. Abra uma issue ou me chame no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
         <section class="srcs"><h2 id="sources">Fontes</h2><ol><li><a href="https://github.com/mhmtkcn/hekim" rel="noopener">Hekim on GitHub</a></li><li><a href="https://cve.now" rel="noopener">cve.now, a merged feed of CVE, NVD, GitHub, OSV, CISA KEV and EPSS data</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://github.com/future-architect/vuls" rel="noopener">Vuls, an agentless vulnerability scanner</a></li></ol></section>
+        <nav aria-label="Artigos relacionados" class="srcs"><h2>Artigos relacionados</h2><ul><li><a href="/pt/blog/kalkan-hardening-de-servidores/">Kalkan e a caixa de ferramentas que guardo há anos</a></li><li><a href="/pt/blog/bekchi-seguranca-rede-de-casa/">Bekchi: um vigia noturno para cada aparelho da sua casa</a></li></ul></nav>
         <div class="alsoin"><span>Também disponível em:</span><a href="/blog/hekim-linux-security-patching/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/tr/blog/hekim-linux-guvenlik-yamasi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/hekim-parches-de-seguridad-linux/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">agendar_conversa() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/&text=Hekim%3A%20uma%20visita%20m%C3%A9dica%20di%C3%A1ria%20para%20cada%20servidor%20Linux" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar link</button></div>
@@ -570,7 +571,7 @@ sudo hekim -dry-run run</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.115</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

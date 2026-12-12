@@ -83,28 +83,28 @@ ORDER = ["en", "tr", "es", "pt"]
 UI = {
     "en": dict(blog="Blog", writing="Latest writing", allposts="All posts →", read="Read →", minread="{n} min read",
                by="By Mehmet Akcin", sources="Sources", alsoin="Also available in", home="Home", back="← mehmet.akcin.net",
-               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.",
+               blog_title="DNS, Networks and AI | Mehmet Akcin", blog_h="Blog", blog_intro="Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.",
                empty="First posts are on the way.", rss="RSS feed", share="Share", copy="Copy link", copied="Link copied",
                book="book_time() →", updated="Updated", published="Published", toc="On this page",
                day="Day", night="Night", theme_aria="Switch between day and night mode", lang_aria="Choose language",
                nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · cookie-free analytics"),
     "tr": dict(blog="Blog", writing="Son yazılar", allposts="Tüm yazılar →", read="Oku →", minread="{n} dk okuma",
                by="Yazan: Mehmet Akcin", sources="Kaynaklar", alsoin="Diğer diller", home="Ana sayfa", back="← mehmet.akcin.net",
-               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.",
+               blog_title="DNS, Ağlar ve Yapay Zekâ | Mehmet Akcin", blog_h="Blog", blog_intro="İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.",
                empty="İlk yazılar yolda.", rss="RSS akışı", share="Paylaş", copy="Bağlantıyı kopyala", copied="Bağlantı kopyalandı",
                book="randevu_al() →", updated="Güncellendi", published="Yayımlandı", toc="Bu sayfada",
                day="Gündüz", night="Gece", theme_aria="Gündüz ve gece modu arasında geçiş yap", lang_aria="Dil seçin",
                nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle kodlanmış HTML · çerezsiz istatistik"),
     "es": dict(blog="Blog", writing="Lo más reciente", allposts="Todos los artículos →", read="Leer →", minread="{n} min de lectura",
                by="Por Mehmet Akcin", sources="Fuentes", alsoin="También disponible en", home="Inicio", back="← mehmet.akcin.net",
-               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestructura de internet, seguridad, data centers y emprender en las Américas. Cada artículo se publica en inglés, turco, español y portugués.",
+               blog_title="DNS, redes e IA | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestructura de internet, seguridad, data centers y emprender en las Américas. Cada artículo se publica en inglés, turco, español y portugués.",
                empty="Los primeros artículos vienen en camino.", rss="Feed RSS", share="Compartir", copy="Copiar enlace", copied="Enlace copiado",
                book="agendar_reunión() →", updated="Actualizado", published="Publicado", toc="En esta página",
                day="Día", night="Noche", theme_aria="Cambiar entre modo día y modo noche", lang_aria="Elegir idioma",
                nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · estadísticas sin cookies"),
     "pt": dict(blog="Blog", writing="Textos recentes", allposts="Todos os textos →", read="Ler →", minread="{n} min de leitura",
                by="Por Mehmet Akcin", sources="Fontes", alsoin="Também disponível em", home="Início", back="← mehmet.akcin.net",
-               blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.",
+               blog_title="DNS, redes e IA na prática | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.",
                empty="Os primeiros textos estão a caminho.", rss="Feed RSS", share="Compartilhar", copy="Copiar link", copied="Link copiado",
                book="agendar_conversa() →", updated="Atualizado", published="Publicado", toc="Nesta página",
                day="Dia", night="Noite", theme_aria="Alternar entre modo dia e modo noite", lang_aria="Escolher idioma",
@@ -270,6 +270,10 @@ VISIT_LABEL = {
 def visit_counter(l):
     return f'<span id="site-visits" hidden>{VISIT_LABEL[l]}: <span id="site-visit-count"></span></span>'
 
+# Editorial dates, not the day a build happens to run.
+PROFILE_REVISED = "2026-12-12"
+TALKS_REVISED = "2026-12-12"
+
 def build_home(posts):
     src, T = load_home()
     paths = {l: LANGS[l]["prefix"] for l in ORDER}
@@ -292,12 +296,12 @@ def build_home(posts):
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
               .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
-              .replace('"dateModified": "2026-12-03"', '"dateModified": "' + BUILD_TIME.strftime('%Y-%m-%d') + '"'))
+              .replace('"dateModified": "2026-12-03"', '"dateModified": "' + max([PROFILE_REVISED] + [p['updated'].isoformat() for p in posts[:3]]) + '"'))
         s = project_dates(s, l)
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
-        s = s.replace("</head>", '<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="' + SITE + '/llms.txt">\n<script type="application/ld+json">' + json.dumps(website, ensure_ascii=False) + '</script>\n</head>', 1)
+        s = s.replace("</head>", '<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="' + SITE + '/llms.txt">\n<script type="application/ld+json">' + json.dumps(website, ensure_ascii=False) + '</script>\n</head>', 1)
         s = s.replace('</body>', ANALYTICS_SCRIPT + '\n</body>', 1)
         # renumber section labels after inserting/removing sections
         n = [0]
@@ -464,7 +468,7 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <link rel="canonical" href="{url(canonical_path)}">
 {alternates(paths)}
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — {UI[l]['blog']}" href="{url(LANGS[l]['prefix'] + 'feed.xml')}">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="{SITE}/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="{SITE}/llms.txt">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="{esc(title)}">
@@ -608,7 +612,26 @@ def visual_panel(p, l):
     out.append('</figure>')
     return "".join(out)
 
-def build_post(p, l):
+RELATED = {
+    "ai-desktop": ("claude-skills", "latam-data-centers"),
+    "claude-skills": ("ai-desktop", "deha"),
+    "deha": ("claude-skills", "bekchi"),
+    "bekchi": ("hekim", "kalkan"),
+    "hekim": ("kalkan", "bekchi"),
+    "kalkan": ("hekim", "nsa-post-quantum"),
+    "ceremony": ("nsa-post-quantum", "latam-data-centers"),
+    "latam-data-centers": ("ceremony", "ai-desktop"),
+    "nsa-post-quantum": ("ceremony", "kalkan"),
+}
+
+def related_links(p, l, posts):
+    pool = {a["id"][11:]: a["langs"][l] for a in posts}
+    heading = {"en":"Related articles", "tr":"İlgili yazılar", "es":"Artículos relacionados", "pt":"Artigos relacionados"}[l]
+    links = [f'<li><a href="{pool[k]["path"]}">{esc(pool[k]["title"])}</a></li>'
+             for k in RELATED.get(p["id"][11:], ()) if k in pool]
+    return f'<nav aria-label="{heading}" class="srcs"><h2>{heading}</h2><ul>{"".join(links)}</ul></nav>' if links else ""
+
+def build_post(p, l, posts):
     P, u = p["langs"][l], UI[l]
     paths = {o: p["langs"][o]["path"] for o in ORDER}
     img = url(f"/og/{p['id']}-{l}.png")
@@ -645,14 +668,14 @@ def build_post(p, l):
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
     page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra, page_css=VISUAL_CSS) + bar(l, paths) + f"""
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>{u['blog']} · {esc(P['keywords'][0]) if P['keywords'] else ''}</span>
-      <h1 itemprop="headline">{h1}</h1>
+      <h1>{h1}</h1>
       <p class="dek">{esc(P['subtitle'])}</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="{LANGS[l]['prefix']}"><b>Mehmet Akcin</b></a><br>
+        <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
     </header>
     <div class="facts">
       <div><div class="k">{u['published']}</div><div class="v date">{fdate(p['date'], l)}</div></div>
@@ -669,9 +692,10 @@ def build_post(p, l):
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 {body}
         <section class="srcs"><h2 id="sources">{u['sources']}</h2><ol>{srcs}</ol></section>
+        {related_links(p, l, posts)}
         <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">{u['book']}</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">{u['copy']}</button></div>
@@ -689,9 +713,9 @@ def build_post(p, l):
 def build_blog_index(posts, l):
     u = UI[l]
     paths = {o: LANGS[o]["prefix"] + "blog/" for o in ORDER}
-    ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url(paths[l]) + "#blog", "name": u["blog_title"], "url": url(paths[l]),
+    ld = {"@context": "https://schema.org", "@type": "Blog", "isPartOf": {"@id": SITE + "/#website"}, "@id": url(paths[l]) + "#blog", "name": u["blog_title"], "url": url(paths[l]),
           "inLanguage": LANGS[l]["html"], "author": PERSON, "description": u["blog_intro"],
-          "blogPost": [{"@type": "BlogPosting", "headline": p["langs"][l]["title"], "url": url(p["langs"][l]["path"]), "datePublished": p["date"].isoformat()} for p in posts]}
+          "blogPost": [{"@type": "BlogPosting", "@id": url(p["langs"][l]["path"]) + "#post", "headline": p["langs"][l]["title"], "url": url(p["langs"][l]["path"]), "datePublished": p["date"].isoformat()} for p in posts]}
     page = head(l, u["blog_title"], u["blog_intro"], paths[l], paths, "website",
                 url("/og/default.png"), "Mehmet Akcin", ld, noindex=not posts, page_css=journal.CSS)
     body = journal.render(posts, l, u, LANGS[l]["prefix"], lambda day: fdate(day, l))
@@ -705,9 +729,9 @@ def build_talks(posts, l):
     story = next(p for p in posts if p["id"] == journal.FEATURE)
     title, intro, body = talks.render(l, MONTHS[l], lambda iso: fdate(dt.date.fromisoformat(iso), l),
                                       story["langs"][l], story["sources"])
-    ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "isPartOf": {"@id": SITE + "/#website"},
           "name": title, "url": url(TALKS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON}
-    page = head(l, title + " | Mehmet Akcin", intro, TALKS[l], TALKS, "website",
+    page = head(l, {"en":"Mehmet Akcin: Talks on Internet Infrastructure and DNS","tr":"Mehmet Akcin: İnternet Altyapısı ve DNS Konuşmaları","es":"Mehmet Akcin: charlas sobre infraestructura de internet y DNS","pt":"Mehmet Akcin: palestras sobre infraestrutura da internet e DNS"}[l], intro, TALKS[l], TALKS, "website",
                 url("/og/default.png"), "Mehmet Akcin", ld, page_css=talks.CSS)
     write(TALKS[l] + "index.html", page + bar(l, TALKS, False) + body + foot(l, TALKS))
 
@@ -728,7 +752,7 @@ def build_feed(posts, l):
     <description>{esc(P['description'])}</description>
     <content:encoded><![CDATA[<p><i>{esc(P['subtitle'])}</i></p>{P['body']}]]></content:encoded>
   </item>""")
-    last = rfc822(posts[0]["updated"]) if posts else rfc822(BUILD_DATE)
+    last = rfc822(max(p["updated"] for p in posts)) if posts else rfc822(BUILD_DATE)
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
@@ -753,12 +777,12 @@ def build_sitemap(posts):
     <lastmod>{lastmod}</lastmod>{alts}
   </url>
 """ for l in ORDER)
-    today = BUILD_DATE.isoformat()
+    today = max([PROFILE_REVISED] + [p["updated"].isoformat() for p in posts[:3]])
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
-    out += entry(TALKS, today)
+    out += entry(TALKS, TALKS_REVISED)
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
-        out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, posts[0]["updated"].isoformat())
+        out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, max(p["updated"] for p in posts).isoformat())
         for p in posts:
             out += entry({l: p["langs"][l]["path"] for l in ORDER}, p["updated"].isoformat())
     out += "  <url>\n    <loc>https://mehmet.akcin.net/games/deha/</loc>\n    <lastmod>2026-12-12</lastmod>\n  </url>\n"
@@ -851,6 +875,7 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 """
+    facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt\n\n"
     for p in posts:
         P = p["langs"]["en"]
@@ -973,7 +998,7 @@ def main():
         build_blog_index(posts, l)
         build_talks(posts, l)
         build_feed(posts, l)
-        for p in posts: build_post(p, l)
+        for p in posts: build_post(p, l, posts)
         build_privacy(l)
     build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
