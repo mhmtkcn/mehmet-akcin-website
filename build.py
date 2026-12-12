@@ -611,7 +611,7 @@ def build_post(p, l):
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
   <script>var PT={{link: {json.dumps(u['link_copied'])}, summary: {json.dumps(u['summary_copied'])}}};{POST_JS}</script>
-""" + foot(l, paths, analytics=False)
+""" + foot(l, paths)
     write(P["path"] + "index.html", page)
 
 def build_blog_index(posts, l):
@@ -796,7 +796,7 @@ def build_privacy(l):
 {body}
     <p class="byline"><span>{PRIVACY_UPDATED_LABEL[l]}: <time datetime="{PRIVACY_UPDATED}">{fdate(d, l)}</time></span></p>
   </div>
-""" + foot(l, paths)
+""" + foot(l, paths, analytics=False)
     write(P["path"] + "index.html", page)
 
 def build_404():
