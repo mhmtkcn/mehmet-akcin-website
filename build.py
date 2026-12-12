@@ -639,7 +639,9 @@ def build_post(p, l, posts):
     img = url(f"/og/{p['id']}-{l}.png")
     body, toc = add_ids(P["body"], l)
     visual = visual_panel(p, l)
-    if visual:
+    if visual and "<!--benchmark-->" in body:
+        body = body.replace("<!--benchmark-->", visual, 1)
+    elif visual:
         # Place after the first summary list or opening paragraph, before the remaining article.
         tag = "</ul>" if body.startswith("<h2") and "</ul>" in body else "</p>"
         before, sep, after = body.partition(tag)
@@ -669,7 +671,17 @@ def build_post(p, l, posts):
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
-    page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra, page_css=VISUAL_CSS) + bar(l, paths) + f"""
+    css = VISUAL_CSS
+    if 'class="picks"' in body:
+        css += """
+.picks{width:100%;table-layout:fixed;border-collapse:collapse;margin:1.4em 0;font-size:clamp(14px,2vw,16px);line-height:1.45}
+.picks th,.picks td{padding:12px 5px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}
+.picks th:first-child{text-align:left;width:57%}
+.picks small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px}
+.picks td{font:600 18px var(--mono);color:var(--ink)}
+.picks tr:first-child td:nth-child(2),.picks tr:nth-child(3) td:last-child{color:var(--signal);background:var(--panel-2);font-size:23px}
+"""
+    page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra, page_css=css) + bar(l, paths) + f"""
   <article class="post">
     <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
     <header class="post-head">
@@ -829,6 +841,7 @@ def strip_html(h):
     h = re.sub(r'(<span class="bar-name">[^<]*)</span>', r"\1: </span>", h)
     h = re.sub(r'(<span class="step-number"[^>]*>[^<]*)</span>', r"\1. </span>", h)
     h = re.sub(r"</b>(?=<details)", "</b>\n", h)
+    h = h.replace("</tr>", "\n").replace("</td>", " | ").replace("</th>", " | ").replace("<small>", " — ").replace(" | \n", "\n")
     h = re.sub(r"<li\b[^>]*>", "- ", h)
     h = re.sub(r"<h2[^>]*>", "\n## ", h)
     h = re.sub(r"</(p|li|h2|h3|ul|ol|div|figure|figcaption|summary|details)>", "\n", h)

@@ -108,7 +108,7 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt
 
-- [Running AI at Home: NVIDIA DGX Spark vs. Mac Studio](https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/) (2026-12-12): Two 128 GB computers, two large language models and a practical answer to which one I would buy.
+- [Running AI at Home: NVIDIA DGX Spark vs. Mac Studio](https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/) (2026-12-12): Five local LLMs on two 128 GB machines. What I’d install first at home and what I’d use to build software.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/, Español https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/, Português https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/
 - [The Day We Generated the DNS Root Key](https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/) (2026-12-12): I was ICANN’s Ceremony Administrator when we generated the first production root KSK in 2010. Here are the recordings, the script and the log.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/, Español https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/, Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
