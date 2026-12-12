@@ -224,6 +224,39 @@ def writing_block(l, posts):
 
 '''
 
+# Project dates are reviewed snapshots, not build timestamps.
+PROJECT_DATE_LABELS = {
+    "en": {"published": "Published", "repository_created": "Repository created", "updated": "Last updated"},
+    "tr": {"published": "Yayımlandı", "repository_created": "Depo oluşturuldu", "updated": "Son güncelleme"},
+    "es": {"published": "Publicado", "repository_created": "Repositorio creado", "updated": "Última actualización"},
+    "pt": {"published": "Publicado", "repository_created": "Repositório criado", "updated": "Última atualização"},
+}
+
+def project_dates(page, l):
+    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+        records = json.load(f)
+    seen = set()
+    def render(m):
+        key = m.group(2)
+        if key in seen or key not in records:
+            raise ValueError(f"Missing or duplicate project date: {key}")
+        seen.add(key)
+        record = records[key]
+        first = "published" if "published" in record else "repository_created"
+        start = dt.date.fromisoformat(record[first])
+        updated = dt.date.fromisoformat(record["updated"])
+        if updated < start:
+            raise ValueError(f"Project update predates publication: {key}")
+        def time_tag(label, date):
+            return (f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
+                    f'<time datetime="{date.isoformat()}">{fdate(date, l)}</time></small>')
+        return m.group(1) + time_tag(first, start) + time_tag("updated", updated) + m.group(3)
+    page = re.sub(r'(<article class="proj" id="p-([a-z0-9-]+)">\s*<div class="pname">.*?)(</div>)',
+                  render, page, flags=re.S)
+    if seen != set(records):
+        raise ValueError(f"Unused project date records: {set(records) - seen}")
+    return page
+
 # ---------------------------------------------------------------- homepage
 def build_home(posts):
     src, T = load_home()
@@ -248,6 +281,7 @@ def build_home(posts):
               .replace("%%WRITING%%", writing_block(l, posts))
               .replace("%%FOOTLANGS%%", build_info(l))
               .replace('"dateModified": "2026-12-03"', '"dateModified": "' + BUILD_TIME.strftime('%Y-%m-%d') + '"'))
+        s = project_dates(s, l)
         # renumber section labels after inserting/removing sections
         n = [0]
         def nx(m):

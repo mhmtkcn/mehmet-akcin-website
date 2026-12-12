@@ -74,6 +74,19 @@ class SiteBuildTest(unittest.TestCase):
                     self.assertEqual(meta.alternates, expected)
                     self.assertNotIn("%%HTMLLANG%%", body)
 
+    def test_project_dates(self):
+        import json
+        import re
+        records = json.loads((ROOT / "content" / "project-dates.json").read_text(encoding="utf-8"))
+        for l, lang in LANGS.items():
+            page = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            cards = dict(re.findall(r'<article class="proj" id="p-([a-z0-9-]+)">(.*?)</article>', page, re.S))
+            self.assertEqual(set(cards), set(records))
+            for key, record in records.items():
+                with self.subTest(lang=l, project=key):
+                    dates = re.findall(r'<small class="project-date">[^<]+<time datetime="([^"]+)">', cards[key])
+                    self.assertEqual(dates, [record.get("published", record.get("repository_created")), record["updated"]])
+
     def test_feeds_and_sitemap(self):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ElementTree.parse(self.site / "sitemap.xml")
