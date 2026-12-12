@@ -39,4 +39,8 @@ T = [
  '<a href="#about">Hakkımda</a>',
  '<a href="#about">Sobre mí</a>',
  '<a href="#about">Sobre mim</a>'),
+('<a href="/talks/">Talks</a>',
+ '<a href="/tr/talks/">Konuşmalar</a>',
+ '<a href="/es/talks/">Charlas</a>',
+ '<a href="/pt/talks/">Palestras</a>'),
 ]
