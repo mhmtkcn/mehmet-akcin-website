@@ -617,6 +617,7 @@ def build_sitemap(posts):
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, posts[0]["updated"].isoformat())
         for p in posts:
             out += entry({l: p["langs"][l]["path"] for l in ORDER}, p["updated"].isoformat())
+    out += "  <url>\n    <loc>https://mehmet.akcin.net/games/deha/</loc>\n    <lastmod>2026-12-12</lastmod>\n  </url>\n"
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{out}</urlset>\n')
 
 def build_robots():
