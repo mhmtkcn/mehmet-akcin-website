@@ -875,6 +875,7 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 """
+    facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [Forbes Technology Council](https://councils.forbes.com/profile/Mehmet-Akcin-CEO-Owner-EdgeUno/ce6c9a1f-f139-4eea-abe0-91ede2804bc4)\n"
     facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt\n\n"
     for p in posts:
