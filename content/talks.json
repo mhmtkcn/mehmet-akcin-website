@@ -126,7 +126,7 @@
     "place": "Vancouver",
     "org": "ICANN",
     "role": "talk",
-    "title": "",
+    "topic": "L-Root",
     "label": "program",
     "url": "https://archive.nanog.org/meetings/nanog55/agenda.html"
   },
@@ -136,7 +136,7 @@
     "place": "Miami",
     "org": "ICANN",
     "role": "chair",
-    "title": "",
+    "topic": "DNSSEC",
     "label": "program",
     "url": "https://archive.nanog.org/meetings/nanog51/agenda.html"
   },
