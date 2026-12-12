@@ -49,6 +49,7 @@ class SiteBuildTest(unittest.TestCase):
         cls.pages = [
             {l: lang["prefix"] for l, lang in LANGS.items()},
             {l: lang["prefix"] + "blog/" for l, lang in LANGS.items()},
+            {l: lang["prefix"] + "talks/" for l, lang in LANGS.items()},
             {l: PRIVACY[l]["path"] for l in LANGS},
         ] + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts]
         cls.build_site()

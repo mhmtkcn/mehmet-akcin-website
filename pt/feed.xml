@@ -8,6 +8,51 @@
   <language>pt-br</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>O dia em que geramos a chave raiz do DNS</title>
+    <link>https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Em 2010, conduzi a cerimônia em que geramos a primeira KSK de produção da raiz do DNS. Veja os vídeos, o roteiro e o registro.</description>
+    <content:encoded><![CDATA[<p><i>Oito segundos no registro e 35 páginas de instruções. O que fiz na primeira cerimônia e o que ainda levo daquele dia para o meu trabalho como engenheiro e CEO.</i></p><p>Quero mostrar duas linhas do <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">registro de 16 de junho de 2010</a>. Às <code>21:19:16 UTC</code>, a máquina começou a gerar um par de chaves. Às <code>21:19:24</code>, confirmou que tinha terminado.</p>
+
+<p>Oito segundos. O <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">roteiro que seguimos</a> tem 35 páginas.</p>
+
+<p>Naquele dia eu estava em Culpeper, na Virgínia. Na primeira página, ao lado do meu nome, aparecem as letras <b>CA</b>, de Ceremony Administrator. Coube a mim conduzir a primeira cerimônia da ICANN para gerar a chave de assinatura de chaves (KSK) que seria usada em produção na raiz do DNS.</p>
+
+<h2>Como cheguei àquela sala</h2>
+
+<p>Quando entrei na ICANN em 2006, o L-root, um dos 13 servidores raiz do DNS, operava em um único local. Fiz parte da equipe que implantou anycast pela primeira vez no L-root. Começamos com <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles e Miami</a>. Duas cidades podiam responder a consultas enviadas ao mesmo endereço IP. Se uma das instalações saísse do ar, o tráfego podia seguir para a outra.</p>
+
+<p>Em março de 2013, <a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3">Joe Abley registrou 273 nós em 143 locais</a>. Saí da ICANN naquele ano.</p>
+
+<p>O anycast ajudou a levar a resposta até você. O DNSSEC tratava de outra questão. Como o seu resolvedor poderia confirmar que a resposta era autêntica?</p>
+
+<h2>Meu trabalho em Culpeper</h2>
+
+<p>Fiz parte da <a href="https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49">equipe original que projetou o DNSSEC para a raiz</a>. A ICANN e a VeriSign trabalharam juntas com o apoio da NTIA, do Departamento de Comércio dos Estados Unidos. Em 16 de junho, como administrador da cerimônia, executei as etapas que geraram a primeira KSK de produção da raiz. A ICANN ficou responsável pela custódia da chave. Os responsáveis pela criptografia, as testemunhas e os auditores acompanharam o trabalho.</p>
+
+<p>A KSK assina o conjunto de chaves públicas da zona raiz. Outras chaves assinam os dados da zona. A partir de uma chave raiz confiável, o resolvedor pode seguir a cadeia de assinaturas e registros de delegação até um domínio assinado.</p>
+
+<p>É por isso que os outros nomes da primeira página importam. Dá para ver quem ficou responsável por cada etapa, <a href="https://www.iana.org/dnssec/ceremonies/1">assistir à cerimônia de três ângulos</a> e comparar o que fizemos com o roteiro. Dezesseis anos depois, você ainda pode conferir o meu trabalho.</p>
+
+<p>Três dias depois, <a href="https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/">dei uma entrevista em turco ao Webrazzi</a>. Em 12 de julho, conduzi a <a href="https://www.iana.org/dnssec/ceremonies/2">segunda cerimônia em El Segundo</a>, na Califórnia. No dia 15 de julho, <a href="https://www.iana.org/archive/root-dnssec-launch/launch-status-updates">a âncora de confiança da raiz foi publicada</a>.</p>
+
+<h2>Do DNS à distribuição de conteúdo</h2>
+
+<p>Na Microsoft, ajudei a equipe de DNS a adequar o servidor aos padrões da IETF. Depois quis trabalhar no que acontece quando o DNS já deu a resposta. Como entregar um arquivo grande a alguém a milhares de quilômetros de distância? Foi assim que cheguei às redes de distribuição de conteúdo e, mais tarde, à rede global do Yahoo.</p>
+
+<h2>Por que ainda escrevo código</h2>
+
+<p>Hoje sou CEO da EdgeUno. Cheguei até aqui como engenheiro. Ainda programo à noite e nos fins de semana.</p>
+
+<p>Posso ver a nova chave DNSSEC no meu servidor, mas o seu resolvedor talvez ainda tenha o conjunto antigo em cache. O que acontece se eu começar a assinar só com a chave nova?</p>
+
+<p>Queria que <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">o verificador do Ferman</a> ajudasse a responder a essa pergunta antes da publicação. Ele compara a zona proposta com a atual e com os registros DS da zona superior. Pede ao operador informações sobre <a href="https://www.rfc-editor.org/rfc/rfc7583.html">quanto tempo as chaves antigas podem permanecer em cache</a>. A decisão de retirar uma chave cabe a uma pessoa.</p>
+
+<p>Volte ao registro e procure o número <code>19036</code>. Era a etiqueta da chave. Algumas semanas depois daqueles oito segundos em Culpeper, operadores de DNS no mundo inteiro já podiam usar esse número para reconhecer a chave que geramos.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>DEHA: um jogo de lógica que fiz para fazer meus filhos pensarem</title>
     <link>https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/</guid>

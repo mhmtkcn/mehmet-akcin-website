@@ -14,6 +14,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
+from content import journal, talks
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://mehmet.akcin.net"
@@ -445,7 +446,7 @@ PAGE_JS = """
 })();
 """
 
-def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra_ld, extra_meta="", noindex=False):
+def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra_ld, extra_meta="", noindex=False, page_css=""):
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     return f"""<!doctype html>
 <html lang="{LANGS[l]['html']}" dir="ltr">
@@ -485,7 +486,7 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <script type="application/ld+json">
 {json.dumps(extra_ld, ensure_ascii=False, indent=2)}
 </script>
-<style>{STYLE}{ARTICLE_CSS}{POST_CSS}</style>
+<style>{STYLE}{ARTICLE_CSS}{POST_CSS}{page_css}</style>
 </head>"""
 
 def bar(l, paths, active_blog=True):
@@ -617,24 +618,29 @@ def build_post(p, l):
 def build_blog_index(posts, l):
     u = UI[l]
     paths = {o: LANGS[o]["prefix"] + "blog/" for o in ORDER}
-    items = []
-    for p in posts:
-        P = p["langs"][l]
-        items.append(f'''<a class="card post-card" href="{P['path']}"><time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)} · {u['minread'].format(n=P['minutes'])}</time>
-      <h3>{esc(P['title'])}</h3><p>{esc(P['description'])}</p><span class="more">{u['read']}</span></a>''')
     ld = {"@context": "https://schema.org", "@type": "Blog", "@id": url(paths[l]) + "#blog", "name": u["blog_title"], "url": url(paths[l]),
           "inLanguage": LANGS[l]["html"], "author": PERSON, "description": u["blog_intro"],
           "blogPost": [{"@type": "BlogPosting", "headline": p["langs"][l]["title"], "url": url(p["langs"][l]["path"]), "datePublished": p["date"].isoformat()} for p in posts]}
-    lst = f'<div class="blog-list">{"".join(items)}</div>' if items else f'<p class="blog-empty">{u["empty"]}</p>'
-    page = head(l, u["blog_title"], u["blog_intro"], paths[l], paths, "website", url("/og/default.png"), "Mehmet Akcin", ld, noindex=not posts) + bar(l, paths) + f"""
-  <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / blog</div>
-  <header class="post-head"><h1>{u['blog_h']}</h1><p class="dek">{u['blog_intro']}</p>
-    <a class="rsslink" href="{LANGS[l]['prefix']}feed.xml">{u['rss']} ↗</a></header>
-  {lst}
-""" + foot(l, paths)
-    write(paths[l] + "index.html", page)
+    page = head(l, u["blog_title"], u["blog_intro"], paths[l], paths, "website",
+                url("/og/default.png"), "Mehmet Akcin", ld, noindex=not posts, page_css=journal.CSS)
+    body = journal.render(posts, l, u, LANGS[l]["prefix"], lambda day: fdate(day, l))
+    write(paths[l] + "index.html", page + bar(l, paths) + body + foot(l, paths))
 
-# ---------------------------------------------------------------- feeds, sitemap, robots, llms, 404
+
+TALKS = {l: lang["prefix"] + "talks/" for l, lang in LANGS.items()}
+
+
+def build_talks(posts, l):
+    story = next(p for p in posts if p["id"] == journal.FEATURE)
+    title, intro, body = talks.render(l, MONTHS[l], lambda iso: fdate(dt.date.fromisoformat(iso), l),
+                                      story["langs"][l], story["sources"])
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+          "name": title, "url": url(TALKS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON}
+    page = head(l, title + " | Mehmet Akcin", intro, TALKS[l], TALKS, "website",
+                url("/og/default.png"), "Mehmet Akcin", ld, page_css=talks.CSS)
+    write(TALKS[l] + "index.html", page + bar(l, TALKS, False) + body + foot(l, TALKS))
+
+
 def rfc822(d): return format_datetime(dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=dt.timezone.utc))
 
 def build_feed(posts, l):
@@ -678,6 +684,7 @@ def build_sitemap(posts):
 """ for l in ORDER)
     today = BUILD_DATE.isoformat()
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
+    out += entry(TALKS, today)
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, posts[0]["updated"].isoformat())
@@ -718,7 +725,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
-- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). Post-quantum ready (no public-key crypto of its own); today's DNSSEC algorithms are not.
+- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
 - Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
@@ -737,6 +744,8 @@ All free and open source, built in his own time. Each states whether it is post-
 - EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
 - Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
+- At ICANN (2006–2013), Mehmet helped deploy anycast for L-root, served on the original Root DNSSEC Design Team and ran the first production root KSK ceremony on June 16, 2010. https://www.iana.org/dnssec/ceremonies/1
+- Talks, panels, interviews and technical acknowledgments: https://mehmet.akcin.net/talks/
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018), Inter American University of Puerto Rico (B.S., Computer Science, San Juan, completed 2026)
 - Member of YPO (Miami)
@@ -883,6 +892,7 @@ def main():
     STYLE = extract_style(pages["en"])
     for l in ORDER:
         build_blog_index(posts, l)
+        build_talks(posts, l)
         build_feed(posts, l)
         for p in posts: build_post(p, l)
         build_privacy(l)

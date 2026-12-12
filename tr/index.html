@@ -745,6 +745,7 @@
     <nav id="section-links" class="nav" aria-label="Bölümler">
       <a href="#projects">Projeler</a>
       <a href="/tr/blog/">Blog</a>
+      <a href="/tr/talks/">Konuşmalar</a>
       <a href="#work">EdgeUno</a>
       <a href="#path">Kariyer</a>
       <a href="#about">Hakkımda</a>
@@ -817,6 +818,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/">
+          <time datetime="2026-12-12">12 Aralık 2026 · 2 dk okuma</time>
+          <h3>DNS kök anahtarını ürettiğimiz gün</h3>
+          <p>2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.</p>
+          <span class="more">Oku →</span>
+        </a>
         <a class="card post-card" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">
           <time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
           <h3>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</h3>
@@ -827,12 +834,6 @@
           <time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
           <h3>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h3>
           <p>Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.</p>
-          <span class="more">Oku →</span>
-        </a>
-        <a class="card post-card" href="/tr/blog/bekchi-ev-agi-guvenligi/">
-          <time datetime="2026-12-11">11 Aralık 2026 · 4 dk okuma</time>
-          <h3>Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi</h3>
-          <p>Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.</p>
           <span class="more">Oku →</span>
         </a>
       </div>
@@ -882,8 +883,8 @@
         <article class="proj" id="p-ferman">
           <div class="pname"><code>Ferman DNS</code><small>ferman: padişahın buyruğu, son söz</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-12">12 Aralık 2026</time></small></div>
           <div class="pbody">
-            <p>Yetkili (authoritative) bir DNS sunucusu. Standart zone dosyalarını okur, DNSSEC ile imzalanmış zone’ları sunar ve yetkili olmadığı her şeyi reddeder.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Kendine ait açık anahtarlı kriptografi yok; zone aktarımları ortak sırlı HMAC ile imzalanır. Henüz değil: bugün kullanılan DNSSEC algoritmaları; onların kuantum sonrası karşılığı henüz kimsede yok.</span></p>
+            <p>DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">anahtar geçiş aracı</a> yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler.</p>
+            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.</span></p>
             <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Kopyala</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Kaynak kodu</a></div>
@@ -1044,11 +1045,11 @@
       <div class="sh"><span class="num">04</span><h2>Kariyer</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Kurucu · Porto Riko</span><p>Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu.</p></li>
-        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>İnternetin DNS kökü üzerinde çalıştı. L-root’u işleten ekipte yer aldı, kök bölgeyi DNSSEC ile imzalayan ilk tasarım ekibinin üyesiydi ve kök anahtar imzalama törenlerinde Tören Yöneticisi olarak görev yaptı.</p></li>
-        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>Windows yazılımının CD’siz ilk dağıtımından sorumluydu.</p></li>
+        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>L-root’u anycast’e geçiren ekipte ve kök DNSSEC sisteminin ilk tasarım ekibinde yer aldım. 16 Haziran 2010’da DNS kök bölgesinde kullanılacak ilk KSK’yı ürettiğimiz töreni yönettim. <a href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/">O gün ve tören kayıtları →</a></p></li>
+        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>DNS ekibinin sunucuyu IETF standartlarına daha uyumlu hale getirmesine yardımcı oldum. Ardından içerik dağıtım ağlarına geçtim.</p></li>
         <li><span class="n">4</span><h3>Yahoo</h3><span class="when">2016–2018</span><p>Yahoo’nun küresel ağında ara bağlantı stratejisi ve planlamasından sorumlu mühendislik liderliği.</p></li>
         <li><span class="n">5</span><h3>Danışmanlık</h3><span class="when">Altyapı ve strateji danışmanı</span><p>Ağ operatörlerine, içerik dağıtım ağlarına, bir uydu şirketine ve Birleşmiş Milletler’e altyapı ve strateji konusunda danışmanlık yaptı. <b>Türk Telekom, Windstream, Seaborn, SpaceX, Limelight, Birleşmiş Milletler.</b></p></li>
-        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Bugün olduğum yer.</p></li>
+        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Bugün EdgeUno’nun kurucusu ve CEO’suyum. Mesleğe mühendis olarak başladım ve hâlâ kod yazıyorum.</p></li>
       </ol>
     </section>
 
@@ -1057,7 +1058,7 @@
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Kısa biyografi; tanıtımlar ve etkinlik programları için kopyalayabilirsiniz</div>
-          <p id="biotext">Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. EdgeUno’yu 2018’de, bir Kolombiya yolculuğunda Latin Amerika’nın internet altyapısının ne kadar geride kaldığını gördükten sonra kurdu. ICANN’de L-root’un işletilmesine katkıda bulundu ve DNS kök bölgesini imzalayan ekipte yer aldı. EdgeUno’dan önce Microsoft ve Yahoo’da mühendislik yöneticisi olarak çalıştı ve Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu. DNS güvenliği, ağ saldırılarının önlenmesi ve içerik dağıtımı alanlarında 10 ABD patentinin mucididir. Ayrıca AIB Data Centers’ın (NYSE American: AIB) CEO’su Jerry Tang’e danışmanlık yapıyor. İstanbul doğumlu Akcin, Miami’de yaşıyor; Türkçe, İngilizce ve İspanyolca konuşuyor. Evli ve iki çocuk babası. Boş zamanlarında açık kaynak internet araçları geliştiriyor; bunların arasında kuantum sonrası hazırlık denetleyicisi PQ Ready ve görsel traceroute aracı Menzil var.</p>
+          <p id="biotext">Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. EdgeUno’yu 2018’de, bir Kolombiya yolculuğunda Latin Amerika’nın internet altyapısının ne kadar geride kaldığını gördükten sonra kurdu. ICANN’de L-root’un anycast’e geçişinde ve kök DNSSEC sisteminin tasarımında görev aldı. Haziran 2010’da ilk DNS kök anahtarı törenini yönetti. EdgeUno’dan önce Microsoft ve Yahoo’da mühendislik yöneticisi olarak çalıştı ve Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu. DNS güvenliği, ağ saldırılarının önlenmesi ve içerik dağıtımı alanlarında 10 ABD patentinin mucididir. Ayrıca AIB Data Centers’ın (NYSE American: AIB) CEO’su Jerry Tang’e danışmanlık yapıyor. İstanbul doğumlu Akcin, Miami’de yaşıyor; Türkçe, İngilizce ve İspanyolca konuşuyor. Evli ve iki çocuk babası. Boş zamanlarında açık kaynak internet araçları geliştiriyor; bunların arasında kuantum sonrası hazırlık denetleyicisi PQ Ready ve görsel traceroute aracı Menzil var.</p>
           <button class="kbd biomore" id="biomore" type="button">Biyografinin tamamını oku</button>
           <button class="kbd" id="biocopy" type="button">biyografiyi kopyala</button>
         </div>
@@ -1075,6 +1076,7 @@
             <h3>Yazılar ve konuşmalar</h3>
             <p>Forbes’taki imzalı makaleler de dahil, internet altyapısı üzerine yazıyorum; peering, ağ ve güvenlik etkinliklerinde konuşmacı oluyorum. Üniversitelerde konuk ders vermeye de her zaman açığım.</p>
             <p class="meta">YPO üyesi, Miami.</p>
+            <p><a href="/tr/talks/">Konuşmalar ve paneller →</a></p>
           </div>
         </div>
       </div>
@@ -1110,7 +1112,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
     <span id="site-visits" hidden>Site ziyaretleri: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T15:39+00:00">2026-12-12 15:39 UTC</time> · v1.82</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T16:30+00:00">2026-12-12 16:30 UTC</time> · v1.89</span>
   </div>
 </footer>
 

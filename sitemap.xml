@@ -45,8 +45,52 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/"/>
   </url>
   <url>
+    <loc>https://mehmet.akcin.net/talks/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/talks/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/talks/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/talks/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/talks/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/talks/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/talks/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/talks/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/talks/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/talks/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/talks/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/talks/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/talks/"/>
+  </url>
+  <url>
     <loc>https://mehmet.akcin.net/privacy/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
@@ -57,7 +101,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/tr/gizlilik/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
@@ -68,7 +112,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/es/privacidad/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
@@ -79,7 +123,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/pt/privacidade/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/privacy/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/gizlilik/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/privacidad/"/>
@@ -131,6 +175,50 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/"/>
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/deha-logic-game-for-kids/</loc>
