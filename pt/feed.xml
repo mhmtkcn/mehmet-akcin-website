@@ -8,6 +8,54 @@
   <language>pt-br</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>DEHA: um jogo de lógica que fiz para fazer meus filhos pensarem</title>
+    <link>https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>DEHA é um jogo de lógica gratuito para crianças no navegador: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas, sem relógio nem rastreamento.</description>
+    <content:encoded><![CDATA[<p><i>Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem rastreamento. Fiz para os meus filhos, e ele trava adulto também.</i></p><h2>Resumindo</h2>
+<ul>
+<li><b>O que é.</b> O DEHA é um jogo de lógica gratuito que roda no navegador: vinte enigmas dentro de uma história sobre um observatório numa ilha que ficou em silêncio e quatro pesquisadores que precisam voltar para casa.</li>
+<li><b>Por que existe.</b> Eu fiz para os meus filhos. O objetivo é simples: fazer eles pensarem.</li>
+<li><b>O que ele pede.</b> Achar padrões, deduzir, planejar com antecedência, um pouco de binário e ler algumas linhas de pseudocódigo. Nada além da conta do dia a dia.</li>
+<li><b>O que ele faz com uma resposta errada.</b> Trata como pista. São duas dicas por enigma, um botão de pular e nenhum relógio.</li>
+<li><b>Privado desde o começo.</b> Sem conta, sem anúncio, sem rastreamento. Nada do que você digita sai do seu navegador.</li>
+</ul>
+
+<p>Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal.</p>
+
+<p><a class="btn primary" href="/games/deha/">Jogar DEHA</a></p>
+
+<h2>O que tem dentro</h2>
+<p>A história se passa em quatro capítulos. Uma estação de pesquisa numa ilha remota para de responder depois de uma tempestade. Você chega lá, coloca tudo para funcionar, resgata a equipe e depois descobre algo que ainda está rodando no antigo arquivo virtual. Cada capítulo tem cinco enigmas, e cada um tem uma função na história:</p>
+<ul>
+<li><b>Descoberta.</b> Um farol que pisca num padrão de números, um bilhete com uma palavra escondida e um painel de chaves em que é preciso acender uma luz sem disparar o alarme.</li>
+<li><b>Reconstrução.</b> Um robô explorador para guiar por um labirinto com poucos movimentos, caixas de suprimentos com etiquetas trocadas e uma máquina cuja regra você descobre a partir de exemplos.</li>
+<li><b>Resgate.</b> Juntar o máximo de energia sem passar do limite de peso e de orçamento, um mapa de estrelas montado a partir de pistas numéricas e quatro pessoas que precisam atravessar uma ponte no escuro com uma única lanterna.</li>
+<li><b>Afterimage.</b> Chaves binárias, acompanhar um programa curto à mão, achar o único bit que virou numa grade e um painel de luzes em que cada toque também muda as vizinhas.</li>
+</ul>
+
+<h2>Feito para pensar, não para dar nota</h2>
+<p>Algumas escolhas importam mais do que os próprios enigmas.</p>
+<ul>
+<li><b>Errar não tira você do jogo.</b> O jogo diz “ainda não” e convida você a tentar outro caminho. Muitos enigmas mostram leituras ao vivo, então dá para experimentar e ver o que muda.</li>
+<li><b>As dicas vêm uma de cada vez.</b> A primeira dá um empurrão; a segunda quase entrega. Usar não tem problema.</li>
+<li><b>Sem relógio, sem ranking.</b> Velocidade não é pensamento. Alguns dos melhores momentos são uma pausa longa antes de a resposta se encaixar.</li>
+<li><b>Um resumo honesto.</b> No final você vê quais enigmas resolveu sozinho, quais com dicas e quais pulou, agrupados por tipo de raciocínio. Ele diz com todas as letras que não é um teste de QI.</li>
+<li><b>Assunto para a mesa.</b> O resumo termina com algumas perguntas para conversar: qual enigma mudou o seu jeito de pensar e o que você tentaria diferente da próxima vez.</li>
+</ul>
+
+<h2>Por que esse nome</h2>
+<p><i>Deha</i> quer dizer gênio em turco: uma mente brilhante. Ele faz companhia aos meus outros projetos, que também tiram o nome do turco. O nome não é um rótulo para quem joga. É um lembrete de que pensar com clareza se constrói um problema de cada vez.</p>
+
+<h2>Seguro para as crianças usarem</h2>
+<p>O DEHA é uma única página web. Ele não faz nenhuma requisição de rede, não carrega nada de outros sites, não guarda nada e não pede cadastro. O console lá embaixo parece um terminal de hacker, mas faz parte do jogo e não consegue mexer em nada fora dele. A página também tem uma política de segurança rígida, então o navegador só roda o código do próprio jogo. Se você baixar o resumo, é um arquivo de texto criado no seu próprio aparelho.</p>
+
+<p>Se os seus filhos testarem, adoraria saber qual enigma pegou eles.</p>
+<p><a class="btn primary" href="/games/deha/">Jogar DEHA</a></p>]]></content:encoded>
+  </item>
+  <item>
     <title>Kalkan e a caixa de ferramentas que guardo há anos</title>
     <link>https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/</guid>

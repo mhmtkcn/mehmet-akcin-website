@@ -8,6 +8,54 @@
   <language>es-co</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>DEHA: un juego de lógica que hice para poner a pensar a mis hijos</title>
+    <link>https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>DEHA es un juego de lógica gratuito para niños en el navegador: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas, sin reloj ni rastreo.</description>
+    <content:encoded><![CDATA[<p><i>Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.</i></p><h2>En pocas palabras</h2>
+<ul>
+<li><b>Qué es.</b> DEHA es un juego de lógica gratuito que se juega en el navegador: veinte acertijos dentro de una historia sobre un observatorio en una isla que se quedó en silencio y cuatro investigadores que hay que traer de vuelta a casa.</li>
+<li><b>Por qué existe.</b> Lo hice para mis hijos. El objetivo es sencillo: ponerlos a pensar.</li>
+<li><b>Qué pide.</b> Encontrar patrones, deducir, planear con anticipación, un poco de binario y leer unas líneas de pseudocódigo. Nada más allá de las cuentas de todos los días.</li>
+<li><b>Qué hace con una respuesta equivocada.</b> La trata como una pista. Hay dos pistas por acertijo, un botón para saltar y no hay reloj.</li>
+<li><b>Privado desde el diseño.</b> Sin cuenta, sin anuncios, sin rastreo. Nada de lo que escribes sale de tu navegador.</li>
+</ul>
+
+<p>Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego en el que eso es todo el punto.</p>
+
+<p><a class="btn primary" href="/games/deha/">Jugar DEHA</a></p>
+
+<h2>Qué trae</h2>
+<p>La historia avanza en cuatro capítulos. Una estación de investigación en una isla remota deja de responder después de una tormenta. Llegas, la pones a funcionar, rescatas al equipo y luego descubres algo que sigue corriendo en su viejo archivo virtual. Cada capítulo tiene cinco acertijos, y cada uno cumple una función en la historia:</p>
+<ul>
+<li><b>Descubrimiento.</b> Un faro que parpadea siguiendo un patrón numérico, una nota con una palabra escondida y un tablero de interruptores donde hay que prender una luz sin disparar la alarma.</li>
+<li><b>Reconstrucción.</b> Un vehículo explorador que hay que guiar por un laberinto con pocos movimientos, unas cajas de suministros mal etiquetadas y una máquina cuya regla hay que deducir a partir de ejemplos.</li>
+<li><b>Rescate.</b> Reunir la mayor cantidad de energía sin pasarse de peso ni de presupuesto, un mapa de estrellas que se arma con pistas numéricas y cuatro personas que deben cruzar un puente a oscuras con una sola linterna.</li>
+<li><b>Afterimage.</b> Interruptores binarios, seguir a mano un programa corto, encontrar el único bit que cambió en una cuadrícula y un tablero de luces donde cada toque también cambia a sus vecinas.</li>
+</ul>
+
+<h2>Hecho para pensar, no para calificar</h2>
+<p>Algunas decisiones pesan más que los acertijos mismos.</p>
+<ul>
+<li><b>Equivocarse no te saca del juego.</b> El juego dice “todavía no” y te invita a probar otro camino. Muchos acertijos muestran lecturas en vivo, así que puedes experimentar y ver qué cambia.</li>
+<li><b>Las pistas llegan de a una.</b> La primera orienta; la segunda casi la da. Usarlas está bien.</li>
+<li><b>Sin reloj ni tabla de posiciones.</b> La velocidad no es pensar. Algunos de los mejores momentos son una pausa larga antes de que todo encaje.</li>
+<li><b>Un balance honesto.</b> Al final ves qué acertijos resolviste solo, cuáles con pistas y cuáles saltaste, agrupados por tipo de pensamiento. Dice con claridad que no es una prueba de coeficiente intelectual.</li>
+<li><b>Tema para conversar.</b> El balance cierra con unas preguntas para hablar en la mesa: qué acertijo te cambió la forma de pensar y qué intentarías distinto la próxima vez.</li>
+</ul>
+
+<h2>Por qué el nombre</h2>
+<p><i>Deha</i> significa genio en turco: una mente brillante. Acompaña a mis otros proyectos, que también toman su nombre del turco. El nombre no es una etiqueta para quien juega. Es un recordatorio de que pensar con claridad se construye un problema a la vez.</p>
+
+<h2>Seguro para que lo usen los niños</h2>
+<p>DEHA es una sola página web. No hace solicitudes a la red, no carga nada de otros sitios, no guarda nada y no pide registro. La consola de abajo parece una terminal de hacker, pero es parte del juego y no puede tocar nada por fuera de él. Además, la página tiene una política de seguridad estricta, así que el navegador solo ejecuta el código del propio juego. Si descargas el balance, es un archivo de texto que se crea en tu propio dispositivo.</p>
+
+<p>Si tus hijos lo prueban, me encantaría saber qué acertijo los atrapó.</p>
+<p><a class="btn primary" href="/games/deha/">Jugar DEHA</a></p>]]></content:encoded>
+  </item>
+  <item>
     <title>Kalkan y la caja de herramientas que he guardado por años</title>
     <link>https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/</guid>

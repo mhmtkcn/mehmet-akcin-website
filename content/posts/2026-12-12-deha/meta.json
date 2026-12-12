@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "sources": [
+    ["Play DEHA", "https://mehmet.akcin.net/games/deha/"]
+  ],
+  "langs": {
+    "en": {
+      "slug": "deha-logic-game-for-kids",
+      "title": "DEHA: A Logic Game I Built to Make My Kids Think",
+      "seo_title": "DEHA: A Free Logic Puzzle Game for Kids, No Tracking | Mehmet Akcin",
+      "subtitle": "Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.",
+      "description": "DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.",
+      "keywords": ["logic puzzles for kids", "critical thinking", "browser game", "puzzle adventure", "computational thinking", "no tracking", "free game"],
+      "card": "DEHA: a logic game I built to make my kids think."
+    },
+    "tr": {
+      "slug": "deha-cocuklar-icin-mantik-oyunu",
+      "title": "DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu",
+      "seo_title": "DEHA: Çocuklar İçin Ücretsiz Mantık Bulmacası Oyunu | Mehmet Akcin",
+      "subtitle": "Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok. Çocuklarım için yaptım, yetişkinleri de takıyor.",
+      "description": "DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.",
+      "keywords": ["çocuklar için mantık bulmacaları", "eleştirel düşünme", "tarayıcı oyunu", "bulmaca macerası", "algoritmik düşünme", "takip yok"],
+      "card": "DEHA: çocuklarımı düşündürmek için yaptığım mantık oyunu."
+    },
+    "es": {
+      "slug": "deha-juego-de-logica-para-ninos",
+      "title": "DEHA: un juego de lógica que hice para poner a pensar a mis hijos",
+      "seo_title": "DEHA: juego gratuito de acertijos de lógica para niños | Mehmet Akcin",
+      "subtitle": "Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.",
+      "description": "DEHA es un juego de lógica gratuito para niños en el navegador: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas, sin reloj ni rastreo.",
+      "keywords": ["acertijos de lógica para niños", "pensamiento crítico", "juego de navegador", "aventura de acertijos", "pensamiento computacional", "sin rastreo"],
+      "card": "DEHA: un juego de lógica que hice para poner a pensar a mis hijos."
+    },
+    "pt": {
+      "slug": "deha-jogo-de-logica-para-criancas",
+      "title": "DEHA: um jogo de lógica que fiz para fazer meus filhos pensarem",
+      "seo_title": "DEHA: jogo gratuito de enigmas de lógica para crianças | Mehmet Akcin",
+      "subtitle": "Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem rastreamento. Fiz para os meus filhos, e ele trava adulto também.",
+      "description": "DEHA é um jogo de lógica gratuito para crianças no navegador: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas, sem relógio nem rastreamento.",
+      "keywords": ["enigmas de lógica para crianças", "pensamento crítico", "jogo de navegador", "aventura de enigmas", "pensamento computacional", "sem rastreamento"],
+      "card": "DEHA: um jogo de lógica que fiz para fazer meus filhos pensarem."
+    }
+  }
+}
