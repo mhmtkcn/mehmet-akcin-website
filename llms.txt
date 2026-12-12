@@ -65,6 +65,12 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 
+## Writing and speaking
+
+- [Blog](https://mehmet.akcin.net/blog/)
+- [Talks and interviews](https://mehmet.akcin.net/talks/)
+- [RSS](https://mehmet.akcin.net/feed.xml)
+
 ## Blog posts
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt

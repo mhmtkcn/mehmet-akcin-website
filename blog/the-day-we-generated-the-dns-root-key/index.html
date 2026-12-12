@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="The Day We Generated the DNS Root Key | Mehmet Akcin">
@@ -92,7 +92,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
-        "name": "Blog | Mehmet Akcin",
+        "name": "DNS, Networks and AI | Mehmet Akcin",
         "url": "https://mehmet.akcin.net/blog/"
       },
       "workTranslation": [
@@ -477,14 +477,14 @@
   </div>
 </header>
 <main class="wrap">
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="/">mehmet.akcin.net</a> / <a href="/blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · DNSSEC</span>
-      <h1 itemprop="headline">The Day We Generated the DNS Root Key</h1>
+      <h1>The Day We Generated the DNS Root Key</h1>
       <p class="dek">Eight seconds in the log. Thirty-five pages of instructions. My part in the first root key ceremony, and what I still use from that day as an engineer and CEO.</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-12">December 12, 2026</time> · 3 min read</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-12">December 12, 2026</time> · 3 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 12, 2026</div></div>
@@ -501,7 +501,7 @@
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 <p>There are two lines in a <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">log file from June 16, 2010</a> that I’d like you to see. At <code>21:19:16 UTC</code> the machine started generating a key pair. At <code>21:19:24</code> it reported success.</p><figure class="post-visual"><figcaption>The first root KSK ceremony</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>June 16, 2010 · Culpeper</summary><p>The first production root KSK was generated under witnessed procedures.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>July 12 · El Segundo</summary><p>The second ceremony took place in California.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>July 15 · Trust anchor</summary><p>The root trust anchor was published for validating resolvers.</p></details></div></figure>
 
 <p>Eight seconds. The <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">script we followed</a> runs to 35 pages.</p>
@@ -540,6 +540,7 @@
 
 <p>Go back to the log and look for <code>19036</code>. That was the key tag. A few weeks after those eight seconds in Culpeper, DNS operators around the world could use that number to identify the key we had generated.</p>
         <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://www.iana.org/dnssec/ceremonies/1" rel="noopener">IANA · Root KSK Ceremony 1 · Recordings</a></li><li><a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf" rel="noopener">ICANN · Ceremony 1 · PDF</a></li><li><a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log" rel="noopener">IANA · kskgen · 2010-06-16</a></li><li><a href="https://www.iana.org/archive/root-dnssec-launch/launch-status-updates" rel="noopener">IANA · Root DNSSEC Launch Status Updates</a></li><li><a href="https://www.iana.org/dnssec/ceremonies/2" rel="noopener">IANA · Root KSK Ceremony 2</a></li><li><a href="https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/" rel="noopener">Webrazzi · Mehmet Akcin · 19.06.2010</a></li><li><a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13" rel="noopener">ICANN · Update on IANA · 2007, p. 13</a></li><li><a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3" rel="noopener">J. Abley · L-Root Anycast Node Identification · March 2013</a></li><li><a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks" rel="noopener">Ferman · DNSSEC</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7583.html" rel="noopener">IETF · RFC 7583 · DNSSEC Key Rollover Timing Considerations</a></li><li><a href="https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49" rel="noopener">ICANN 37 · Root DNSSEC Design Team · Nairobi, 2010, p. 49</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7108.html" rel="noopener">RFC 7108 · L-Root Anycast Nodes</a></li></ol></section>
+        <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.</a></li><li><a href="/blog/latin-america-data-centers-market-by-market/">Latin America&#x27;s Internet Lands on a Few Beaches. Is That Enough for What Comes Next?</a></li></ul></nav>
         <div class="alsoin"><span>Also available in:</span><a href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">book_time() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/&text=The%20Day%20We%20Generated%20the%20DNS%20Root%20Key" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
@@ -578,7 +579,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.115</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
-<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Running AI at Home: NVIDIA DGX Spark vs. Mac Studio | 128 GB | Mehmet Akcin">
@@ -93,7 +93,7 @@
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
-        "name": "Blog | Mehmet Akcin",
+        "name": "DNS, Networks and AI | Mehmet Akcin",
         "url": "https://mehmet.akcin.net/blog/"
       },
       "workTranslation": [
@@ -472,14 +472,14 @@
   </div>
 </header>
 <main class="wrap">
-  <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+  <article class="post">
     <div class="crumbs"><a href="/">mehmet.akcin.net</a> / <a href="/blog/">blog</a></div>
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · Local AI</span>
-      <h1 itemprop="headline">Running AI at Home: NVIDIA DGX Spark vs. <span class="grad">Mac Studio</span></h1>
+      <h1>Running AI at Home: NVIDIA DGX Spark vs. <span class="grad">Mac Studio</span></h1>
       <p class="dek">Two 128 GB computers, two large language models and a practical answer to which one I would buy.</p>
-      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-12">December 12, 2026</time> · 2 min read</span></div>
+      <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-12">December 12, 2026</time> · 2 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 12, 2026</div></div>
@@ -496,7 +496,7 @@
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
-      <div class="prose" itemprop="articleBody">
+      <div class="prose">
 <p>A lot of people ask me what computer they need to run their own AI. I like the idea of keeping family documents, code and private conversations on a machine I control. But a good chat experience matters too. If it takes a minute to answer every small question, nobody at home will use it.</p><figure class="post-visual"><figcaption>The numbers, side by side</figcaption><div class="visual-group"><h3>Memory bandwidth</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">273 GB/s</span><div class="visual-track" aria-hidden="true"><span style="width:50.00%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">546 GB/s</span><div class="visual-track alt" aria-hidden="true"><span style="width:100.00%"></span></div></div></div><div class="visual-group"><h3>GPT-OSS 120B · Complete response</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">41.2 tok/s</span><div class="visual-track" aria-hidden="true"><span style="width:82.40%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">48.29 tok/s</span><div class="visual-track alt" aria-hidden="true"><span style="width:96.58%"></span></div></div></div><div class="visual-group"><h3>Qwen 3.8 Flash Next · Complete response</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">23.36 tok/s</span><div class="visual-track" aria-hidden="true"><span style="width:46.72%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">26.56 tok/s</span><div class="visual-track alt" aria-hidden="true"><span style="width:53.12%"></span></div></div></div><b>Compare prompt lengths (seconds to first output token)</b><details class="visual-choice"><summary>2,048 input tokens</summary><div class="visual-group"><h3>GPT-OSS 120B</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">1.29 s</span><div class="visual-track" aria-hidden="true"><span style="width:8.60%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">2.17 s</span><div class="visual-track alt" aria-hidden="true"><span style="width:14.47%"></span></div></div></div><div class="visual-group"><h3>Qwen 3.8 Flash Next</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">2.34 s</span><div class="visual-track" aria-hidden="true"><span style="width:15.60%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">3.41 s</span><div class="visual-track alt" aria-hidden="true"><span style="width:22.73%"></span></div></div></div></details><details class="visual-choice" open><summary>8,192 input tokens</summary><div class="visual-group"><h3>GPT-OSS 120B</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">4.64 s</span><div class="visual-track" aria-hidden="true"><span style="width:30.93%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">9.14 s</span><div class="visual-track alt" aria-hidden="true"><span style="width:60.93%"></span></div></div></div><div class="visual-group"><h3>Qwen 3.8 Flash Next</h3><div class="visual-row"><span class="bar-name">DGX Spark</span><span class="bar-value">8.75 s</span><div class="visual-track" aria-hidden="true"><span style="width:58.33%"></span></div></div><div class="visual-row"><span class="bar-name">Mac Studio M4 Max</span><span class="bar-value">14.31 s</span><div class="visual-track alt" aria-hidden="true"><span style="width:95.40%"></span></div></div></div></details><p class="visual-note">Longer bars mean more bandwidth or more output per second; for waiting time, shorter is better. Source: AIMultiple, November 2026; fixed-length report benchmark, not a speed test of the M5 Max.</p></figure>
 <p>Let's compare two machines with 128 GB of shared CPU and GPU memory: the NVIDIA DGX Spark and Apple's Mac Studio with M4 Max. I picked two models that are genuinely different: OpenAI's <a href="https://huggingface.co/openai/gpt-oss-120b">GPT-OSS 120B</a>, a text reasoning model, and Alibaba's <a href="https://ollama.com/library/qwen3.8-flash-next">Qwen 3.8 Flash Next</a>, which handles images as well as text. Both can run locally with compressed weights and sensible context settings.</p>
 <h2 id="what-the-numbers-say">What the numbers say</h2>
@@ -509,6 +509,7 @@
 <p>My pick for home is the <b>Mac Studio with M5 Max, 128 GB of memory and a 2 TB SSD or larger</b>, running GPT-OSS 120B first. The newer M5 Max has up to 614 GB/s of memory bandwidth; the measured chart above is for the M4 Max, not the M5. Add Qwen if you need image understanding. Start with a modest context limit, and keep only one large model loaded at a time.</p>
 <p>If my main job were CUDA development or preparing models for GPU servers, I'd buy Spark instead. For everyone else looking for a private AI at home, the Mac is my choice. The right test is whether the people who live with you actually want to use it.</p>
         <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://aimultiple.com/dgx-spark-alternatives" rel="noopener">AIMultiple – workstation benchmark and methodology (November 2026)</a></li><li><a href="https://docs.nvidia.com/dgx/dgx-spark/hardware.html" rel="noopener">NVIDIA – DGX Spark hardware specifications</a></li><li><a href="https://support.apple.com/en-us/122211" rel="noopener">Apple – Mac Studio (2025) technical specifications</a></li><li><a href="https://www.apple.com/mac-studio/specs/" rel="noopener">Apple – current Mac Studio technical specifications</a></li><li><a href="https://huggingface.co/openai/gpt-oss-120b" rel="noopener">OpenAI – GPT-OSS 120B</a></li><li><a href="https://ollama.com/library/qwen3.8-flash-next" rel="noopener">Ollama – Qwen3.8-Flash-Next</a></li></ol></section>
+        <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/claude-skills-i-use/">The 5 Claude Skills I Use Every Week</a></li><li><a href="/blog/latin-america-data-centers-market-by-market/">Latin America&#x27;s Internet Lands on a Few Beaches. Is That Enough for What Comes Next?</a></li></ul></nav>
         <div class="alsoin"><span>Also available in:</span><a href="/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/ia-local-dgx-spark-vs-mac-studio/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/ia-local-dgx-spark-vs-mac-studio/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">book_time() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/&text=Running%20AI%20at%20Home%3A%20NVIDIA%20DGX%20Spark%20vs.%20Mac%20Studio" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
@@ -547,7 +548,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.115</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
