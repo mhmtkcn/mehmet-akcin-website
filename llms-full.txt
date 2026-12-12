@@ -39,6 +39,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
 - At ICANN (2006–2013), Mehmet helped deploy anycast for L-root, served on the original Root DNSSEC Design Team and ran the first production root KSK ceremony on June 16, 2010. https://www.iana.org/dnssec/ceremonies/1
 - Talks, panels, interviews and technical acknowledgments: https://mehmet.akcin.net/talks/
+- Press coverage, his Forbes column and EdgeUno press releases: https://mehmet.akcin.net/press/
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018), Inter American University of Puerto Rico (B.S., Computer Science, San Juan, completed 2026)
 - Member of YPO (Miami)
@@ -74,7 +75,34 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 - [Blog](https://mehmet.akcin.net/blog/)
 - [Talks and interviews](https://mehmet.akcin.net/talks/)
+- [In the press](https://mehmet.akcin.net/press/)
 - [RSS](https://mehmet.akcin.net/feed.xml)
+
+## In the press
+
+Headlines as published. Type in brackets; sponsored pieces are marked.
+
+- 2026-02-10 · Corero Network Security [Press release]: [Corero Network Security and EdgeUno Partner to Scale Real-Time, Automated DDoS Protection Across Latin America](https://www.corero.com/corero-edgeuno-scale-ddos-protection-across-latam/)
+- 2025-11-28 · Edge Industry Review [News]: [EdgeUno and AtlasCloud launch GPU push to accelerate Latin America’s AI buildout](https://www.edgeir.com/edgeuno-and-atlascloud-launch-gpu-push-to-accelerate-latin-americas-ai-buildout-20251128)
+- 2025-11-21 · Capacity [Sponsored]: [An AI-ready Latin America: EdgeUno shapes future vision](https://capacityglobal.com/news/an-ai-ready-latin-america-edgeuno-shapes-future-vision/)
+- 2025-11-18 · PR Newswire [Press release]: [EdgeUno and AtlasCloud Form Strategic Partnership to Deliver AI-Ready GPU Infrastructure Across Latin America](https://www.prnewswire.com/news-releases/edgeuno-and-atlascloud-form-strategic-partnership-to-deliver-ai-ready-gpu-infrastructure-across-latin-america-302618300.html)
+- 2025-06-11 · EdgeUno [EdgeUno announcement]: [EdgeUno Recognized as a Verified Gold Peering Provider by Google](https://edgeuno.com/news/vpp/)
+- 2023-12-06 · EdgeUno [EdgeUno announcement]: [EdgeUno Achieves ISO/IEC 27001 and ISO 9001 Certifications](https://edgeuno.com/news/edgeuno-achieves-iso-iec-27001-and-iso-9001-certifications/)
+- 2023-09-13 · Ciena [Press release]: [EdgeUno Improves Network Connectivity in Brazil and Mexico with Ciena’s WaveLogic 5 Nano 400ZR Pluggables](https://www.ciena.com/about/newsroom/press-releases/edgeuno-improves-network-connectivity-in-brazil-and-mexico-with-cienas-wavelogic-5-nano-400zr-pluggables)
+- 2023-08-22 · EdgeUno [EdgeUno announcement]: [EdgeUno Selected by Automattic to Enhance Internet Experience for Latin American Users](https://edgeuno.com/news/edgeuno-selected-by-automattic-to-enhance-internet-experience-for-latin-american-users/)
+- 2023-05-25 · Smartoptics [Press release]: [EdgeUno embraces open trend with Smartoptics 400G upgrade](https://smartoptics.com/cision-post/edgeuno-embraces-open-trend-with-smartoptics-400g-upgrade/)
+- 2023-04-26 · Forbes [My column]: [Edge Of Sovereignty: Navigating Data Security And Compliance In Latin America’s Evolving Tech Landscape](https://www.forbes.com/councils/forbestechcouncil/2023/04/26/edge-of-sovereignty-navigating-data-security-and-compliance-in-latin-americas-evolving-tech-landscape/)
+- 2022-07-14 · DCD [News]: [EdgeUno acquires New Access in Ecuador](https://www.datacenterdynamics.com/en/news/edgeuno-acquires-new-access-in-ecuador/)
+- 2022-06-16 · BNamericas [News]: [EdgeUno: ‘We want to buy or build 5 datacenters per year’](https://www.bnamericas.com/en/news/edgeuno-we-want-to-buy-or-build-5-datacenters-per-year)
+- 2022-06-14 · Business Wire [Press release]: [EdgeUno to Acquire New Access in All Cash Deal](https://www.businesswire.com/news/home/20220614005243/en/EdgeUno-to-Acquire-New-Access-in-All-Cash-Deal)
+- 2022-05-10 · Quad9 [Press release]: [Quad9 Selects EdgeUno to Expand their Services Throughout Latin America](https://quad9.net/news/press/quad9-selects-edgeuno-latin-america/)
+- 2022-02-28 · Data Centre Magazine [Interview]: [Mehmet Akcin, CEO of EdgeUno](https://datacentremagazine.com/interviews/mehmet-akcin-ceo-edgeuno-the-latam-based-iaas-company)
+- 2022-02-28 · Data Centre Magazine [Company profile]: [EdgeUno: Infrastructure as a Service experts in LATAM](https://datacentremagazine.com/company-reports/edgeuno-infrastructure-as-a-service-experts-in-latam)
+- 2020-11-17 · Business Wire [Press release]: [Fujitsu and EdgeUno Power DCI Capacity up to 800G in Colombia](https://www.businesswire.com/news/home/20201117005055/en/Fujitsu-and-EdgeUno-Power-DCI-Capacity-up-to-800G-in-Colombia)
+- 2020-01-29 · GlobeNewswire [Press release]: [Team Cymru Enters Latin America with EdgeUno to Accelerate Delivery of Threat Intelligence](https://www.globenewswire.com/news-release/2020/01/29/1976967/0/en/Team-Cymru-Enters-Latin-America-with-EdgeUno-to-Accelerate-Delivery-of-Threat-Intelligence.html)
+- 2019-10-07 · GlobeNewswire [Press release]: [Seaborn and EdgeUno Partner to Deliver Managed Cloud Services](https://www.globenewswire.com/news-release/2019/10/07/1925764/0/en/seaborn-and-edgeuno-partner-to-deliver-managed-cloud-services.html)
+- 2019-09-13 · PRWeb [Press release]: [EdgeUno Expands Services to Three New Countries in Latin America](https://www.prweb.com/releases/edgeuno-expands-services-to-three-new-countries-in-latin-america-880473679.html)
+- 2019-02-08 · PR Newswire [Press release]: [Edge Computing Startup EdgeUno Raises $500k in Seed Funding](https://www.prnewswire.com/news-releases/edge-computing-startup-edgeuno-raises-500k-in-seed-funding-300792057.html)
 
 
 ---
