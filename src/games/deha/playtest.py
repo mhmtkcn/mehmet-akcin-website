@@ -53,20 +53,52 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(f"http://127.0.0.1:8765/{name}")
     pg.click("#begin")
+    codes = []
     for i in range(20):
         if pg.locator("#continue").count(): pg.click("#continue")
-        # wrong answer first on text puzzles, to exercise the fail path
+        if i == 0:
+            # two quick wrong answers = guessing: puzzle resets, coach shows, check locks
+            pg.fill("#response", "17"); pg.click("#checkBtn")
+            pg.fill("#response", "19"); pg.click("#checkBtn")
+            assert pg.locator("#coach").is_visible(), "coach should show after guessing"
+            assert pg.input_value("#response") == "", "puzzle should reset"
+            assert pg.locator("#checkBtn").is_disabled(), "think-time lock"
+            print("guess detection: reset + coach + lock OK")
+            pg.wait_for_timeout(15500)
         if i == 8:
             pg.fill("#response", "64"); pg.click("button[type=submit]")
             assert "Not yet" in pg.inner_text("#status"), "wrong-answer path"
+        if i == 12:
+            pg.click("#hint")
         solve(pg, i)
         pg.click("#answer button[type=submit]")
         st = pg.inner_text("#status")
-        print(f"{i+1:02d}", "OK " if "SIGNAL RESTORED" in st else "FAIL", st[:60].replace("\n", " "))
+        print(f"{i+1:02d}", "OK " if "SIGNAL RESTORED" in st else "FAIL", st[:48].replace("\n", " "))
         pg.click("#next")
+        if pg.locator("#go-on").count():
+            head = pg.inner_text(".brief-grid")
+            code = pg.inner_text("#reward-code") if pg.locator("#reward-code").count() else None
+            print("   chapter", " ".join(head.split()), "code:", code)
+            codes.append(code)
+            if i == 4:
+                # replay chapter 1 and finish it again, to check replay keeps the run consistent
+                pg.click("#replay"); assert pg.locator("#continue").count(), "replay should show chapter intro"
+                pg.click("#continue")
+                for j in range(5):
+                    if j == 0: pg.wait_for_timeout(100)
+                    solve(pg, j); pg.click("#answer button[type=submit]"); pg.click("#next")
+                print("   replayed chapter 1:", " ".join(pg.inner_text(".brief-grid").split()))
+            pg.click("#go-on")
+    print("score text:", pg.inner_text(".brief-grid").split())
+    pg.click(".parent-guide >> nth=-1 >> summary")
+    for c in codes:
+        pg.fill("#verify-input", c); pg.click("#verify-btn"); print("verify", c, "->", pg.inner_text("#verify-out"))
+    pg.fill("#verify-input", "DEHA-1G-AAAA-BBBB"); pg.click("#verify-btn"); print("verify fake ->", pg.inner_text("#verify-out"))
     print("debrief:", pg.inner_text(".lede"))
     pg.screenshot(path="/tmp/deha-debrief.png", full_page=False)
     # terminal + XSS probe in the only free-text inputs
+    pg.fill("#terminal-input", "score"); pg.click("#terminal-form button"); print("terminal score:", pg.locator("#terminal-output div").last.inner_text())
+    pg.fill("#terminal-input", "verify " + codes[0]); pg.click("#terminal-form button"); print("terminal verify:", pg.locator("#terminal-output div").last.inner_text())
     pg.fill("#terminal-input", "<img src=x onerror=alert(1)>"); pg.click("#terminal-form button")
     print("terminal echo safe:", pg.locator("#terminal-output img").count() == 0)
     with pg.expect_download() as d: pg.click("#download")
