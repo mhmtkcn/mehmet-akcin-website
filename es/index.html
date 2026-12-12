@@ -745,6 +745,7 @@
     <nav id="section-links" class="nav" aria-label="Secciones">
       <a href="#projects">Proyectos</a>
       <a href="/es/blog/">Blog</a>
+      <a href="/es/talks/">Charlas</a>
       <a href="#work">EdgeUno</a>
       <a href="#path">Trayectoria</a>
       <a href="#about">Sobre mí</a>
@@ -817,6 +818,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Lo más reciente</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/">
+          <time datetime="2026-12-12">12 de diciembre de 2026 · 3 min de lectura</time>
+          <h3>El día que generamos la clave raíz del DNS</h3>
+          <p>En 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. Aquí están los videos, el guion y el registro.</p>
+          <span class="more">Leer →</span>
+        </a>
         <a class="card post-card" href="/es/blog/deha-juego-de-logica-para-ninos/">
           <time datetime="2026-12-12">12 de diciembre de 2026 · 4 min de lectura</time>
           <h3>DEHA: un juego de lógica que hice para poner a pensar a mis hijos</h3>
@@ -827,12 +834,6 @@
           <time datetime="2026-12-12">12 de diciembre de 2026 · 3 min de lectura</time>
           <h3>Kalkan y la caja de herramientas que he guardado por años</h3>
           <p>Kalkan es una herramienta de código abierto para endurecer servidores Linux y BSD: auditoría de SSH y firewall, un plan revisable y cambios solo desde la consola, con respaldo y reversión.</p>
-          <span class="more">Leer →</span>
-        </a>
-        <a class="card post-card" href="/es/blog/bekchi-seguridad-red-de-casa/">
-          <time datetime="2026-12-11">11 de diciembre de 2026 · 6 min de lectura</time>
-          <h3>Bekchi: un sereno para cada aparato de tu casa</h3>
-          <p>Bekchi revisa televisores, cámaras, enchufes inteligentes y todos los aparatos de tu red en busca de fallas explotadas, puertos abiertos, contraseñas de fábrica y rastreo del televisor. Gratis para Mac.</p>
           <span class="more">Leer →</span>
         </a>
       </div>
@@ -882,8 +883,8 @@
         <article class="proj" id="p-ferman">
           <div class="pname"><code>Ferman DNS</code><small>ferman: el decreto del sultán, la última palabra</small><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-12">12 de diciembre de 2026</time></small></div>
           <div class="pbody">
-            <p>Un servidor DNS autoritativo. Lee archivos de zona estándar, sirve zonas firmadas con DNSSEC y rechaza todo aquello de lo que no es autoridad.</p>
-            <p class="pq"><b>Lista para la era poscuántica</b><span>No tiene criptografía de clave pública propia; las transferencias de zona se firman con HMAC de secreto compartido. Aún no: los algoritmos DNSSEC que se usan hoy, que todavía no tienen reemplazo poscuántico.</span></p>
+            <p>Servidor autoritativo para zonas firmadas con DNSSEC. La <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">herramienta opcional de rotación</a> verifica las firmas, los registros DS de la zona superior y los tiempos antes de publicar.</p>
+            <p class="pq"><b>Lista para la era poscuántica</b><span>El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.</span></p>
             <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copiar</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Código fuente</a></div>
@@ -1044,11 +1045,11 @@
       <div class="sh"><span class="num">04</span><h2>Trayectoria</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Fundador · Puerto Rico</span><p>Fundó IX.PR, el primer punto de intercambio de internet (IXP) del Caribe.</p></li>
-        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Trabajó en la raíz del DNS de internet. Hizo parte del equipo que operaba L-root y del equipo de diseño original que firmó la zona raíz con DNSSEC, y fue Administrador de Ceremonias en las ceremonias de firma de la clave raíz.</p></li>
-        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>Estuvo a cargo de la primera distribución de software de Windows sin CD.</p></li>
+        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Ayudé a desplegar anycast en L-root y formé parte del equipo original de diseño de DNSSEC para la raíz. El 16 de junio de 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. <a href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/">Mi relato y los videos →</a></p></li>
+        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>Ayudé al equipo de DNS a mejorar la compatibilidad del servidor con los estándares del IETF. Después pasé a trabajar en redes de distribución de contenido.</p></li>
         <li><span class="n">4</span><h3>Yahoo</h3><span class="when">2016–2018</span><p>Liderazgo de ingeniería en la red global de Yahoo, enfocado en la estrategia y la planeación de interconexión.</p></li>
         <li><span class="n">5</span><h3>Asesoría</h3><span class="when">Asesor de infraestructura y estrategia</span><p>Asesoró a operadores de red, redes de distribución de contenido, una empresa satelital y las Naciones Unidas en infraestructura y estrategia. <b>Turk Telekom, Windstream, Seaborn, SpaceX, Limelight, Naciones Unidas.</b></p></li>
-        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Donde estoy hoy.</p></li>
+        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Hoy soy el fundador y CEO de EdgeUno. Empecé como ingeniero y sigo programando.</p></li>
       </ol>
     </section>
 
@@ -1057,7 +1058,7 @@
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Biografía corta, puede copiarla para presentaciones y programas de eventos</div>
-          <p id="biotext">Mehmet Akcin es el fundador y CEO de EdgeUno, una compañía de tecnología que ofrece soluciones de conectividad, edge computing y seguridad en ocho países de las Américas. Fundó EdgeUno en 2018, después de que un viaje a Colombia le mostrara lo rezagado que estaba internet en Latinoamérica. En ICANN, Mehmet ayudó a operar L-root y formó parte del equipo que firmó la zona raíz del DNS. Antes de EdgeUno lideró equipos de ingeniería en Microsoft y Yahoo, y fundó IX.PR, el primer punto de intercambio de internet del Caribe. Es inventor de 10 patentes otorgadas en Estados Unidos en seguridad DNS, mitigación de ataques de red y distribución de contenido. También asesora a Jerry Tang, CEO de AIB Data Centers (NYSE American: AIB). Nació en Estambul, vive en Miami y habla inglés, turco y español. Está casado y es padre de dos hijos. En su tiempo libre crea herramientas de internet de código abierto, entre ellas PQ Ready, un verificador de preparación poscuántica, y Menzil, un traceroute visual.</p>
+          <p id="biotext">Mehmet Akcin es el fundador y CEO de EdgeUno, una compañía de tecnología que ofrece soluciones de conectividad, edge computing y seguridad en ocho países de las Américas. Fundó EdgeUno en 2018, después de que un viaje a Colombia le mostrara lo rezagado que estaba internet en Latinoamérica. En ICANN ayudó a implementar anycast en L-root e hizo parte del equipo original de diseño de DNSSEC para la raíz. En junio de 2010 dirigió la primera ceremonia de la clave raíz del DNS. Antes de EdgeUno lideró equipos de ingeniería en Microsoft y Yahoo, y fundó IX.PR, el primer punto de intercambio de internet del Caribe. Es inventor de 10 patentes otorgadas en Estados Unidos en seguridad DNS, mitigación de ataques de red y distribución de contenido. También asesora a Jerry Tang, CEO de AIB Data Centers (NYSE American: AIB). Nació en Estambul, vive en Miami y habla inglés, turco y español. Está casado y es padre de dos hijos. En su tiempo libre crea herramientas de internet de código abierto, entre ellas PQ Ready, un verificador de preparación poscuántica, y Menzil, un traceroute visual.</p>
           <button class="kbd biomore" id="biomore" type="button">Ver la biografía completa</button>
           <button class="kbd" id="biocopy" type="button">copiar biografía</button>
         </div>
@@ -1075,6 +1076,7 @@
             <h3>Escritos y charlas</h3>
             <p>Escribo sobre infraestructura de internet, incluidas columnas con mi firma en Forbes, y doy charlas en eventos de peering, redes y seguridad. Con gusto doy clases como invitado.</p>
             <p class="meta">Miembro de YPO, Miami.</p>
+            <p><a href="/es/talks/">Ver charlas y paneles →</a></p>
           </div>
         </div>
       </div>
@@ -1110,7 +1112,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
     <span id="site-visits" hidden>Visitas al sitio: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-12T15:39+00:00">2026-12-12 15:39 UTC</time> · v1.82</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-12T16:30+00:00">2026-12-12 16:30 UTC</time> · v1.89</span>
   </div>
 </footer>
 

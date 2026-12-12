@@ -41,8 +41,8 @@
         <article class="proj" id="p-ferman">
           <div class="pname"><code>Ferman DNS</code><small>ferman: the sultan’s decree, the final word</small></div>
           <div class="pbody">
-            <p>An authoritative DNS server. It reads standard zone files, serves DNSSEC-signed zones, and refuses anything it isn’t the authority for.</p>
-            <p class="pq"><b>Post-quantum ready</b><span>No public-key cryptography of its own; zone transfers are signed with shared-secret HMAC. Not yet: the DNSSEC algorithms in use today, which nobody has a post-quantum replacement for yet.</span></p>
+            <p>An authoritative server that serves DNSSEC-signed zones. The optional <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">rollover checker</a> checks signatures, parent DS records and key timing before publication.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.</span></p>
             <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copy</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Source</a></div>

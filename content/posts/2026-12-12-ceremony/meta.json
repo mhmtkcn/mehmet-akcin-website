@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "sources": [
+    [
+      "IANA · Root KSK Ceremony 1 · Recordings",
+      "https://www.iana.org/dnssec/ceremonies/1"
+    ],
+    [
+      "ICANN · Ceremony 1 · PDF",
+      "https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf"
+    ],
+    [
+      "IANA · kskgen · 2010-06-16",
+      "https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log"
+    ],
+    [
+      "IANA · Root DNSSEC Launch Status Updates",
+      "https://www.iana.org/archive/root-dnssec-launch/launch-status-updates"
+    ],
+    [
+      "IANA · Root KSK Ceremony 2",
+      "https://www.iana.org/dnssec/ceremonies/2"
+    ],
+    [
+      "Webrazzi · Mehmet Akcin · 19.06.2010",
+      "https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/"
+    ],
+    [
+      "ICANN · Update on IANA · 2007, p. 13",
+      "https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13"
+    ],
+    [
+      "J. Abley · L-Root Anycast Node Identification · March 2013",
+      "https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3"
+    ],
+    [
+      "Ferman · DNSSEC",
+      "https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks"
+    ],
+    [
+      "IETF · RFC 7583 · DNSSEC Key Rollover Timing Considerations",
+      "https://www.rfc-editor.org/rfc/rfc7583.html"
+    ],
+    [
+      "ICANN 37 · Root DNSSEC Design Team · Nairobi, 2010, p. 49",
+      "https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49"
+    ],
+    [
+      "RFC 7108 · L-Root Anycast Nodes",
+      "https://www.rfc-editor.org/rfc/rfc7108.html"
+    ]
+  ],
+  "langs": {
+    "en": {
+      "slug": "the-day-we-generated-the-dns-root-key",
+      "title": "The Day We Generated the DNS Root Key",
+      "seo_title": "The Day We Generated the DNS Root Key",
+      "subtitle": "Eight seconds in the log. Thirty-five pages of instructions. My part in the first root key ceremony, and what I still use from that day as an engineer and CEO.",
+      "description": "I was ICANN’s Ceremony Administrator when we generated the first production root KSK in 2010. Here are the recordings, the script and the log.",
+      "keywords": [
+        "DNSSEC",
+        "ICANN",
+        "L-root",
+        "KSK",
+        "Ferman"
+      ],
+      "card": "The day we generated the DNS root key"
+    },
+    "tr": {
+      "slug": "dns-kok-anahtarini-urettigimiz-gun",
+      "title": "DNS kök anahtarını ürettiğimiz gün",
+      "seo_title": "DNS kök anahtarını ürettiğimiz gün",
+      "subtitle": "Kayıtlarda sekiz saniye, elimizde 35 sayfalık bir yönerge. İlk kök anahtarı töreninde ne yaptım, bugün mühendis ve CEO olarak o günden ne öğrendim?",
+      "description": "2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.",
+      "keywords": [
+        "DNSSEC",
+        "ICANN",
+        "L-root",
+        "KSK",
+        "Ferman"
+      ],
+      "card": "DNS kök anahtarını ürettiğimiz gün"
+    },
+    "es": {
+      "slug": "el-dia-que-generamos-la-clave-raiz-del-dns",
+      "title": "El día que generamos la clave raíz del DNS",
+      "seo_title": "El día que generamos la clave raíz del DNS",
+      "subtitle": "Ocho segundos en el registro y 35 páginas de instrucciones. Lo que hice en la primera ceremonia y lo que todavía aplico como ingeniero y CEO.",
+      "description": "En 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. Aquí están los videos, el guion y el registro.",
+      "keywords": [
+        "DNSSEC",
+        "ICANN",
+        "L-root",
+        "KSK",
+        "Ferman"
+      ],
+      "card": "El día que generamos la clave raíz del DNS"
+    },
+    "pt": {
+      "slug": "o-dia-em-que-geramos-a-chave-raiz-do-dns",
+      "title": "O dia em que geramos a chave raiz do DNS",
+      "seo_title": "O dia em que geramos a chave raiz do DNS",
+      "subtitle": "Oito segundos no registro e 35 páginas de instruções. O que fiz na primeira cerimônia e o que ainda levo daquele dia para o meu trabalho como engenheiro e CEO.",
+      "description": "Em 2010, conduzi a cerimônia em que geramos a primeira KSK de produção da raiz do DNS. Veja os vídeos, o roteiro e o registro.",
+      "keywords": [
+        "DNSSEC",
+        "ICANN",
+        "L-root",
+        "KSK",
+        "Ferman"
+      ],
+      "card": "O dia em que geramos a chave raiz do DNS"
+    }
+  }
+}
