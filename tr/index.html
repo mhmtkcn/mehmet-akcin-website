@@ -770,7 +770,7 @@
         <div><h1 class="name">Mehmet Akcin</h1>Miami’de yaşayan bir mühendis. İstanbul doğumlu.</div>
       </div>
       <p class="headline">İnternetin kimsenin görmediği kısımları için küçük araçlar yapıyorum.</p>
-      <p class="lede">Hepsi açık kaynak, her biri tek bir program; gece ve hafta sonları yazıyorum. Her biri trafiğinizin izlediği yolda tek bir işi yapıyor ve kuantum bilgisayarlara hazır olup olmadığını açıkça söylüyor.</p>
+      <p class="lede">Paket nereye gitti? DNS neden yanıt vermedi? Akşamları ve hafta sonları bu tür soruları yanıtlayan araçlar geliştiriyorum. Çoğu açık kaynaklı.</p>
       <p class="dayjob">Gündüzleri <a href="#work">EdgeUno</a>’nun kurucusu ve CEO’suyum.</p>
       </div>
     <div class="try">
@@ -788,7 +788,7 @@
     </div>
 
     <div class="routebox">
-    <p class="jcap"><b>Resmin tamamı.</b> Evdeki bir cihazdan sunucunuza giden tek bir istek ve her adımla ilgilenen araç.</p>
+    <p class="jcap"><b>Evden sunucuya.</b> Yol boyunca hangi aracın ne işe yaradığını görmek için adına dokunun.</p>
     <div class="jwrap">
     <ol class="journey" aria-label="Her aracın, bir isteğin izlediği yoldaki yeri">
       <li class="jz" style="--n:1"><span class="jzl">evde</span><ol>
@@ -868,7 +868,7 @@
           <div class="pname"><code>DEHA</code><small>deha: üstün zekâ, parlak bir akıl</small></div>
           <div class="pbody">
             <p>Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme.</p>
-            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>DEHA tamamen tarayıcınızda çalışır. Hiçbir yere bir şey göndermez, veri tutmaz; şifrelenecek bir şey yok.</span></p>
+            <p class="pq"><b class="na">Mantık oyunu</b><span>Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="/games/deha/">DEHA’yı oyna</a><a class="btn" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">Neden yaptım?</a></div>
         </article>
@@ -1109,7 +1109,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T15:39+00:00">2026-12-12 15:39 UTC</time> · v1.82</span>
   </div>
 </footer>
 
@@ -1268,8 +1268,21 @@
     });
     var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
-  function openPal() { pal.hidden = false; palq.value = ''; sel = 0; renderPal(); palq.focus(); }
-  function closePal() { pal.hidden = true; }
+  var previousFocus;
+  function openPal() {
+    previousFocus = document.activeElement;
+    pal.hidden = false;
+    palq.value = '';
+    sel = 0;
+    renderPal();
+    palq.focus();
+  }
+  function closePal() {
+    pal.hidden = true;
+    var target = previousFocus && previousFocus.isConnected && previousFocus !== document.body
+      ? previousFocus : document.getElementById('palbtn');
+    target.focus({ preventScroll: true });
+  }
   function run(c) { closePal(); if (!c) return; if (c.f) c.f(); else window.location.href = c.h; }
   document.getElementById('palbtn').addEventListener('click', openPal);
   pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
@@ -1279,7 +1292,8 @@
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
     if (e.key === '/' && pal.hidden && !typing) { e.preventDefault(); openPal(); return; }
     if (pal.hidden) return;
-    if (e.key === 'Escape') closePal();
+    if (e.key === 'Tab') { e.preventDefault(); palq.focus(); }
+    else if (e.key === 'Escape') closePal();
     else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); renderPal(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); renderPal(); }
     else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }

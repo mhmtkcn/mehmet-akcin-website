@@ -145,8 +145,21 @@
     });
     var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
-  function openPal() { pal.hidden = false; palq.value = ''; sel = 0; renderPal(); palq.focus(); }
-  function closePal() { pal.hidden = true; }
+  var previousFocus;
+  function openPal() {
+    previousFocus = document.activeElement;
+    pal.hidden = false;
+    palq.value = '';
+    sel = 0;
+    renderPal();
+    palq.focus();
+  }
+  function closePal() {
+    pal.hidden = true;
+    var target = previousFocus && previousFocus.isConnected && previousFocus !== document.body
+      ? previousFocus : document.getElementById('palbtn');
+    target.focus({ preventScroll: true });
+  }
   function run(c) { closePal(); if (!c) return; if (c.f) c.f(); else window.location.href = c.h; }
   document.getElementById('palbtn').addEventListener('click', openPal);
   pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
@@ -156,7 +169,8 @@
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
     if (e.key === '/' && pal.hidden && !typing) { e.preventDefault(); openPal(); return; }
     if (pal.hidden) return;
-    if (e.key === 'Escape') closePal();
+    if (e.key === 'Tab') { e.preventDefault(); palq.focus(); }
+    else if (e.key === 'Escape') closePal();
     else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); renderPal(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); renderPal(); }
     else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
