@@ -1,6 +1,6 @@
 # Mehmet Akcin
 
-> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -23,6 +23,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
 - Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
 - Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Post-quantum ready: feeds and email accept only TLS 1.3 with X25519 + ML-KEM-768, and SNMP traps use SNMPv3 with SHA-512 and AES-256; certificate signatures and distribution package signatures are not post-quantum yet.
+- Kalkan: a careful hardening tool for Linux and BSD servers (Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD, OpenBSD). It audits effective SSH settings and the native firewall (nftables, PF), writes a reviewable JSON plan, and applies changes only as root from an out-of-band console with explicit approval: staged sshd_config with backup and validation, one-command rollback, and an optional Linux nftables rule limiting SSH to trusted management networks. Version 0.1, experimental. https://github.com/mhmtkcn/kalkan (Apache-2.0). Does no cryptography and makes no network connections; it does not yet check SSH post-quantum key exchange.
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
 
 ## Free app (not open source)
@@ -61,6 +62,69 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 ## Not the same person
 
 He is not the actor or cinematographer with a similar name listed on film databases.
+
+
+---
+
+# Kalkan, and the Toolbox I’ve Kept for Years
+
+I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.
+
+By Mehmet Akcin, December 12, 2026. URL: https://mehmet.akcin.net/blog/kalkan-server-hardening/
+
+## The short version
+
+- Why these tools exist. For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.
+
+- The newest one is Kalkan, a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.
+
+- There are eight now, each doing one job, and each named after something from Ottoman history. My homepage shows where each one sits on the path a request takes.
+
+- Kalkan is early. Version 0.1 is experimental. Try it on a test machine before anything that matters.
+
+Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.
+
+A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.
+
+## Why the name
+
+Kalkan is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.
+
+## What it does
+
+- It looks. kalkan audit reads the settings your SSH server is actually using, checks whether a firewall is active, and lists what needs your attention. It only reads, and it changes nothing.
+
+- It plans. You pick a profile: balanced, strict, or your own settings in a small JSON file. Kalkan writes out exactly what it would change. If you give it the networks you manage servers from, the plan includes a firewall rule that lets only those networks reach SSH.
+
+- It changes things only when you’re at the console. Applying needs root, an explicit approval, and your word that you have a console that doesn’t depend on SSH. Kalkan backs up the SSH configuration, checks the new one with sshd before writing it, and never restarts SSH for you. Rolling back is one command.
+
+## Why it’s so careful
+
+The quickest way to lose a server is to harden SSH from inside an SSH session. It’s a classic mistake, and a hardening tool that makes it easy is worse than none. So Kalkan is built around not locking you out. It leaves keyboard-interactive login alone, because that’s often how multi-factor authentication works. It keeps its settings in one clearly marked block at the top of the file, so you can see and remove them. And it says plainly what it doesn’t check, rather than handing you a score that looks more certain than it is.
+
+The firewall rule is the same. It sits in its own table, leaves your existing rules alone, lasts until the next reboot, and only Kalkan’s own receipt lets it remove that table again.
+
+## Is it ready for quantum computers?
+
+Kalkan does no cryptography and makes no network connections, so there’s nothing in it for a quantum computer to break. What it doesn’t do yet is check whether your SSH server offers post-quantum key exchange, such as mlkem768x25519-sha256 in recent OpenSSH releases. That’s the next check I’m adding.
+
+## Try it
+
+git clone https://github.com/mhmtkcn/kalkan
+cd kalkan && go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit
+The last line only reads. Kalkan targets Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD and OpenBSD, and it’s Apache-2.0 licensed at github.com/mhmtkcn/kalkan. Version 0.1 is experimental and hasn’t been through a full test on every one of those systems yet, so please run it on a copy of a server first.
+
+That’s the whole idea behind publishing these. If one of them saves you a weekend, it was worth it. If something breaks, or you have a script of your own that deserves to be a tool, open an issue or find me on X or LinkedIn.
+
+## Sources
+
+- Kalkan on GitHub: https://github.com/mhmtkcn/kalkan
+- OpenBSD manual: sshd_config, including Match blocks and authentication options: https://man.openbsd.org/sshd_config
+- nftables, the Linux packet filtering framework: https://netfilter.org/projects/nftables/
+- OpenBSD manual: pf.conf: https://man.openbsd.org/pf.conf
+- CIS Benchmarks, OS-specific hardening guidance: https://www.cisecurity.org/cis-benchmarks
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
 
 
 ---

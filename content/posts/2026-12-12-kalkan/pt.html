@@ -1,0 +1,35 @@
+<h2>Resumindo</h2>
+<ul>
+<li><b>Por que essas ferramentas existem.</b> Há anos mantenho uma pasta de scripts e programas pequenos que rodo nos meus próprios servidores. Estou organizando tudo e publicando, de graça e em open source, para que ninguém mais precise escrever do zero.</li>
+<li><b>A mais nova é o Kalkan,</b> uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ele verifica a configuração de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console.</li>
+<li><b>Já são oito,</b> cada uma faz um único trabalho e cada uma leva um nome da história otomana. Na minha <a href="/pt/">página inicial</a> dá para ver onde cada uma fica no caminho de uma requisição.</li>
+<li><b>O Kalkan ainda está no começo.</b> A versão 0.1 é experimental. Teste numa máquina de testes antes de usar em algo importante.</li>
+</ul>
+
+<p>Todo mundo que administra servidores há algum tempo tem essa pasta: os scripts que você copia para cada máquina nova antes de confiar nela. A minha cresceu ao longo de muitos anos operando redes e servidores. Uma parte é engenhosa, quase tudo é sem graça, e cada pedaço existe porque alguma coisa quebrou um dia.</p>
+
+<p>Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova.</p>
+
+<h2>Por que esse nome</h2>
+<p><i>Kalkan</i> quer dizer escudo em turco. Um escudo não ganha nada sozinho. Ele recebe o primeiro golpe para que a pessoa atrás dele possa continuar trabalhando. É esse o trabalho: fechar as portas fáceis de um servidor antes que alguém tente abri-las.</p>
+
+<h2>O que ele faz</h2>
+<ol>
+<li><b>Olha.</b> <code>kalkan audit</code> lê as configurações que o seu servidor SSH está usando de fato, verifica se há um firewall ativo e lista o que precisa de atenção. Só lê, não muda nada.</li>
+<li><b>Planeja.</b> Você escolhe um perfil: equilibrado, rigoroso ou as suas próprias configurações num arquivo JSON pequeno. O Kalkan escreve exatamente o que mudaria. Se você informar as redes de onde administra os servidores, o plano inclui uma regra de firewall que deixa só essas redes chegarem ao SSH.</li>
+<li><b>Só muda alguma coisa quando você está no console.</b> Para aplicar, ele exige root, uma aprovação explícita e a sua confirmação de que existe um console que não depende de SSH. O Kalkan faz backup da configuração do SSH, valida a nova com o <code>sshd</code> antes de gravar e nunca reinicia o SSH por você. Voltar atrás é um comando só.</li>
+</ol>
+
+<h2>Por que tanto cuidado</h2>
+<p>O jeito mais rápido de perder um servidor é endurecer o SSH de dentro de uma sessão SSH. É um erro clássico, e uma ferramenta de hardening que facilita isso é pior do que nenhuma. Por isso o Kalkan foi feito para não deixar você trancado do lado de fora. Ele não mexe no login keyboard-interactive, porque muitas vezes é assim que a autenticação multifator funciona. Guarda as configurações num único bloco bem marcado no início do arquivo, para você ver e remover. E diz com clareza o que não verifica, em vez de entregar uma nota que parece mais certa do que é.</p>
+<p>A regra de firewall segue a mesma lógica. Fica numa tabela própria, não mexe nas suas regras atuais, vale até o próximo reboot e só o próprio recibo do Kalkan permite remover essa tabela.</p>
+
+<h2>Está pronto para os computadores quânticos?</h2>
+<p>O Kalkan não faz criptografia nem abre conexões de rede, então não há nada nele para um computador quântico quebrar. O que ele ainda não faz é verificar se o seu servidor SSH oferece troca de chaves pós-quântica, como o <code>mlkem768x25519-sha256</code> das versões recentes do OpenSSH. Essa é a próxima verificação que vou adicionar.</p>
+
+<h2>Experimente</h2>
+<pre><code>git clone https://github.com/mhmtkcn/kalkan
+cd kalkan &amp;&amp; go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit</code></pre>
+<p>A última linha só lê. O Kalkan foi feito para Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD e OpenBSD, e tem licença Apache-2.0 em <a href="https://github.com/mhmtkcn/kalkan">github.com/mhmtkcn/kalkan</a>. A versão 0.1 é experimental e ainda não passou por um teste completo em todos esses sistemas, então rode primeiro numa cópia de um servidor.</p>
+<p>Essa é a ideia de publicar tudo isso. Se alguma delas poupar um fim de semana seu, já valeu. Se algo quebrar, ou se você tiver um script seu que merece virar ferramenta, abra uma issue ou me encontre no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>

@@ -227,23 +227,37 @@
   .dayjob { font-size: 16px; color: var(--muted); margin: 0; }
   .dayjob a { font-weight: 500; }
 
-  /* the route: one job per stop, a packet crosses it once */
-  .routebox { position: relative; margin-top: 72px; }
-  .route { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); counter-reset: none; }
-  .route::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 15px; height: 2px; background: var(--route); }
-  .route li { position: relative; text-align: center; padding: 0 6px; }
-  .route a { display: block; color: var(--ink); text-decoration: none; padding-top: 44px; border-radius: 10px; }
-  .route a::before { content: ""; position: absolute; left: 50%; top: 7px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  /* the full picture: five places a request passes, one tool per job, a clock under all of it */
+  .routebox { margin-top: 72px; --stop: calc(100% / 16); }
+  .jwrap { position: relative; }
+  .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
+  .jcap b { color: var(--ink); font-weight: 600; }
+  .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 2fr 1fr 2fr; }
+  .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
+  .jz { position: relative; padding: 0 3px; }
+  .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
+  .jz ol { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  .jz li { position: relative; text-align: center; padding: 0 4px; }
+  .journey a, .clock { color: var(--ink); text-decoration: none; border-radius: 10px; }
+  .journey a { display: block; padding-top: 30px; }
+  .journey a::before { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
     background: var(--bg); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
-  .route a:hover code, .route a:focus-visible code { color: var(--signal); }
-  .route a:hover::before { border-color: var(--signal); }
-  .route code { display: block; font-size: clamp(15px, 1.6vw, 19px); color: var(--ink); transition: color .2s; }
-  .route span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
-  .routebox .pkt { position: absolute; top: 12px; left: calc(100% / 12); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--signal);
+  .journey a:hover code, .journey a:focus-visible code, .clock:hover code, .clock:focus-visible code { color: var(--signal); }
+  .journey a:hover::before { border-color: var(--signal); }
+  .journey code { display: block; font-size: clamp(15px, 1.5vw, 18px); color: var(--ink); transition: color .2s; }
+  .journey a span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+  .clock { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 0; padding: 14px 4px 0; text-align: center; }
+  .clock::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 0; height: 0; border-top: 2px dashed var(--route); }
+  .clock code { font-size: 16px; color: var(--ink); white-space: nowrap; transition: color .2s; }
+  .clock code::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--signal); box-sizing: border-box;
+    background: conic-gradient(var(--signal) 0 25%, transparent 0); }
+  .clock span { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
     box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
-  .js .route a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .55s + .35s); }
-  .js .routebox .pkt { animation: travel 3.1s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
-  @keyframes travel { 0% { opacity: 1; left: calc(100% / 12); } 92% { opacity: 1; } 100% { opacity: 0; left: calc(100% - 100% / 12); } }
+  .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
+  .js .routebox .pkt { animation: travel 3.85s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
   @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
   /* try it */
@@ -355,16 +369,22 @@
   }
   @media (max-width: 760px) {
     .earlier, .hello-links, .lead ul { grid-template-columns: 1fr; }
-    .routebox { margin-top: 40px; } .route { grid-template-columns: 1fr; }
-    .route::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
-    .route li { text-align: left; padding: 0; }
-    .route a { padding: 8px 0 8px 44px; }
-    .route a::before { left: 7px; top: 13px; margin-left: 0; }
-    .route code { display: inline; margin-right: 8px; }
-    .route span { display: inline; }
-    .routebox .pkt { left: 12px; top: 16px; margin-left: 0; }
-    .js .routebox .pkt { animation-name: travel-down; }
-    @keyframes travel-down { 0% { opacity: 1; top: 16px; } 92% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 24px); } }
+    .routebox { margin-top: 40px; }
+    .journey { grid-template-columns: 1fr; }
+    .journey::before { left: 15px; right: auto; top: 24px; bottom: 16px; width: 2px; height: auto; }
+    .jz { padding: 0; }
+    .jzl { margin: 14px 0 4px 44px; padding-top: 0; border-top: 0; text-align: left; }
+    .jz:first-child .jzl { margin-top: 0; }
+    .jz ol { grid-template-columns: 1fr; }
+    .jz li { text-align: left; padding: 0; }
+    .journey a { padding: 7px 0 7px 44px; }
+    .journey a::before { left: 7px; top: 12px; margin-left: 0; }
+    .journey code { display: inline; margin-right: 8px; }
+    .journey a span { display: inline; }
+    .clock { justify-content: flex-start; flex-wrap: wrap; gap: 4px 0; padding: 14px 0 0 0; text-align: left; }
+    .clock::before { left: 0; right: 0; }
+    .clock span { flex-basis: 100%; }
+    .routebox .pkt { display: none; }
     .hero { padding-top: 36px; }
     .try { grid-template-columns: minmax(0, 1fr); }
   }
@@ -380,7 +400,7 @@
     .pat li { grid-template-columns: 1fr auto; } .pat li span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .route a::before { animation: none; border-color: var(--signal); background: var(--signal); }
+    .js .journey a::before { animation: none; border-color: var(--signal); background: var(--signal); }
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
