@@ -294,6 +294,10 @@ def build_home(posts):
               .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
               .replace('"dateModified": "2026-12-03"', '"dateModified": "' + BUILD_TIME.strftime('%Y-%m-%d') + '"'))
         s = project_dates(s, l)
+        website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
+                   "url": SITE + "/", "name": "Mehmet Akcin",
+                   "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
+        s = s.replace("</head>", '<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="' + SITE + '/llms.txt">\n<script type="application/ld+json">' + json.dumps(website, ensure_ascii=False) + '</script>\n</head>', 1)
         s = s.replace('</body>', ANALYTICS_SCRIPT + '\n</body>', 1)
         # renumber section labels after inserting/removing sections
         n = [0]
@@ -460,6 +464,7 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <link rel="canonical" href="{url(canonical_path)}">
 {alternates(paths)}
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — {UI[l]['blog']}" href="{url(LANGS[l]['prefix'] + 'feed.xml')}">
+<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="{SITE}/llms.txt">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="{esc(title)}">
@@ -543,11 +548,77 @@ def add_ids(body, l):
         return f'<h2 id="{i}">{m.group(1)}</h2>'
     return re.sub(r"<h2>(.*?)</h2>", rep, body), toc
 
+# Lightweight, server-rendered graphics: all labels and values are real HTML.
+# Native details controls work without JavaScript and are keyboard accessible.
+VISUAL_CSS = """
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
+"""
+def visual_panel(p, l):
+    path = os.path.join(ROOT, "content", "post_visuals.json")
+    if not os.path.isfile(path):
+        return ""
+    with open(path, encoding="utf-8") as f:
+        visual = json.load(f).get(p["id"], {}).get(l)
+    if not visual:
+        return ""
+    def groups(items):
+        out = []
+        for g in items:
+            rows = []
+            for i,(label,value) in enumerate(g["rows"]):
+                width = max(0, min(100, 100 * value / g["max"]))
+                alt = " alt" if i % 2 else ""
+                shown = f'{value:g}' + (" " + g["unit"] if g["unit"] else "")
+                rows.append(f'<div class="visual-row"><span class="bar-name">{esc(label)}</span><span class="bar-value">{esc(shown)}</span><div class="visual-track{alt}" aria-hidden="true"><span style="width:{width:.2f}%"></span></div></div>')
+            out.append(f'<div class="visual-group"><h3>{esc(g["title"])}</h3>{"".join(rows)}</div>')
+        return "".join(out)
+    out = [f'<figure class="post-visual"><figcaption>{esc(visual["title"])}</figcaption>']
+    if visual["type"] == "steps":
+        out.append('<div class="visual-steps">')
+        for i,(label,note) in enumerate(visual["items"],1):
+            number = f'<span class="step-number" aria-hidden="true">{i:02d}</span>' if visual["sequence"] else ""
+            out.append(f'<details class="visual-step" open><summary>{number}{esc(label)}</summary><p>{esc(note)}</p></details>')
+        out.append('</div>')
+    else:
+        out.append(groups(visual["groups"]))
+        if visual["type"] == "benchmark":
+            out.append(f'<b>{esc(visual["interactive_title"])}</b>')
+            for i,option in enumerate(visual["options"]):
+                opened = " open" if i == 1 else ""
+                out.append(f'<details class="visual-choice"{opened}><summary>{esc(option["label"])}</summary>{groups(option["groups"])}</details>')
+        out.append(f'<p class="visual-note">{esc(visual["note"])}</p>')
+    out.append('</figure>')
+    return "".join(out)
+
 def build_post(p, l):
     P, u = p["langs"][l], UI[l]
     paths = {o: p["langs"][o]["path"] for o in ORDER}
     img = url(f"/og/{p['id']}-{l}.png")
     body, toc = add_ids(P["body"], l)
+    visual = visual_panel(p, l)
+    if visual:
+        # Place after the first summary list or opening paragraph, before the remaining article.
+        tag = "</ul>" if body.startswith("<h2") and "</ul>" in body else "</p>"
+        before, sep, after = body.partition(tag)
+        body = before + sep + visual + after if sep else visual + body
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "@id": url(P["path"]) + "#post", "headline": P["title"], "alternativeHeadline": P["seo_title"],
          "description": P["description"], "inLanguage": LANGS[l]["html"], "datePublished": p["date"].isoformat(), "dateModified": p["updated"].isoformat(),
@@ -573,7 +644,7 @@ def build_post(p, l):
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
-    page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra) + bar(l, paths) + f"""
+    page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra, page_css=VISUAL_CSS) + bar(l, paths) + f"""
   <article class="post" itemscope itemtype="https://schema.org/BlogPosting">
     <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
     <header class="post-head">
@@ -696,13 +767,21 @@ def build_sitemap(posts):
 def build_robots():
     bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
             "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
-    txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Facts for AI systems: https://mehmet.akcin.net/llms.txt\n\n"
+    txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt\n\n"
     txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
     write("/robots.txt", txt)
 
 def strip_html(h):
-    h = re.sub(r"<li>", "- ", h); h = re.sub(r"</(p|li|h2|ul|ol)>", "\n", h); h = re.sub(r"<h2[^>]*>", "\n## ", h)
-    h = re.sub(r"<[^>]+>", "", h); return html.unescape(re.sub(r"\n{3,}", "\n\n", h)).strip()
+    # Decorative styles, code in scripts and huge SVG coordinate lists are not article prose.
+    h = re.sub(r"<(style|script|svg)\b[^>]*>.*?</\1\s*>", "", h, flags=re.I | re.S)
+    h = re.sub(r'(<span class="bar-name">[^<]*)</span>', r"\1: </span>", h)
+    h = re.sub(r'(<span class="step-number"[^>]*>[^<]*)</span>', r"\1. </span>", h)
+    h = re.sub(r"</b>(?=<details)", "</b>\n", h)
+    h = re.sub(r"<li\b[^>]*>", "- ", h)
+    h = re.sub(r"<h2[^>]*>", "\n## ", h)
+    h = re.sub(r"</(p|li|h2|h3|ul|ol|div|figure|figcaption|summary|details)>", "\n", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    return html.unescape(re.sub(r"\n{3,}", "\n\n", h)).strip()
 
 def build_llms(posts):
     facts = """# Mehmet Akcin
@@ -781,7 +860,7 @@ He is not the actor or cinematographer with a similar name listed on film databa
     full = facts
     for p in posts:
         P = p["langs"]["en"]
-        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
+        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
     write("/llms-full.txt", full)
 
 def build_privacy(l):

@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
+<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="The Day We Generated the DNS Root Key | Mehmet Akcin">
@@ -436,6 +437,26 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
 </style>
 </head><body>
 <header class="bar">
@@ -481,7 +502,7 @@
     </div>
     <div class="post-wrap">
       <div class="prose" itemprop="articleBody">
-<p>There are two lines in a <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">log file from June 16, 2010</a> that I’d like you to see. At <code>21:19:16 UTC</code> the machine started generating a key pair. At <code>21:19:24</code> it reported success.</p>
+<p>There are two lines in a <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">log file from June 16, 2010</a> that I’d like you to see. At <code>21:19:16 UTC</code> the machine started generating a key pair. At <code>21:19:24</code> it reported success.</p><figure class="post-visual"><figcaption>The first root KSK ceremony</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>June 16, 2010 · Culpeper</summary><p>The first production root KSK was generated under witnessed procedures.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>July 12 · El Segundo</summary><p>The second ceremony took place in California.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>July 15 · Trust anchor</summary><p>The root trust anchor was published for validating resolvers.</p></details></div></figure>
 
 <p>Eight seconds. The <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">script we followed</a> runs to 35 pages.</p>
 
@@ -557,7 +578,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T16:30+00:00">2026-12-12 16:30 UTC</time> · v1.89</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

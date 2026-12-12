@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "sources": [
+    [
+      "AIMultiple – workstation benchmark and methodology (November 2026)",
+      "https://aimultiple.com/dgx-spark-alternatives"
+    ],
+    [
+      "NVIDIA – DGX Spark hardware specifications",
+      "https://docs.nvidia.com/dgx/dgx-spark/hardware.html"
+    ],
+    [
+      "Apple – Mac Studio (2025) technical specifications",
+      "https://support.apple.com/en-us/122211"
+    ],
+    [
+      "Apple – current Mac Studio technical specifications",
+      "https://www.apple.com/mac-studio/specs/"
+    ],
+    [
+      "OpenAI – GPT-OSS 120B",
+      "https://huggingface.co/openai/gpt-oss-120b"
+    ],
+    [
+      "Ollama – Qwen3.8-Flash-Next",
+      "https://ollama.com/library/qwen3.8-flash-next"
+    ]
+  ],
+  "langs": {
+    "en": {
+      "slug": "local-ai-dgx-spark-vs-mac-studio",
+      "title": "Running AI at Home: NVIDIA DGX Spark vs. Mac Studio",
+      "seo_title": "Running AI at Home: NVIDIA DGX Spark vs. Mac Studio | 128 GB",
+      "subtitle": "Two 128 GB computers, two large language models and a practical answer to which one I would buy.",
+      "description": "Two 128 GB computers, two large language models and a practical answer to which one I would buy.",
+      "keywords": [
+        "Local AI",
+        "NVIDIA DGX Spark",
+        "Mac Studio",
+        "GPT-OSS 120B",
+        "Qwen 3.8 Flash Next",
+        "128 GB"
+      ],
+      "card": "Two 128 GB computers, two large language models and a practical answer to which one I would buy."
+    },
+    "tr": {
+      "slug": "evde-yapay-zeka-dgx-spark-mac-studio",
+      "title": "Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?",
+      "seo_title": "Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu? | 128 GB",
+      "subtitle": "128 GB belleğe sahip iki bilgisayar, iki büyük dil modeli ve ev için benim tercihim.",
+      "description": "128 GB belleğe sahip iki bilgisayar, iki büyük dil modeli ve ev için benim tercihim.",
+      "keywords": [
+        "Local AI",
+        "NVIDIA DGX Spark",
+        "Mac Studio",
+        "GPT-OSS 120B",
+        "Qwen 3.8 Flash Next",
+        "128 GB"
+      ],
+      "card": "128 GB belleğe sahip iki bilgisayar, iki büyük dil modeli ve ev için benim tercihim."
+    },
+    "es": {
+      "slug": "ia-local-dgx-spark-vs-mac-studio",
+      "title": "IA en casa: NVIDIA DGX Spark frente a Mac Studio",
+      "seo_title": "IA en casa: NVIDIA DGX Spark frente a Mac Studio | 128 GB",
+      "subtitle": "Dos equipos de 128 GB, dos modelos y mi elección para tener IA privada en casa.",
+      "description": "Dos equipos de 128 GB, dos modelos y mi elección para tener IA privada en casa.",
+      "keywords": [
+        "Local AI",
+        "NVIDIA DGX Spark",
+        "Mac Studio",
+        "GPT-OSS 120B",
+        "Qwen 3.8 Flash Next",
+        "128 GB"
+      ],
+      "card": "Dos equipos de 128 GB, dos modelos y mi elección para tener IA privada en casa."
+    },
+    "pt": {
+      "slug": "ia-local-dgx-spark-vs-mac-studio",
+      "title": "IA em casa: NVIDIA DGX Spark ou Mac Studio?",
+      "seo_title": "IA em casa: NVIDIA DGX Spark ou Mac Studio? | 128 GB",
+      "subtitle": "Dois computadores com 128 GB, dois modelos e minha escolha para IA privada em casa.",
+      "description": "Dois computadores com 128 GB, dois modelos e minha escolha para IA privada em casa.",
+      "keywords": [
+        "Local AI",
+        "NVIDIA DGX Spark",
+        "Mac Studio",
+        "GPT-OSS 120B",
+        "Qwen 3.8 Flash Next",
+        "128 GB"
+      ],
+      "card": "Dois computadores com 128 GB, dois modelos e minha escolha para IA privada em casa."
+    }
+  }
+}

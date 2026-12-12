@@ -1,0 +1,1252 @@
+{
+  "2026-12-03-nsa-post-quantum": {
+    "en": {
+      "type": "steps",
+      "title": "A 30-day migration plan",
+      "sequence": true,
+      "items": [
+        [
+          "Week 1 · Assign",
+          "Name one accountable owner and identify internet-facing systems."
+        ],
+        [
+          "Week 2 · Inventory",
+          "Find where cryptography is used and what can be upgraded."
+        ],
+        [
+          "Week 3 · Test",
+          "Pilot hybrid key exchange on supported software."
+        ],
+        [
+          "Week 4 · Plan",
+          "Agree on dates and vendor requirements."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "30 günlük geçiş planı",
+      "sequence": true,
+      "items": [
+        [
+          "1. hafta · Sorumlu",
+          "Tek bir sorumlu belirleyin ve internete açık sistemleri bulun."
+        ],
+        [
+          "2. hafta · Envanter",
+          "Kriptografinin kullanıldığı ve yükseltilebilen yerleri bulun."
+        ],
+        [
+          "3. hafta · Test",
+          "Desteklenen yazılımlarda hibrit anahtar değişimini deneyin."
+        ],
+        [
+          "4. hafta · Plan",
+          "Tarihleri ve tedarikçi şartlarını belirleyin."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Plan de migración de 30 días",
+      "sequence": true,
+      "items": [
+        [
+          "Semana 1 · Responsable",
+          "Nombre un responsable e identifique los sistemas expuestos a internet."
+        ],
+        [
+          "Semana 2 · Inventario",
+          "Identifique dónde se usa criptografía y qué se puede actualizar."
+        ],
+        [
+          "Semana 3 · Pruebas",
+          "Pruebe el intercambio híbrido de claves en software compatible."
+        ],
+        [
+          "Semana 4 · Plan",
+          "Defina fechas y requisitos para proveedores."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Plano de migração de 30 dias",
+      "sequence": true,
+      "items": [
+        [
+          "Semana 1 · Responsável",
+          "Nomeie um responsável e identifique os sistemas expostos à internet."
+        ],
+        [
+          "Semana 2 · Inventário",
+          "Identifique onde se usa criptografia e o que pode ser atualizado."
+        ],
+        [
+          "Semana 3 · Testes",
+          "Teste a troca híbrida de chaves em software compatível."
+        ],
+        [
+          "Semana 4 · Plano",
+          "Defina datas e requisitos para fornecedores."
+        ]
+      ]
+    }
+  },
+  "2026-12-08-claude-skills": {
+    "en": {
+      "type": "steps",
+      "title": "What each skill does",
+      "sequence": false,
+      "items": [
+        [
+          "Advisory board",
+          "Challenge a decision from several angles."
+        ],
+        [
+          "First principles",
+          "Separate facts from assumptions."
+        ],
+        [
+          "Humanizer",
+          "Edit the writing without changing the meaning."
+        ],
+        [
+          "Browser",
+          "Help with tasks in the browser."
+        ],
+        [
+          "Skill creator",
+          "Turn repeated work into reusable instructions."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Her beceri ne yapar?",
+      "sequence": false,
+      "items": [
+        [
+          "Danışma kurulu",
+          "Kararı farklı açılardan sorgular."
+        ],
+        [
+          "Temel ilkeler",
+          "Olguları varsayımlardan ayırır."
+        ],
+        [
+          "Doğal dil",
+          "Anlamı değiştirmeden metni düzenler."
+        ],
+        [
+          "Tarayıcı",
+          "Tarayıcıdaki işlere yardımcı olur."
+        ],
+        [
+          "Beceri oluşturucu",
+          "Tekrarlanan işleri yeniden kullanılabilir talimatlara dönüştürür."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Qué hace cada habilidad",
+      "sequence": false,
+      "items": [
+        [
+          "Consejo asesor",
+          "Cuestiona una decisión desde varios ángulos."
+        ],
+        [
+          "Primeros principios",
+          "Separa hechos de supuestos."
+        ],
+        [
+          "Humanizador",
+          "Revisa el texto sin cambiar el sentido."
+        ],
+        [
+          "Navegador",
+          "Ayuda con tareas en el navegador."
+        ],
+        [
+          "Creador de habilidades",
+          "Convierte tareas repetidas en instrucciones reutilizables."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "O que cada habilidade faz",
+      "sequence": false,
+      "items": [
+        [
+          "Conselho consultivo",
+          "Questiona uma decisão por vários ângulos."
+        ],
+        [
+          "Primeiros princípios",
+          "Separa fatos de suposições."
+        ],
+        [
+          "Humanizador",
+          "Revisa o texto sem mudar o sentido."
+        ],
+        [
+          "Navegador",
+          "Ajuda nas tarefas no navegador."
+        ],
+        [
+          "Criador de habilidades",
+          "Transforma tarefas repetidas em instruções reutilizáveis."
+        ]
+      ]
+    }
+  },
+  "2026-12-10-hekim": {
+    "en": {
+      "type": "steps",
+      "title": "How Hekim works",
+      "sequence": true,
+      "items": [
+        [
+          "Read",
+          "Read vulnerability feeds twice a day and check installed software."
+        ],
+        [
+          "Patch or notify",
+          "Use distribution updates only, or report without installing."
+        ],
+        [
+          "Verify",
+          "Check for remaining issues and required reboots."
+        ],
+        [
+          "Report",
+          "Login notice, email and SNMP trap."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Hekim nasıl çalışır?",
+      "sequence": true,
+      "items": [
+        [
+          "Oku",
+          "Günde iki kez güvenlik açıklarını oku ve yazılımları denetle."
+        ],
+        [
+          "Yama veya bildirim",
+          "Yalnızca dağıtım güncellemelerini kullan veya bildirim gönder."
+        ],
+        [
+          "Doğrula",
+          "Kalan sorunları ve yeniden başlatma gereksinimini kontrol et."
+        ],
+        [
+          "Raporla",
+          "Giriş bildirimi, e-posta ve SNMP trap."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Cómo funciona Hekim",
+      "sequence": true,
+      "items": [
+        [
+          "Leer",
+          "Lee alertas dos veces al día y revisa el software instalado."
+        ],
+        [
+          "Parchear o avisar",
+          "Usa actualizaciones de la distribución o avisa sin instalar."
+        ],
+        [
+          "Verificar",
+          "Revisa pendientes y reinicios necesarios."
+        ],
+        [
+          "Informar",
+          "Aviso de inicio de sesión, correo y SNMP trap."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Como funciona o Hekim",
+      "sequence": true,
+      "items": [
+        [
+          "Ler",
+          "Lê alertas duas vezes ao dia e verifica o software instalado."
+        ],
+        [
+          "Corrigir ou avisar",
+          "Usa atualizações da distribuição ou avisa sem instalar."
+        ],
+        [
+          "Verificar",
+          "Verifica pendências e reinicializações necessárias."
+        ],
+        [
+          "Informar",
+          "Aviso no login, e-mail e SNMP trap."
+        ]
+      ]
+    }
+  },
+  "2026-12-11-bekchi": {
+    "en": {
+      "type": "steps",
+      "title": "From connected device to a fix",
+      "sequence": true,
+      "items": [
+        [
+          "Discover",
+          "Identify devices on the home network."
+        ],
+        [
+          "Identify",
+          "Read firmware and model when the device reports them."
+        ],
+        [
+          "Check",
+          "Match known vulnerabilities and risky services."
+        ],
+        [
+          "Fix and recheck",
+          "Follow the recommended fix; the next scan checks it again."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Cihazdan çözüme",
+      "sequence": true,
+      "items": [
+        [
+          "Keşfet",
+          "Ev ağındaki cihazları belirle."
+        ],
+        [
+          "Tanımla",
+          "Cihaz bildirirse model ve yazılım sürümünü oku."
+        ],
+        [
+          "Kontrol et",
+          "Bilinen açıkları ve riskli hizmetleri eşleştir."
+        ],
+        [
+          "Düzelt ve kontrol et",
+          "Önerilen düzeltmeyi uygula; sonraki tarama tekrar kontrol eder."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Del dispositivo a la solución",
+      "sequence": true,
+      "items": [
+        [
+          "Detectar",
+          "Identifica equipos de la red doméstica."
+        ],
+        [
+          "Identificar",
+          "Lee modelo y firmware cuando el equipo los informa."
+        ],
+        [
+          "Comprobar",
+          "Busca vulnerabilidades conocidas y servicios de riesgo."
+        ],
+        [
+          "Corregir y revisar",
+          "Sigue la recomendación; el siguiente escaneo vuelve a comprobar."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Do dispositivo à solução",
+      "sequence": true,
+      "items": [
+        [
+          "Descobrir",
+          "Identifica dispositivos da rede doméstica."
+        ],
+        [
+          "Identificar",
+          "Lê modelo e firmware quando o dispositivo informa."
+        ],
+        [
+          "Verificar",
+          "Busca vulnerabilidades conhecidas e serviços de risco."
+        ],
+        [
+          "Corrigir e rever",
+          "Siga a recomendação; a próxima varredura verifica de novo."
+        ]
+      ]
+    }
+  },
+  "2026-12-12-ceremony": {
+    "en": {
+      "type": "steps",
+      "title": "The first root KSK ceremony",
+      "sequence": true,
+      "items": [
+        [
+          "June 16, 2010 · Culpeper",
+          "The first production root KSK was generated under witnessed procedures."
+        ],
+        [
+          "July 12 · El Segundo",
+          "The second ceremony took place in California."
+        ],
+        [
+          "July 15 · Trust anchor",
+          "The root trust anchor was published for validating resolvers."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "İlk kök KSK töreni",
+      "sequence": true,
+      "items": [
+        [
+          "16 Haziran 2010 · Culpeper",
+          "İlk üretim kök KSK, tanıklar önünde oluşturuldu."
+        ],
+        [
+          "12 Temmuz · El Segundo",
+          "İkinci tören Kaliforniya’da yapıldı."
+        ],
+        [
+          "15 Temmuz · Güven çapası",
+          "Doğrulayıcı çözümleyiciler için kök güven çapası yayımlandı."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "La primera ceremonia de KSK raíz",
+      "sequence": true,
+      "items": [
+        [
+          "16 junio 2010 · Culpeper",
+          "Se generó la primera KSK raíz de producción con testigos."
+        ],
+        [
+          "12 julio · El Segundo",
+          "La segunda ceremonia tuvo lugar en California."
+        ],
+        [
+          "15 julio · Ancla de confianza",
+          "Se publicó el ancla de confianza raíz para resolutores validadores."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "A primeira cerimônia da KSK raiz",
+      "sequence": true,
+      "items": [
+        [
+          "16 junho 2010 · Culpeper",
+          "A primeira KSK raiz de produção foi gerada diante de testemunhas."
+        ],
+        [
+          "12 julho · El Segundo",
+          "A segunda cerimônia ocorreu na Califórnia."
+        ],
+        [
+          "15 julho · Âncora de confiança",
+          "A âncora de confiança raiz foi publicada para resolvedores validadores."
+        ]
+      ]
+    }
+  },
+  "2026-12-12-deha": {
+    "en": {
+      "type": "steps",
+      "title": "Four chapters · five puzzles each",
+      "sequence": true,
+      "items": [
+        [
+          "Discovery",
+          "Patterns, hidden words and switches."
+        ],
+        [
+          "Reconstruction",
+          "Planning a route, deducing labels and rules."
+        ],
+        [
+          "Rescue",
+          "Budgeting, star charts and planning ahead."
+        ],
+        [
+          "Afterimage",
+          "Binary, tracing code and logic."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Dört bölüm · her birinde beş bulmaca",
+      "sequence": true,
+      "items": [
+        [
+          "Keşif",
+          "Örüntüler, gizli sözcükler ve anahtarlar."
+        ],
+        [
+          "Yeniden kurma",
+          "Rota planlama, etiket ve kural çıkarımı."
+        ],
+        [
+          "Kurtarma",
+          "Bütçe, yıldız haritası ve ileri planlama."
+        ],
+        [
+          "Son görüntü",
+          "İkili sayılar, kod takibi ve mantık."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Cuatro capítulos · cinco acertijos cada uno",
+      "sequence": true,
+      "items": [
+        [
+          "Descubrimiento",
+          "Patrones, palabras ocultas e interruptores."
+        ],
+        [
+          "Reconstrucción",
+          "Planear rutas, deducir etiquetas y reglas."
+        ],
+        [
+          "Rescate",
+          "Presupuestos, mapas estelares y planificación."
+        ],
+        [
+          "Imagen residual",
+          "Binario, seguimiento de código y lógica."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Quatro capítulos · cinco enigmas cada",
+      "sequence": true,
+      "items": [
+        [
+          "Descoberta",
+          "Padrões, palavras ocultas e interruptores."
+        ],
+        [
+          "Reconstrução",
+          "Planejar rotas, deduzir rótulos e regras."
+        ],
+        [
+          "Resgate",
+          "Orçamento, mapas estelares e planejamento."
+        ],
+        [
+          "Imagem residual",
+          "Binário, rastreamento de código e lógica."
+        ]
+      ]
+    }
+  },
+  "2026-12-12-kalkan": {
+    "en": {
+      "type": "steps",
+      "title": "A safer hardening workflow",
+      "sequence": true,
+      "items": [
+        [
+          "Audit",
+          "Read the actual SSH and firewall settings without changing them."
+        ],
+        [
+          "Plan",
+          "Produce a reviewable plan before applying anything."
+        ],
+        [
+          "Approve",
+          "Require explicit approval and an independent console."
+        ],
+        [
+          "Validate and rollback",
+          "Back up and validate configuration; keep a rollback path."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Daha güvenli sıkılaştırma adımları",
+      "sequence": true,
+      "items": [
+        [
+          "Denetle",
+          "SSH ve güvenlik duvarı ayarlarını değiştirmeden oku."
+        ],
+        [
+          "Planla",
+          "Uygulamadan önce incelenebilir bir plan oluştur."
+        ],
+        [
+          "Onayla",
+          "Açık onay ve bağımsız konsol gerekir."
+        ],
+        [
+          "Doğrula ve geri al",
+          "Ayarları yedekle, doğrula ve geri alma yolunu koru."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Un proceso de endurecimiento más seguro",
+      "sequence": true,
+      "items": [
+        [
+          "Auditar",
+          "Lee la configuración de SSH y firewall sin cambios."
+        ],
+        [
+          "Planear",
+          "Genera un plan revisable antes de aplicar."
+        ],
+        [
+          "Aprobar",
+          "Requiere aprobación explícita y consola independiente."
+        ],
+        [
+          "Validar y revertir",
+          "Respalda, valida y conserva una forma de revertir."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Um processo de hardening mais seguro",
+      "sequence": true,
+      "items": [
+        [
+          "Auditar",
+          "Lê configurações de SSH e firewall sem alterar."
+        ],
+        [
+          "Planejar",
+          "Gera um plano revisável antes de aplicar."
+        ],
+        [
+          "Aprovar",
+          "Exige aprovação explícita e console independente."
+        ],
+        [
+          "Validar e reverter",
+          "Faça backup, valide e mantenha um caminho de reversão."
+        ]
+      ]
+    }
+  },
+  "2026-12-11-latam-data-centers": {
+    "en": {
+      "type": "bars",
+      "title": "Where the interconnection sites are",
+      "groups": [
+        {
+          "title": "665 PeeringDB data centers · December 2026",
+          "max": 665,
+          "unit": "",
+          "rows": [
+            [
+              "Brazil",
+              370
+            ],
+            [
+              "Rest of Latin America",
+              295
+            ]
+          ]
+        }
+      ],
+      "note": "Counts from the article’s PeeringDB snapshot; they measure listed interconnection facilities, not total market capacity."
+    },
+    "tr": {
+      "type": "bars",
+      "title": "Ara bağlantı merkezleri nerede?",
+      "groups": [
+        {
+          "title": "665 PeeringDB veri merkezi · Aralık 2026",
+          "max": 665,
+          "unit": "",
+          "rows": [
+            [
+              "Brezilya",
+              370
+            ],
+            [
+              "Latin Amerika’nın geri kalanı",
+              295
+            ]
+          ]
+        }
+      ],
+      "note": "Makalede kullanılan PeeringDB verileri; toplam kapasite değil, listelenen tesis sayısı."
+    },
+    "es": {
+      "type": "bars",
+      "title": "Dónde están los centros de interconexión",
+      "groups": [
+        {
+          "title": "665 centros de datos de PeeringDB · diciembre 2026",
+          "max": 665,
+          "unit": "",
+          "rows": [
+            [
+              "Brasil",
+              370
+            ],
+            [
+              "Resto de América Latina",
+              295
+            ]
+          ]
+        }
+      ],
+      "note": "Datos de PeeringDB citados en el artículo; cuentan instalaciones registradas, no capacidad total."
+    },
+    "pt": {
+      "type": "bars",
+      "title": "Onde ficam os centros de interconexão",
+      "groups": [
+        {
+          "title": "665 data centers do PeeringDB · dezembro 2026",
+          "max": 665,
+          "unit": "",
+          "rows": [
+            [
+              "Brasil",
+              370
+            ],
+            [
+              "Restante da América Latina",
+              295
+            ]
+          ]
+        }
+      ],
+      "note": "Dados do PeeringDB citados no artigo; contam instalações listadas, não capacidade total."
+    }
+  },
+  "2026-12-12-ai-desktop": {
+    "en": {
+      "type": "benchmark",
+      "title": "The numbers, side by side",
+      "groups": [
+        {
+          "title": "Memory bandwidth",
+          "unit": "GB/s",
+          "max": 546,
+          "rows": [
+            [
+              "DGX Spark",
+              273
+            ],
+            [
+              "Mac Studio M4 Max",
+              546
+            ]
+          ]
+        },
+        {
+          "title": "GPT-OSS 120B · Complete response",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              41.2
+            ],
+            [
+              "Mac Studio M4 Max",
+              48.29
+            ]
+          ]
+        },
+        {
+          "title": "Qwen 3.8 Flash Next · Complete response",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              23.36
+            ],
+            [
+              "Mac Studio M4 Max",
+              26.56
+            ]
+          ]
+        }
+      ],
+      "interactive_title": "Compare prompt lengths (seconds to first output token)",
+      "options": [
+        {
+          "label": "2,048 input tokens",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  1.29
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  2.17
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  2.34
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  3.41
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8,192 input tokens",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  4.64
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  9.14
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  8.75
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  14.31
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Longer bars mean more bandwidth or more output per second; for waiting time, shorter is better. Source: AIMultiple, November 2026; fixed-length report benchmark, not a speed test of the M5 Max."
+    },
+    "tr": {
+      "type": "benchmark",
+      "title": "Rakamlar yan yana",
+      "groups": [
+        {
+          "title": "Bellek bant genişliği",
+          "unit": "GB/s",
+          "max": 546,
+          "rows": [
+            [
+              "DGX Spark",
+              273
+            ],
+            [
+              "Mac Studio M4 Max",
+              546
+            ]
+          ]
+        },
+        {
+          "title": "GPT-OSS 120B · Tam yanıt",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              41.2
+            ],
+            [
+              "Mac Studio M4 Max",
+              48.29
+            ]
+          ]
+        },
+        {
+          "title": "Qwen 3.8 Flash Next · Tam yanıt",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              23.36
+            ],
+            [
+              "Mac Studio M4 Max",
+              26.56
+            ]
+          ]
+        }
+      ],
+      "interactive_title": "Girdi uzunluğunu karşılaştır (ilk çıktı token’ına kadar saniye)",
+      "options": [
+        {
+          "label": "2,048 girdi token’ı",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  1.29
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  2.17
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  2.34
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  3.41
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8,192 girdi token’ı",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  4.64
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  9.14
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  8.75
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  14.31
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Uzun çubuk daha yüksek bant genişliği veya saniyede daha çok çıktı demek; bekleme süresinde kısa çubuk daha iyi. Kaynak: AIMultiple, Kasım 2026; M5 Max testi değil."
+    },
+    "es": {
+      "type": "benchmark",
+      "title": "Las cifras, frente a frente",
+      "groups": [
+        {
+          "title": "Ancho de banda de memoria",
+          "unit": "GB/s",
+          "max": 546,
+          "rows": [
+            [
+              "DGX Spark",
+              273
+            ],
+            [
+              "Mac Studio M4 Max",
+              546
+            ]
+          ]
+        },
+        {
+          "title": "GPT-OSS 120B · Respuesta completa",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              41.2
+            ],
+            [
+              "Mac Studio M4 Max",
+              48.29
+            ]
+          ]
+        },
+        {
+          "title": "Qwen 3.8 Flash Next · Respuesta completa",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              23.36
+            ],
+            [
+              "Mac Studio M4 Max",
+              26.56
+            ]
+          ]
+        }
+      ],
+      "interactive_title": "Compare la longitud de entrada (segundos hasta el primer token de salida)",
+      "options": [
+        {
+          "label": "2,048 tokens de entrada",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  1.29
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  2.17
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  2.34
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  3.41
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8,192 tokens de entrada",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  4.64
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  9.14
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  8.75
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  14.31
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Barras largas indican más ancho de banda o salida por segundo; en espera, cuanto más corta mejor. Fuente: AIMultiple, noviembre de 2026; prueba de informes, no del M5 Max."
+    },
+    "pt": {
+      "type": "benchmark",
+      "title": "Os números, lado a lado",
+      "groups": [
+        {
+          "title": "Largura de banda de memória",
+          "unit": "GB/s",
+          "max": 546,
+          "rows": [
+            [
+              "DGX Spark",
+              273
+            ],
+            [
+              "Mac Studio M4 Max",
+              546
+            ]
+          ]
+        },
+        {
+          "title": "GPT-OSS 120B · Resposta completa",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              41.2
+            ],
+            [
+              "Mac Studio M4 Max",
+              48.29
+            ]
+          ]
+        },
+        {
+          "title": "Qwen 3.8 Flash Next · Resposta completa",
+          "unit": "tok/s",
+          "max": 50,
+          "rows": [
+            [
+              "DGX Spark",
+              23.36
+            ],
+            [
+              "Mac Studio M4 Max",
+              26.56
+            ]
+          ]
+        }
+      ],
+      "interactive_title": "Compare o tamanho da entrada (segundos até o primeiro token de saída)",
+      "options": [
+        {
+          "label": "2,048 tokens de entrada",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  1.29
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  2.17
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  2.34
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  3.41
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "label": "8,192 tokens de entrada",
+          "groups": [
+            {
+              "title": "GPT-OSS 120B",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  4.64
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  9.14
+                ]
+              ]
+            },
+            {
+              "title": "Qwen 3.8 Flash Next",
+              "unit": "s",
+              "max": 15,
+              "rows": [
+                [
+                  "DGX Spark",
+                  8.75
+                ],
+                [
+                  "Mac Studio M4 Max",
+                  14.31
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "note": "Barras longas indicam mais largura de banda ou saída por segundo; para espera, quanto menor melhor. Fonte: AIMultiple, novembro de 2026; teste de relatórios, não do M5 Max."
+    }
+  }
+}

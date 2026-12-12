@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
+<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="NSA Post-Quantum Advisory: 6 Immediate Actions Explained | Mehmet Akcin">
@@ -34,7 +35,7 @@
 <meta name="twitter:creator" content="@mhmdatx">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/2026-12-03-nsa-post-quantum-en.png">
 <meta property="article:published_time" content="2026-12-03">
-<meta property="article:modified_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-12">
 <meta property="article:author" content="https://mehmet.akcin.net/">
 <meta property="article:tag" content="post-quantum cryptography">
 <meta property="article:tag" content="PQC migration">
@@ -62,7 +63,7 @@
       "description": "The NSA says move to post-quantum cryptography now. The six actions in plain language, what changed this week, and a 30-day plan for your team.",
       "inLanguage": "en",
       "datePublished": "2026-12-03",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -436,6 +437,26 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
 </style>
 </head><body>
 <header class="bar">
@@ -463,7 +484,7 @@
       <h1 itemprop="headline">The NSA Says Move to Post-Quantum Cryptography Now. <span class="grad">Here Is What to Do First.</span></h1>
       <p class="dek">The six immediate actions in plain language, what really changed this week, and a 30-day plan for network, cloud and security teams.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-03">December 3, 2026</time> · 7 min read</span></div>
+        <time itemprop="datePublished" datetime="2026-12-03">December 3, 2026</time> · Updated <time datetime="2026-12-12">December 12, 2026</time> · 7 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 3, 2026</div></div>
@@ -487,7 +508,7 @@
 <li><b>What it means.</b> There is no public evidence of a practical break. The risk is data recorded today and decrypted later, and hardware bought now that cannot be upgraded.</li>
 <li><b>My recommendation.</b> Do not wait for more details. Start this month: name one owner, inventory what faces the internet, turn on TLS 1.3 with hybrid key exchange where your software already supports it, and put post-quantum requirements in every new purchase order.</li>
 <li><b>What I am doing at EdgeUno.</b> This week I am naming one owner for the migration, with the budget and my backing to do it. Within 30 days that team brings me a dated plan they built themselves. From January we buy no network or security equipment without a written post-quantum roadmap from the vendor. And we will share our plan with customers who ask.</li>
-</ul>
+</ul><figure class="post-visual"><figcaption>A 30-day migration plan</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Week 1 · Assign</summary><p>Name one accountable owner and identify internet-facing systems.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Week 2 · Inventory</summary><p>Find where cryptography is used and what can be upgraded.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Week 3 · Test</summary><p>Pilot hybrid key exchange on supported software.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Week 4 · Plan</summary><p>Agree on dates and vendor requirements.</p></details></div></figure>
 <p>After the NSA published <i>Immediate Actions to Push Toward Post-Quantum</i>, my feed on X split in two. Half said encryption is broken. The other half said this is nothing new. Neither is quite right, and the real work sits in the gap between them.</p>
 <h2 id="why-i-pay-attention-to-this">Why I pay attention to this</h2>
 <p>I worked at ICANN from 2006 to 2013. I was part of the team that ran L-root, one of the internet's 13 root servers, and in January 2010 it became the first root server to serve DNSSEC data. I was on the original design team that signed the DNS root zone, with ICANN as the holder of the root key signing key (KSK). I was also ICANN's Ceremony Administrator for KSK operations. That is the person who runs the key ceremony: every step with the root key happens at the Ceremony Administrator's direction, in front of the community's Crypto Officers and the auditors. ICANN called signing the root the biggest structural improvement to the DNS in twenty years. That project taught me a lesson I have not forgotten. Changing cryptography on the internet is rarely a math problem. The math was ready long before we were. What takes years is finding every place the old crypto lives, getting vendors to ship, and dealing with the boxes nobody can upgrade. The root key rollover proved it again: planned for October 2017, postponed, and completed in October 2018.</p>
@@ -577,7 +598,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
