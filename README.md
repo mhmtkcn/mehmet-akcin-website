@@ -1,0 +1,55 @@
+# Mehmet Akcin — personal website
+
+Static HTML, CSS and JavaScript generated from the source templates and
+articles in this repository. English, Turkish, Spanish and Portuguese
+share the same generator. The published files are committed for GitHub
+Pages; edit the sources rather than generated pages.
+
+## Build
+
+Use Python 3.12 and install the image-generation dependency:
+
+```sh
+python3 -m pip install -r requirements-build.txt
+python3 build.py
+```
+
+Homepage source: [src/home](src/home/README.md). Article source:
+`content/posts/<id>/meta.json` and the four language files. Privacy pages
+are retained as published unless the site owner supplies
+`SITE_CONTACT_EMAIL` at build time.
+
+For repeatable builds from the same checkout, set the standard build epoch:
+
+```sh
+SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)" python3 build.py
+```
+
+Use the same Python/Pillow versions, Git history and font installation
+for identical output; the Open Graph image generator prefers Inter
+fonts at `/usr/share/fonts/opentype/inter/` and has a fallback.
+Without the epoch, the generator retains the current UTC build time.
+
+## Verification
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Tests rebuild the website in an isolated temporary directory, using a
+synthetic privacy contact. They verify canonical URLs, reciprocal
+language links, RSS and sitemap XML, and deterministic output with a
+fixed build epoch. CI also checks the repository's full static build.
+No deployment occurs as part of this validation workflow.
+
+## Standards context
+
+| Area | Reference |
+|---|---|
+| Canonical and alternate URL syntax | [RFC 3986](https://www.rfc-editor.org/info/rfc3986) |
+| Language tags | [RFC 5646](https://www.rfc-editor.org/info/rfc5646) (BCP 47) |
+| Robots exclusion | [RFC 9309](https://www.rfc-editor.org/info/rfc9309) |
+| RSS self-link extension | [RFC 4287](https://www.rfc-editor.org/info/rfc4287) (Atom link element) |
+
+The site uses RSS 2.0 rather than an Atom feed. These references describe
+specific formats and conventions, not certification of the site.

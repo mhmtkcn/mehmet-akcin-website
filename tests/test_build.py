@@ -1,0 +1,114 @@
+"""Offline checks of the generated multilingual website."""
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from html.parser import HTMLParser
+from xml.etree import ElementTree
+
+from build import LANGS, PRIVACY, SITE, load_posts
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PageMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.lang = None
+        self.canonical = []
+        self.alternates = {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a.get("href"))
+        if tag == "link" and a.get("rel") == "alternate" and "hreflang" in a:
+            self.alternates[a["hreflang"]] = a.get("href")
+
+
+class SiteBuildTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.site = Path(tmp.name)
+        for name in ("build.py", "mehmet-akcin.jpg"):
+            shutil.copy2(ROOT / name, cls.site / name)
+        shutil.copytree(ROOT / "src" / "home", cls.site / "src" / "home")
+        shutil.copytree(ROOT / "content", cls.site / "content")
+        cls.env = dict(os.environ, SOURCE_DATE_EPOCH="1797033600",
+                       SITE_CONTACT_EMAIL="owner@example.test")
+        cls.posts = load_posts()
+        cls.pages = [
+            {l: lang["prefix"] for l, lang in LANGS.items()},
+            {l: lang["prefix"] + "blog/" for l, lang in LANGS.items()},
+            {l: PRIVACY[l]["path"] for l in LANGS},
+        ] + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts]
+        cls.build_site()
+
+    @classmethod
+    def build_site(cls):
+        subprocess.run([sys.executable, "build.py"], cwd=cls.site,
+                       env=cls.env, check=True, capture_output=True, text=True)
+
+    def test_localized_pages(self):
+        for group in self.pages:
+            expected = {tag: SITE + group[l] for l, lang in LANGS.items()
+                        for tag in lang["hreflang"]}
+            expected["x-default"] = SITE + group["en"]
+            for l, path in group.items():
+                with self.subTest(path=path):
+                    page = self.site / path.lstrip("/") / "index.html"
+                    meta = PageMetadata()
+                    body = page.read_text(encoding="utf-8")
+                    meta.feed(body)
+                    self.assertEqual(meta.lang, LANGS[l]["html"])
+                    self.assertEqual(meta.canonical, [SITE + path])
+                    self.assertEqual(meta.alternates, expected)
+                    self.assertNotIn("%%HTMLLANG%%", body)
+
+    def test_feeds_and_sitemap(self):
+        namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        sitemap = ElementTree.parse(self.site / "sitemap.xml")
+        locs = [x.text for x in sitemap.findall("s:url/s:loc", namespace)]
+        self.assertEqual(len(locs), len(set(locs)))
+        for group in self.pages:
+            for path in group.values():
+                self.assertIn(SITE + path, locs)
+        for l, lang in LANGS.items():
+            with self.subTest(lang=l):
+                feed = ElementTree.parse(self.site / lang["prefix"].lstrip("/") / "feed.xml")
+                links = [x.text for x in feed.findall("channel/item/link")]
+                expected = [SITE + p["langs"][l]["path"] for p in self.posts]
+                self.assertEqual(links, expected)
+                self.assertEqual(feed.findtext("channel/language"), lang["html"].lower())
+
+    def test_invalid_build_epoch(self):
+        env = dict(self.env, SOURCE_DATE_EPOCH="not-a-date")
+        result = subprocess.run([sys.executable, "build.py"], cwd=self.site,
+                                env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("SOURCE_DATE_EPOCH", result.stderr)
+
+    def test_reproducible_artifacts(self):
+        def snapshot():
+            return {str(p.relative_to(self.site)): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in self.site.rglob("*")
+                    if p.is_file() and p.relative_to(self.site).parts[0] not in
+                    ("src", "content", "__pycache__", "build.py", "mehmet-akcin.jpg")}
+        first = snapshot()
+        self.assertIn("og/default.png", first)
+        self.assertIn("index.html", first)
+        self.build_site()
+        self.assertEqual(snapshot(), first)
+
+
+if __name__ == "__main__":
+    unittest.main()
