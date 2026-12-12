@@ -59,6 +59,17 @@ class SiteBuildTest(unittest.TestCase):
         subprocess.run([sys.executable, "build.py"], cwd=cls.site,
                        env=cls.env, check=True, capture_output=True, text=True)
 
+    def test_profile_timestamps(self):
+        import re
+        from datetime import datetime
+        for path in self.pages[0].values():
+            html = (self.site / path.lstrip("/") / "index.html").read_text()
+            dates = [datetime.fromisoformat(re.search(r'"' + field + r'": "([^"]+)"', html)[1])
+                     for field in ("dateCreated", "dateModified")]
+            for date in dates:
+                self.assertIsNotNone(date.utcoffset())
+            self.assertLessEqual(*dates)
+
     def test_localized_pages(self):
         for group in self.pages:
             expected = {tag: SITE + group[l] for l, lang in LANGS.items()

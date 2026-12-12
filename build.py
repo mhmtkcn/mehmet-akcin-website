@@ -271,7 +271,8 @@ def visit_counter(l):
     return f'<span id="site-visits" hidden>{VISIT_LABEL[l]}: <span id="site-visit-count"></span></span>'
 
 # Editorial dates, not the day a build happens to run.
-PROFILE_REVISED = "2026-12-12"
+PROFILE_MODIFIED = "2026-12-12T17:20:48-05:00"
+PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-12"
 
 def build_home(posts):
@@ -296,7 +297,7 @@ def build_home(posts):
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
               .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
-              .replace('"dateModified": "2026-12-03"', '"dateModified": "' + max([PROFILE_REVISED] + [p['updated'].isoformat() for p in posts[:3]]) + '"'))
+              .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
         s = project_dates(s, l)
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
