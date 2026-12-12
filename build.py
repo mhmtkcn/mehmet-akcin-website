@@ -26,12 +26,14 @@ def load_home():
     names = sorted(f[:-5] for f in os.listdir(HOME_DIR) if f.endswith(".html"))
     page, rows = "", []
     for n in names:
-        part = open(os.path.join(HOME_DIR, n + ".html"), encoding="utf-8").read()
+        with open(os.path.join(HOME_DIR, n + ".html"), encoding="utf-8") as f:
+            part = f.read()
         page += part
         py = os.path.join(HOME_DIR, n + ".py")
         if os.path.exists(py):
             ns = {}
-            exec(compile(open(py, encoding="utf-8").read(), py, "exec"), ns)
+            with open(py, encoding="utf-8") as f:
+                exec(compile(f.read(), py, "exec"), ns)
             for r in ns["T"]:
                 if len(r) != 4:
                     raise SystemExit(f"{n}.py: row needs 4 strings (en, tr, es, pt): {r[0][:60]!r}")
@@ -128,13 +130,15 @@ def load_posts():
     if not os.path.isdir(pdir): return out
     for pid in sorted(os.listdir(pdir)):
         d = os.path.join(pdir, pid)
-        meta = json.load(open(os.path.join(d, "meta.json"), encoding="utf-8"))
+        with open(os.path.join(d, "meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
         if meta.get("draft"): continue
         post = dict(id=pid, date=dt.date.fromisoformat(meta["date"]), updated=dt.date.fromisoformat(meta.get("updated", meta["date"])),
                     sources=meta.get("sources", []), langs={})
         for l in ORDER:
             m = meta["langs"][l]
-            body = open(os.path.join(d, f"{l}.html"), encoding="utf-8").read().strip()
+            with open(os.path.join(d, f"{l}.html"), encoding="utf-8") as f:
+                body = f.read().strip()
             words = len(re.sub(r"<[^>]+>", " ", body).split())
             post["langs"][l] = dict(m, body=body, path=f"{LANGS[l]['prefix']}blog/{m['slug']}/", minutes=max(1, round(words / 220)))
         out.append(post)
@@ -166,7 +170,22 @@ def lang_switch(l, paths):
 
 import subprocess as _sp
 from zoneinfo import ZoneInfo as _ZI
-BUILD_TIME = dt.datetime.now(dt.timezone.utc)
+def build_timestamp():
+    """Use a supplied build epoch for repeatable output; default to current UTC."""
+    value = os.environ.get("SOURCE_DATE_EPOCH")
+    if value is None:
+        return dt.datetime.now(dt.timezone.utc)
+    try:
+        epoch = int(value)
+        if epoch < 0:
+            raise ValueError("negative epoch")
+        return dt.datetime.fromtimestamp(epoch, dt.timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        raise SystemExit("SOURCE_DATE_EPOCH must be a valid non-negative Unix timestamp")
+
+
+BUILD_TIME = build_timestamp()
+BUILD_DATE = BUILD_TIME.date()
 try:
     _n = int(_sp.run(["git", "rev-list", "--count", "HEAD"], cwd=os.path.dirname(os.path.abspath(__file__)), capture_output=True, text=True).stdout.strip() or 0)
 except Exception:
@@ -450,7 +469,7 @@ def foot(l, paths):
     return f"""</main>
 <footer>
   <div class="wrap">
-    <span>© {dt.date.today().year} Mehmet Akcin</span>
+    <span>© {BUILD_DATE.year} Mehmet Akcin</span>
     <span><a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
     {build_info(l)}
   </div>
@@ -585,7 +604,7 @@ def build_feed(posts, l):
     <description>{esc(P['description'])}</description>
     <content:encoded><![CDATA[<p><i>{esc(P['subtitle'])}</i></p>{P['body']}]]></content:encoded>
   </item>""")
-    last = rfc822(posts[0]["updated"]) if posts else rfc822(dt.date.today())
+    last = rfc822(posts[0]["updated"]) if posts else rfc822(BUILD_DATE)
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
@@ -610,7 +629,7 @@ def build_sitemap(posts):
     <lastmod>{lastmod}</lastmod>{alts}
   </url>
 """ for l in ORDER)
-    today = dt.date.today().isoformat()
+    today = BUILD_DATE.isoformat()
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
@@ -754,7 +773,8 @@ def build_images(posts):
             try: return ImageFont.truetype(F + n, size)
             except Exception: pass
         return ImageFont.load_default()
-    head_img = Image.open(os.path.join(ROOT, "mehmet-akcin.jpg")).convert("RGB").resize((132, 132))
+    with Image.open(os.path.join(ROOT, "mehmet-akcin.jpg")) as portrait:
+        head_img = portrait.convert("RGB").resize((132, 132))
     mask = Image.new("L", (132, 132), 0); ImageDraw.Draw(mask).ellipse((0, 0, 131, 131), fill=255)
     def card(title, kicker, out):
         W, H = 1200, 630
