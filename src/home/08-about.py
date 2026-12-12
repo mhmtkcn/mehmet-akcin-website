@@ -87,4 +87,8 @@ T = [
  '      <p><a href="/tr/talks/">Konuşmalar ve paneller →</a></p>',
  '      <p><a href="/es/talks/">Ver charlas y paneles →</a></p>',
  '      <p><a href="/pt/talks/">Ver palestras e painéis →</a></p>'),
+('<a href="/press/">In the press →</a>',
+ '<a href="/tr/press/">Basında →</a>',
+ '<a href="/es/press/">En la prensa →</a>',
+ '<a href="/pt/press/">Na imprensa →</a>'),
 ]

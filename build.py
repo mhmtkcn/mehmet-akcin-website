@@ -14,7 +14,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks
+from content import journal, talks, press
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://mehmet.akcin.net"
@@ -274,6 +274,7 @@ def visit_counter(l):
 PROFILE_MODIFIED = "2026-12-12T17:20:48-05:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-12"
+PRESS_REVISED = "2026-12-12"
 
 def build_home(posts):
     src, T = load_home()
@@ -737,6 +738,31 @@ def build_talks(posts, l):
     write(TALKS[l] + "index.html", page + bar(l, TALKS, False) + body + foot(l, TALKS))
 
 
+PRESS = {l: lang["prefix"] + "press/" for l, lang in LANGS.items()}
+
+
+def build_press(l):
+    title, intro, body, entries = press.render(l, lambda iso: fdate(dt.date.fromisoformat(iso), l),
+                                               TALKS[l], LANGS[l]["prefix"] + "#contact")
+    parts = []
+    for e in entries:
+        art = {"@type": "Article" if e["type"] != "release" else "NewsArticle", "headline": e["title"],
+               "url": e["url"], "datePublished": e["date"], "inLanguage": "en",
+               "publisher": {"@type": "Organization", "name": e["outlet"]}}
+        if e["type"] == "byline":
+            art["author"] = PERSON
+        elif e["type"] == "interview":
+            art["about"] = PERSON
+        parts.append(art)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "isPartOf": {"@id": SITE + "/#website"},
+          "name": title, "url": url(PRESS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON, "hasPart": parts}
+    page = head(l, {"en": "Mehmet Akcin and EdgeUno in the press", "tr": "Basında Mehmet Akcin ve EdgeUno",
+                    "es": "Mehmet Akcin y EdgeUno en la prensa", "pt": "Mehmet Akcin e a EdgeUno na imprensa"}[l],
+                intro, PRESS[l], PRESS, "website", url("/og/default.png"), "Mehmet Akcin", ld,
+                page_css=talks.CSS + press.CSS)
+    write(PRESS[l] + "index.html", page + bar(l, PRESS, False) + body + foot(l, PRESS))
+
+
 def rfc822(d): return format_datetime(dt.datetime(d.year, d.month, d.day, 12, 0, tzinfo=dt.timezone.utc))
 
 def build_feed(posts, l):
@@ -781,6 +807,7 @@ def build_sitemap(posts):
     today = max([PROFILE_REVISED] + [p["updated"].isoformat() for p in posts[:3]])
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     out += entry(TALKS, TALKS_REVISED)
+    out += entry(PRESS, PRESS_REVISED)
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, max(p["updated"] for p in posts).isoformat())
@@ -850,6 +877,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
 - At ICANN (2006–2013), Mehmet helped deploy anycast for L-root, served on the original Root DNSSEC Design Team and ran the first production root KSK ceremony on June 16, 2010. https://www.iana.org/dnssec/ceremonies/1
 - Talks, panels, interviews and technical acknowledgments: https://mehmet.akcin.net/talks/
+- Press coverage, his Forbes column and EdgeUno press releases: https://mehmet.akcin.net/press/
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018), Inter American University of Puerto Rico (B.S., Computer Science, San Juan, completed 2026)
 - Member of YPO (Miami)
@@ -877,7 +905,9 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 He is not the actor or cinematographer with a similar name listed on film databases.
 """
     facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [Forbes Technology Council](https://councils.forbes.com/profile/Mehmet-Akcin-CEO-Owner-EdgeUno/ce6c9a1f-f139-4eea-abe0-91ede2804bc4)\n"
-    facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
+    facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [In the press](https://mehmet.akcin.net/press/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
+    facts += "\n## In the press\n\nHeadlines as published. Type in brackets; sponsored pieces are marked.\n\n" + "".join(
+        f"- {e['date']} · {e['outlet']} [{press.LABELS[e['type']][0]}]: [{e['title']}]({e['url']})\n" for e in press.items())
     blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt\n\n"
     for p in posts:
         P = p["langs"]["en"]
@@ -999,6 +1029,7 @@ def main():
     for l in ORDER:
         build_blog_index(posts, l)
         build_talks(posts, l)
+        build_press(l)
         build_feed(posts, l)
         for p in posts: build_post(p, l, posts)
         build_privacy(l)
