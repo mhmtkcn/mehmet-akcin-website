@@ -74,3 +74,9 @@ No deployment occurs as part of this validation workflow.
 
 The site uses RSS 2.0 rather than an Atom feed. These references describe
 specific formats and conventions, not certification of the site.
+
+## Blog editorial guidelines
+
+Publish every article in English, Turkish, Colombian Spanish and Brazilian Portuguese. Translate the idea, not individual words: preserve the context, voice, technical meaning, facts, units, caveats and sources while making each language read naturally. Prefer clear, conversational language. Use relevant diagrams, comparisons, timelines or accessible interactive controls where they help the reader. Keep figures and labels available as ordinary HTML text so they can be understood without JavaScript. Never present third-party benchmarks as personal measurements.
+
+Add localized visuals in `content/post_visuals.json`, then rebuild and run the offline tests. Preserve the original publication date; change `updated` when an article is substantively revised.
