@@ -71,6 +71,12 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
+      "headline": "DNS kök anahtarını ürettiğimiz gün",
+      "url": "https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/",
+      "datePublished": "2026-12-12"
+    },
+    {
+      "@type": "BlogPosting",
       "headline": "DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu",
       "url": "https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/",
       "datePublished": "2026-12-12"
@@ -404,6 +410,49 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.journal {padding:46px 0 70px}
+.journal h1,.journal h2,.journal h3 {text-wrap:balance;margin:0;font-family:var(--body);line-height:1.1}
+.journal h1 {font-size:clamp(40px,5vw,60px);letter-spacing:-.045em}
+.journal .mast {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mast h1 {margin-right:auto}
+.journal .intro {color:var(--muted);font-size:18px;margin:10px 0 28px}
+.mast a {font-size:15px;font-weight:550;padding:8px 0}
+.journal a:hover {text-decoration:none}
+.journal a:hover :is(h2,h3),.mast a:hover {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.feature {background:radial-gradient(ellipse at 84% 40%,#143969,transparent 48%),#0a1836;
+  color:white;border-radius:20px;display:grid;grid-template-columns:56% 44%;align-items:center;overflow:hidden}
+.feature .copytext {padding:clamp(24px,3.4vw,46px) 0 clamp(24px,3.4vw,46px) clamp(24px,3.6vw,50px)}
+.feature h2 {font-size:clamp(32px,3.5vw,48px);letter-spacing:-.038em;max-width:21ch;color:white}
+.feature p {font-size:17px;color:#d1ddf5;margin:17px 0 25px;max-width:53ch}
+.feature .stamp,.journal time,.journal .duration {font:13px/1.5 var(--mono)}
+.feature .stamp {display:inline-flex;gap:10px;align-items:center;text-transform:uppercase;letter-spacing:.11em;color:#85e7d9;margin-bottom:18px}
+.feature .stamp:before {content:'';height:2px;width:26px;background:currentColor}
+.feature .reading {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;color:#bbc9e7}
+.feature .read {display:inline-block;background:#fff;color:#12284e;border-radius:8px;font-weight:600;padding:9px 18px;font-size:16px}
+.feature svg {display:block;width:100%;height:auto}
+.journal .more-head {font-size:28px;letter-spacing:-.03em;margin:44px 0 18px}
+.journal .shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.entry {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;color:var(--ink)}
+.entry:hover {border-color:var(--signal)}
+.entry h3 {font-size:clamp(22px,2.1vw,27px);letter-spacing:-.027em;line-height:1.19}
+.entry p {font-size:16px;margin:12px 0 22px;color:var(--muted)}
+.entry .entry-top {display:flex;align-items:center;gap:14px;margin-bottom:18px;color:var(--muted)}
+.entry svg {width:46px;height:46px;flex:none;background:var(--signal-soft);border-radius:12px;color:var(--cyan);padding:10px}
+.entry .more {font-size:15px;font-weight:600;color:var(--cyan);margin-top:auto}
+@media(max-width:750px){
+ .journal {padding:28px 0 40px}
+ .journal .shelf,.feature {grid-template-columns:1fr}
+ .journal .intro {margin:12px 0 20px;font-size:16px}
+ .feature svg {grid-row:1;margin:0 auto -10px;max-height:185px}
+ .feature .copytext {padding:12px 22px 26px}
+ .feature p {font-size:16px;margin:12px 0 20px}
+ .feature .stamp {margin-bottom:10px;font-size:11px}
+ .feature .reading {gap:12px}
+ .journal time,.journal .duration {font-size:12px}
+ .entry {padding:20px}
+ .journal .more-head {margin-top:30px}
+}
 </style>
 </head><body>
 <header class="bar">
@@ -423,24 +472,76 @@
     <div class="prog" id="prog" aria-hidden="true"></div>
   </div>
 </header>
-<main class="wrap">
-  <div class="crumbs"><a href="/tr/">mehmet.akcin.net</a> / blog</div>
-  <header class="post-head"><h1>Blog</h1><p class="dek">İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.</p>
-    <a class="rsslink" href="/tr/feed.xml">RSS akışı ↗</a></header>
-  <div class="blog-list"><a class="card post-card" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/"><time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
-      <h3>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</h3><p>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/kalkan-sunucu-sertlestirme/"><time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
-      <h3>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h3><p>Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/bekchi-ev-agi-guvenligi/"><time datetime="2026-12-11">11 Aralık 2026 · 4 dk okuma</time>
-      <h3>Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi</h3><p>Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/"><time datetime="2026-12-11">11 Aralık 2026 · 5 dk okuma</time>
-      <h3>Latin Amerika&#x27;nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?</h3><p>Latin Amerika&#x27;nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031&#x27;e kadar kapasite görünümü.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/hekim-linux-guvenlik-yamasi/"><time datetime="2026-12-10">10 Aralık 2026 · 4 dk okuma</time>
-      <h3>Hekim: Her Linux Sunucusuna Günlük Vizite</h3><p>Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/kullandigim-claude-skilleri/"><time datetime="2026-12-08">8 Aralık 2026 · 3 dk okuma</time>
-      <h3>Her Hafta Kullandığım 5 Claude Skill’i</h3><p>En sık kullandığım beş Claude skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Chrome’da Claude ve skill oluşturucu. Her birini nasıl kullanıyorum.</p><span class="more">Oku →</span></a><a class="card post-card" href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/"><time datetime="2026-12-03">3 Aralık 2026 · 6 dk okuma</time>
-      <h3>NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</h3><p>NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.</p><span class="more">Oku →</span></a></div>
-</main>
+<main class="wrap"><div class="journal">
+  <header><div class="mast"><h1>Yazılar</h1><a href="/tr/talks/">Konuşmalar</a>
+    <a href="/tr/feed.xml">RSS akışı ↗</a></div><p class="intro">DNS, ağlar ve geliştirdiğim araçlar üzerine bir mühendisin notları.</p></header>
+  <a class="feature" href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/">
+  <div class="copytext"><span class="stamp">Öne çıkan · DNSSEC</span>
+    <h2>DNS kök anahtarını ürettiğimiz gün</h2><p>Kayıtlarda sekiz saniye, elimizde 35 sayfalık bir yönerge. İlk kök anahtarı töreninde ne yaptım, bugün mühendis ve CEO olarak o günden ne öğrendim?</p>
+    <div class="reading"><span class="read">Oku →</span><span><time datetime="2026-12-12">12 Aralık 2026</time> · <span class="duration">2 dk okuma</span></span></div>
+  </div><svg viewBox="0 0 440 370" aria-hidden="true" fill="none">
+<defs>
+  <linearGradient id="metal" x2=".85" y2=".9"><stop stop-color="#fff8d1"/><stop offset=".5" stop-color="#ffcd78"/><stop offset="1" stop-color="#ef9142"/></linearGradient>
+  <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#84a9ef" opacity=".24"/></pattern>
+</defs>
+<rect x="18" y="16" width="408" height="338" fill="url(#points)"/>
+<g transform="translate(220 180)" stroke="#6b9ae8">
+<circle r="135" opacity=".45"/><circle r="98" stroke-dasharray="2 7"/><circle r="156" opacity=".3"/>
+<g opacity=".9"><path transform="rotate(0)" d="M0 -151v10"/><path transform="rotate(6)" d="M0 -151v4"/><path transform="rotate(12)" d="M0 -151v4"/><path transform="rotate(18)" d="M0 -151v4"/><path transform="rotate(24)" d="M0 -151v4"/><path transform="rotate(30)" d="M0 -151v10"/><path transform="rotate(36)" d="M0 -151v4"/><path transform="rotate(42)" d="M0 -151v4"/><path transform="rotate(48)" d="M0 -151v4"/><path transform="rotate(54)" d="M0 -151v4"/><path transform="rotate(60)" d="M0 -151v10"/><path transform="rotate(66)" d="M0 -151v4"/><path transform="rotate(72)" d="M0 -151v4"/><path transform="rotate(78)" d="M0 -151v4"/><path transform="rotate(84)" d="M0 -151v4"/><path transform="rotate(90)" d="M0 -151v10"/><path transform="rotate(96)" d="M0 -151v4"/><path transform="rotate(102)" d="M0 -151v4"/><path transform="rotate(108)" d="M0 -151v4"/><path transform="rotate(114)" d="M0 -151v4"/><path transform="rotate(120)" d="M0 -151v10"/><path transform="rotate(126)" d="M0 -151v4"/><path transform="rotate(132)" d="M0 -151v4"/><path transform="rotate(138)" d="M0 -151v4"/><path transform="rotate(144)" d="M0 -151v4"/><path transform="rotate(150)" d="M0 -151v10"/><path transform="rotate(156)" d="M0 -151v4"/><path transform="rotate(162)" d="M0 -151v4"/><path transform="rotate(168)" d="M0 -151v4"/><path transform="rotate(174)" d="M0 -151v4"/><path transform="rotate(180)" d="M0 -151v10"/><path transform="rotate(186)" d="M0 -151v4"/><path transform="rotate(192)" d="M0 -151v4"/><path transform="rotate(198)" d="M0 -151v4"/><path transform="rotate(204)" d="M0 -151v4"/><path transform="rotate(210)" d="M0 -151v10"/><path transform="rotate(216)" d="M0 -151v4"/><path transform="rotate(222)" d="M0 -151v4"/><path transform="rotate(228)" d="M0 -151v4"/><path transform="rotate(234)" d="M0 -151v4"/><path transform="rotate(240)" d="M0 -151v10"/><path transform="rotate(246)" d="M0 -151v4"/><path transform="rotate(252)" d="M0 -151v4"/><path transform="rotate(258)" d="M0 -151v4"/><path transform="rotate(264)" d="M0 -151v4"/><path transform="rotate(270)" d="M0 -151v10"/><path transform="rotate(276)" d="M0 -151v4"/><path transform="rotate(282)" d="M0 -151v4"/><path transform="rotate(288)" d="M0 -151v4"/><path transform="rotate(294)" d="M0 -151v4"/><path transform="rotate(300)" d="M0 -151v10"/><path transform="rotate(306)" d="M0 -151v4"/><path transform="rotate(312)" d="M0 -151v4"/><path transform="rotate(318)" d="M0 -151v4"/><path transform="rotate(324)" d="M0 -151v4"/><path transform="rotate(330)" d="M0 -151v10"/><path transform="rotate(336)" d="M0 -151v4"/><path transform="rotate(342)" d="M0 -151v4"/><path transform="rotate(348)" d="M0 -151v4"/><path transform="rotate(354)" d="M0 -151v4"/></g>
+<path d="M-196 0h392M0-164v328" opacity=".28"/>
+<g stroke="#86e9df" stroke-width="2"><path d="M-133-72A151 151 0 0 1-72-133"/><circle cx="-133" cy="-72" r="3" fill="#86e9df"/><circle cx="135" r="3" fill="#86e9df"/></g>
+<g transform="rotate(-42)">
+<path d="M-32-12a52 52 0 1 0 0 24H42V34H61V12H78V42H100V12H116V-12Z M-60 0a23 23 0 1 1-46 0a23 23 0 1 1 46 0" fill-rule="evenodd" fill="url(#metal)" stroke="#ffe0a1" stroke-width="2"/>
+<path d="M-25-4H107" stroke="#fff6c9" stroke-width="3"/>
+</g>
+<path d="M-63-26l-12-58h-97" stroke="#8ad9f8"/><circle cx="-63" cy="-26" r="3" fill="#8ad9f8"/>
+<path d="M66 51l26 34h94" stroke="#8ad9f8"/>
+</g>
+<g font-family="monospace" font-size="13" letter-spacing="1" fill="#bdefff">
+<text x="22" y="86">KSK-2010</text><text x="315" y="255">19036</text>
+<text x="220" y="359" text-anchor="middle">21:19:16 — 21:19:24 UTC</text></g></svg></a>
+  <h2 class="more-head">Diğer yazılar</h2>
+  <div class="shelf"><a class="entry" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20v18H2z M6 8l4 4-4 4 M13 16h5"/></svg><span><time datetime="2026-12-12">12 Aralık 2026</time> · <span class="duration">3 dk okuma</span></span></div>
+  <h3>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</h3><p>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/kalkan-sunucu-sertlestirme/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg><span><time datetime="2026-12-12">12 Aralık 2026</time> · <span class="duration">3 dk okuma</span></span></div>
+  <h3>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h3><p>Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/bekchi-ev-agi-guvenligi/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11L12 3l10 8 M5 10v11h14V10 M8 13q4-4 8 0 M10 16q2-2 4 0 M12 19h.01"/></svg><span><time datetime="2026-12-11">11 Aralık 2026</time> · <span class="duration">4 dk okuma</span></span></div>
+  <h3>Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi</h3><p>Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7q5-4 10 0t10 0 M2 12q5-4 10 0t10 0 M2 17q5-4 10 0t10 0"/></svg><span><time datetime="2026-12-11">11 Aralık 2026</time> · <span class="duration">5 dk okuma</span></span></div>
+  <h3>Latin Amerika&#x27;nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?</h3><p>Latin Amerika&#x27;nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031&#x27;e kadar kapasite görünümü.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/hekim-linux-guvenlik-yamasi/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg><span><time datetime="2026-12-10">10 Aralık 2026</time> · <span class="duration">4 dk okuma</span></span></div>
+  <h3>Hekim: Her Linux Sunucusuna Günlük Vizite</h3><p>Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/kullandigim-claude-skilleri/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5z M9 8h6M9 12h6M9 16h4"/></svg><span><time datetime="2026-12-08">8 Aralık 2026</time> · <span class="duration">3 dk okuma</span></span></div>
+  <h3>Her Hafta Kullandığım 5 Claude Skill’i</h3><p>En sık kullandığım beş Claude skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Chrome’da Claude ve skill oluşturucu. Her birini nasıl kullanıyorum.</p><span class="more">Oku →</span>
+</a>
+<a class="entry" href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">
+  <div class="entry-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3"/></svg><span><time datetime="2026-12-03">3 Aralık 2026</time> · <span class="duration">6 dk okuma</span></span></div>
+  <h3>NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</h3><p>NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.</p><span class="more">Oku →</span>
+</a></div>
+</div></main>
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T16:30+00:00">2026-12-12 16:30 UTC</time> · v1.89</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

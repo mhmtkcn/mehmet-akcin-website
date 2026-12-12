@@ -745,6 +745,7 @@
     <nav id="section-links" class="nav" aria-label="Sections">
       <a href="#projects">Projects</a>
       <a href="/blog/">Blog</a>
+      <a href="/talks/">Talks</a>
       <a href="#work">EdgeUno</a>
       <a href="#path">Career</a>
       <a href="#about">About</a>
@@ -817,6 +818,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/blog/the-day-we-generated-the-dns-root-key/">
+          <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
+          <h3>The Day We Generated the DNS Root Key</h3>
+          <p>I was ICANN’s Ceremony Administrator when we generated the first production root KSK in 2010. Here are the recordings, the script and the log.</p>
+          <span class="more">Read →</span>
+        </a>
         <a class="card post-card" href="/blog/deha-logic-game-for-kids/">
           <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
           <h3>DEHA: A Logic Game I Built to Make My Kids Think</h3>
@@ -827,12 +834,6 @@
           <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
           <h3>Kalkan, and the Toolbox I’ve Kept for Years</h3>
           <p>Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.</p>
-          <span class="more">Read →</span>
-        </a>
-        <a class="card post-card" href="/blog/bekchi-home-network-security/">
-          <time datetime="2026-12-11">December 11, 2026 · 5 min read</time>
-          <h3>Bekchi: A Night Watchman for Every Device in Your Home</h3>
-          <p>Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.</p>
           <span class="more">Read →</span>
         </a>
       </div>
@@ -882,8 +883,8 @@
         <article class="proj" id="p-ferman">
           <div class="pname"><code>Ferman DNS</code><small>ferman: the sultan’s decree, the final word</small><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-12">December 12, 2026</time></small></div>
           <div class="pbody">
-            <p>An authoritative DNS server. It reads standard zone files, serves DNSSEC-signed zones, and refuses anything it isn’t the authority for.</p>
-            <p class="pq"><b>Post-quantum ready</b><span>No public-key cryptography of its own; zone transfers are signed with shared-secret HMAC. Not yet: the DNSSEC algorithms in use today, which nobody has a post-quantum replacement for yet.</span></p>
+            <p>An authoritative server that serves DNSSEC-signed zones. The optional <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">rollover checker</a> checks signatures, parent DS records and key timing before publication.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.</span></p>
             <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copy</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Source</a></div>
@@ -1044,11 +1045,11 @@
       <div class="sh"><span class="num">04</span><h2>Career</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Founder · Puerto Rico</span><p>Founded IX.PR, the first internet exchange point in the Caribbean.</p></li>
-        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Worked on the internet's DNS root. Part of the team that ran L-root, a member of the original design team that signed the root zone with DNSSEC, and Ceremony Administrator for the root key signing ceremonies.</p></li>
-        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>In charge of the first-ever delivery of Windows software without a CD.</p></li>
+        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>I helped bring anycast to L-root and served on the original Root DNSSEC Design Team. On June 16, 2010, I ran the ceremony that generated the DNS root’s first production Key Signing Key (KSK). <a href="/blog/the-day-we-generated-the-dns-root-key/">My account and the recordings →</a></p></li>
+        <li><span class="n">3</span><h3>Microsoft</h3><span class="when">2013–2016</span><p>I helped the DNS team improve the server’s compliance with IETF standards, then moved into content delivery networks.</p></li>
         <li><span class="n">4</span><h3>Yahoo</h3><span class="when">2016–2018</span><p>Engineering leadership on Yahoo's global network, focused on interconnection strategy and planning.</p></li>
         <li><span class="n">5</span><h3>Advisory</h3><span class="when">Infrastructure &amp; strategy advisor</span><p>Advised network operators, content delivery networks, a satellite company and the United Nations on infrastructure and strategy. <b>Turk Telekom, Windstream, Seaborn, SpaceX, Limelight, United Nations.</b></p></li>
-        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>Where I am today.</p></li>
+        <li><span class="n">6</span><h3>EdgeUno</h3><span class="when">2018 →</span><p>I’m the founder and CEO today. I started as an engineer, and I still write code.</p></li>
       </ol>
     </section>
 
@@ -1057,7 +1058,7 @@
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Short bio, free to copy for intros and event programs</div>
-          <p id="biotext">Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He founded EdgeUno in 2018 after a trip to Colombia showed him how underserved Latin America's internet was. At ICANN, Mehmet helped operate L-root and was part of the team that signed the DNS root. Before EdgeUno, he held engineering leadership roles at Microsoft and Yahoo and founded IX.PR, the first internet exchange point in the Caribbean. He is the named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery. He also advises Jerry Tang, CEO of AIB Data Centers (NYSE American: AIB). Born in Istanbul, he lives in Miami and speaks English, Turkish and Spanish. He is a husband and a father of two. In his own time he builds open-source internet tools, including PQ Ready, a post-quantum readiness checker, and Menzil, a visual traceroute.</p>
+          <p id="biotext">Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He founded EdgeUno in 2018 after a trip to Colombia showed him how underserved Latin America's internet was. At ICANN he helped deploy anycast for L-root and served on the original Root DNSSEC Design Team. In June 2010 he was Ceremony Administrator for the first DNS root key signing ceremony. Before EdgeUno, he held engineering leadership roles at Microsoft and Yahoo and founded IX.PR, the first internet exchange point in the Caribbean. He is the named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery. He also advises Jerry Tang, CEO of AIB Data Centers (NYSE American: AIB). Born in Istanbul, he lives in Miami and speaks English, Turkish and Spanish. He is a husband and a father of two. In his own time he builds open-source internet tools, including PQ Ready, a post-quantum readiness checker, and Menzil, a visual traceroute.</p>
           <button class="kbd biomore" id="biomore" type="button">Read full bio</button>
           <button class="kbd" id="biocopy" type="button">copy bio</button>
         </div>
@@ -1075,6 +1076,7 @@
             <h3>Writing &amp; speaking</h3>
             <p>I write about internet infrastructure, including bylined pieces in Forbes, and I speak at peering, network and security events. Happy to guest lecture, too.</p>
             <p class="meta">Member of YPO, Miami.</p>
+            <p><a href="/talks/">Browse talks and panels →</a></p>
           </div>
         </div>
       </div>
@@ -1110,7 +1112,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
     <span id="site-visits" hidden>Site visits: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T15:39+00:00">2026-12-12 15:39 UTC</time> · v1.82</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T16:30+00:00">2026-12-12 16:30 UTC</time> · v1.89</span>
   </div>
 </footer>
 

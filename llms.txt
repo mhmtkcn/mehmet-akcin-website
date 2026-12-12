@@ -18,7 +18,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
-- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). Post-quantum ready (no public-key crypto of its own); today's DNSSEC algorithms are not.
+- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
 - Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
@@ -37,6 +37,8 @@ All free and open source, built in his own time. Each states whether it is post-
 - EdgeUno's network is AS7195. As of December 2026 it ranks #19 worldwide in CAIDA's AS Rank, the highest of any Latin American network: https://asrank.caida.org/asns/7195
 - Named inventor on 10 granted US patents in DNS security, network attack mitigation and content delivery (assigned to Microsoft Technology Licensing): https://patents.justia.com/inventor/mehmet-akcin
 - Career before EdgeUno, in order: founded IX.PR (first internet exchange point in the Caribbean), ICANN (Chief Engineer, 2006-2013), Microsoft (Director, Network Planning, 2013-2016), Yahoo (Senior Director, Global Network Infrastructure, 2016-2018), then advisory work for network operators, CDNs, SpaceX and the United Nations (2018-2020) alongside founding EdgeUno in 2018
+- At ICANN (2006–2013), Mehmet helped deploy anycast for L-root, served on the original Root DNSSEC Design Team and ran the first production root KSK ceremony on June 16, 2010. https://www.iana.org/dnssec/ceremonies/1
+- Talks, panels, interviews and technical acknowledgments: https://mehmet.akcin.net/talks/
 - Created Infrapedia, a map of internet infrastructure. He is no longer affiliated with it.
 - Education: Harvard Business School (Owner/President Management Program, OPM 65, 2024-2026), Stanford Graduate School of Business (Stanford Executive Program, 2025-2026), Columbia University (M.S., Technology Management, 2016-2018), Inter American University of Puerto Rico (B.S., Computer Science, San Juan, completed 2026)
 - Member of YPO (Miami)
@@ -67,6 +69,8 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt
 
+- [The Day We Generated the DNS Root Key](https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/) (2026-12-12): I was ICANN’s Ceremony Administrator when we generated the first production root KSK in 2010. Here are the recordings, the script and the log.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/, Español https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/, Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
 - [DEHA: A Logic Game I Built to Make My Kids Think](https://mehmet.akcin.net/blog/deha-logic-game-for-kids/) (2026-12-12): DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/, Español https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/, Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
 - [Kalkan, and the Toolbox I’ve Kept for Years](https://mehmet.akcin.net/blog/kalkan-server-hardening/) (2026-12-12): Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.

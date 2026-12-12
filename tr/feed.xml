@@ -8,6 +8,51 @@
   <language>tr</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>DNS kök anahtarını ürettiğimiz gün</title>
+    <link>https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.</description>
+    <content:encoded><![CDATA[<p><i>Kayıtlarda sekiz saniye, elimizde 35 sayfalık bir yönerge. İlk kök anahtarı töreninde ne yaptım, bugün mühendis ve CEO olarak o günden ne öğrendim?</i></p><p>16 Haziran 2010’dan kalan <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">işlem kaydında</a> iki satıra bakmanızı istiyorum. Makine saat <code>21:19:16 UTC</code>’de anahtar çiftini üretmeye başladı. <code>21:19:24</code>’te işlemin tamamlandığını bildirdi.</p>
+
+<p>Sekiz saniye. O gün adım adım izlediğimiz <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">tören metni</a> ise 35 sayfa.</p>
+
+<p>O gün Virginia eyaletinin Culpeper kentindeydim. İlk sayfada adımın yanında iki harf göreceksiniz. <b>CA</b>, yani Ceremony Administrator. ICANN’in DNS kök bölgesinde kullanılacak ilk anahtar imzalama anahtarını (KSK) ürettiğimiz töreni ben yönettim.</p>
+
+<h2>O odaya nasıl geldim?</h2>
+
+<p>2006’da ICANN’e katıldığımda internetin 13 kök DNS sunucusundan biri olan L-root tek bir noktadan hizmet veriyordu. L-root’u ilk kez anycast’e geçiren ekipteydim. <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles ve Miami</a> ile başladık. Aynı IP adresine gelen sorguları iki farklı şehirden yanıtlayabiliyorduk. Biri devre dışı kalırsa trafik diğerine yönlenebiliyordu.</p>
+
+<p>Mart 2013’te <a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3">Joe Abley 143 noktada 273 düğüm olduğunu yazdı</a>. O yıl ICANN’den ayrıldım.</p>
+
+<p>Anycast yanıtın size ulaşmasını kolaylaştırdı. DNSSEC ise başka bir soruya çözüm arıyordu. Aldığınız yanıtın gerçekten yetkili kaynaktan geldiğini nasıl doğrulayacaktınız?</p>
+
+<h2>Culpeper’daki görevim</h2>
+
+<p><a href="https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49">Kök DNSSEC sistemini tasarlayan ilk ekipte</a> yer aldım. ICANN ile VeriSign, ABD Ticaret Bakanlığına bağlı NTIA’nın desteğiyle tasarım üzerinde birlikte çalıştı. 16 Haziran’da tören yöneticisi olarak ilk KSK’yı üreten işlemleri ben yürüttüm. Anahtarın muhafazasından ICANN sorumluydu. Kripto görevlileri, tanıklar ve denetçiler yapılan işlemleri izliyordu.</p>
+
+<p>KSK, kök bölgenin açık anahtar kümesini imzalar. Bölgedeki verileri başka anahtarlar imzalar. DNS çözümleyicisi, güvendiği kök anahtarından başlayarak imzaları ve yetki devri kayıtlarını takip eder. Böylece imzalı bir alan adına kadar uzanan zinciri doğrulayabilir.</p>
+
+<p>İlk sayfadaki diğer isimler bu yüzden önemli. Kimin hangi görevi üstlendiğini görebilir, <a href="https://www.iana.org/dnssec/ceremonies/1">töreni üç ayrı kameradan izleyebilir</a> ve her adımı metinle karşılaştırabilirsiniz. Aradan 16 yıl geçti. Yaptığım işi hâlâ denetleyebilirsiniz.</p>
+
+<p>Üç gün sonra <a href="https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/">Webrazzi’ye Türkçe bir röportaj verdim</a>. 12 Temmuz’da Kaliforniya’nın <a href="https://www.iana.org/dnssec/ceremonies/2">El Segundo kentindeki ikinci töreni</a> yönettim. 15 Temmuz’da <a href="https://www.iana.org/archive/root-dnssec-launch/launch-status-updates">kök güven çıpası yayımlandı</a>.</p>
+
+<h2>DNS’ten içerik dağıtımına</h2>
+
+<p>Microsoft’ta DNS ekibinin sunucuyu IETF standartlarına daha uyumlu hale getirmesine yardımcı oldum. Sonra DNS’in adresi verdiği andan sonrasını merak ettim. Büyük bir dosyayı binlerce kilometre ötedeki birine nasıl ulaştırırsınız? Bu soru beni içerik dağıtım ağlarına, daha sonra da Yahoo’nun küresel ağına götürdü.</p>
+
+<h2>Neden hâlâ kod yazıyorum?</h2>
+
+<p>Bugün EdgeUno’nun CEO’suyum. Buraya mühendislikten geldim. Akşamları ve hafta sonları hâlâ kod yazıyorum.</p>
+
+<p>Örneğin, sunucumda yeni DNSSEC anahtarını görebiliyorum. Ama sizin çözümleyicinizin önbelleğinde hâlâ eski anahtar kümesi olabilir. Yalnızca yeni anahtarla imza atmaya başlarsam ne olur?</p>
+
+<p><a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">Ferman için geliştirdiğim kontrol aracı</a> bu soruyu değişiklik yayımlanmadan önce ele alıyor. Yeni bölge dosyasını mevcut dosya ve üst bölgenin DS kayıtlarıyla karşılaştırıyor. Operatörden <a href="https://www.rfc-editor.org/rfc/rfc7583.html">eski anahtarların önbellekte kalabileceği süreyi</a> hesaplamak için gereken bilgileri istiyor. Anahtarı kaldırma kararı insana ait.</p>
+
+<p>Şimdi ilk kayda dönüp <code>19036</code> sayısını arayın. Bu, o anahtarın etiketiydi. Culpeper’daki sekiz saniyeden birkaç hafta sonra dünyanın dört bir yanındaki DNS operatörleri anahtarımızı bu numaradan tanıyabiliyordu.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</title>
     <link>https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/</guid>

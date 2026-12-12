@@ -1,0 +1,254 @@
+[
+  {
+    "date": "2025-06-18",
+    "event": "CCT 2025",
+    "place": "Dublin",
+    "org": "EdgeUno",
+    "role": "panel",
+    "title": "Edge AI, Data Centres and Future Hubs",
+    "label": "program",
+    "url": "https://a41891c5-484a-4497-b458-e4c16fa9baf2.filesusr.com/ugd/6b90f7_273af6605635454aadad2a31b29a8bcb.pdf#page=5"
+  },
+  {
+    "date": "2023-05-24",
+    "event": "The Anycast with Matt Levine",
+    "place": "Podcast",
+    "org": "EdgeUno",
+    "role": "interview",
+    "title": "How EdgeUno Is Bringing the Cloud to LatAm",
+    "label": "audio",
+    "url": "https://www.theanycast.com/how-edgeuno-is-bringing-the-cloud-to-latam-why-connectivity-is-hard-using-ai-and-more-with-mehmet-akcin/"
+  },
+  {
+    "date": "2022-10",
+    "event": "IX Fórum 16",
+    "place": "Brasil",
+    "org": "EdgeUno",
+    "role": "talk",
+    "title": "Infrapedia",
+    "label": "program",
+    "url": "https://forum.ix.br/2022/",
+    "slides": "https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf"
+  },
+  {
+    "date": "2019-12",
+    "event": "IX Fórum 13",
+    "place": "São Paulo",
+    "org": "EdgeUno",
+    "role": "talk",
+    "title": "Infrapedia",
+    "label": "program",
+    "url": "https://forum.ix.br/2019/"
+  },
+  {
+    "date": "2019-12-02",
+    "title": "EdgeUno’s Mehmet Akcin Takes On Latin America’s Infrastructure",
+    "event": "Telecom Ramblings",
+    "place": "",
+    "org": "EdgeUno",
+    "role": "interview",
+    "label": "interview",
+    "url": "https://www.telecomramblings.com/2019/12/industry-spotlight-edgeunos-mehmet-akcin-takes-latin-americas-infrastructure/"
+  },
+  {
+    "date": "2018-12",
+    "event": "IX Fórum 12",
+    "place": "São Paulo",
+    "org": "Seaborn Networks",
+    "role": "talk",
+    "title": "Network Atlas",
+    "label": "program",
+    "url": "https://forum.ix.br/2018/"
+  },
+  {
+    "date": "2017-08",
+    "event": "Taiwan Peering Forum",
+    "place": "Taiwan",
+    "org": "Yahoo",
+    "role": "keynote",
+    "title": "The Good. The Bad. The Ugly.",
+    "label": "report",
+    "url": "https://blog.apnic.net/2017/09/01/taiwans-peering-community-spotlight/"
+  },
+  {
+    "date": "2014-06-23",
+    "event": "ICANN 50 · Tech Day",
+    "place": "London",
+    "org": "Microsoft",
+    "role": "talk",
+    "title": "Name Server Round Table",
+    "label": "slides",
+    "url": "https://archive.icann.org/meetings/london2014/en/schedule/mon-tech/presentation-windows-dns-server-23jun14-en.html"
+  },
+  {
+    "date": "2014-05-11",
+    "event": "DNS-OARC Spring Workshop",
+    "place": "Warsaw",
+    "org": "Microsoft",
+    "role": "talk",
+    "title": "Lightning Talk",
+    "label": "program",
+    "url": "https://indico.dns-oarc.net/event/19/contributions/231/"
+  },
+  {
+    "date": "2014-03-24",
+    "event": "ICANN 49 · Tech Day",
+    "place": "Singapore",
+    "org": "Microsoft",
+    "role": "talk",
+    "title": "Microsoft DNS and the operator community",
+    "label": "transcript",
+    "url": "https://archive.icann.org/meetings/singapore2014/en/schedule/mon-tech/transcript-tech-24mar14-en.pdf#page=60"
+  },
+  {
+    "date": "2013-06-05",
+    "event": "NANOG 58",
+    "place": "New Orleans",
+    "org": "ICANN",
+    "role": "chair",
+    "title": "DNS Track",
+    "label": "notice",
+    "url": "https://seclists.org/nanog/2013/Jun/46"
+  },
+  {
+    "date": "2013-05",
+    "event": "LACNIC 19",
+    "place": "Medellín",
+    "org": "ICANN",
+    "role": "chair",
+    "title": "DNS BoF",
+    "label": "report",
+    "url": "https://www.lacnic.net/en/web/eventos/lacnic19"
+  },
+  {
+    "date": "2012-06",
+    "event": "NANOG 55",
+    "place": "Vancouver",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "",
+    "label": "program",
+    "url": "https://archive.nanog.org/meetings/nanog55/agenda.html"
+  },
+  {
+    "date": "2011",
+    "event": "NANOG 51",
+    "place": "Miami",
+    "org": "ICANN",
+    "role": "chair",
+    "title": "",
+    "label": "program",
+    "url": "https://archive.nanog.org/meetings/nanog51/agenda.html"
+  },
+  {
+    "date": "2010-10-22",
+    "event": "MENOG 7",
+    "place": "Istanbul",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "Signing the Root",
+    "label": "slides",
+    "url": "https://www.menog.org/presentations/menog-6-7-8-9/dnssec-root-menog.pdf#page=1"
+  },
+  {
+    "date": "2010-10-22",
+    "event": "MENOG 7",
+    "place": "Istanbul",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "IANA Status Update",
+    "label": "slides",
+    "url": "https://www.iana.org/about/presentations/akcin-istanbul-ianaupd-20101022.pdf"
+  },
+  {
+    "date": "2010-10-22",
+    "event": "MENOG 7",
+    "place": "Istanbul",
+    "org": "ICANN",
+    "role": "chair",
+    "title": "IX Panel & Peering BoF",
+    "label": "program",
+    "url": "https://archive.menog.org/meetings/menog-7/agenda/"
+  },
+  {
+    "date": "2010-10-20",
+    "event": "LACNIC XIV",
+    "place": "São Paulo",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "IANA Status Update",
+    "label": "slides",
+    "url": "https://www.iana.org/about/presentations/akcin-saopaulo-ianaupd-20101020.pdf#page=1"
+  },
+  {
+    "date": "2010-10",
+    "event": "NANOG 50",
+    "place": "Atlanta",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "Signing the Root",
+    "label": "slides",
+    "url": "https://archive.nanog.org/meetings/nanog50/presentations/Tuesday/NANOG50.Talk60.mehmet-dnssec-root-nanog.pdf#page=1"
+  },
+  {
+    "date": "2010",
+    "event": "DEF CON 18",
+    "place": "Las Vegas",
+    "org": "ICANN",
+    "role": "panel",
+    "title": "DNS Vulnerability Panel",
+    "label": "report",
+    "url": "https://www.icann.org/en/blogs/details/ceo-remarks-on-black-hat--def-con-3-8-2010-en"
+  },
+  {
+    "date": "2010-06-19",
+    "event": "Webrazzi",
+    "place": "Türkiye",
+    "org": "ICANN",
+    "role": "interview",
+    "title": "DNSSEC ve Web Güvenliği",
+    "label": "interview",
+    "url": "https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/"
+  },
+  {
+    "date": "2010-05",
+    "event": "LACNIC XIII",
+    "place": "Curaçao",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "DNSSEC for the Root Zone",
+    "label": "slides",
+    "url": "https://www.iana.org/archive/root-dnssec-launch/files/rootsign-lacnic13-overview.pdf#page=1"
+  },
+  {
+    "date": "2010-04",
+    "event": "MENOG 6",
+    "place": "Riyadh",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "DNSSEC for the Root Zone",
+    "label": "slides",
+    "url": "https://www.iana.org/dnssec/archive/files/rootsign-menog6-overview.pdf#page=1"
+  },
+  {
+    "date": "2009-04-08",
+    "event": "MENOG 4",
+    "place": "Manama",
+    "org": "ICANN",
+    "role": "talk",
+    "title": "ICANN DNS Operations Update",
+    "label": "program",
+    "url": "https://archive.menog.org/meetings/menog-4/presentations/",
+    "slides": "https://archive.menog.org/presentations/menog-4/menogpresmehmet.pdf"
+  },
+  {
+    "date": "2006-04-27",
+    "event": "RIPE 52 · EIX WG",
+    "place": "Istanbul",
+    "org": "NIC.PR",
+    "role": "talk",
+    "title": "IX.PR, Peering in Puerto Rico",
+    "label": "program",
+    "url": "https://www.ripe.net/ripe/mail/archives/eix-wg/2006-April/000058.html"
+  }
+]

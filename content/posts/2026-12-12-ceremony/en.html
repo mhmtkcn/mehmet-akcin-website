@@ -1,0 +1,37 @@
+<p>There are two lines in a <a href="https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log">log file from June 16, 2010</a> that I’d like you to see. At <code>21:19:16 UTC</code> the machine started generating a key pair. At <code>21:19:24</code> it reported success.</p>
+
+<p>Eight seconds. The <a href="https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf">script we followed</a> runs to 35 pages.</p>
+
+<p>I was in Culpeper, Virginia, that day. If you open the first page of the script, you’ll see my name next to two letters, <b>CA</b>. They stand for Ceremony Administrator. I ran ICANN’s first production key ceremony for the DNS root.</p>
+
+<h2>How I got to that room</h2>
+
+<p>I joined ICANN in 2006. Back then, L-root, one of the internet’s 13 named DNS root servers, operated from a single location. I was on the team that first deployed anycast for L-root, starting with <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles and Miami</a>. Two sites could answer queries sent to the same IP address. If one went offline, routing could take the traffic to the other.</p>
+
+<p>In March 2013, <a href="https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3">Joe Abley documented 273 nodes in 143 locations</a>. I left ICANN later that year.</p>
+
+<p>Anycast helped us get an answer to you. DNSSEC tackled a different question. How could your resolver tell whether the answer was authentic?</p>
+
+<h2>What I did in Culpeper</h2>
+
+<p>I was part of the <a href="https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49">original Root DNSSEC Design Team</a>. ICANN and VeriSign worked together on the design with support from the U.S. Department of Commerce’s NTIA. On June 16, as Ceremony Administrator, I carried out the steps that generated the root’s first production Key Signing Key (KSK). ICANN was the custodian. Crypto Officers, witnesses and auditors were there to check the work.</p>
+
+<p>The root KSK signs the set of public keys for the root zone. Other keys sign the zone’s data. A validating resolver can start with a trusted root key and follow a chain of signatures and delegation records down to a signed domain.</p>
+
+<p>That’s why the other names on page one matter. You can see who had which responsibility, <a href="https://www.iana.org/dnssec/ceremonies/1">watch the ceremony from three camera angles</a> and compare what happened with the script. Sixteen years later, you can still check my work.</p>
+
+<p>Three days later I <a href="https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/">spoke to Webrazzi in Turkish</a>. On July 12, I ran the <a href="https://www.iana.org/dnssec/ceremonies/2">second ceremony in El Segundo</a>, California. On July 15, <a href="https://www.iana.org/archive/root-dnssec-launch/launch-status-updates">the root trust anchor was published</a>.</p>
+
+<h2>From DNS to delivering content</h2>
+
+<p>At Microsoft, I helped the DNS team bring the server closer to IETF standards. Then I wanted to work on what happens after DNS gives you an address. How do you get a large download to someone thousands of miles away? That took me into content delivery networks and later to Yahoo’s global network.</p>
+
+<h2>Why I still write code</h2>
+
+<p>I’m the CEO of EdgeUno today. I came to this job as an engineer. I still write code on nights and weekends.</p>
+
+<p>Take a DNSSEC key change. I can see the new key on my server, but your resolver may still have the old set cached. What happens if I start signing with the new key alone?</p>
+
+<p>That’s a question I wanted <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">Ferman’s rollover checker</a> to answer before anyone published a change. It checks a proposed zone against the current one and the parent’s DS records. It asks the operator to supply timing information about <a href="https://www.rfc-editor.org/rfc/rfc7583.html">how long the old keys could stay in caches</a>. It leaves key removal to a person.</p>
+
+<p>Go back to the log and look for <code>19036</code>. That was the key tag. A few weeks after those eight seconds in Culpeper, DNS operators around the world could use that number to identify the key we had generated.</p>
