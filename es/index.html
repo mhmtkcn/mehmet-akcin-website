@@ -770,7 +770,7 @@
         <div><h1 class="name">Mehmet Akcin</h1>Ingeniero en Miami. Nacido en Estambul.</div>
       </div>
       <p class="headline">Hago herramientas pequeñas para las partes de internet que nadie ve.</p>
-      <p class="lede">Son de código abierto, un programa cada una, y las hago en las noches y los fines de semana. Cada una hace un solo trabajo en el camino que recorre su tráfico, y cada una le dice sin rodeos si está lista para los computadores cuánticos.</p>
+      <p class="lede">¿Adónde fue a parar ese paquete? ¿Por qué falló el DNS? Por las noches y los fines de semana hago herramientas para responder preguntas como estas. La mayoría son de código abierto.</p>
       <p class="dayjob">De día soy el fundador y CEO de <a href="#work">EdgeUno</a>.</p>
       </div>
     <div class="try">
@@ -788,7 +788,7 @@
     </div>
 
     <div class="routebox">
-    <p class="jcap"><b>El panorama completo.</b> Una solicitud, desde un dispositivo en casa hasta su servidor, y la herramienta que cuida cada paso.</p>
+    <p class="jcap"><b>De su casa al servidor.</b> Elija una herramienta para ver qué hace en el recorrido.</p>
     <div class="jwrap">
     <ol class="journey" aria-label="Dónde va cada herramienta en el camino de una solicitud">
       <li class="jz" style="--n:1"><span class="jzl">en casa</span><ol>
@@ -868,7 +868,7 @@
           <div class="pname"><code>DEHA</code><small>deha: genio, una mente brillante</small></div>
           <div class="pbody">
             <p>Un juego de lógica que hice para poner a pensar a mis hijos. Veinte acertijos dentro de una historia de rescate, con pistas y sin reloj, y un balance honesto al final.</p>
-            <p class="pq"><b class="na">Sin criptografía propia</b><span>DEHA corre completamente en su navegador. No envía nada a ninguna parte ni guarda datos, así que no hay nada que cifrar.</span></p>
+            <p class="pq"><b class="na">Juego de lógica</b><span>Juegue en su navegador sin instalar nada ni crear una cuenta.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="/games/deha/">Jugar DEHA</a><a class="btn" href="/es/blog/deha-juego-de-logica-para-ninos/">Por qué lo hice</a></div>
         </article>
@@ -1109,7 +1109,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-12T15:39+00:00">2026-12-12 15:39 UTC</time> · v1.82</span>
   </div>
 </footer>
 
@@ -1268,8 +1268,21 @@
     });
     var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
-  function openPal() { pal.hidden = false; palq.value = ''; sel = 0; renderPal(); palq.focus(); }
-  function closePal() { pal.hidden = true; }
+  var previousFocus;
+  function openPal() {
+    previousFocus = document.activeElement;
+    pal.hidden = false;
+    palq.value = '';
+    sel = 0;
+    renderPal();
+    palq.focus();
+  }
+  function closePal() {
+    pal.hidden = true;
+    var target = previousFocus && previousFocus.isConnected && previousFocus !== document.body
+      ? previousFocus : document.getElementById('palbtn');
+    target.focus({ preventScroll: true });
+  }
   function run(c) { closePal(); if (!c) return; if (c.f) c.f(); else window.location.href = c.h; }
   document.getElementById('palbtn').addEventListener('click', openPal);
   pal.addEventListener('click', function (e) { if (e.target === pal) closePal(); });
@@ -1279,7 +1292,8 @@
     if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pal.hidden ? openPal() : closePal(); return; }
     if (e.key === '/' && pal.hidden && !typing) { e.preventDefault(); openPal(); return; }
     if (pal.hidden) return;
-    if (e.key === 'Escape') closePal();
+    if (e.key === 'Tab') { e.preventDefault(); palq.focus(); }
+    else if (e.key === 'Escape') closePal();
     else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); renderPal(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); renderPal(); }
     else if (e.key === 'Enter') { e.preventDefault(); run(shown[sel]); }
