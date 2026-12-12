@@ -1,4 +1,4 @@
-"""Localized public speaking archive. Event and session titles follow the programs."""
+"""Localized public speaking archive. Use the speaker’s topic when the program title is unavailable."""
 import json
 from html import escape as esc
 from pathlib import Path
@@ -113,7 +113,7 @@ def render(lang, months, date_label, story, sources):
             links += link(event["slides"], t["slides"])
         rows.append(f"""<li data-org="{org}" data-role="{role}" data-date="{date}">
   <time datetime="{date}">{esc(label)}</time>
-  <div><strong>{esc(event["title"] or t["listed"])}</strong><small>{details}</small></div>
+  <div><strong>{esc(event.get("title") or event.get("topic") or t["listed"])}</strong><small>{details}</small></div>
   <div>{links}</div>
 </li>""")
 
