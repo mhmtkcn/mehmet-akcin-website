@@ -30,6 +30,17 @@ for identical output; the Open Graph image generator prefers Inter
 fonts at `/usr/share/fonts/opentype/inter/` and has a fallback.
 Without the epoch, the generator retains the current UTC build time.
 
+## Project dates
+
+`content/project-dates.json` stores reviewed dates for each homepage project.
+Use the actual announcement date when known; otherwise use GitHub's repository
+creation date, labeled as such (not an inferred public release date).
+The update date is the latest reviewed substantive source or release change,
+not the site's build time. Dates use UTC. Update this file when publishing a
+project or shipping a meaningful change, then rebuild the four homepages.
+Article publication and revision dates continue to come from each post's
+metadata. The build deliberately does not call external APIs.
+
 ## Verification
 
 ```sh
