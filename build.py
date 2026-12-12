@@ -86,28 +86,28 @@ UI = {
                empty="First posts are on the way.", rss="RSS feed", share="Share", copy="Copy link", copied="Link copied",
                book="book_time() →", updated="Updated", published="Published", toc="On this page",
                day="Day", night="Night", theme_aria="Switch between day and night mode", lang_aria="Choose language",
-               nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · no tracking · no analytics"),
+               nf_title="Page not found", nf_body="This page does not exist, or it moved.", foot="hand-built HTML · cookie-free analytics"),
     "tr": dict(blog="Blog", writing="Son yazılar", allposts="Tüm yazılar →", read="Oku →", minread="{n} dk okuma",
                by="Yazan: Mehmet Akcin", sources="Kaynaklar", alsoin="Diğer diller", home="Ana sayfa", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.",
                empty="İlk yazılar yolda.", rss="RSS akışı", share="Paylaş", copy="Bağlantıyı kopyala", copied="Bağlantı kopyalandı",
                book="randevu_al() →", updated="Güncellendi", published="Yayımlandı", toc="Bu sayfada",
                day="Gündüz", night="Gece", theme_aria="Gündüz ve gece modu arasında geçiş yap", lang_aria="Dil seçin",
-               nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle kodlanmış HTML · takip yok · analitik yok"),
+               nf_title="Sayfa bulunamadı", nf_body="Bu sayfa yok ya da taşındı.", foot="elle kodlanmış HTML · çerezsiz istatistik"),
     "es": dict(blog="Blog", writing="Lo más reciente", allposts="Todos los artículos →", read="Leer →", minread="{n} min de lectura",
                by="Por Mehmet Akcin", sources="Fuentes", alsoin="También disponible en", home="Inicio", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestructura de internet, seguridad, data centers y emprender en las Américas. Cada artículo se publica en inglés, turco, español y portugués.",
                empty="Los primeros artículos vienen en camino.", rss="Feed RSS", share="Compartir", copy="Copiar enlace", copied="Enlace copiado",
                book="agendar_reunión() →", updated="Actualizado", published="Publicado", toc="En esta página",
                day="Día", night="Noche", theme_aria="Cambiar entre modo día y modo noche", lang_aria="Elegir idioma",
-               nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · sin rastreo · sin analítica"),
+               nf_title="Página no encontrada", nf_body="Esta página no existe o se movió.", foot="HTML hecho a mano · estadísticas sin cookies"),
     "pt": dict(blog="Blog", writing="Textos recentes", allposts="Todos os textos →", read="Ler →", minread="{n} min de leitura",
                by="Por Mehmet Akcin", sources="Fontes", alsoin="Também disponível em", home="Início", back="← mehmet.akcin.net",
                blog_title="Blog | Mehmet Akcin", blog_h="Blog", blog_intro="Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.",
                empty="Os primeiros textos estão a caminho.", rss="Feed RSS", share="Compartilhar", copy="Copiar link", copied="Link copiado",
                book="agendar_conversa() →", updated="Atualizado", published="Publicado", toc="Nesta página",
                day="Dia", night="Noite", theme_aria="Alternar entre modo dia e modo noite", lang_aria="Escolher idioma",
-               nf_title="Página não encontrada", nf_body="Esta página não existe ou mudou de lugar.", foot="HTML feito à mão · sem rastreamento · sem analytics"),
+               nf_title="Página não encontrada", nf_body="Esta página não existe ou mudou de lugar.", foot="HTML feito à mão · estatísticas sem cookies"),
 }
 
 MONTHS = {
@@ -258,6 +258,17 @@ def project_dates(page, l):
     return page
 
 # ---------------------------------------------------------------- homepage
+ANALYTICS_SCRIPT = '<script defer src="/assets/analytics.js"></script>'
+VISIT_LABEL = {
+    "en": "Site visits",
+    "tr": "Site ziyaretleri",
+    "es": "Visitas al sitio",
+    "pt": "Visitas ao site"
+}
+
+def visit_counter(l):
+    return f'<span id="site-visits" hidden>{VISIT_LABEL[l]}: <span id="site-visit-count"></span></span>'
+
 def build_home(posts):
     src, T = load_home()
     paths = {l: LANGS[l]["prefix"] for l in ORDER}
@@ -279,9 +290,10 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
-              .replace("%%FOOTLANGS%%", build_info(l))
+              .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
               .replace('"dateModified": "2026-12-03"', '"dateModified": "' + BUILD_TIME.strftime('%Y-%m-%d') + '"'))
         s = project_dates(s, l)
+        s = s.replace('</body>', ANALYTICS_SCRIPT + '\n</body>', 1)
         # renumber section labels after inserting/removing sections
         n = [0]
         def nx(m):
@@ -498,7 +510,7 @@ def bar(l, paths, active_blog=True):
 </header>
 <main class="wrap">"""
 
-def foot(l, paths):
+def foot(l, paths, analytics=True):
     u = UI[l]
     return f"""</main>
 <footer>
@@ -509,6 +521,7 @@ def foot(l, paths):
   </div>
 </footer>
 <script>var DAY={json.dumps(u['day'])},NIGHT={json.dumps(u['night'])},COPIED={json.dumps(u['copied'])};{PAGE_JS}</script>
+{ANALYTICS_SCRIPT if analytics else ''}
 </body>
 </html>
 """
@@ -598,7 +611,7 @@ def build_post(p, l):
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
   <script>var PT={{link: {json.dumps(u['link_copied'])}, summary: {json.dumps(u['summary_copied'])}}};{POST_JS}</script>
-""" + foot(l, paths)
+""" + foot(l, paths, analytics=False)
     write(P["path"] + "index.html", page)
 
 def build_blog_index(posts, l):
@@ -794,7 +807,7 @@ def build_404():
     page = head("en", "404 | Mehmet Akcin", UI["en"]["nf_body"], "/404.html", paths, "website", url("/og/default.png"), "Mehmet Akcin", ld, noindex=True) + bar("en", paths, False) + f"""
   <header class="post-head" style="margin-top:60px"><h1>404</h1>{body}</header>
   <div class="alsoin">{links}</div>
-""" + foot("en", paths)
+""" + foot("en", paths, analytics=False)
     write("/404.html", page)
 
 # ---------------------------------------------------------------- images
