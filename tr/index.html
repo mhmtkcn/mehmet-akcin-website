@@ -817,6 +817,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">
+          <time datetime="2026-12-12">12 Aralık 2026 · 2 dk okuma</time>
+          <h3>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</h3>
+          <p>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</p>
+          <span class="more">Oku →</span>
+        </a>
         <a class="card post-card" href="/tr/blog/kalkan-sunucu-sertlestirme/">
           <time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
           <h3>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h3>
@@ -829,18 +835,12 @@
           <p>Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.</p>
           <span class="more">Oku →</span>
         </a>
-        <a class="card post-card" href="/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/">
-          <time datetime="2026-12-11">11 Aralık 2026 · 5 dk okuma</time>
-          <h3>Latin Amerika&#x27;nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?</h3>
-          <p>Latin Amerika&#x27;nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031&#x27;e kadar kapasite görünümü.</p>
-          <span class="more">Oku →</span>
-        </a>
       </div>
       <a class="allposts" href="/tr/blog/">Tüm yazılar →</a>
     </section>
 
     <section id="projects">
-      <div class="sh"><span class="num">02</span><h2>Projeler</h2><p>Buradaki her şey ücretsiz; Bekchi dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.</p></div>
+      <div class="sh"><span class="num">02</span><h2>Projeler</h2><p>Buradaki her şey ücretsiz; Bekchi ve DEHA dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.</p></div>
 
       <div class="group">
         <div class="group-h"><h3>Web’de</h3><p>Tarayıcınızda kullanın. Kurulacak bir şey yok.</p></div>
@@ -862,6 +862,15 @@
             <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Menzil’i aç</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Kaynak kodu</a></div>
+        </article>
+
+        <article class="proj" id="p-deha">
+          <div class="pname"><code>DEHA</code><small>deha: üstün zekâ, parlak bir akıl</small></div>
+          <div class="pbody">
+            <p>Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme.</p>
+            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>DEHA tamamen tarayıcınızda çalışır. Hiçbir yere bir şey göndermez, veri tutmaz; şifrelenecek bir şey yok.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="/games/deha/">DEHA’yı oyna</a><a class="btn" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">Neden yaptım?</a></div>
         </article>
         </div>
       </div>
@@ -921,7 +930,7 @@
           <div class="pname"><code>Kalkan</code><small>kalkan: ilk darbeyi karşılayan siper</small></div>
           <div class="pbody">
             <p>Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. <code>kalkan audit</code> ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin.</p>
-            <p class="pq"><b class="na">No crypto of its own</b><span>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.</span></p>
+            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="/tr/blog/kalkan-sunucu-sertlestirme/">Devamını oku</a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Kaynak kodu</a></div>
         </article>
@@ -1100,7 +1109,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T14:52+00:00">2026-12-12 14:52 UTC</time> · v1.79</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T14:58+00:00">2026-12-12 14:58 UTC</time> · v1.80</span>
   </div>
 </footer>
 

@@ -817,6 +817,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/pt/blog/deha-jogo-de-logica-para-criancas/">
+          <time datetime="2026-12-12">12 de dezembro de 2026 · 3 min de leitura</time>
+          <h3>DEHA: um jogo de lógica que fiz para fazer meus filhos pensarem</h3>
+          <p>DEHA é um jogo de lógica gratuito para crianças no navegador: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas, sem relógio nem rastreamento.</p>
+          <span class="more">Ler →</span>
+        </a>
         <a class="card post-card" href="/pt/blog/kalkan-hardening-de-servidores/">
           <time datetime="2026-12-12">12 de dezembro de 2026 · 3 min de leitura</time>
           <h3>Kalkan e a caixa de ferramentas que guardo há anos</h3>
@@ -829,18 +835,12 @@
           <p>O Bekchi confere TVs, câmeras, tomadas inteligentes e todos os aparelhos da sua rede atrás de falhas exploradas, portas abertas, senhas de fábrica e rastreamento da TV. Grátis para Mac.</p>
           <span class="more">Ler →</span>
         </a>
-        <a class="card post-card" href="/pt/blog/data-centers-america-latina-mercado-a-mercado/">
-          <time datetime="2026-12-11">11 de dezembro de 2026 · 6 min de leitura</time>
-          <h3>A internet da América Latina chega por poucas praias. Isso basta para o que vem aí?</h3>
-          <p>Mapa dos cabos submarinos e dos 665 data centers da América Latina: São Paulo, Fortaleza, o Pacífico, o Caribe e a capacidade esperada até 2031.</p>
-          <span class="more">Ler →</span>
-        </a>
       </div>
       <a class="allposts" href="/pt/blog/">Todos os textos →</a>
     </section>
 
     <section id="projects">
-      <div class="sh"><span class="num">02</span><h2>Projetos</h2><p>Tudo aqui é gratuito, e tudo menos o Bekchi é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho.</p></div>
+      <div class="sh"><span class="num">02</span><h2>Projetos</h2><p>Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho.</p></div>
 
       <div class="group">
         <div class="group-h"><h3>Na web</h3><p>Use no navegador. Nada para instalar.</p></div>
@@ -862,6 +862,15 @@
             <p class="pq"><b class="na">Sem criptografia própria</b><span>O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Abrir o Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Código-fonte</a></div>
+        </article>
+
+        <article class="proj" id="p-deha">
+          <div class="pname"><code>DEHA</code><small>deha: gênio, uma mente brilhante</small></div>
+          <div class="pbody">
+            <p>Um jogo de lógica que fiz para os meus filhos pensarem. Vinte enigmas dentro de uma história de resgate, com dicas e sem relógio, e um resumo honesto no final.</p>
+            <p class="pq"><b class="na">Sem criptografia própria</b><span>O DEHA roda inteiro no navegador. Não envia nada para lugar nenhum nem guarda dados, então não há o que criptografar.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="/games/deha/">Jogar DEHA</a><a class="btn" href="/pt/blog/deha-jogo-de-logica-para-criancas/">Por que eu fiz</a></div>
         </article>
         </div>
       </div>
@@ -921,7 +930,7 @@
           <div class="pname"><code>Kalkan</code><small>kalkan: o escudo que recebe o primeiro golpe</small></div>
           <div class="pbody">
             <p>Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com <code>kalkan audit</code>: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes.</p>
-            <p class="pq"><b class="na">No crypto of its own</b><span>O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação.</span></p>
+            <p class="pq"><b class="na">Sem criptografia própria</b><span>O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="/pt/blog/kalkan-hardening-de-servidores/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Código-fonte</a></div>
         </article>
@@ -1100,7 +1109,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-12T14:52+00:00">2026-12-12 14:52 UTC</time> · v1.79</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-12T14:58+00:00">2026-12-12 14:58 UTC</time> · v1.80</span>
   </div>
 </footer>
 

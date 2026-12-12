@@ -8,6 +8,54 @@
   <language>en</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>DEHA: A Logic Game I Built to Make My Kids Think</title>
+    <link>https://mehmet.akcin.net/blog/deha-logic-game-for-kids/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/deha-logic-game-for-kids/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.</description>
+    <content:encoded><![CDATA[<p><i>Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.</i></p><h2>The short version</h2>
+<ul>
+<li><b>What it is.</b> DEHA is a free logic game that runs in your browser: twenty puzzles inside a story about a silent island observatory and four researchers who need to be brought home.</li>
+<li><b>Why it exists.</b> I built it for my kids. The goal is simple: make them think.</li>
+<li><b>What it asks for.</b> Spotting patterns, deduction, planning ahead, a little binary and reading a few lines of pseudo-code. Nothing beyond everyday arithmetic.</li>
+<li><b>How it treats a wrong answer.</b> As a clue. There are two hints per puzzle, a skip button and no timer.</li>
+<li><b>Private by design.</b> No account, no ads, no tracking. Nothing you type leaves your browser.</li>
+</ul>
+
+<p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point.</p>
+
+<p><a class="btn primary" href="/games/deha/">Play DEHA</a></p>
+
+<h2>What’s inside</h2>
+<p>The story runs across four chapters. A research station on a remote island goes silent after a storm. You reach it, restore it, rescue the team, and then find something still running in its old virtual archive. Each chapter has five puzzles, and each one does a job in the story:</p>
+<ul>
+<li><b>Discovery.</b> A beacon that flickers in a number pattern, a note with a hidden word, a switch panel where you have to turn one light on without setting off the alarm.</li>
+<li><b>Reconstruction.</b> A rover to steer through a maze on a tight move budget, mislabeled supply crates, a machine whose rule you have to infer from examples.</li>
+<li><b>Rescue.</b> Packing the most power under a weight and credit limit, a star chart drawn from number clues, and four people crossing a bridge in the dark with one lantern.</li>
+<li><b>Afterimage.</b> Binary switches, tracing a short program by hand, finding the one flipped bit in a grid, and a panel of lights where every press changes its neighbors.</li>
+</ul>
+
+<h2>Built to make them think, not to grade them</h2>
+<p>A few choices matter more than the puzzles themselves.</p>
+<ul>
+<li><b>Wrong answers keep you in the game.</b> The game says “not yet” and invites you to try another approach. Many puzzles show live readouts, so you can experiment and watch what changes.</li>
+<li><b>Hints come one at a time.</b> The first one nudges, the second one nearly gives it away. Using them is fine.</li>
+<li><b>No clock, no leaderboard.</b> Speed isn’t thinking. Some of the best moments are a long pause before the answer clicks.</li>
+<li><b>An honest debrief.</b> At the end you see which puzzles were solved alone, solved with hints or skipped, grouped by type of thinking. It says plainly that it is not an IQ test.</li>
+<li><b>Something to talk about.</b> The debrief ends with a few questions for a conversation at the table, like which puzzle changed the way you thought, and what you would try differently next time.</li>
+</ul>
+
+<h2>Why the name</h2>
+<p><i>Deha</i> is Turkish for genius, a brilliant mind. It sits next to my other projects, which also take their names from Turkish. The name isn’t a label for anyone who plays. It’s a reminder that clear thinking gets built one problem at a time.</p>
+
+<h2>Safe for kids to use</h2>
+<p>DEHA is a single web page. It makes no network requests, loads nothing from other sites, stores nothing and has no sign-up. The console at the bottom looks like a hacker terminal, but it’s part of the game and can’t touch anything outside it. The page also carries a strict security policy, so the browser will only run the game’s own code. If you download the debrief, it’s a text file made on your own device.</p>
+
+<p>If your kids try it, I’d love to hear which puzzle got them.</p>
+<p><a class="btn primary" href="/games/deha/">Play DEHA</a></p>]]></content:encoded>
+  </item>
+  <item>
     <title>Kalkan, and the Toolbox I’ve Kept for Years</title>
     <link>https://mehmet.akcin.net/blog/kalkan-server-hardening/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/kalkan-server-hardening/</guid>

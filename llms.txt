@@ -67,6 +67,8 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt
 
+- [DEHA: A Logic Game I Built to Make My Kids Think](https://mehmet.akcin.net/blog/deha-logic-game-for-kids/) (2026-12-12): DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/, Español https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/, Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
 - [Kalkan, and the Toolbox I’ve Kept for Years](https://mehmet.akcin.net/blog/kalkan-server-hardening/) (2026-12-12): Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/, Español https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/, Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
 - [Bekchi: A Night Watchman for Every Device in Your Home](https://mehmet.akcin.net/blog/bekchi-home-network-security/) (2026-12-11): Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.
