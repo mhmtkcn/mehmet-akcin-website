@@ -87,6 +87,20 @@ class SiteBuildTest(unittest.TestCase):
                     dates = re.findall(r'<small class="project-date">[^<]+<time datetime="([^"]+)">', cards[key])
                     self.assertEqual(dates, [record.get("published", record.get("repository_created")), record["updated"]])
 
+    def test_analytics_markup(self):
+        for l, lang in LANGS.items():
+            home = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(home.count('src="/assets/analytics.js"'), 1)
+            self.assertIn('id="site-visits" hidden', home)
+            blog = (self.site / lang["prefix"].lstrip("/") / "blog" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(blog.count('src="/assets/analytics.js"'), 1)
+            for post in self.posts:
+                article = (self.site / post["langs"][l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(article.count('src="/assets/analytics.js"'), 1)
+            privacy = (self.site / PRIVACY[l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            self.assertIn("goatcounter.com/help/privacy", privacy)
+            self.assertNotIn('src="/assets/analytics.js"', privacy)
+
     def test_feeds_and_sitemap(self):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         sitemap = ElementTree.parse(self.site / "sitemap.xml")

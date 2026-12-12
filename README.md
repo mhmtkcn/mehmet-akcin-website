@@ -41,6 +41,16 @@ project or shipping a meaningful change, then rebuild the four homepages.
 Article publication and revision dates continue to come from each post's
 metadata. The build deliberately does not call external APIs.
 
+## Audience measurement
+
+The homepage and blog load `assets/analytics.js` on mehmet.akcin.net only.
+It uses the public GoatCounter collection endpoint without cookies, ignores
+Do Not Track and Global Privacy Control, and does not collect game visits.
+The homepage footer requests the site's total from GoatCounter's public
+counter endpoint; it stays hidden on errors or when public counts are
+disabled. Enable "Allow adding visitor counts on your website" in the
+GoatCounter dashboard to display it. No credentials belong in this repo.
+
 ## Verification
 
 ```sh
