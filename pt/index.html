@@ -274,6 +274,22 @@
           "@id": "https://mehmet.akcin.net/#person"
         }
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Derbent",
+        "description": "BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data.",
+        "codeRepository": "https://github.com/mhmtkcn/derbent",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        },
+        "url": "https://bgp.akcin.net/"
+      }
     }
   ]
 }
@@ -870,6 +886,15 @@
           <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Abrir o Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Código-fonte</a></div>
         </article>
 
+        <article class="proj" id="p-derbent">
+          <div class="pname"><code>Derbent</code><small>derbent: a passagem vigiada que toda caravana tinha de atravessar</small><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
+          <div class="pbody">
+            <p>Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra.</p>
+            <p class="pq"><b class="na">Sem criptografia própria</b><span>O Derbent não faz criptografia nenhuma. Ele lê dados públicos de roteamento, e o status pós-quântico dele é o que o servidor web na frente oferecer.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Abrir o Derbent</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Código-fonte</a></div>
+        </article>
+
         <article class="proj" id="p-deha">
           <div class="pname"><code>DEHA</code><small>deha: gênio, uma mente brilhante</small><small class="project-date">Publicado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
           <div class="pbody">
@@ -1119,7 +1144,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
     <span id="site-visits" hidden>Visitas ao site: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-12T22:55+00:00">2026-12-12 22:55 UTC</time> · v1.119</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-12T23:12+00:00">2026-12-12 23:12 UTC</time> · v1.120</span>
   </div>
 </footer>
 
@@ -1244,6 +1269,7 @@
   var CMDS = [
     { t: 'Verificar um domínio com o PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Traçar uma rota com o Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
+    { t: 'Verificar o roteamento com o Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },
     { t: 'Ferman DNS', k: 'dns authoritative server zone dnssec', h: '#p-ferman', s: '#ferman' },
     { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
