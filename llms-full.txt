@@ -109,15 +109,31 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 # Running AI at Home: NVIDIA DGX Spark vs. Mac Studio
 
-Two 128 GB computers, two large language models and a practical answer to which one I would buy.
+Five local LLMs on two 128 GB machines. What I’d install first at home and what I’d use to build software.
 
 By Mehmet Akcin, December 12, 2026. URL: https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/
 
 A lot of people ask me what computer they need to run their own AI. I like the idea of keeping family documents, code and private conversations on a machine I control. But a good chat experience matters too. If it takes a minute to answer every small question, nobody at home will use it.
 
-Let's compare two machines with 128 GB of shared CPU and GPU memory: the NVIDIA DGX Spark and Apple's Mac Studio with M4 Max. I picked two models that are genuinely different: OpenAI's GPT-OSS 120B, a text reasoning model, and Alibaba's Qwen 3.8 Flash Next, which handles images as well as text. Both can run locally with compressed weights and sensible context settings.
+## My top five on each machine
 
-## What the numbers say
+I’d give these two computers different jobs. On the Mac Studio I want an assistant the whole family can use. On the DGX Spark I want to work on code and test software before it goes on a CUDA server. That’s why my first pick changes. These are my priorities, not a speed ranking.
+
+Model · Download | Mac Studio | DGX Spark
+GPT-OSS 120B · 65 GB — Compare two insurance policies and point me to the clauses that differ. | #1 | #2
+Gemma 3 27B · 17 GB — Read a photo of a school notice and pull out the dates. | #2 | #4
+Devstral 24B · 14 GB — Trace a failing test across several files and suggest a small fix. | #3 | #1
+Llama 3.3 70B · 43 GB — Turn a Spanish meeting transcript into an English summary. | #4 | #3
+Qwen 3.8 Flash Next · 98 GB — Work through a report with charts when I can dedicate the machine to it. | #5 | #5
+
+## Why Qwen comes last
+
+It’s a question of space. I’d try the 17 GB Gemma download for a screenshot before loading a roughly 98 GB Qwen file. Those are file sizes, not total memory use. The operating system, image processing and conversation history need room too. Start with one model and a 4,096-token context on either machine.
+For Qwen, the table links to an IQ3_M file, not the version tested below. The same publisher’s Q4_K_M file alone is about 131 GB. Check the format before downloading and use a compatible vision projector for images.
+
+## Where we have speed data
+
+I found a head-to-head test for two of the five: OpenAI’s GPT-OSS 120B and Alibaba’s Qwen 3.8 Flash Next. I don’t have comparable figures for Gemma, Devstral or Llama on this pair of machines.
 
 Apple's M4 Max with a 40-core GPU has 546 GB/s of memory bandwidth; Spark has 273 GB/s. Think of that as how much data the chip can move each second. The Mac has twice the bandwidth, but that doesn't mean it is twice as fast at everything.
 
@@ -131,7 +147,7 @@ For software development, Spark also gives you the Linux and CUDA environment th
 
 ## What I would buy
 
-My pick for home is the Mac Studio with M5 Max, 128 GB of memory and a 2 TB SSD or larger, running GPT-OSS 120B first. The newer M5 Max has up to 614 GB/s of memory bandwidth; the measured chart above is for the M4 Max, not the M5. Add Qwen if you need image understanding. Start with a modest context limit, and keep only one large model loaded at a time.
+My pick for home is the Mac Studio with M5 Max, 128 GB of memory and a 2 TB SSD or larger, running GPT-OSS 120B first. The newer M5 Max has up to 614 GB/s of memory bandwidth; the measured chart above is for the M4 Max, not the M5. For photos, I’d start with Gemma. Start with a modest context limit, and keep only one large model loaded at a time.
 
 If my main job were CUDA development or preparing models for GPU servers, I'd buy Spark instead. For everyone else looking for a private AI at home, the Mac is my choice. The right test is whether the people who live with you actually want to use it.
 
@@ -184,6 +200,11 @@ Longer bars mean more bandwidth or more output per second; for waiting time, sho
 - Apple – current Mac Studio technical specifications: https://www.apple.com/mac-studio/specs/
 - OpenAI – GPT-OSS 120B: https://huggingface.co/openai/gpt-oss-120b
 - Ollama – Qwen3.8-Flash-Next: https://ollama.com/library/qwen3.8-flash-next
+- GPT-OSS 120B: https://ollama.com/library/gpt-oss:120b
+- Gemma 3 27B: https://ollama.com/library/gemma3:27b
+- Devstral 24B: https://ollama.com/library/devstral:24b
+- Llama 3.3 70B: https://ollama.com/library/llama3.3:70b
+- Qwen 3.8 Flash Next: https://huggingface.co/vultr/Qwen3.8-Flash-Next-GGUF
 
 
 ---
