@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/es/feed.xml">
+<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Aviso poscuántico de la NSA: las 6 acciones inmediatas | Mehmet Akcin">
@@ -34,7 +35,7 @@
 <meta name="twitter:creator" content="@mhmdatx">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/2026-12-03-nsa-post-quantum-es.png">
 <meta property="article:published_time" content="2026-12-03">
-<meta property="article:modified_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-12">
 <meta property="article:author" content="https://mehmet.akcin.net/">
 <meta property="article:tag" content="criptografía poscuántica">
 <meta property="article:tag" content="migración PQC">
@@ -62,7 +63,7 @@
       "description": "La NSA pide migrar ya a la criptografía poscuántica. Las seis acciones en lenguaje sencillo, qué cambió esta semana y un plan de 30 días para su equipo.",
       "inLanguage": "es-CO",
       "datePublished": "2026-12-03",
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-12",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -428,6 +429,26 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
 </style>
 </head><body>
 <header class="bar">
@@ -455,7 +476,7 @@
       <h1 itemprop="headline">La NSA dice que hay que migrar ya a la criptografía poscuántica. <span class="grad">Esto es lo que yo haría primero.</span></h1>
       <p class="dek">Las seis acciones inmediatas en lenguaje sencillo, qué cambió realmente esta semana y un plan de 30 días para equipos de redes, nube y seguridad.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><b itemprop="author">Mehmet Akcin</b><br>
-        <time itemprop="datePublished" datetime="2026-12-03">3 de diciembre de 2026</time> · 8 min de lectura</span></div>
+        <time itemprop="datePublished" datetime="2026-12-03">3 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-12">12 de diciembre de 2026</time> · 8 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">3 de diciembre de 2026</div></div>
@@ -479,7 +500,7 @@
 <li><b>Qué significa.</b> No hay evidencia pública de una ruptura práctica. El riesgo son los datos grabados hoy y descifrados después, y el hardware comprado ahora que no se pueda actualizar.</li>
 <li><b>Mi recomendación.</b> No espere más detalles. Empiece este mes: nombre un responsable, haga el inventario de lo que está expuesto a internet, active TLS 1.3 con intercambio de claves híbrido donde su software ya lo soporte y exija requisitos poscuánticos en cada nueva orden de compra.</li>
 <li><b>Lo que voy a hacer en EdgeUno.</b> Esta semana nombro a un responsable de la migración, con presupuesto y mi respaldo. En 30 días ese equipo me trae un plan con fechas hecho por ellos. Desde enero no compramos equipos de red ni de seguridad sin una hoja de ruta poscuántica por escrito del proveedor. Y compartiremos nuestro plan con los clientes que lo pidan.</li>
-</ul>
+</ul><figure class="post-visual"><figcaption>Plan de migración de 30 días</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Semana 1 · Responsable</summary><p>Nombre un responsable e identifique los sistemas expuestos a internet.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Semana 2 · Inventario</summary><p>Identifique dónde se usa criptografía y qué se puede actualizar.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Semana 3 · Pruebas</summary><p>Pruebe el intercambio híbrido de claves en software compatible.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Semana 4 · Plan</summary><p>Defina fechas y requisitos para proveedores.</p></details></div></figure>
 <p>Cuando la NSA publicó <i>Immediate Actions to Push Toward Post-Quantum</i>, mi línea de tiempo en X se dividió en dos. La mitad decía que el cifrado está roto. La otra mitad decía que no hay nada nuevo. Ninguna de las dos tiene toda la razón, y el trabajo de verdad está en medio.</p>
 <h2 id="por-qu-le-presto-atencin">Por qué le presto atención</h2>
 <p>Trabajé en ICANN de 2006 a 2013. Formé parte del equipo que operaba L-root, uno de los 13 servidores raíz de internet, y en enero de 2010 fue el primer servidor raíz en servir datos DNSSEC. También estuve en el equipo de diseño original que firmó la zona raíz del DNS, con ICANN como titular de la clave de firma de claves de la raíz (KSK). También fui el Administrador de Ceremonias de ICANN para las operaciones de la KSK. Es la persona que dirige la ceremonia de claves: cada paso con la clave raíz se hace bajo la dirección del Administrador de Ceremonias, frente a los Oficiales Criptográficos de la comunidad y los auditores. ICANN describió la firma de la raíz como la mayor mejora estructural del DNS en veinte años. Ese proyecto me dejó una lección que no olvido. Cambiar la criptografía de internet casi nunca es un problema de matemáticas. Las matemáticas estaban listas mucho antes que nosotros. Lo que toma años es encontrar cada lugar donde vive la criptografía vieja, lograr que los fabricantes entreguen, y resolver qué hacer con los equipos que nadie puede actualizar. El cambio de la clave raíz lo volvió a demostrar: se planeó para octubre de 2017, se aplazó y se completó en octubre de 2018.</p>
@@ -569,7 +590,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

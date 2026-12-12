@@ -118,6 +118,28 @@ class SiteBuildTest(unittest.TestCase):
                 self.assertEqual(links, expected)
                 self.assertEqual(feed.findtext("channel/language"), lang["html"].lower())
 
+    def test_article_visuals_and_search_metadata(self):
+        import json
+        import re
+        for post in self.posts:
+            for l in LANGS:
+                page = (self.site / post["langs"][l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+                self.assertIn('class="post-visual"', page)
+                self.assertIn('href="' + SITE + '/llms.txt"', page)
+                blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+                article = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "BlogPosting")
+                self.assertEqual(article["author"]["@id"], SITE + "/#person")
+                self.assertEqual(article["dateModified"], post["updated"].isoformat())
+        for l, lang in LANGS.items():
+            page = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+            self.assertTrue(any(x.get("@type") == "WebSite" and x.get("url") == SITE + "/" for x in blocks))
+        text = (self.site / "llms-full.txt").read_text(encoding="utf-8")
+        self.assertIn("48.29 tok/s", text)
+        self.assertIn("14.31 s", text)
+        self.assertNotIn(".cmap{width:", text)
+        self.assertIn("OAI-SearchBot", (self.site / "robots.txt").read_text())
+
     def test_invalid_build_epoch(self):
         env = dict(self.env, SOURCE_DATE_EPOCH="not-a-date")
         result = subprocess.run([sys.executable, "build.py"], cwd=self.site,

@@ -1,5 +1,5 @@
 # mehmet.akcin.net: search engines and AI assistants are welcome.
-# Facts for AI systems: https://mehmet.akcin.net/llms.txt
+# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt
 
 User-agent: Googlebot
 User-agent: Bingbot

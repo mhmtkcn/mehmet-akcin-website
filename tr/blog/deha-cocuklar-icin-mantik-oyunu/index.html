@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/deha-logic-game-for-kids/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
+<link rel="alternate" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="DEHA: Çocuklar İçin Ücretsiz Mantık Bulmacası Oyunu | Mehmet Akcin">
@@ -418,6 +419,26 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
 </style>
 </head><body>
 <header class="bar">
@@ -470,7 +491,7 @@
 <li><b>Ne istiyor?</b> Örüntü yakalamak, akıl yürütmek, önünü görmek, biraz ikili sayı sistemi ve birkaç satırlık sahte kod okumak. Günlük hesabın ötesinde matematik yok.</li>
 <li><b>Yanlış cevaba ne diyor?</b> Onu bir ipucu sayıyor. Her bulmacada iki ipucu ve bir atla düğmesi var; süre sınırı yok.</li>
 <li><b>Baştan gizlilik.</b> Hesap yok, reklam yok, takip yok. Yazdığınız hiçbir şey tarayıcınızdan dışarı çıkmıyor.</li>
-</ul>
+</ul><figure class="post-visual"><figcaption>Dört bölüm · her birinde beş bulmaca</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Keşif</summary><p>Örüntüler, gizli sözcükler ve anahtarlar.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Yeniden kurma</summary><p>Rota planlama, etiket ve kural çıkarımı.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Kurtarma</summary><p>Bütçe, yıldız haritası ve ileri planlama.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Son görüntü</summary><p>İkili sayılar, kod takibi ve mantık.</p></details></div></figure>
 
 <p>Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım.</p>
 
@@ -545,7 +566,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T15:14+00:00">2026-12-12 15:14 UTC</time> · v1.81</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T12:00+00:00">2026-12-12 12:00 UTC</time> · v1.113</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

@@ -8,6 +8,15 @@
   <language>pt-br</language>
   <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
+    <title>IA em casa: NVIDIA DGX Spark ou Mac Studio?</title>
+    <link>https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Dois computadores com 128 GB, dois modelos e minha escolha para IA privada em casa.</description>
+    <content:encoded><![CDATA[<p><i>Dois computadores com 128 GB, dois modelos e minha escolha para IA privada em casa.</i></p><p>Qual computador preciso para rodar minha própria IA? Gosto da ideia de manter documentos da família, código e conversas privadas em uma máquina que controlo. Mas, se cada pergunta levar um minuto, ninguém em casa vai usar.</p><p>Vamos comparar o DGX Spark e o Mac Studio M4 Max, ambos com 128 GB de memória compartilhada entre CPU e GPU. Escolhi dois modelos diferentes: GPT-OSS 120B da OpenAI, voltado ao raciocínio em texto, e Qwen 3.8 Flash Next da Alibaba, que também interpreta imagens. Os dois podem rodar localmente com pesos comprimidos e contexto moderado.</p><h2>O que dizem os números</h2><p>O M4 Max com GPU de 40 núcleos tem 546 GB/s de largura de banda de memória; o Spark tem 273 GB/s. O Mac pode transportar o dobro dos dados, mas isso não significa o dobro da velocidade em tudo.</p><p>Um <a href="https://aimultiple.com/dgx-spark-alternatives">teste independente da AIMultiple</a> rodou os dois modelos com llama.cpp, Metal no Mac e CUDA no Spark: 8.192 tokens de entrada e 1.024 de saída. Os gráficos usam resultados publicados, não medições minhas. GPT-OSS usou MXFP4 e Qwen quantização mista de 4,27 bits, um modelo por vez.</p><h2>Depende do trabalho</h2><p>O Mac terminou o relatório do GPT-OSS a 48,29 tokens/s (Spark: 41,20) e o do Qwen a 26,56 tokens/s (Spark: 23,36). O Spark começou a gerar antes, especialmente com entradas longas. Velocidade entre modelos diferentes não mede inteligência, e cada carga de trabalho muda o resultado. Para desenvolver software Linux e CUDA para data centers, o Spark tem vantagem.</p><h2>O que eu compraria</h2><p>Para casa escolheria o <b>Mac Studio M5 Max de 128 GB com SSD de pelo menos 2 TB</b>, começando pelo GPT-OSS 120B. O M5 Max chega a 614 GB/s; os números dos gráficos são do M4 Max. Acrescentaria Qwen se precisasse de imagens. Um modelo grande por vez, com contexto moderado.</p><p>Se meu trabalho principal fosse desenvolver para CUDA, escolheria o Spark. Em casa, o que importa é que a família realmente queira usar a IA.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>O dia em que geramos a chave raiz do DNS</title>
     <link>https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/</guid>
