@@ -76,6 +76,14 @@
         <div class="group-h"><h3>On your servers</h3><p>Looks after the machines everything else runs on.</p></div>
         <div class="pgrid">
 
+        <article class="proj" id="p-kalkan">
+          <div class="pname"><code>Kalkan</code><small>kalkan: the shield that takes the first blow</small></div>
+          <div class="pbody">
+            <p>A careful hardening tool for Linux and BSD servers. It checks your SSH and firewall settings, writes out a plan, and changes nothing until you approve it from the console, with a backup and a one-line rollback. Start with <code>kalkan audit</code>: it only reads, and changes nothing. Version 0.1 is experimental, so try it on a test machine first.</p>
+            <p class="pq"><b class="na">No crypto of its own</b><span>Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="/blog/kalkan-server-hardening/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Source</a></div>
+        </article>
         <article class="proj" id="p-hekim">
           <div class="pname"><code>Hekim</code><small>hekim: the physician who looked after the palace every day</small></div>
           <div class="pbody">

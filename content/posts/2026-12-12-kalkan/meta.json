@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-12",
+  "langs": {
+    "en": {
+      "slug": "kalkan-server-hardening",
+      "title": "Kalkan, and the Toolbox I’ve Kept for Years",
+      "seo_title": "Kalkan: Careful Linux and BSD Server Hardening, Open Source | Mehmet Akcin",
+      "subtitle": "I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.",
+      "description": "Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.",
+      "keywords": [
+        "server hardening",
+        "SSH hardening",
+        "Linux security",
+        "FreeBSD",
+        "OpenBSD",
+        "nftables",
+        "PF firewall",
+        "open source",
+        "sysadmin tools"
+      ],
+      "card": "Kalkan, and the toolbox I’ve kept for years."
+    },
+    "tr": {
+      "slug": "kalkan-sunucu-sertlestirme",
+      "title": "Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu",
+      "seo_title": "Kalkan: Linux ve BSD Sunucular için Temkinli, Açık Kaynak Sıkılaştırma | Mehmet Akcin",
+      "subtitle": "Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.",
+      "description": "Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.",
+      "keywords": [
+        "sunucu sıkılaştırma",
+        "SSH güvenliği",
+        "Linux güvenliği",
+        "FreeBSD",
+        "OpenBSD",
+        "nftables",
+        "açık kaynak"
+      ],
+      "card": "Kalkan ve yıllardır biriktirdiğim araç kutusu."
+    },
+    "es": {
+      "slug": "kalkan-endurecimiento-de-servidores",
+      "title": "Kalkan y la caja de herramientas que he guardado por años",
+      "seo_title": "Kalkan: endurecimiento cuidadoso de servidores Linux y BSD, código abierto | Mehmet Akcin",
+      "subtitle": "Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.",
+      "description": "Kalkan es una herramienta de código abierto para endurecer servidores Linux y BSD: auditoría de SSH y firewall, un plan revisable y cambios solo desde la consola, con respaldo y reversión.",
+      "keywords": [
+        "endurecimiento de servidores",
+        "seguridad SSH",
+        "seguridad Linux",
+        "FreeBSD",
+        "OpenBSD",
+        "nftables",
+        "código abierto"
+      ],
+      "card": "Kalkan y la caja de herramientas que he guardado por años."
+    },
+    "pt": {
+      "slug": "kalkan-hardening-de-servidores",
+      "title": "Kalkan e a caixa de ferramentas que guardo há anos",
+      "seo_title": "Kalkan: hardening cuidadoso de servidores Linux e BSD, open source | Mehmet Akcin",
+      "subtitle": "Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus próprios servidores. A mais nova é o Kalkan, uma ferramenta cuidadosa que verifica o SSH e o firewall, monta um plano e não muda nada até você aprovar pelo console.",
+      "description": "O Kalkan é uma ferramenta open source de hardening para servidores Linux e BSD: auditoria de SSH e firewall, plano revisável e mudanças só pelo console, com backup e rollback.",
+      "keywords": [
+        "hardening de servidores",
+        "segurança SSH",
+        "segurança Linux",
+        "FreeBSD",
+        "OpenBSD",
+        "nftables",
+        "open source"
+      ],
+      "card": "Kalkan e a caixa de ferramentas que guardo há anos."
+    }
+  },
+  "sources": [
+    [
+      "Kalkan on GitHub",
+      "https://github.com/mhmtkcn/kalkan"
+    ],
+    [
+      "OpenBSD manual: sshd_config, including Match blocks and authentication options",
+      "https://man.openbsd.org/sshd_config"
+    ],
+    [
+      "nftables, the Linux packet filtering framework",
+      "https://netfilter.org/projects/nftables/"
+    ],
+    [
+      "OpenBSD manual: pf.conf",
+      "https://man.openbsd.org/pf.conf"
+    ],
+    [
+      "CIS Benchmarks, OS-specific hardening guidance",
+      "https://www.cisecurity.org/cis-benchmarks"
+    ],
+    [
+      "PQ Ready, a post-quantum readiness checker",
+      "https://pq.akcin.net"
+    ]
+  ]
+}

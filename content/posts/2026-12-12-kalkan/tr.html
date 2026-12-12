@@ -1,0 +1,35 @@
+<h2>Kısaca</h2>
+<ul>
+<li><b>Bu araçlar neden var?</b> Yıllardır kendi sunucularımda çalıştırdığım betik ve küçük programlarla dolu bir klasör tutuyorum. Şimdi onları toparlayıp ücretsiz ve açık kaynak olarak yayımlıyorum, başkaları sıfırdan yazmak zorunda kalmasın diye.</li>
+<li><b>En yenisi Kalkan.</b> Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı kurulumunuzu kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeyi değiştirmez.</li>
+<li><b>Artık sekiz araç var.</b> Her biri tek bir iş yapıyor ve adını Osmanlı tarihinden alıyor. <a href="/tr/">Ana sayfamda</a> her birinin bir isteğin yolunda nerede durduğunu görebilirsiniz.</li>
+<li><b>Kalkan henüz çok yeni.</b> 0.1 sürümü deneysel. Önemli bir sistemden önce bir test makinesinde deneyin.</li>
+</ul>
+
+<p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
+
+<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi.</p>
+
+<h2>Neden bu isim?</h2>
+<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Bu aracın işi de bu: biri denemeden önce sunucudaki kolay kapıları kapatmak.</p>
+
+<h2>Ne yapıyor?</h2>
+<ol>
+<li><b>Bakar.</b> <code>kalkan audit</code>, SSH sunucunuzun gerçekten kullandığı ayarları okur, bir güvenlik duvarının çalışıp çalışmadığına bakar ve ilgilenmeniz gerekenleri listeler. Sadece okur, hiçbir şeyi değiştirmez.</li>
+<li><b>Planlar.</b> Bir profil seçersiniz: dengeli, sıkı ya da küçük bir JSON dosyasındaki kendi ayarlarınız. Kalkan tam olarak neyi değiştireceğini yazar. Sunucuları yönettiğiniz ağları verirseniz, plana SSH’a sadece o ağlardan erişilmesine izin veren bir güvenlik duvarı kuralı da eklenir.</li>
+<li><b>Sadece siz konsoldayken değiştirir.</b> Uygulamak için root yetkisi, açık bir onay ve SSH’a bağlı olmayan bir konsolunuz olduğuna dair beyanınız gerekir. Kalkan SSH yapılandırmasının yedeğini alır, yenisini yazmadan önce <code>sshd</code> ile kontrol eder ve SSH’ı sizin yerinize asla yeniden başlatmaz. Geri almak tek komut.</li>
+</ol>
+
+<h2>Neden bu kadar temkinli?</h2>
+<p>Bir sunucuyu kaybetmenin en hızlı yolu, SSH’ı bir SSH oturumunun içinden sıkılaştırmaktır. Klasik bir hatadır ve bunu kolaylaştıran bir sıkılaştırma aracı, hiç olmamasından daha kötüdür. Kalkan bu yüzden sizi dışarıda bırakmamak üzerine kurulu. Keyboard-interactive girişe dokunmaz, çünkü çok faktörlü kimlik doğrulama çoğu zaman onunla çalışır. Ayarlarını dosyanın başında açıkça işaretlenmiş tek bir blokta tutar, böylece görebilir ve kaldırabilirsiniz. Ve neyi kontrol etmediğini açıkça söyler; olduğundan daha kesin görünen bir puan vermez.</p>
+<p>Güvenlik duvarı kuralı da aynı mantıkla çalışır. Kendi tablosunda durur, mevcut kurallarınıza dokunmaz, bir sonraki yeniden başlatmaya kadar geçerlidir ve o tabloyu ancak Kalkan’ın kendi makbuzu tekrar kaldırabilir.</p>
+
+<h2>Kuantum bilgisayarlara hazır mı?</h2>
+<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
+
+<h2>Deneyin</h2>
+<pre><code>git clone https://github.com/mhmtkcn/kalkan
+cd kalkan &amp;&amp; go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit</code></pre>
+<p>Son satır sadece okur. Kalkan; Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD’yi hedefliyor ve Apache-2.0 lisansıyla <a href="https://github.com/mhmtkcn/kalkan">github.com/mhmtkcn/kalkan</a> adresinde. 0.1 sürümü deneysel ve bu sistemlerin hepsinde henüz tam olarak test edilmedi; lütfen önce bir sunucunun kopyasında çalıştırın.</p>
+<p>Bunları yayımlamamın bütün amacı bu. Biri size bir hafta sonu kazandırırsa, değmiş demektir. Bir şey bozulursa ya da araç olmayı hak eden kendi betiğiniz varsa, bir issue açın veya bana <a href="https://x.com/mhmdatx">X</a> ya da <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>

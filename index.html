@@ -7,7 +7,7 @@
 <title>Mehmet Akcin | Open-source internet tools, CEO of EdgeUno</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin builds open-source internet tools: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim. Founder and CEO of EdgeUno.">
+<meta name="description" content="Mehmet Akcin builds open-source internet tools: PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim and Kalkan. Founder and CEO of EdgeUno.">
 <link rel="canonical" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -22,7 +22,7 @@
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
 <meta property="og:title" content="Mehmet Akcin — small tools for the internet nobody sees">
-<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim. Open source, one program each. By day, founder and CEO of EdgeUno.">
+<meta property="og:description" content="PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim and Kalkan. Open source, one program each. By day, founder and CEO of EdgeUno.">
 <meta property="og:url" content="https://mehmet.akcin.net/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -54,7 +54,7 @@
   "name": "Mehmet Akcin | Open-source internet tools, CEO of EdgeUno",
   "inLanguage": "en",
   "dateCreated": "2026-12-03",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-12",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -64,7 +64,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Founder & CEO",
-    "description": "Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He is an engineer and the named inventor on 10 granted US patents. In his own time he builds open-source internet tools, including PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak and Hekim.",
+    "description": "Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He is an engineer and the named inventor on 10 granted US patents. In his own time he builds open-source internet tools, including PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim and Kalkan.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -252,6 +252,21 @@
         "codeRepository": "https://github.com/mhmtkcn/hekim",
         "programmingLanguage": "Go",
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Kalkan",
+        "description": "A careful hardening tool for Linux and BSD servers: audits SSH and firewall settings, plans changes, and applies them only from the console with backups and rollback.",
+        "codeRepository": "https://github.com/mhmtkcn/kalkan",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/Apache-2.0.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         }
@@ -490,23 +505,37 @@
   .dayjob { font-size: 16px; color: var(--muted); margin: 0; }
   .dayjob a { font-weight: 500; }
 
-  /* the route: one job per stop, a packet crosses it once */
-  .routebox { position: relative; margin-top: 72px; }
-  .route { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, 1fr); counter-reset: none; }
-  .route::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 15px; height: 2px; background: var(--route); }
-  .route li { position: relative; text-align: center; padding: 0 6px; }
-  .route a { display: block; color: var(--ink); text-decoration: none; padding-top: 44px; border-radius: 10px; }
-  .route a::before { content: ""; position: absolute; left: 50%; top: 7px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  /* the full picture: five places a request passes, one tool per job, a clock under all of it */
+  .routebox { margin-top: 72px; --stop: calc(100% / 16); }
+  .jwrap { position: relative; }
+  .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
+  .jcap b { color: var(--ink); font-weight: 600; }
+  .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 2fr 1fr 2fr; }
+  .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
+  .jz { position: relative; padding: 0 3px; }
+  .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
+  .jz ol { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
+  .jz li { position: relative; text-align: center; padding: 0 4px; }
+  .journey a, .clock { color: var(--ink); text-decoration: none; border-radius: 10px; }
+  .journey a { display: block; padding-top: 30px; }
+  .journey a::before { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
     background: var(--bg); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
-  .route a:hover code, .route a:focus-visible code { color: var(--signal); }
-  .route a:hover::before { border-color: var(--signal); }
-  .route code { display: block; font-size: clamp(15px, 1.6vw, 19px); color: var(--ink); transition: color .2s; }
-  .route span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
-  .routebox .pkt { position: absolute; top: 12px; left: calc(100% / 12); width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--signal);
+  .journey a:hover code, .journey a:focus-visible code, .clock:hover code, .clock:focus-visible code { color: var(--signal); }
+  .journey a:hover::before { border-color: var(--signal); }
+  .journey code { display: block; font-size: clamp(15px, 1.5vw, 18px); color: var(--ink); transition: color .2s; }
+  .journey a span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+  .clock { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 0; padding: 14px 4px 0; text-align: center; }
+  .clock::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 0; height: 0; border-top: 2px dashed var(--route); }
+  .clock code { font-size: 16px; color: var(--ink); white-space: nowrap; transition: color .2s; }
+  .clock code::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--signal); box-sizing: border-box;
+    background: conic-gradient(var(--signal) 0 25%, transparent 0); }
+  .clock span { font-size: 14px; color: var(--muted); line-height: 1.35; }
+  .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
     box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
-  .js .route a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .55s + .35s); }
-  .js .routebox .pkt { animation: travel 3.1s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
-  @keyframes travel { 0% { opacity: 1; left: calc(100% / 12); } 92% { opacity: 1; } 100% { opacity: 0; left: calc(100% - 100% / 12); } }
+  .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
+  .js .routebox .pkt { animation: travel 3.85s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
   @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
   /* try it */
@@ -618,16 +647,22 @@
   }
   @media (max-width: 760px) {
     .earlier, .hello-links, .lead ul { grid-template-columns: 1fr; }
-    .routebox { margin-top: 40px; } .route { grid-template-columns: 1fr; }
-    .route::before { left: 15px; right: auto; top: 16px; bottom: 16px; width: 2px; height: auto; }
-    .route li { text-align: left; padding: 0; }
-    .route a { padding: 8px 0 8px 44px; }
-    .route a::before { left: 7px; top: 13px; margin-left: 0; }
-    .route code { display: inline; margin-right: 8px; }
-    .route span { display: inline; }
-    .routebox .pkt { left: 12px; top: 16px; margin-left: 0; }
-    .js .routebox .pkt { animation-name: travel-down; }
-    @keyframes travel-down { 0% { opacity: 1; top: 16px; } 92% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 24px); } }
+    .routebox { margin-top: 40px; }
+    .journey { grid-template-columns: 1fr; }
+    .journey::before { left: 15px; right: auto; top: 24px; bottom: 16px; width: 2px; height: auto; }
+    .jz { padding: 0; }
+    .jzl { margin: 14px 0 4px 44px; padding-top: 0; border-top: 0; text-align: left; }
+    .jz:first-child .jzl { margin-top: 0; }
+    .jz ol { grid-template-columns: 1fr; }
+    .jz li { text-align: left; padding: 0; }
+    .journey a { padding: 7px 0 7px 44px; }
+    .journey a::before { left: 7px; top: 12px; margin-left: 0; }
+    .journey code { display: inline; margin-right: 8px; }
+    .journey a span { display: inline; }
+    .clock { justify-content: flex-start; flex-wrap: wrap; gap: 4px 0; padding: 14px 0 0 0; text-align: left; }
+    .clock::before { left: 0; right: 0; }
+    .clock span { flex-basis: 100%; }
+    .routebox .pkt { display: none; }
     .hero { padding-top: 36px; }
     .try { grid-template-columns: minmax(0, 1fr); }
   }
@@ -643,7 +678,7 @@
     .pat li { grid-template-columns: 1fr auto; } .pat li span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .js .route a::before { animation: none; border-color: var(--signal); background: var(--signal); }
+    .js .journey a::before { animation: none; border-color: var(--signal); background: var(--signal); }
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
@@ -753,15 +788,26 @@
     </div>
 
     <div class="routebox">
-    <ol class="route" aria-label="Where each tool sits on the path a request takes">
-      <li style="--i:0"><a href="#p-sancak"><code>sancak</code><span>announces the route</span></a></li>
-      <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
-      <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li>
-      <li style="--i:3"><a href="#p-zamantp"><code>zamantp</code><span>keeps the time</span></a></li>
-      <li style="--i:4"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li>
-      <li style="--i:5"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li>
+    <p class="jcap"><b>The full picture.</b> One request, from a device at home to your server, and the tool that looks after each step.</p>
+    <div class="jwrap">
+    <ol class="journey" aria-label="Where each tool sits on the path a request takes">
+      <li class="jz" style="--n:1"><span class="jzl">at home</span><ol>
+        <li style="--i:0"><a href="#p-bekchi"><code>bekchi</code><span>watches the devices</span></a></li></ol></li>
+      <li class="jz" style="--n:2"><span class="jzl">finding the server</span><ol>
+        <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
+        <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li></ol></li>
+      <li class="jz" style="--n:2"><span class="jzl">getting there</span><ol>
+        <li style="--i:3"><a href="#p-sancak"><code>sancak</code><span>announces the route</span></a></li>
+        <li style="--i:4"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
+      <li class="jz" style="--n:1"><span class="jzl">on the wire</span><ol>
+        <li style="--i:5"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
+      <li class="jz" style="--n:2"><span class="jzl">at the server</span><ol>
+        <li style="--i:6"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
+        <li style="--i:7"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
+    </div>
+    <a class="clock" href="#p-zamantp"><code>zamantp</code><span>keeps every clock on the path in step, so certificates, DNSSEC and logs can be trusted</span></a>
     </div>
 
   </div>
@@ -771,6 +817,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/blog/kalkan-server-hardening/">
+          <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
+          <h3>Kalkan, and the Toolbox I’ve Kept for Years</h3>
+          <p>Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.</p>
+          <span class="more">Read →</span>
+        </a>
         <a class="card post-card" href="/blog/bekchi-home-network-security/">
           <time datetime="2026-12-11">December 11, 2026 · 5 min read</time>
           <h3>Bekchi: A Night Watchman for Every Device in Your Home</h3>
@@ -781,12 +833,6 @@
           <time datetime="2026-12-11">December 11, 2026 · 6 min read</time>
           <h3>Latin America&#x27;s Internet Lands on a Few Beaches. Is That Enough for What Comes Next?</h3>
           <p>A map of Latin America&#x27;s subsea cables and 665 data centers: São Paulo, Fortaleza, the Pacific coast, the Caribbean, and a capacity outlook to 2031.</p>
-          <span class="more">Read →</span>
-        </a>
-        <a class="card post-card" href="/blog/hekim-linux-security-patching/">
-          <time datetime="2026-12-10">December 10, 2026 · 5 min read</time>
-          <h3>Hekim: A Daily House Call for Every Linux Server</h3>
-          <p>Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.</p>
           <span class="more">Read →</span>
         </a>
       </div>
@@ -871,6 +917,14 @@
         <div class="group-h"><h3>On your servers</h3><p>Looks after the machines everything else runs on.</p></div>
         <div class="pgrid">
 
+        <article class="proj" id="p-kalkan">
+          <div class="pname"><code>Kalkan</code><small>kalkan: the shield that takes the first blow</small></div>
+          <div class="pbody">
+            <p>A careful hardening tool for Linux and BSD servers. It checks your SSH and firewall settings, writes out a plan, and changes nothing until you approve it from the console, with a backup and a one-line rollback. Start with <code>kalkan audit</code>: it only reads, and changes nothing. Version 0.1 is experimental, so try it on a test machine first.</p>
+            <p class="pq"><b class="na">No crypto of its own</b><span>Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="/blog/kalkan-server-hardening/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Source</a></div>
+        </article>
         <article class="proj" id="p-hekim">
           <div class="pname"><code>Hekim</code><small>hekim: the physician who looked after the palace every day</small></div>
           <div class="pbody">
@@ -1046,7 +1100,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-11T23:41+00:00">2026-12-11 23:41 UTC</time> · v1.72</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T14:52+00:00">2026-12-12 14:52 UTC</time> · v1.79</span>
   </div>
 </footer>
 
@@ -1176,6 +1230,7 @@
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
+    { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patents', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/blog/', s: '/blog' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },

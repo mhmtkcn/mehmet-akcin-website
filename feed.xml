@@ -6,7 +6,50 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Kalkan, and the Toolbox I’ve Kept for Years</title>
+    <link>https://mehmet.akcin.net/blog/kalkan-server-hardening/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/kalkan-server-hardening/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.</description>
+    <content:encoded><![CDATA[<p><i>I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.</i></p><h2>The short version</h2>
+<ul>
+<li><b>Why these tools exist.</b> For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.</li>
+<li><b>The newest one is Kalkan,</b> a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.</li>
+<li><b>There are eight now,</b> each doing one job, and each named after something from Ottoman history. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</li>
+<li><b>Kalkan is early.</b> Version 0.1 is experimental. Try it on a test machine before anything that matters.</li>
+</ul>
+
+<p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
+
+<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.</p>
+
+<h2>Why the name</h2>
+<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.</p>
+
+<h2>What it does</h2>
+<ol>
+<li><b>It looks.</b> <code>kalkan audit</code> reads the settings your SSH server is actually using, checks whether a firewall is active, and lists what needs your attention. It only reads, and it changes nothing.</li>
+<li><b>It plans.</b> You pick a profile: balanced, strict, or your own settings in a small JSON file. Kalkan writes out exactly what it would change. If you give it the networks you manage servers from, the plan includes a firewall rule that lets only those networks reach SSH.</li>
+<li><b>It changes things only when you’re at the console.</b> Applying needs root, an explicit approval, and your word that you have a console that doesn’t depend on SSH. Kalkan backs up the SSH configuration, checks the new one with <code>sshd</code> before writing it, and never restarts SSH for you. Rolling back is one command.</li>
+</ol>
+
+<h2>Why it’s so careful</h2>
+<p>The quickest way to lose a server is to harden SSH from inside an SSH session. It’s a classic mistake, and a hardening tool that makes it easy is worse than none. So Kalkan is built around not locking you out. It leaves keyboard-interactive login alone, because that’s often how multi-factor authentication works. It keeps its settings in one clearly marked block at the top of the file, so you can see and remove them. And it says plainly what it doesn’t check, rather than handing you a score that looks more certain than it is.</p>
+<p>The firewall rule is the same. It sits in its own table, leaves your existing rules alone, lasts until the next reboot, and only Kalkan’s own receipt lets it remove that table again.</p>
+
+<h2>Is it ready for quantum computers?</h2>
+<p>Kalkan does no cryptography and makes no network connections, so there’s nothing in it for a quantum computer to break. What it doesn’t do yet is check whether your SSH server offers post-quantum key exchange, such as <code>mlkem768x25519-sha256</code> in recent OpenSSH releases. That’s the next check I’m adding.</p>
+
+<h2>Try it</h2>
+<pre><code>git clone https://github.com/mhmtkcn/kalkan
+cd kalkan &amp;&amp; go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit</code></pre>
+<p>The last line only reads. Kalkan targets Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD and OpenBSD, and it’s Apache-2.0 licensed at <a href="https://github.com/mhmtkcn/kalkan">github.com/mhmtkcn/kalkan</a>. Version 0.1 is experimental and hasn’t been through a full test on every one of those systems yet, so please run it on a copy of a server first.</p>
+<p>That’s the whole idea behind publishing these. If one of them saves you a weekend, it was worth it. If something breaks, or you have a script of your own that deserves to be a tool, open an issue or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
   <item>
     <title>Bekchi: A Night Watchman for Every Device in Your Home</title>
     <link>https://mehmet.akcin.net/blog/bekchi-home-network-security/</link>
