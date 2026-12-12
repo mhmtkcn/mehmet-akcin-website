@@ -2,19 +2,19 @@
 # Privacy page, one localized version per language (not word-for-word translations).
 # %%EMAIL%% is replaced at build time with an entity-encoded mailto link.
 
-UPDATED = "2026-12-06"
+UPDATED = "2026-12-12"
 
 PRIVACY = {
 "en": dict(
   path="/privacy/", link="Privacy", title="Privacy", meta_title="Privacy | Mehmet Akcin",
-  desc="How mehmet.akcin.net handles your data: no forms, no analytics, no tracking. What the host and embedded services receive, and how to reach me.",
-  dek="I don’t use analytics or advertising on this site. Below is what your browser stores and what the services that deliver this site receive.",
+  desc="How mehmet.akcin.net handles your data: cookie-free audience measurement, hosting, embedded services and how to reach me.",
+  dek="I use privacy-conscious audience measurement, not advertising. Below is what your browser stores and what the services that deliver this site receive.",
   body="""
 <h2>Who runs this site</h2>
 <p>This is my personal website. I'm Mehmet Akcin, and I'm responsible for it. It is not an EdgeUno website. You can reach me at %%EMAIL%%.</p>
 
 <h2>What I collect</h2>
-<p>Nothing. There are no forms, no accounts, no comments, no analytics, no advertising and no tracking pixels. I don't sell, rent or share data about visitors, because I don't have any.</p>
+<p>There are no forms, accounts, comments or advertising on the main site. I use GoatCounter on the homepage and blog to understand aggregate traffic, including visited pages, referrals, approximate country, browser and device information. GoatCounter does not set visitor cookies or persist IP addresses or full user-agent strings. It temporarily processes IP and browser information to count repeat visits. I do not sell visitor data. See the <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter privacy policy</a>. Analytics are not loaded in the games or when Do Not Track or Global Privacy Control is enabled.</p>
 
 <h2>What your browser keeps</h2>
 <p>If you switch between day and night mode or choose a language, your browser remembers that choice using local storage. It stays on your device, it's never sent to me, and you can clear it any time from your browser settings.</p>
@@ -40,14 +40,14 @@ PRIVACY = {
 """),
 "tr": dict(
   path="/tr/gizlilik/", link="Gizlilik", title="Gizlilik", meta_title="Gizlilik | Mehmet Akcin",
-  desc="mehmet.akcin.net verilerinizi nasıl ele alıyor: form yok, analitik yok, takip yok. Barındırma ve gömülü hizmetlerin ne aldığı ve bana nasıl ulaşacağınız.",
-  dek="Bu sitede analiz araçları veya reklam kullanmıyorum. Aşağıda tarayıcınızın neleri sakladığını ve siteyi sunan hizmetlerin hangi bilgileri aldığını açıklıyorum.",
+  desc="mehmet.akcin.net verilerinizi nasıl ele alıyor: çerezsiz ziyaret istatistikleri, barındırma, gömülü hizmetler ve iletişim.",
+  dek="Bu sitede reklam değil, gizliliğe duyarlı ziyaret istatistikleri kullanıyorum. Aşağıda tarayıcınızın neleri sakladığını ve siteyi sunan hizmetlerin hangi bilgileri aldığını açıklıyorum.",
   body="""
 <h2>Siteyi kim yönetiyor</h2>
 <p>Bu benim kişisel web sitem. Ben Mehmet Akcin, siteden ben sorumluyum. Bu bir EdgeUno sitesi değildir. Bana %%EMAIL%% adresinden ulaşabilirsiniz.</p>
 
 <h2>Hangi verileri topluyorum</h2>
-<p>Hiçbirini. Sitede form, üyelik, yorum, analitik, reklam ya da takip pikseli yok. Ziyaretçilerle ilgili veriyi satmam, kiralamam ya da paylaşmam; zaten elimde böyle bir veri yok.</p>
+<p>Ana sitede form, üyelik, yorum veya reklam yok. Ana sayfada ve blogda toplam ziyaretleri, ziyaret edilen sayfaları, yönlendiren kaynakları, yaklaşık ülkeyi, tarayıcı ve cihaz bilgilerini anlamak için GoatCounter kullanıyorum. GoatCounter ziyaretçi çerezi kullanmaz; IP adreslerini veya tam kullanıcı aracısı bilgilerini kalıcı olarak saklamaz. Tekrarlanan ziyaretleri saymak için IP ve tarayıcı bilgilerini geçici olarak işler. Ziyaretçi verilerini satmam. Bkz. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">GoatCounter gizlilik politikası</a>. Oyunlarda veya Do Not Track ya da Global Privacy Control etkinse analiz yüklenmez.</p>
 
 <h2>Tarayıcınızın sakladıkları</h2>
 <p>Gündüz ve gece modu arasında geçiş yaparsanız ya da bir dil seçerseniz, tarayıcınız bu tercihi yerel depolamada (local storage) hatırlar. Bu bilgi yalnızca cihazınızda kalır, bana gönderilmez ve tarayıcı ayarlarınızdan istediğiniz zaman silebilirsiniz.</p>
@@ -73,14 +73,14 @@ PRIVACY = {
 """),
 "es": dict(
   path="/es/privacidad/", link="Privacidad", title="Privacidad", meta_title="Privacidad | Mehmet Akcin",
-  desc="Cómo maneja sus datos mehmet.akcin.net: sin formularios, sin analítica, sin rastreo. Qué reciben el hosting y los servicios integrados, y cómo contactarme.",
-  dek="En este sitio no uso herramientas de analítica ni publicidad. A continuación explico qué guarda su navegador y qué información reciben los servicios que hacen posible el sitio.",
+  desc="Cómo maneja sus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.",
+  dek="En este sitio uso estadísticas respetuosas de la privacidad, no publicidad. A continuación explico qué guarda su navegador y qué información reciben los servicios que hacen posible el sitio.",
   body="""
 <h2>Quién está detrás de este sitio</h2>
 <p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puede escribirme a %%EMAIL%%.</p>
 
 <h2>Qué datos recojo</h2>
-<p>Ninguno. No hay formularios, cuentas, comentarios, analítica, publicidad ni píxeles de rastreo. No vendo, alquilo ni comparto datos de los visitantes, porque no los tengo.</p>
+<p>En el sitio principal no hay formularios, cuentas, comentarios ni publicidad. Uso GoatCounter en la página de inicio y el blog para conocer el tráfico agregado, incluidas las páginas visitadas, las referencias, el país aproximado y los datos del navegador y dispositivo. GoatCounter no utiliza cookies de visitantes ni almacena de forma persistente las direcciones IP o los agentes de usuario completos. Procesa temporalmente la IP y datos del navegador para contar visitas repetidas. No vendo datos de visitantes. Consulte la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidad de GoatCounter</a>. No se carga la analítica en los juegos ni cuando están activados Do Not Track o Global Privacy Control.</p>
 
 <h2>Lo que guarda su navegador</h2>
 <p>Si cambia entre el modo día y el modo noche o elige un idioma, su navegador recuerda esa preferencia en el almacenamiento local. Se queda en su dispositivo, nunca me llega y puede borrarla cuando quiera desde la configuración del navegador.</p>
@@ -106,14 +106,14 @@ PRIVACY = {
 """),
 "pt": dict(
   path="/pt/privacidade/", link="Privacidade", title="Privacidade", meta_title="Privacidade | Mehmet Akcin",
-  desc="Como o mehmet.akcin.net trata seus dados: sem formulários, sem analytics, sem rastreamento. O que a hospedagem e os serviços incorporados recebem e como falar comigo.",
-  dek="Não uso ferramentas de análise de visitas nem publicidade neste site. Abaixo explico o que seu navegador armazena e quais informações os serviços que disponibilizam o site recebem.",
+  desc="Como o mehmet.akcin.net trata seus dados: estatísticas sem cookies, hospedagem, serviços incorporados e contato.",
+  dek="Uso estatísticas de visitas que respeitam a privacidade, não publicidade. Abaixo explico o que seu navegador armazena e quais informações os serviços que disponibilizam o site recebem.",
   body="""
 <h2>Quem é o responsável</h2>
 <p>Este é o meu site pessoal. Sou Mehmet Akcin e sou o responsável por ele. Não é um site da EdgeUno. Você pode falar comigo pelo %%EMAIL%%.</p>
 
 <h2>Quais dados eu coleto</h2>
-<p>Nenhum. Não há formulários, contas, comentários, analytics, anúncios nem pixels de rastreamento. Não vendo, alugo nem compartilho dados de visitantes, porque não tenho nenhum.</p>
+<p>No site principal não há formulários, contas, comentários nem publicidade. Uso GoatCounter na página inicial e no blog para entender o tráfego agregado, incluindo páginas visitadas, referências, país aproximado e informações de navegador e dispositivo. O GoatCounter não usa cookies de visitantes nem armazena de forma persistente endereços IP ou agentes de usuário completos. Processa temporariamente informações de IP e navegador para contar visitas repetidas. Não vendo dados de visitantes. Veja a <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidade do GoatCounter</a>. A análise não é carregada nos jogos nem quando Do Not Track ou Global Privacy Control está ativado.</p>
 
 <h2>O que o seu navegador guarda</h2>
 <p>Se você alternar entre o modo dia e o modo noite ou escolher um idioma, o seu navegador lembra essa preferência no armazenamento local. Ela fica no seu aparelho, nunca chega até mim e você pode apagá-la quando quiser nas configurações do navegador.</p>
