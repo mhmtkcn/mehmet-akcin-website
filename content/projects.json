@@ -923,16 +923,16 @@
    },
    "about": {
     "en": [
-     "A health watchdog for Linux servers. It keeps an eye on CPU, memory, swap, disks, network bandwidth and the systemd services you name, and posts to Slack or your own webhook when something crosses the line, and again when it recovers. Try it with <code>nabiz check</code>: it takes two readings, sends nothing and changes nothing. Version 0.1 is experimental."
+     "An independent Linux health watchdog with predictive disk and inode alerts, optional hardware checks, an external heartbeat and restricted remediation. Slack, JSON, email and SNMPv3 in v0.3; independent queues and Teams in the v0.4 development branch. Try <code>nabiz check</code>: read-only, no alerts sent. Experimental software."
     ],
     "tr": [
-     "Linux sunucular için bir sağlık bekçisi. İşlemciyi, belleği, swap’ı, diskleri, ağ bant genişliğini ve adını verdiğiniz systemd servislerini izler; bir şey sınırı aştığında ve sonra düzeldiğinde Slack’e ya da kendi webhook’unuza haber verir. <code>nabiz check</code> ile deneyin: iki ölçüm alır, hiçbir şey göndermez ve hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir."
+     "Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. <code>nabiz check</code> salt okunurdur, bildirim göndermez. Deneysel yazılım."
     ],
     "es": [
-     "Un vigilante de salud para servidores Linux. Está pendiente de la CPU, la memoria, el swap, los discos, el ancho de banda de red y los servicios de systemd que usted indique, y avisa por Slack o por su propio webhook cuando algo se pasa del límite, y otra vez cuando se recupera. Pruébelo con <code>nabiz check</code>: toma dos lecturas, no envía nada y no cambia nada. La versión 0.1 es experimental."
+     "Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba <code>nabiz check</code>: solo lectura, sin alertas. Software experimental."
     ],
     "pt": [
-     "Um vigia de saúde para servidores Linux. Ele fica de olho em CPU, memória, swap, discos, banda de rede e nos serviços do systemd que você indicar, e avisa pelo Slack ou pelo seu próprio webhook quando algo passa do limite, e de novo quando volta ao normal. Experimente com <code>nabiz check</code>: ele faz duas leituras, não envia nada e não muda nada. A versão 0.1 é experimental."
+     "Vigia independente para Linux com previsão de disco e inodes, verificações opcionais de hardware, heartbeat externo e limpeza restrita. Slack, JSON, e-mail e SNMPv3 na versão 0.3; filas independentes e Teams no ramo 0.4. Experimente <code>nabiz check</code>: somente leitura, sem enviar alertas. Software experimental."
     ]
    },
    "pq": {
@@ -944,10 +944,10 @@
      "pt": "Pronto para o pós-quântico"
     },
     "detail": {
-     "en": "Alerts go out over TLS 1.3 with hybrid ML-KEM key exchange, and strict mode refuses to send at all without it. Not yet: certificate signatures, and the default mode still falls back to classical TLS if the webhook can’t do ML-KEM.",
-     "tr": "Uyarılar hibrit ML-KEM anahtar değişimli TLS 1.3 üzerinden gider; katı modda bu yoksa hiç gönderilmez. Henüz değil: sertifika imzaları; ayrıca varsayılan mod, webhook ML-KEM desteklemiyorsa klasik TLS’e geri döner.",
-     "es": "Las alertas salen por TLS 1.3 con intercambio de claves híbrido ML-KEM, y el modo estricto no envía nada sin él. Todavía no: las firmas de los certificados, y el modo por defecto todavía vuelve a TLS clásico si el webhook no soporta ML-KEM.",
-     "pt": "Os alertas saem por TLS 1.3 com troca de chaves híbrida ML-KEM, e o modo estrito não envia nada sem ela. Ainda não: as assinaturas dos certificados, e o modo padrão ainda volta para o TLS clássico se o webhook não suportar ML-KEM."
+     "en": "HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.",
+     "tr": "HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.",
+     "es": "HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.",
+     "pt": "HTTPS e SMTP com TLS implícito oferecem ML-KEM híbrido sobre TLS 1.3; o modo estrito recusa a troca clássica. O modo preferido pode voltar ao TLS clássico com aviso. As assinaturas de certificados são avaliadas separadamente; SNMPv3 clássico exige autorização explícita e é recusado no modo estrito."
     }
    },
    "links": [

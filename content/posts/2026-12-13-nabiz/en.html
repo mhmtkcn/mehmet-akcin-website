@@ -1,10 +1,10 @@
 <h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> Nabız is a small open-source watchdog for Linux servers. One Go binary, standard library only, no central server, no telemetry.</li>
-<li><b>What it watches.</b> CPU, memory, swap, disk space and inodes, network bandwidth in each direction, interface state, and the systemd services you name.</li>
-<li><b>How it tells you.</b> A message on Slack or your own webhook when something goes wrong, a reminder every hour while it stays wrong, and one message when it’s fine again.</li>
-<li><b>Calm by design.</b> A single spike doesn’t page anyone. It waits for three bad readings in a row, and it only says “recovered” once things are clearly better.</li>
-<li><b>Post-quantum alerts.</b> Alerts go out over TLS 1.3 with hybrid ML-KEM key exchange, and a strict mode refuses to send at all without it.</li>
+<li><b>What it watches.</b> CPU, memory, swap, disk space and inodes, bandwidth, systemd services, pressure stalls, missing mounts and network errors. Optional SMART/NVMe, NVIDIA GPU, temperature and ECC checks.</li>
+<li><b>How it tells you.</b> Slack, JSON webhooks, email and SNMPv3 informs in v0.3; separate queues, Teams and optional SNMPv3 traps in the v0.4 development branch. An independent HTTPS heartbeat can reveal a missing host.</li>
+<li><b>Calm by design.</b> Utilization warnings wait for three consecutive readings by default; critical readings are immediate. Recovery requires a lower reading.</li>
+<li><b>Post-quantum alerts.</b> HTTPS and implicit-TLS email offer hybrid ML-KEM over TLS 1.3. Strict mode requires it; classical SNMPv3 is explicitly opt-in and rejected in strict mode.</li>
 </ul>
 
 <p>Every outage I remember started quietly. A disk filling up over a weekend, a log that grew a little faster than usual, a service that died at 3 a.m. and nobody noticed until customers did. The machine knew. It just had no way to tell anyone.</p>
@@ -78,18 +78,20 @@
 <p>You tell it what matters on that box: which disks, which network links and how fast they are, which services. By default it only watches the root filesystem. For example, <code>"interfaces_mbps": {"eth0": 10000}</code> watches both directions of a 10 Gbps link, and <code>"services": ["nginx.service"]</code> watches nginx.</p>
 
 <h2>The one thing it can fix, and why it’s off</h2>
-<p>When a disk fills up on a Linux server, the systemd journal is a common culprit. Nabız can clean out archived journal files older than 14 days when a disk goes critical, at most once an hour. That’s the only action it knows. It never deletes other files, restarts services, kills processes or reboots.</p>
-<p>It’s off by default, and the systemd service I ship refuses to start with it turned on, because those archived logs can be audit records you’re required to keep. Turn it on only after you’ve checked your retention rules, and try it on a throwaway VM first.</p>
+<p>The long-running watchdog is unprivileged and never deletes files. A separate, optional root-only systemd timer can vacuum archived systemd journals older than 14 days, at most hourly, only when the journal filesystem is confirmed critical. It rechecks usage and reports the result. No arbitrary file deletion, service restarts or reboots.</p>
+<p>The helper is disabled by default and starts in dry-run mode. Check audit-log retention requirements and test in a disposable VM before enabling real cleanup.</p>
 
 <h2>Is it ready for quantum computers?</h2>
-<p>For the alerts, yes. Your alerts say which servers are struggling and why, and someone recording that traffic today could decrypt it later with a quantum computer. So every alert goes out over TLS 1.3, and Nabız offers three hybrid key exchanges that combine a classical curve with ML-KEM: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. There’s no TLS 1.2 fallback, no redirects and no skipping certificate checks.</p>
+<p>HTTPS and implicit-TLS SMTP are designed for post-quantum key exchange, not fully quantum-resistant authentication. Nabız offers three hybrid groups: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. TLS 1.3 and certificate verification are required. SNMPv3 uses classical cryptography and needs explicit opt-in; strict mode rejects it.</p>
 
 <figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>default</span></div><p>Offers hybrid ML-KEM first. If the webhook can’t do it, falls back to classical TLS 1.3 and warns you locally.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>Never below TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>safest</span></div><p>Offers only the three hybrid groups. If the handshake isn’t hybrid, it stops before a single byte of the alert leaves.</p><div class="nbz-lock"><span>Hybrid or nothing</span><span>Alert stays queued and retries</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>quietest</span></div><p>Still offers hybrids, but accepts classical TLS 1.3 without a warning. For endpoints you can’t change.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>No warning on fallback</span></div></div></div><figcaption>The three <code>pq_mode</code> settings. All of them require TLS 1.3, verify the certificate and hostname, and refuse redirects and proxies.</figcaption></figure>
 
 <p>You can check your own endpoint with <code>nabiz pq</code>. It does a real handshake, sends nothing, and reports the key exchange it actually got, separately from the certificate’s algorithms. Two things aren’t post-quantum yet: certificate signatures, until certificate authorities issue post-quantum ones, and whatever happens after your webhook provider decrypts the message. Hybrid key exchange protects the trip, not the destination.</p>
 
 <h2>What’s not there yet</h2>
-<p>Version 0.1 is experimental. Disk health (SMART and NVMe), temperatures, GPUs, packet errors, forecasting when a disk will fill, HTTP checks, Prometheus output, email and SNMP are on the list, not in the code. It also can’t tell you when the whole machine goes dark: a server without power can’t send a message. Keep an external heartbeat for that.</p>
+<p>The v0.3 development code on main now includes disk and inode exhaustion forecasts, Linux pressure metrics, NIC errors and drops, hardware checks, bounded directory growth diagnostics, Prometheus textfile output, SMTP and SNMPv3 informs. An external HTTPS heartbeat receiver must alert on missed pings. Hardware checks depend on the operating system, permissions and optional tools.</p>
+<p>The v0.4 notification upgrade has passed CI and is available in <a href="https://github.com/mhmtkcn/nabiz/pull/2">pull request #2</a>: independent persistent queues, severity routing, Teams Adaptive Cards, optional SNMPv3 traps, a configurable MIB and <code>nabiz notify test</code> / <code>nabiz notify status</code>. A failed Slack delivery should not hold up an SNMP alert to the NOC.</p>
+<p>Both versions remain experimental. Real hardware, live notification endpoints, rendered MIB interoperability and destructive remediation need production-like testing. HTTP service checks are still planned. Keep independent monitoring for host failures.</p>
 
 <h2>Try it</h2>
 <pre><code>git clone https://github.com/mhmtkcn/nabiz

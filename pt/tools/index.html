@@ -394,8 +394,8 @@
         <article class="proj" id="p-nabiz">
           <div class="pname"><code>Nabız</code><small>nabız: o pulso, a primeira coisa que o médico confere</small><small class="project-date">Publicado: <time datetime="2026-12-13">13 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
           <div class="pbody">
-            <p>Um vigia de saúde para servidores Linux. Ele fica de olho em CPU, memória, swap, discos, banda de rede e nos serviços do systemd que você indicar, e avisa pelo Slack ou pelo seu próprio webhook quando algo passa do limite, e de novo quando volta ao normal. Experimente com <code>nabiz check</code>: ele faz duas leituras, não envia nada e não muda nada. A versão 0.1 é experimental.</p>
-            <p class="pq"><b>Pronto para o pós-quântico</b><span>Os alertas saem por TLS 1.3 com troca de chaves híbrida ML-KEM, e o modo estrito não envia nada sem ela. Ainda não: as assinaturas dos certificados, e o modo padrão ainda volta para o TLS clássico se o webhook não suportar ML-KEM.</span></p>
+            <p>Vigia independente para Linux com previsão de disco e inodes, verificações opcionais de hardware, heartbeat externo e limpeza restrita. Slack, JSON, e-mail e SNMPv3 na versão 0.3; filas independentes e Teams no ramo 0.4. Experimente <code>nabiz check</code>: somente leitura, sem enviar alertas. Software experimental.</p>
+            <p class="pq"><b>Pronto para o pós-quântico</b><span>HTTPS e SMTP com TLS implícito oferecem ML-KEM híbrido sobre TLS 1.3; o modo estrito recusa a troca clássica. O modo preferido pode voltar ao TLS clássico com aviso. As assinaturas de certificados são avaliadas separadamente; SNMPv3 clássico exige autorização explícita e é recusado no modo estrito.</span></p>
             
           </div>
           <div class="plinks"><a class="btn primary" href="/pt/blog/nabiz-vigia-de-saude-linux/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Código-fonte</a></div>

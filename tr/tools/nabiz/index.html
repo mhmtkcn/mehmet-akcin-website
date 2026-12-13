@@ -223,10 +223,10 @@
   <p class="origin"><span>Adın anlamı:</span> nabız: hekimin ilk baktığı şey</p>
   <div class="plinks"><a class="btn primary" href="/tr/blog/nabiz-linux-saglik-bekcisi/">Devamını oku</a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Kaynak kodu</a></div>
 </header>
-<section class="tsec about"><p>Linux sunucular için bir sağlık bekçisi. İşlemciyi, belleği, swap’ı, diskleri, ağ bant genişliğini ve adını verdiğiniz systemd servislerini izler; bir şey sınırı aştığında ve sonra düzeldiğinde Slack’e ya da kendi webhook’unuza haber verir. <code>nabiz check</code> ile deneyin: iki ölçüm alır, hiçbir şey göndermez ve hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir.</p></section>
+<section class="tsec about"><p>Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. <code>nabiz check</code> salt okunurdur, bildirim göndermez. Deneysel yazılım.</p></section>
 
 <section class="tsec"><h2>Kuantum sonrası durum</h2>
-  <p class="pqbox"><b>Post-kuantuma hazır</b><span>Uyarılar hibrit ML-KEM anahtar değişimli TLS 1.3 üzerinden gider; katı modda bu yoksa hiç gönderilmez. Henüz değil: sertifika imzaları; ayrıca varsayılan mod, webhook ML-KEM desteklemiyorsa klasik TLS’e geri döner.</span></p>
+  <p class="pqbox"><b>Post-kuantuma hazır</b><span>HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</span></p>
   
 </section>
 <p class="tdates"><small class="project-date">Yayımlandı: <time datetime="2026-12-13">13 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-13">13 Aralık 2026</time></small></p>

@@ -1,10 +1,10 @@
 <h2>Kısaca</h2>
 <ul>
 <li><b>Nedir?</b> Nabız, Linux sunucular için küçük, açık kaynak bir bekçi. Tek bir Go dosyası; yalnızca standart kütüphane, merkezi sunucu yok, telemetri yok.</li>
-<li><b>Neyi izler?</b> İşlemci, bellek, swap, disk alanı ve inode’lar, her iki yöndeki ağ bant genişliği, arayüz durumu ve adını verdiğiniz systemd servisleri.</li>
-<li><b>Nasıl haber verir?</b> Bir şey ters gidince Slack’e ya da kendi webhook’unuza bir mesaj, sorun sürdükçe saatte bir hatırlatma, düzelince tek bir mesaj.</li>
-<li><b>Sakin olacak şekilde tasarlandı.</b> Tek bir sıçrama kimseyi uyandırmaz. Üst üste üç kötü ölçüm bekler ve “düzeldi” demek için durumun gerçekten iyileşmesini bekler.</li>
-<li><b>Post-kuantum uyarılar.</b> Uyarılar hibrit ML-KEM anahtar değişimli TLS 1.3 ile gider; katı modda bu yoksa hiç gönderilmez.</li>
+<li><b>Neyi izler?</b> İşlemci, bellek, swap, disk alanı ve inode’lar, bant genişliği, systemd servisleri, kaynak baskısı, eksik bağlama noktaları ve ağ hataları. SMART/NVMe, NVIDIA GPU, sıcaklık ve ECC kontrolleri isteğe bağlıdır.</li>
+<li><b>Nasıl haber verir?</b> 0.3 sürümünde Slack, JSON webhook, e-posta ve SNMPv3 inform; 0.4 geliştirme dalında ayrı kuyruklar, Teams ve isteğe bağlı SNMPv3 trap. Bağımsız HTTPS heartbeat alıcısı sunucunun erişilemediğini fark edebilir.</li>
+<li><b>Sakin olacak şekilde tasarlandı.</b> Kullanım uyarıları varsayılan olarak üst üste üç ölçüm bekler; kritik durumlar hemen bildirilir. Düzelme için daha düşük bir değer gerekir.</li>
+<li><b>Post-kuantum uyarılar.</b> HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</li>
 </ul>
 
 <p>Hatırladığım her kesinti sessizce başladı. Hafta sonu dolan bir disk, her zamankinden biraz hızlı büyüyen bir log, gece üçte ölen ve müşteriler fark edene kadar kimsenin görmediği bir servis. Makine biliyordu. Sadece kimseye söyleyecek yolu yoktu.</p>
@@ -78,18 +78,20 @@
 <p>O makinede neyin önemli olduğunu siz söylersiniz: hangi diskler, hangi ağ bağlantıları ve hızları, hangi servisler. Varsayılan olarak yalnızca kök dosya sistemini izler. Örneğin <code>"interfaces_mbps": {"eth0": 10000}</code> 10 Gbps’lik bir bağlantının iki yönünü de izler, <code>"services": ["nginx.service"]</code> ise nginx’i.</p>
 
 <h2>Düzeltebildiği tek şey ve neden kapalı?</h2>
-<p>Bir Linux sunucuda disk dolduğunda suçlulardan biri çoğu zaman systemd journal’dır. Nabız, bir disk kritik olduğunda 14 günden eski arşivlenmiş journal dosyalarını saatte en fazla bir kez temizleyebilir. Bildiği tek işlem bu. Başka dosya silmez, servis yeniden başlatmaz, süreç öldürmez, makineyi yeniden başlatmaz.</p>
-<p>Varsayılan olarak kapalı; birlikte gelen systemd servisi de bu özellik açıkken başlamayı reddeder. Çünkü o arşiv loglar saklamak zorunda olduğunuz denetim kayıtları olabilir. Saklama kurallarınızı kontrol etmeden açmayın ve önce silinip atılabilecek bir sanal makinede deneyin.</p>
+<p>Sürekli çalışan bekçi yetkisizdir ve dosya silmez. Ayrı ve isteğe bağlı root yetkili systemd zamanlayıcısı, journal dosya sisteminin kritik dolulukta olduğunu doğrularsa 14 günden eski arşivlenmiş journal dosyalarını saatte en fazla bir kez temizleyebilir. Doluluğu yeniden ölçer ve sonucu bildirir. Rastgele dosya silmez, servisleri veya sunucuyu yeniden başlatmaz.</p>
+<p>Yardımcı servis varsayılan olarak kapalıdır ve deneme modunda çalışır. Gerçek temizliği açmadan önce denetim kayıtlarının saklama kurallarını kontrol edin ve geçici bir sanal makinede deneyin.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
-<p>Uyarılar için evet. Uyarılarınız hangi sunucuların zorlandığını ve neden zorlandığını söyler; bu trafiği bugün kaydeden biri yarın bir kuantum bilgisayarla çözebilir. Bu yüzden her uyarı TLS 1.3 ile gider ve Nabız klasik bir eğriyi ML-KEM ile birleştiren üç hibrit anahtar değişimi önerir: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.2’ye dönüş yok, yönlendirme yok, sertifika kontrolünü atlamak yok.</p>
+<p>HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi post-kuantuma hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</p>
 
 <figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>varsayılan</span></div><p>Önce hibrit ML-KEM önerir. Webhook desteklemiyorsa klasik TLS 1.3’e döner ve sizi yerel olarak uyarır.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Asla TLS 1.3’ün altına inmez</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>en güvenli</span></div><p>Yalnızca üç hibrit grubu önerir. El sıkışma hibrit değilse uyarının tek baytı bile çıkmadan durur.</p><div class="nbz-lock"><span>Ya hibrit ya hiç</span><span>Uyarı kuyrukta bekler, yeniden dener</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>en sessiz</span></div><p>Yine hibrit önerir ama klasik TLS 1.3’ü uyarı vermeden kabul eder. Değiştiremediğiniz uç noktalar için.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Geri dönüşte uyarı yok</span></div></div></div><figcaption>Üç <code>pq_mode</code> ayarı. Hepsi TLS 1.3 ister, sertifikayı ve alan adını doğrular, yönlendirmeleri ve proxy’leri reddeder.</figcaption></figure>
 
 <p>Kendi uç noktanızı <code>nabiz pq</code> ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz post-kuantum değil: sertifika imzaları (sertifika otoriteleri post-kuantum sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.</p>
 
 <h2>Henüz olmayanlar</h2>
-<p>0.1 sürümü deneysel. Disk sağlığı (SMART ve NVMe), sıcaklıklar, GPU’lar, paket hataları, diskin ne zaman dolacağını tahmin etmek, HTTP kontrolleri, Prometheus çıktısı, e-posta ve SNMP listede ama kodda değil. Makinenin tamamen kararmasını da size söyleyemez: elektriği kesilmiş bir sunucu mesaj gönderemez. Bunun için dışarıdan bir kalp atışı kontrolü kullanın.</p>
+<p>Ana daldaki deneysel 0.3 sürümü disk ve inode doluluk tahminleri, Linux kaynak baskısı, ağ hataları ve kayıpları, donanım kontrolleri, sınırlı dizin büyümesi ölçümleri, Prometheus textfile çıktısı, SMTP ve SNMPv3 inform bildirimlerini içeriyor. HTTPS heartbeat sinyalleri eksildiğinde bağımsız alıcı uyarı vermelidir. Donanım kontrolleri işletim sistemi, izinler ve isteğe bağlı araçlara bağlıdır.</p>
+<p>0.4 bildirim güncellemesi CI testlerinden geçti ve <a href="https://github.com/mhmtkcn/nabiz/pull/2">2 numaralı pull request</a> içinde yer alıyor: bağımsız kalıcı kuyruklar, önem derecesine göre yönlendirme, Teams Adaptive Cards, isteğe bağlı SNMPv3 trap, yapılandırılabilir MIB ve <code>nabiz notify test</code> / <code>nabiz notify status</code>. Slack çalışmazsa NOC’a giden SNMP bildirimi beklememeli.</p>
+<p>Her iki sürüm de deneysel. Gerçek donanım, canlı bildirim uç noktaları, MIB uyumluluğu ve dosya silen işlemler üretime benzer ortamlarda doğrulanmalı. HTTP servis kontrolleri hâlâ planlanıyor. Sunucu arızaları için harici izlemeyi sürdürün.</p>
 
 <h2>Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/nabiz
