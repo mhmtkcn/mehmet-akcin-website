@@ -404,6 +404,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>0.13.0, 13 de diciembre de 2026.</b> Datos más frescos sin reconstruir el sitio. Los terremotos, los fenómenos naturales y las posiciones de los satélites se revisan cada dos horas, el catálogo de redes dos veces al día y los datos de infraestructura a diario. Cada archivo se comprueba antes de publicarse, y nunca un dato más viejo reemplaza a uno más nuevo.</li>
 <li><b>0.12.0, 13 de diciembre de 2026.</b> Más rápido en el móvil y con conexiones lentas. Al buscar una red ya no se descarga el catálogo entero, sino un pequeño índice de nombres; la búsqueda en el mapa ya no se traba mientras escribes y los móviles usan menos memoria.</li>
 <li><b>0.11.0, 13 de diciembre de 2026.</b> Cada cable, estación de amarre, centro de datos y punto de intercambio tiene ahora un identificador permanente, que no cambia aunque cambien su nombre o su posición. Cada registro indica además de dónde salió su información y cuándo.</li>
 <li><b>0.10.0, 13 de diciembre de 2026.</b> Actualizaciones más seguras: cada versión nueva del sitio entra de una sola vez y se comprueba, y si algo falla vuelve sola la anterior. Si una capa no carga, las demás siguen apareciendo, y la lista de fuentes bajo el menú pasó a ser un único enlace a los créditos de datos.</li>

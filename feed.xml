@@ -409,6 +409,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>0.13.0, December 13, 2026.</b> Fresher data without rebuilding the site. Earthquakes, natural events and satellite positions are checked for updates every two hours, the network catalogue twice a day and the infrastructure data daily. Every file is checked before it goes live, and older data can never replace newer data.</li>
 <li><b>0.12.0, December 13, 2026.</b> Faster on phones and slow connections. Searching for a network now downloads a small name index instead of the whole catalogue, map search no longer stutters while you type, and phones use less memory.</li>
 <li><b>0.11.0, December 13, 2026.</b> Every cable, landing station, data center and exchange now has a permanent ID that stays the same if its name or position changes, and each record notes where its information came from and when.</li>
 <li><b>0.10.0, December 13, 2026.</b> Safer updates: each new version of the site is switched in all at once and checked, and the old one comes back automatically if something is wrong. If one layer fails to load, the rest still appear, and the list of sources under the menu became a single Data credits link.</li>
