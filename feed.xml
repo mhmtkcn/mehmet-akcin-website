@@ -47,6 +47,7 @@
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>Site update, December 13, 2026.</b> The appearance menu is now a clear day/night button in the top bar: one click cycles Auto, Day and Night. The site also tells search engines and AI assistants what it is, with a share image made from a real report, structured data, a plain-text summary at <a href="https://bgp.akcin.net/llms.txt">bgp.akcin.net/llms.txt</a> and a short description for browsers without JavaScript.</li>
 <li><b>0.4, December 13, 2026.</b> Faster. Results now appear piece by piece as each source answers, through the new streaming endpoint <code>/api/v1/diagnose-stream</code>, instead of after the slowest one. Identical lookups share a single request to RIPEstat, recent answers are cached for five minutes, and the page itself is smaller and cached by your browser. Very large networks can still take a while, because the speed of the first lookup depends on RIPEstat.</li>
 <li><b>0.3.1, December 13, 2026.</b> Day, night or system appearance, remembered in your browser. The page now shows its version, build time and code revision, also available at <code>/api/v1/version</code>. A feedback form opens a ready-made email in your own mail app; Derbent itself sends and stores nothing.</li>
 <li><b>0.3, December 12, 2026.</b> Reports split into tabs, with click-through from any network or prefix. Observed AS paths for a prefix, through the new <code>/api/v1/paths</code>. Related prefixes, individual RPKI checks, and recent searches kept only in your browser.</li>
