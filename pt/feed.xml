@@ -238,7 +238,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>O que é.</b> O piri é um mapa aberto e gratuito da camada física da internet: 715 cabos submarinos, 1.930 estações de ancoragem, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, tudo num só mapa em que dá para buscar.</li>
 <li><b>Por que existe.</b> Anos atrás criei a Infrapedia para mapear a infraestrutura da internet no mundo. O piri retoma essa ideia com uma abordagem bem diferente.</li>
 <li><b>O que muda.</b> Sem banco de dados, sem contas, sem editores para agradar. O piri se monta sozinho a partir de fontes abertas que o próprio setor já mantém atualizadas e publica o resultado como arquivos simples.</li>
-<li><b>Como ele se mantém atualizado.</b> Um script busca dados novos toda semana. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
+<li><b>Como ele se mantém atualizado.</b> Os dados de infraestrutura são atualizados toda semana, e os terremotos e tempestades a cada 30 minutos, sempre conferidos antes de entrar no ar. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
 <li><b>Pronto para a era pós-quântica.</b> Toda conexão que o seu navegador faz para carregar o mapa usa troca de chaves pós-quântica.</li>
 </ul>
 
@@ -268,15 +268,17 @@ sudo ./kalkan audit</code></pre>
 <h2>O que dá para fazer</h2>
 <ul>
 <li><b>Buscar qualquer coisa.</b> Digite um cabo, um ponto de troca, um data center, uma operadora ou uma cidade, e o mapa voa até lá.</li>
-<li><b>Seguir um cabo.</b> Clique em um para acender a rota inteira e ver o comprimento e o ano em que entrou em operação.</li>
+<li><b>Seguir um cabo.</b> Clique em um para acender a rota inteira e ver o comprimento, o ano em que entrou em operação e, quando divulgado, quem são os donos.</li>
 <li><b>Seguir a fibra por terra.</b> Na África, clique numa rota de fibra para ver quem a opera e desde quando está no ar. Rotas planejadas ou em obra aparecem tracejadas.</li>
 <li><b>Ver o que chega aonde.</b> Clique numa estação de ancoragem e todos os cabos que chegam ali se acendem.</li>
 <li><b>Olhar dentro de um ponto de troca.</b> Clique num ponto de troca de tráfego para ver quantas redes estão nele, com linhas traçadas até cada data center a que ele chega. O DE-CIX Frankfurt, por exemplo, mostra 1.020 redes espalhadas por 26 prédios.</li>
 <li><b>Ver o tamanho de relance.</b> Data centers e pontos de troca aparecem maiores quanto mais redes têm, então os lugares que realmente importam se destacam sozinhos.</li>
+<li><b>Girar o mundo.</b> O piri abre como um globo. Dá para trocar para um mapa plano, uma perspectiva inclinada, as imagens Blue Marble da NASA ou o relevo, cada um com mapa base diurno ou noturno.</li>
+<li><b>Ver o que a natureza está aprontando.</b> Ligue as camadas de Terra e espaço para ver terremotos, tempestades, queimadas, enchentes e vulcões recentes ao lado dos cabos e prédios que eles podem atingir. Elas vêm desligadas para o mapa continuar rápido.</li>
 </ul>
 
 <h2>Pós-quântico por padrão</h2>
-<p>Como tudo o que venho publicando, o piri está pronto para a era pós-quântica. O site é servido por TLS 1.3 com X25519 + ML-KEM-768, a troca de chaves híbrida que impede que o tráfego gravado hoje seja decifrado amanhã por um computador quântico. A biblioteca do mapa é servida pelo próprio piri, e não por uma CDN, e o mapa de base vem do OpenFreeMap, que usa a mesma troca de chaves. Uma política de segurança rígida impede que a página se conecte a qualquer outro lugar, então uma dependência nova não consegue enfiar, sem ninguém ver, uma conexão que não seja pós-quântica. Você pode conferir por conta própria no <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>.</p>
+<p>Como tudo o que venho publicando, o piri está pronto para a era pós-quântica. O site é servido por TLS 1.3 com X25519 + ML-KEM-768, a troca de chaves híbrida que impede que o tráfego gravado hoje seja decifrado amanhã por um computador quântico. A biblioteca do mapa é servida pelo próprio piri, e não por uma CDN, e o mapa de base vem do OpenFreeMap, que usa a mesma troca de chaves. Uma política de segurança rígida impede que a página se conecte a qualquer outro lugar, então uma dependência nova não consegue enfiar, sem ninguém ver, uma conexão que não seja pós-quântica. Você pode conferir por conta própria no <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>. As imagens Blue Marble, o relevo e os dados de terremotos e tempestades também são copiados para o piri com antecedência, então ligá-los não acrescenta nenhuma conexão nova.</p>
 <p>O que ainda não é pós-quântico é a assinatura do certificado. Isso tem de esperar até que as autoridades certificadoras públicas emitam certificados pós-quânticos.</p>
 
 <h2>Por que “piri”</h2>
@@ -289,6 +291,19 @@ sudo ./kalkan audit</code></pre>
 <li><b>Uso comercial dos dados de cabos.</b> A TeleGeography compartilha o mapa de cabos com uma licença não comercial, então a camada de cabos do piri segue as mesmas condições.</li>
 </ul>
 
+<h2>O que mudou</h2>
+<ul>
+<li><b>0.6.2, 13 de dezembro de 2026.</b> De quem é cada cabo: os detalhes agora mostram os donos informados, o tipo de evidência e a data, com uma nota quando a divulgação é parcial ou antiga. Por enquanto 12 cabos têm propriedade documentada, a partir de divulgações públicas do Google Cloud, da Meta, da Telxius, da Seaborn Networks e da Global Cloud Xchange.</li>
+<li><b>0.6.1, 13 de dezembro de 2026.</b> Snapshots semanais confiáveis: se uma fonte vier vazia, quebrada ou com bem menos registros que na semana anterior, ela é descartada e a última cópia boa fica. O rodapé mostra o quão recente é cada fonte. O globo agora aparece logo ao abrir, e as visões Blue Marble e de relevo funcionam. Toda fonte agora recebe crédito no próprio mapa.</li>
+<li><b>0.6, 13 de dezembro de 2026.</b> Infraestrutura em primeiro lugar: eventos da Terra, satélites e camadas de tráfego ficam desligados até você ligá-los, e só então carregam. As imagens da NASA e o relevo ficam instalados no próprio servidor do piri.</li>
+<li><b>0.5, 13 de dezembro de 2026.</b> Visões de globo, plana e em perspectiva. Terremotos do USGS e eventos naturais da NASA, atualizados a cada 30 minutos. Estimativas opcionais de posição de satélites.</li>
+<li><b>0.4, 13 de dezembro de 2026.</b> Mapas diurno e noturno, filtros de cabos por dono, fornecedor e status, um botão de feedback, e a versão e a data de build no rodapé.</li>
+<li><b>13 de dezembro de 2026.</b> Fibra terrestre em toda a África graças ao AfTerFibre, linhas de cada ponto de troca até os seus data centers e reforço pós-quântico.</li>
+<li><b>12 de dezembro de 2026.</b> Primeira versão pública: cabos submarinos, estações de ancoragem, data centers e pontos de troca de tráfego, com busca.</li>
+</ul>
+
+<h2>Créditos dos dados</h2>
+<p>O piri só existe porque outras pessoas compartilham seus dados. Data centers e pontos de troca de tráfego vêm do <a href="https://www.peeringdb.com/">PeeringDB</a>, conforme a sua <a href="https://www.peeringdb.com/aup">política de uso aceitável</a>, e são mantidos em dia pelas próprias redes. Cabos submarinos e estações de ancoragem são © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartilhados sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; é por isso que o piri não é comercial. A fibra terrestre na África é © dos colaboradores do <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. O mapa base é do <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles e © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>. As imagens são o Blue Marble da NASA, via NASA Earth Observatory e NASA GIBS; o relevo vem do <a href="https://mapterhorn.com/attribution/">Mapterhorn e seus colaboradores</a>; os terremotos, do <a href="https://earthquake.usgs.gov/">USGS</a>; e os eventos naturais, do <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. A propriedade de 12 cabos vem de divulgações públicas do Google Cloud, da Meta Engineering, da Telxius, da Seaborn Networks e da Global Cloud Xchange. A lista completa, incluindo as fontes usadas só quando ligadas, está na <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> do piri. Obrigado a todos.</p>
 <p>Se você vir algo errado no mapa, o melhor quase sempre é corrigir na fonte. Atualize o registro no PeeringDB e o piri pega a mudança na semana seguinte.</p>]]></content:encoded>
   </item>
   <item>
