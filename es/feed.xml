@@ -406,6 +406,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>0.15.0, 13 de diciembre de 2026.</b> Los países se asignan ahora con cuidado: cada sitio lleva un código de país estándar tomado de su fuente, y los países de un cable salen de las estaciones de amarre a las que de verdad se conecta. Los cables que cruzan la línea de cambio de fecha en el Pacífico ya no muestran el mundo entero al acercarse, sino el Pacífico.</li>
 <li><b>0.14.0, 13 de diciembre de 2026.</b> Las vistas del mapa (globo, plano, perspectiva, imágenes de la Tierra, relieve y ciudades en 3D) aparecen ahora abiertas arriba del todo en el menú. Si falla la actualización de los satélites, el mapa conserva las últimas posiciones buenas en lugar de perderlas.</li>
 <li><b>0.13.0, 13 de diciembre de 2026.</b> Datos más frescos sin reconstruir el sitio. Los terremotos, los fenómenos naturales y las posiciones de los satélites se revisan cada dos horas, el catálogo de redes dos veces al día y los datos de infraestructura a diario. Cada archivo se comprueba antes de publicarse, y nunca un dato más viejo reemplaza a uno más nuevo.</li>
 <li><b>0.12.0, 13 de diciembre de 2026.</b> Más rápido en el móvil y con conexiones lentas. Al buscar una red ya no se descarga el catálogo entero, sino un pequeño índice de nombres; la búsqueda en el mapa ya no se traba mientras escribes y los móviles usan menos memoria.</li>
