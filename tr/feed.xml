@@ -47,6 +47,7 @@
 
 <h2>Neler değişti?</h2>
 <ul>
+<li><b>0.4, 13 Aralık 2026.</b> Daha hızlı. Sonuçlar artık en yavaş kaynağı beklemeden, her kaynak cevap verdikçe parça parça geliyor; bunu yeni akış uç noktası <code>/api/v1/diagnose-stream</code> sağlıyor. Aynı anda yapılan aynı sorgular RIPEstat’e tek bir istek olarak gidiyor, son cevaplar beş dakika önbellekte tutuluyor, sayfanın kendisi de daha küçük ve tarayıcınızda önbelleğe alınıyor. Çok büyük ağlarda ilk sorgu yine zaman alabilir, çünkü hızı RIPEstat’e bağlı.</li>
 <li><b>0.3.1, 13 Aralık 2026.</b> Gündüz, gece ya da sistem görünümü; seçiminiz tarayıcınızda hatırlanır. Sayfa artık sürümünü, derlenme zamanını ve kod revizyonunu gösteriyor; aynı bilgi <code>/api/v1/version</code> adresinde de var. Geri bildirim formu, kendi e-posta uygulamanızda hazır bir e-posta açar; Derbent’in kendisi hiçbir şey göndermez ve saklamaz.</li>
 <li><b>0.3, 12 Aralık 2026.</b> Raporlar sekmelere ayrıldı; herhangi bir ağa ya da prefix’e tıklayıp onu sorgulayabilirsiniz. Yeni <code>/api/v1/paths</code> ile bir prefix’in gözlemlenen AS yolları. İlgili prefix’ler, tek tek RPKI kontrolleri ve yalnızca tarayıcınızda tutulan son aramalar.</li>
 <li><b>0.2, 12 Aralık 2026.</b> Yeni bir pano: öne çıkan sayılar, RIS görünürlük çubukları, kayıt tutarlılığı çubuğu, gözlemlenen komşuların grafiği ve filtrelenebilir prefix tablosu.</li>
