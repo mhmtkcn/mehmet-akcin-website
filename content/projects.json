@@ -420,10 +420,10 @@
       "group": "web",
       "name": "Mihenk",
       "tagline": {
-        "en": "An open-source Internet performance index",
-        "tr": "Açık kaynaklı internet performans endeksi",
-        "es": "Un índice abierto de rendimiento de internet",
-        "pt": "Um índice aberto de desempenho da internet"
+        "en": "An open-source Internet performance index (BETA)",
+        "tr": "Açık kaynaklı internet performans endeksi (BETA)",
+        "es": "Un índice abierto de rendimiento de internet (BETA)",
+        "pt": "Um índice aberto de desempenho da internet (BETA)"
       },
       "origin": {
         "en": "mihenk taşı: a touchstone used to judge quality",
@@ -433,15 +433,19 @@
       },
       "about": {
         "en": [
+          "<strong>BETA — Experimental research; live rankings are not yet validated.</strong>",
           "Mihenk is an experimental project to compare autonomous systems using measured network performance rather than customer cone size. The first version uses public RIPE Atlas ICMP measurements to compare root-server reachability by country and IP family. Live rankings are not yet validated; the public dashboard is planned."
         ],
         "tr": [
+          "<strong>BETA — Deneysel araştırma; canlı sıralamalar henüz doğrulanmadı.</strong>",
           "Mihenk, otonom sistemleri müşteri konisi büyüklüğü yerine ölçülen ağ performansıyla karşılaştırmayı amaçlayan deneysel bir proje. İlk sürüm, RIPE Atlas’ın açık ICMP ölçümleriyle ülke ve IP ailesi bazında kök sunuculara erişimi karşılaştırıyor. Canlı sıralamalar henüz doğrulanmadı; herkese açık arayüz planlanıyor."
         ],
         "es": [
+          "<strong>BETA — Investigación experimental; las clasificaciones en vivo aún no están validadas.</strong>",
           "Mihenk es un proyecto experimental para comparar sistemas autónomos por el rendimiento medido de sus redes, no por el tamaño de su cono de clientes. La primera versión usa mediciones ICMP públicas de RIPE Atlas para comparar el acceso a servidores raíz por país y familia IP. Las clasificaciones en vivo aún no están validadas; el panel público está previsto."
         ],
         "pt": [
+          "<strong>BETA — Pesquisa experimental; os rankings ao vivo ainda não foram validados.</strong>",
           "Mihenk é um projeto experimental para comparar sistemas autônomos pelo desempenho medido da rede, e não pelo tamanho do cone de clientes. A primeira versão usa medições ICMP públicas do RIPE Atlas para comparar o alcance dos servidores raiz por país e família IP. Os rankings ao vivo ainda não foram validados; o painel público está planejado."
         ]
       },

@@ -4,10 +4,10 @@
   "langs": {
     "en": {
       "slug": "mihenk-internet-performance-index",
-      "title": "Mihenk: Beyond the Customer Cone",
-      "seo_title": "Mihenk: Beyond the Customer Cone | Mehmet Akcin",
+      "title": "Mihenk: Beyond the Customer Cone (BETA)",
+      "seo_title": "Mihenk: Beyond the Customer Cone (BETA) | Mehmet Akcin",
       "subtitle": "A large network is not necessarily a fast or reliable network. Mihenk starts with a different question: how well does it perform?",
-      "description": "An open-source Internet performance index. A large network is not necessarily a fast or reliable network. Mihenk starts with a different question: how well does it perform?",
+      "description": "BETA — An open-source Internet performance index. A large network is not necessarily a fast or reliable network. Mihenk starts with a different question: how well does it perform?",
       "keywords": [
         "Mihenk",
         "RIPE Atlas",
@@ -16,14 +16,14 @@
         "IPv4",
         "IPv6"
       ],
-      "card": "Mihenk: Beyond the Customer Cone"
+      "card": "Mihenk: Beyond the Customer Cone (BETA)"
     },
     "tr": {
       "slug": "mihenk-internet-performans-endeksi",
-      "title": "Mihenk: Müşteri Konisinin Ötesinde",
-      "seo_title": "Mihenk: Müşteri Konisinin Ötesinde | Mehmet Akcin",
+      "title": "Mihenk: Müşteri Konisinin Ötesinde (BETA)",
+      "seo_title": "Mihenk: Müşteri Konisinin Ötesinde (BETA) | Mehmet Akcin",
       "subtitle": "Büyük bir ağ mutlaka hızlı veya güvenilir değildir. Mihenk farklı bir soruyla başlıyor: Ağ ne kadar iyi çalışıyor?",
-      "description": "Açık kaynaklı internet performans endeksi. Büyük bir ağ mutlaka hızlı veya güvenilir değildir. Mihenk farklı bir soruyla başlıyor: Ağ ne kadar iyi çalışıyor?",
+      "description": "BETA — Açık kaynaklı internet performans endeksi. Büyük bir ağ mutlaka hızlı veya güvenilir değildir. Mihenk farklı bir soruyla başlıyor: Ağ ne kadar iyi çalışıyor?",
       "keywords": [
         "Mihenk",
         "RIPE Atlas",
@@ -32,14 +32,14 @@
         "IPv4",
         "IPv6"
       ],
-      "card": "Mihenk: Müşteri Konisinin Ötesinde"
+      "card": "Mihenk: Müşteri Konisinin Ötesinde (BETA)"
     },
     "es": {
       "slug": "mihenk-indice-rendimiento-internet",
-      "title": "Mihenk: más allá del cono de clientes",
-      "seo_title": "Mihenk: más allá del cono de clientes | Mehmet Akcin",
+      "title": "Mihenk: más allá del cono de clientes (BETA)",
+      "seo_title": "Mihenk: más allá del cono de clientes (BETA) | Mehmet Akcin",
       "subtitle": "Una red grande no es necesariamente rápida ni confiable. Mihenk parte de otra pregunta: ¿qué tan bien funciona?",
-      "description": "Un índice abierto de rendimiento de internet. Una red grande no es necesariamente rápida ni confiable. Mihenk parte de otra pregunta: ¿qué tan bien funciona?",
+      "description": "BETA — Un índice abierto de rendimiento de internet. Una red grande no es necesariamente rápida ni confiable. Mihenk parte de otra pregunta: ¿qué tan bien funciona?",
       "keywords": [
         "Mihenk",
         "RIPE Atlas",
@@ -48,14 +48,14 @@
         "IPv4",
         "IPv6"
       ],
-      "card": "Mihenk: más allá del cono de clientes"
+      "card": "Mihenk: más allá del cono de clientes (BETA)"
     },
     "pt": {
       "slug": "mihenk-indice-desempenho-internet",
-      "title": "Mihenk: além do cone de clientes",
-      "seo_title": "Mihenk: além do cone de clientes | Mehmet Akcin",
+      "title": "Mihenk: além do cone de clientes (BETA)",
+      "seo_title": "Mihenk: além do cone de clientes (BETA) | Mehmet Akcin",
       "subtitle": "Uma rede grande não é necessariamente rápida ou confiável. O Mihenk parte de outra pergunta: qual é o seu desempenho?",
-      "description": "Um índice aberto de desempenho da internet. Uma rede grande não é necessariamente rápida ou confiável. O Mihenk parte de outra pergunta: qual é o seu desempenho?",
+      "description": "BETA — Um índice aberto de desempenho da internet. Uma rede grande não é necessariamente rápida ou confiável. O Mihenk parte de outra pergunta: qual é o seu desempenho?",
       "keywords": [
         "Mihenk",
         "RIPE Atlas",
@@ -64,7 +64,7 @@
         "IPv4",
         "IPv6"
       ],
-      "card": "Mihenk: além do cone de clientes"
+      "card": "Mihenk: além do cone de clientes (BETA)"
     }
   },
   "sources": [
