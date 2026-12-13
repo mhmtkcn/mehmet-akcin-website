@@ -66,7 +66,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Fundador e CEO",
-    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim e Kalkan.",
+    "description": "Mehmet Akcin é o fundador e CEO da EdgeUno, uma empresa de tecnologia que oferece soluções de conectividade, edge computing e segurança em oito países das Américas. É engenheiro e inventor de 10 patentes concedidas nos Estados Unidos. No tempo livre, cria ferramentas de internet open source como PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan e Nabız.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -305,6 +305,21 @@
           "@id": "https://mehmet.akcin.net/#person"
         },
         "url": "https://piri.akcin.net/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Nabız",
+        "description": "A health checker for Linux servers: CPU, memory, disk, load, temperature and network links, as a one-shot check with Nagios exit codes or a daemon serving /health and /metrics.",
+        "codeRepository": "https://github.com/mhmtkcn/nabiz",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
       }
     }
   ]
@@ -840,9 +855,10 @@
         <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>desenha o caminho</span></a></li></ol></li>
       <li class="jz" style="--n:1"><span class="jzl">no cabo</span><ol>
         <li style="--i:6"><a href="#p-pq"><code>pq</code><span>confere o cadeado</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">no servidor</span><ol>
+      <li class="jz" style="--n:3"><span class="jzl">no servidor</span><ol>
         <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>guarda a porta</span></a></li>
-        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>mantém tudo saudável</span></a></li></ol></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>mantém tudo saudável</span></a></li>
+        <li style="--i:9"><a href="#p-nabiz"><code>nabiz</code><span>mede o pulso</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
     </div>
@@ -998,6 +1014,14 @@
             <p class="pq"><b>Pronto para o pós-quântico</b><span>Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Exploradas nesta semana</a><a class="btn" href="https://github.com/mhmtkcn/hekim">Código-fonte</a></div>
+        </article>
+        <article class="proj" id="p-nabiz">
+          <div class="pname"><code>Nabız</code><small>nabız: o pulso, a primeira coisa que o médico confere</small><small class="project-date">Repositório criado: <time datetime="2026-12-13">13 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
+          <div class="pbody">
+            <p>Um check-up para servidores Linux. Ele lê CPU, memória, disco, carga, temperatura e links de rede direto do kernel e diz, em cerca de um segundo, se a máquina está bem. Dá para rodar uma vez, com os códigos de saída que o Nagios já entende, ou deixar rodando para servir <code>/health</code> e <code>/metrics</code>. Experimente com <code>nabiz -q</code>: ele só lê e mostra apenas os problemas.</p>
+            <p class="pq"><b>Pronto para o pós-quântico</b><span>Com TLS ligado, o serviço só fala TLS 1.3 e prefere X25519 + ML-KEM-768. Ainda não: as assinaturas dos certificados e o modo padrão em localhost, que não tem criptografia nenhuma.</span></p>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/nabiz">Código-fonte</a></div>
         </article>
         <article class="proj" id="p-bekchi">
           <div class="pname"><code>Bekchi</code><small>bekçi: o vigia que anda pelas ruas de madrugada para todo mundo poder dormir</small><small class="project-date">Publicado: <time datetime="2026-12-11">11 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-11">11 de dezembro de 2026</time></small></div>
@@ -1170,7 +1194,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
     <span id="site-visits" hidden>Visitas ao site: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-13T02:14+00:00">2026-12-13 02:14 UTC</time> · v1.138</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T02:38+00:00">2026-12-13 02:38 UTC</time> · v1.139</span>
   </div>
 </footer>
 
@@ -1302,6 +1326,7 @@
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
+    { t: 'Nabız', k: 'health check monitoring cpu memory disk load temperature nagios prometheus metrics', h: '#p-nabiz', s: '#nabiz' },
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: '/blog' },
