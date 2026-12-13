@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-es.png",
       "keywords": "mapa de infraestructura de internet, cables submarinos, fibra terrestre, centros de datos, puntos de intercambio de internet, IXP, PeeringDB, Infrapedia, datos abiertos, poscuántico",
-      "wordCount": 1138,
+      "wordCount": 1751,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -106,6 +106,13 @@
         "https://www.submarinecablemap.com",
         "https://afterfibre.opentelecomdata.org",
         "https://pq.akcin.net/?d=piri.akcin.net",
+        "https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md",
+        "https://piri.akcin.net/web/credits.html",
+        "https://www.earthdata.nasa.gov/gibs",
+        "https://mapterhorn.com/attribution/",
+        "https://earthquake.usgs.gov/",
+        "https://eonet.gsfc.nasa.gov/",
+        "https://openfreemap.org/",
         "https://forum.ix.br/2019/",
         "https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf"
       ]
@@ -473,13 +480,13 @@
       <h1>piri: Infrapedia vuelve, construida al revés</h1>
       <p class="dek">Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni cuentas, armada por completo con datos abiertos que se actualizan solos cada semana.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/es/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-12">12 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-13">13 de diciembre de 2026</time> · 5 min de lectura</span></div>
+        <time datetime="2026-12-12">12 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-13">13 de diciembre de 2026</time> · 8 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">12 de diciembre de 2026</div></div>
-      <div><div class="k">Lectura</div><div class="v">5 <small>min</small></div></div>
-      <div><div class="k">Secciones</div><div class="v">7</div></div>
-      <div><div class="k">Fuentes</div><div class="v">8</div></div>
+      <div><div class="k">Lectura</div><div class="v">8 <small>min</small></div></div>
+      <div><div class="k">Secciones</div><div class="v">9</div></div>
+      <div><div class="k">Fuentes</div><div class="v">15</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
     <div class="ptools">
@@ -496,7 +503,7 @@
 <li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
 <li><b>Por qué existe.</b> Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.</li>
 <li><b>Qué cambia.</b> Sin base de datos, sin cuentas, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
-<li><b>Cómo se mantiene al día.</b> Un script trae datos frescos cada semana. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
+<li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y los sismos y tormentas cada 30 minutos, siempre revisados antes de publicarse. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
 <li><b>Lista para la era poscuántica.</b> Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.</li>
 </ul><figure class="post-visual"><figcaption>Cómo se arma piri cada semana</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Recolectar</summary><p>Descarga centros de datos y puntos de intercambio de PeeringDB, cables y estaciones de aterrizaje de TeleGeography, y la fibra africana de AfTerFibre.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Limpiar</summary><p>Une los tramos de cada cable, ubica cada punto de intercambio en su edificio más céntrico y descarta los registros sin ubicación.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Publicar</summary><p>Genera archivos de mapa simples y los sube al repositorio; una tarea semanal en GitHub lo repite sola.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Explorar</summary><p>El mapa carga esos archivos por TLS poscuántico. Sin código de servidor, sin base de datos, sin cuentas.</p></details></div></figure>
 
@@ -526,15 +533,17 @@
 <h2 id="qu-puedes-hacer">Qué puedes hacer</h2>
 <ul>
 <li><b>Buscar cualquier cosa.</b> Escribe un cable, un punto de intercambio, un centro de datos, un operador o una ciudad, y el mapa vuela hasta ahí.</li>
-<li><b>Seguir un cable.</b> Haz clic en uno para iluminar toda su ruta y ver su longitud y el año en que entró en servicio.</li>
+<li><b>Seguir un cable.</b> Haz clic en uno para iluminar toda su ruta y ver su longitud, el año en que entró en servicio y, cuando se ha hecho público, quiénes son sus dueños.</li>
 <li><b>Seguir la fibra por tierra.</b> En África, haz clic en una ruta de fibra para ver quién la opera y desde cuándo funciona. Las rutas planeadas o en construcción aparecen punteadas.</li>
 <li><b>Ver qué llega a cada lugar.</b> Haz clic en una estación de aterrizaje y se iluminan todos los cables que llegan ahí.</li>
 <li><b>Mirar dentro de un punto de intercambio.</b> Haz clic en uno para ver cuántas redes tiene, con líneas trazadas hasta cada centro de datos al que llega. DE-CIX Frankfurt, por ejemplo, muestra 1.020 redes repartidas en 26 edificios.</li>
 <li><b>Ver el tamaño de un vistazo.</b> Los centros de datos y los puntos de intercambio se dibujan más grandes cuantas más redes tienen, así que los lugares que de verdad importan resaltan solos.</li>
+<li><b>Girar el mundo.</b> piri se abre como un globo. Puedes cambiar a un mapa plano, a una perspectiva inclinada, a las imágenes Blue Marble de la NASA o al relieve, cada uno con mapa base de día o de noche.</li>
+<li><b>Ver qué está haciendo la naturaleza.</b> Activa las capas de Tierra y espacio para ver sismos, tormentas, incendios forestales, inundaciones y volcanes recientes junto a los cables y edificios que podrían afectar. Vienen apagadas para que el mapa siga siendo rápido.</li>
 </ul>
 
 <h2 id="poscuntico-por-defecto">Poscuántico por defecto</h2>
-<p>Como todo lo que estoy publicando, piri está listo para la era poscuántica. El sitio se sirve por TLS 1.3 con X25519 + ML-KEM-768, el intercambio de claves híbrido que impide que el tráfico grabado hoy se descifre mañana con una computadora cuántica. La biblioteca del mapa se sirve desde el propio piri y no desde una CDN, y el mapa base viene de OpenFreeMap, que usa el mismo intercambio de claves. Una política de seguridad estricta impide que la página se conecte a cualquier otro lugar, así que una dependencia nueva no puede colar en silencio una conexión que no sea poscuántica. Puedes comprobarlo tú mismo con <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>.</p>
+<p>Como todo lo que estoy publicando, piri está listo para la era poscuántica. El sitio se sirve por TLS 1.3 con X25519 + ML-KEM-768, el intercambio de claves híbrido que impide que el tráfico grabado hoy se descifre mañana con una computadora cuántica. La biblioteca del mapa se sirve desde el propio piri y no desde una CDN, y el mapa base viene de OpenFreeMap, que usa el mismo intercambio de claves. Una política de seguridad estricta impide que la página se conecte a cualquier otro lugar, así que una dependencia nueva no puede colar en silencio una conexión que no sea poscuántica. Puedes comprobarlo tú mismo con <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>. Las imágenes Blue Marble, el relieve y los datos de sismos y tormentas también se copian a piri de antemano, así que activarlos no suma ninguna conexión nueva.</p>
 <p>Lo que todavía no es poscuántico es la firma del certificado. Eso tiene que esperar a que las autoridades de certificación públicas emitan certificados poscuánticos.</p>
 
 <h2 id="por-qu-piri">Por qué “piri”</h2>
@@ -547,15 +556,28 @@
 <li><b>Uso comercial de los datos de cables.</b> TeleGeography comparte su mapa de cables con una licencia no comercial, así que la capa de cables de piri lleva las mismas condiciones.</li>
 </ul>
 
+<h2 id="qu-ha-cambiado">Qué ha cambiado</h2>
+<ul>
+<li><b>0.6.2, 13 de diciembre de 2026.</b> De quién es cada cable: los detalles ahora muestran los dueños reportados, el tipo de evidencia y su fecha, con una nota cuando la información es parcial o antigua. Por ahora hay 12 cables con propiedad documentada, a partir de anuncios públicos de Google Cloud, Meta, Telxius, Seaborn Networks y Global Cloud Xchange.</li>
+<li><b>0.6.1, 13 de diciembre de 2026.</b> Instantáneas semanales confiables: si una fuente llega vacía, rota o con muchos menos registros que la semana anterior, se descarta y se conserva la última copia buena. El pie de página muestra qué tan reciente es cada fuente. El globo ya aparece al abrir la página, y las vistas Blue Marble y de relieve funcionan. Cada fuente ahora tiene su crédito en el propio mapa.</li>
+<li><b>0.6, 13 de diciembre de 2026.</b> Primero la infraestructura: los eventos de la Tierra, los satélites y las capas de tráfico quedan apagados hasta que los activas, y solo entonces se cargan. Las imágenes de la NASA y el relieve se instalan en el propio servidor de piri.</li>
+<li><b>0.5, 13 de diciembre de 2026.</b> Vistas de globo, plana y en perspectiva. Sismos del USGS y eventos naturales de la NASA, actualizados cada 30 minutos. Estimaciones opcionales de posición de satélites.</li>
+<li><b>0.4, 13 de diciembre de 2026.</b> Mapas de día y de noche, filtros de cables por dueño, proveedor y estado, un botón para dejar comentarios, y la versión y la fecha de compilación en el pie de página.</li>
+<li><b>13 de diciembre de 2026.</b> Fibra terrestre en toda África gracias a AfTerFibre, líneas de cada punto de intercambio a sus centros de datos y refuerzo poscuántico.</li>
+<li><b>12 de diciembre de 2026.</b> Primera versión pública: cables submarinos, estaciones de aterrizaje, centros de datos y puntos de intercambio, con búsqueda.</li>
+</ul>
+
+<h2 id="crditos-de-los-datos">Créditos de los datos</h2>
+<p>piri existe porque otras personas comparten sus datos. Los centros de datos y los puntos de intercambio vienen de <a href="https://www.peeringdb.com/">PeeringDB</a>, según su <a href="https://www.peeringdb.com/aup">política de uso aceptable</a>, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartidos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El mapa base es de <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles y © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de <a href="https://mapterhorn.com/attribution/">Mapterhorn y sus colaboradores</a>; los sismos, del <a href="https://earthquake.usgs.gov/">USGS</a>, y los eventos naturales, de <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La lista completa, con las fuentes que solo se usan al activarlas, está en la <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> de piri. Gracias a todos.</p>
 <p>Si ves algo mal en el mapa, lo mejor casi siempre es corregirlo en la fuente. Actualiza el registro en PeeringDB y piri toma el cambio a la semana siguiente.</p>
-        <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://piri.akcin.net" rel="noopener">piri, the live map</a></li><li><a href="https://github.com/mhmtkcn/piri" rel="noopener">piri source code on GitHub</a></li><li><a href="https://www.peeringdb.com" rel="noopener">PeeringDB, the interconnection database</a></li><li><a href="https://www.submarinecablemap.com" rel="noopener">TeleGeography, Submarine Cable Map</a></li><li><a href="https://afterfibre.opentelecomdata.org" rel="noopener">AfTerFibre, African terrestrial fibre map</a></li><li><a href="https://pq.akcin.net/?d=piri.akcin.net" rel="noopener">PQ Ready report for piri.akcin.net</a></li><li><a href="https://forum.ix.br/2019/" rel="noopener">IX Fórum 13 (2019), Infrapedia talk</a></li><li><a href="https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf" rel="noopener">IX Fórum 16 (2022), Infrapedia talk slides</a></li></ol></section>
+        <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://piri.akcin.net" rel="noopener">piri, the live map</a></li><li><a href="https://github.com/mhmtkcn/piri" rel="noopener">piri source code on GitHub</a></li><li><a href="https://www.peeringdb.com" rel="noopener">PeeringDB, the interconnection database</a></li><li><a href="https://www.submarinecablemap.com" rel="noopener">TeleGeography, Submarine Cable Map</a></li><li><a href="https://afterfibre.opentelecomdata.org" rel="noopener">AfTerFibre, African terrestrial fibre map</a></li><li><a href="https://pq.akcin.net/?d=piri.akcin.net" rel="noopener">PQ Ready report for piri.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md" rel="noopener">piri changelog</a></li><li><a href="https://piri.akcin.net/web/credits.html" rel="noopener">piri data credits</a></li><li><a href="https://www.earthdata.nasa.gov/gibs" rel="noopener">NASA GIBS, Blue Marble imagery</a></li><li><a href="https://mapterhorn.com/attribution/" rel="noopener">Mapterhorn terrain attribution</a></li><li><a href="https://earthquake.usgs.gov/" rel="noopener">USGS earthquake feeds</a></li><li><a href="https://eonet.gsfc.nasa.gov/" rel="noopener">NASA EONET natural events</a></li><li><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap base map</a></li><li><a href="https://forum.ix.br/2019/" rel="noopener">IX Fórum 13 (2019), Infrapedia talk</a></li><li><a href="https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf" rel="noopener">IX Fórum 16 (2022), Infrapedia talk slides</a></li></ol></section>
         <nav aria-label="Artículos relacionados" class="srcs"><h2>Artículos relacionados</h2><ul><li><a href="/es/blog/derbent-chequeo-bgp/">Derbent: un chequeo de BGP que muestra su evidencia</a></li><li><a href="/es/blog/data-centers-america-latina-mercado-por-mercado/">El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?</a></li></ul></nav>
         <div class="alsoin"><span>También disponible en:</span><a href="/blog/piri-internet-infrastructure-map/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/tr/blog/piri-internet-altyapisi-haritasi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/pt/blog/piri-mapa-infraestrutura-internet/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">agendar_reunión() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/&text=piri%3A%20Infrapedia%20vuelve%2C%20construida%20al%20rev%C3%A9s" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar enlace</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#de-dnde-viene-infrapedia">De dónde viene Infrapedia</a></li><li><a href="#un-enfoque-muy-distinto">Un enfoque muy distinto</a></li><li><a href="#qu-puedes-hacer">Qué puedes hacer</a></li><li><a href="#poscuntico-por-defecto">Poscuántico por defecto</a></li><li><a href="#por-qu-piri">Por qué “piri”</a></li><li><a href="#lo-que-todava-no-hace">Lo que todavía no hace</a></li></ol>
+      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#de-dnde-viene-infrapedia">De dónde viene Infrapedia</a></li><li><a href="#un-enfoque-muy-distinto">Un enfoque muy distinto</a></li><li><a href="#qu-puedes-hacer">Qué puedes hacer</a></li><li><a href="#poscuntico-por-defecto">Poscuántico por defecto</a></li><li><a href="#por-qu-piri">Por qué “piri”</a></li><li><a href="#lo-que-todava-no-hace">Lo que todavía no hace</a></li><li><a href="#qu-ha-cambiado">Qué ha cambiado</a></li><li><a href="#crditos-de-los-datos">Créditos de los datos</a></li></ol>
         <div class="k">// compartir</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/&text=piri%3A%20Infrapedia%20vuelve%2C%20construida%20al%20rev%C3%A9s" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
@@ -588,7 +610,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:20+00:00">2026-12-13 00:20 UTC</time> · v1.124</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:33+00:00">2026-12-13 00:33 UTC</time> · v1.125</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
