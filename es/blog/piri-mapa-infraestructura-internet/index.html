@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-es.png",
       "keywords": "mapa de infraestructura de internet, cables submarinos, fibra terrestre, centros de datos, puntos de intercambio de internet, IXP, PeeringDB, Infrapedia, datos abiertos, poscuántico",
-      "wordCount": 1869,
+      "wordCount": 1953,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -480,11 +480,11 @@
       <h1>piri: Infrapedia vuelve, construida al revés</h1>
       <p class="dek">Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni cuentas, armada por completo con datos abiertos que se actualizan solos cada semana.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/es/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-12">12 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-13">13 de diciembre de 2026</time> · 8 min de lectura</span></div>
+        <time datetime="2026-12-12">12 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-13">13 de diciembre de 2026</time> · 9 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">12 de diciembre de 2026</div></div>
-      <div><div class="k">Lectura</div><div class="v">8 <small>min</small></div></div>
+      <div><div class="k">Lectura</div><div class="v">9 <small>min</small></div></div>
       <div><div class="k">Secciones</div><div class="v">9</div></div>
       <div><div class="k">Fuentes</div><div class="v">15</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -533,7 +533,7 @@
 <h2 id="qu-puedes-hacer">Qué puedes hacer</h2>
 <ul>
 <li><b>Buscar cualquier cosa.</b> Escribe un cable, un punto de intercambio, un centro de datos, un operador o una ciudad, y el mapa vuela hasta ahí.</li>
-<li><b>Seguir un cable.</b> Haz clic en uno para iluminar toda su ruta y ver su longitud, el año en que entró en servicio y, cuando se ha hecho público, quiénes son sus dueños.</li>
+<li><b>Seguir un cable.</b> Haz clic en uno para iluminar toda su ruta y ver su longitud, el año en que entró en servicio y, cuando se ha hecho público, quiénes son sus dueños. Por ahora, 40 cables tienen dueños identificados.</li>
 <li><b>Seguir la fibra por tierra.</b> En África, haz clic en una ruta de fibra para ver quién la opera y desde cuándo funciona. Las rutas planeadas o en construcción aparecen punteadas.</li>
 <li><b>Ver qué llega a cada lugar.</b> Haz clic en una estación de aterrizaje y se iluminan todos los cables que llegan ahí.</li>
 <li><b>Mirar dentro de un punto de intercambio.</b> Haz clic en uno para ver cuántas redes tiene, con líneas trazadas hasta cada centro de datos al que llega. DE-CIX Frankfurt, por ejemplo, muestra 1.020 redes repartidas en 26 edificios.</li>
@@ -558,6 +558,7 @@
 
 <h2 id="qu-ha-cambiado">Qué ha cambiado</h2>
 <ul>
+<li><b>0.6.5, 13 de diciembre de 2026.</b> Dueños para 40 cables, frente a 12: más anuncios de operadores y una actualización semanal desde Wikidata donde no hay anuncio. Las estimaciones de posición de Starlink ahora se recopilan solas, pero solo aparecen cuando activas la capa. Quien vuelve al sitio siempre ve los datos más recientes.</li>
 <li><b>0.6.4, 13 de diciembre de 2026.</b> Cada capa de Tierra y espacio ahora indica con claridad si sus datos faltan, están desactualizados o fallaron, con un botón para reintentar. Por detrás, cada compilación comprueba que el mapa no supere un presupuesto de descarga, y solo se publica una lista explícita de archivos.</li>
 <li><b>0.6.3, 13 de diciembre de 2026.</b> Vuela en 3D sobre 23 ciudades, con los edificios de OpenStreetMap a su altura real alrededor de los centros de datos. piri también es ahora más fácil de leer para buscadores y asistentes de IA, con una imagen para compartir dibujada con sus propios datos y un <code>llms.txt</code>.</li>
 <li><b>0.6.2, 13 de diciembre de 2026.</b> De quién es cada cable: los detalles ahora muestran los dueños reportados, el tipo de evidencia y su fecha, con una nota cuando la información es parcial o antigua. Por ahora hay 12 cables con propiedad documentada, a partir de anuncios públicos de Google Cloud, Meta, Telxius, Seaborn Networks y Global Cloud Xchange.</li>
@@ -570,7 +571,7 @@
 </ul>
 
 <h2 id="crditos-de-los-datos">Créditos de los datos</h2>
-<p>piri existe porque otras personas comparten sus datos. Los centros de datos y los puntos de intercambio vienen de <a href="https://www.peeringdb.com/">PeeringDB</a>, según su <a href="https://www.peeringdb.com/aup">política de uso aceptable</a>, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartidos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El mapa base es de <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles y © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de <a href="https://mapterhorn.com/attribution/">Mapterhorn y sus colaboradores</a>; los sismos, del <a href="https://earthquake.usgs.gov/">USGS</a>, y los eventos naturales, de <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La lista completa, con las fuentes que solo se usan al activarlas, está en la <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> de piri. Gracias a todos.</p>
+<p>piri existe porque otras personas comparten sus datos. Los centros de datos y los puntos de intercambio vienen de <a href="https://www.peeringdb.com/">PeeringDB</a>, según su <a href="https://www.peeringdb.com/aup">política de uso aceptable</a>, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartidos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El mapa base es de <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles y © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de <a href="https://mapterhorn.com/attribution/">Mapterhorn y sus colaboradores</a>; los sismos, del <a href="https://earthquake.usgs.gov/">USGS</a>, y los eventos naturales, de <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La propiedad de los cables también viene de los colaboradores de <a href="https://www.wikidata.org/">Wikidata</a> (CC0), y las estimaciones de posición de Starlink, de <a href="https://celestrak.org/">CelesTrak</a>. La lista completa, con las fuentes que solo se usan al activarlas, está en la <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> de piri. Gracias a todos.</p>
 <p>Si ves algo mal en el mapa, lo mejor casi siempre es corregirlo en la fuente. Actualiza el registro en PeeringDB y piri toma el cambio a la semana siguiente.</p>
         <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://piri.akcin.net" rel="noopener">piri, the live map</a></li><li><a href="https://github.com/mhmtkcn/piri" rel="noopener">piri source code on GitHub</a></li><li><a href="https://www.peeringdb.com" rel="noopener">PeeringDB, the interconnection database</a></li><li><a href="https://www.submarinecablemap.com" rel="noopener">TeleGeography, Submarine Cable Map</a></li><li><a href="https://afterfibre.opentelecomdata.org" rel="noopener">AfTerFibre, African terrestrial fibre map</a></li><li><a href="https://pq.akcin.net/?d=piri.akcin.net" rel="noopener">PQ Ready report for piri.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md" rel="noopener">piri changelog</a></li><li><a href="https://piri.akcin.net/web/credits.html" rel="noopener">piri data credits</a></li><li><a href="https://www.earthdata.nasa.gov/gibs" rel="noopener">NASA GIBS, Blue Marble imagery</a></li><li><a href="https://mapterhorn.com/attribution/" rel="noopener">Mapterhorn terrain attribution</a></li><li><a href="https://earthquake.usgs.gov/" rel="noopener">USGS earthquake feeds</a></li><li><a href="https://eonet.gsfc.nasa.gov/" rel="noopener">NASA EONET natural events</a></li><li><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap base map</a></li><li><a href="https://forum.ix.br/2019/" rel="noopener">IX Fórum 13 (2019), Infrapedia talk</a></li><li><a href="https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf" rel="noopener">IX Fórum 16 (2022), Infrapedia talk slides</a></li></ol></section>
         <nav aria-label="Artículos relacionados" class="srcs"><h2>Artículos relacionados</h2><ul><li><a href="/es/blog/derbent-chequeo-bgp/">Derbent: un chequeo de BGP que muestra su evidencia</a></li><li><a href="/es/blog/data-centers-america-latina-mercado-por-mercado/">El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?</a></li></ul></nav>
@@ -612,7 +613,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:53+00:00">2026-12-13 00:53 UTC</time> · v1.129</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:57+00:00">2026-12-13 00:57 UTC</time> · v1.130</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
