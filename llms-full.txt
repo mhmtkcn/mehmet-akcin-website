@@ -568,7 +568,7 @@ By Mehmet Akcin, December 12, 2026. URL: https://mehmet.akcin.net/blog/piri-inte
 
 - What’s different. No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.
 
-- How it stays current. Infrastructure data refreshes every week and earthquakes and storms every 30 minutes, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.
+- How it stays current. Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.
 
 - Post-quantum ready. Every connection your browser makes to load the map uses post-quantum key exchange.
 
