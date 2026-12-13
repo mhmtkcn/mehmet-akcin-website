@@ -45,15 +45,27 @@
 <p>Yes, where it counts. Everything between your browser and Derbent uses TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, on both HTTP/2 and HTTP/3. Older TLS versions are switched off. A client too old for ML-KEM can still connect with classical X25519, but every current browser gets the hybrid. PQ Ready gives it 96 out of 100.</p>
 <p>Not yet: two things that aren’t up to me. The certificate is still signed with a classical algorithm, like every website’s, because public certificate authorities can’t issue post-quantum certificates for browsers yet. And the connection from Derbent to RIPE’s servers still uses classical key exchange, because they don’t offer ML-KEM yet. Derbent will switch to it on its own the day they do. Everything it fetches there is public routing data anyway.</p>
 
+<h2>What’s changed</h2>
+<ul>
+<li><b>0.3.1, December 13, 2026.</b> Day, night or system appearance, remembered in your browser. The page now shows its version, build time and code revision, also available at <code>/api/v1/version</code>. A feedback form opens a ready-made email in your own mail app; Derbent itself sends and stores nothing.</li>
+<li><b>0.3, December 12, 2026.</b> Reports split into tabs, with click-through from any network or prefix. Observed AS paths for a prefix, through the new <code>/api/v1/paths</code>. Related prefixes, individual RPKI checks, and recent searches kept only in your browser.</li>
+<li><b>0.2, December 12, 2026.</b> A new dashboard: headline numbers, RIS visibility bars, a registry-consistency bar, a graph of observed neighbors and a filterable prefix table.</li>
+<li><b>0.1, December 12, 2026.</b> First public version at bgp.akcin.net: network, IP and prefix reports, the RPKI origin check and the JSON API, in four languages.</li>
+</ul>
+
 <h2>Try it</h2>
 <p>Open <a href="https://bgp.akcin.net/">bgp.akcin.net</a> and type your own ASN. From a terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
 curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
-curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/version'</code></pre>
 <p>Or run your own copy. It’s one small Go program with no database:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
-<p>Derbent is an early, non-commercial version, and the data belongs to RIPE NCC under their terms of use. The code is at <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a>. If it shows something wrong about your network, or you want a check it doesn’t have yet, open an issue or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+<p>Derbent is an early, non-commercial version, and the data belongs to RIPE NCC under their terms of use. The code is at <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a>. If it shows something wrong about your network, or you want a check it doesn’t have yet, open an issue or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
+
+<h2>Data credits</h2>
+<p>Every routing, registry and RPKI result in Derbent comes from <a href="https://stat.ripe.net/">RIPEstat</a>, run by RIPE NCC, and the route collector data behind it comes from RIPE NCC’s <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a>. That service only works because hundreds of networks around the world share their BGP feeds with it. Derbent uses the data under the <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat terms and conditions</a>, for non-commercial use, and every report links each figure back to its source and retrieval time. Thank you to RIPE NCC and to every network that peers with RIS.</p>]]></content:encoded>
   </item>
   <item>
     <title>Running AI at Home: NVIDIA DGX Spark vs. Mac Studio</title>
