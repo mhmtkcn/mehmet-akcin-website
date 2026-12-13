@@ -510,7 +510,8 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <script type="application/ld+json">
 {json.dumps(extra_ld, ensure_ascii=False, indent=2)}
 </script>
-<style>{STYLE}{ARTICLE_CSS}{POST_CSS}{page_css}</style>
+<link rel="stylesheet" href="{STYLE_HREF}">
+<style>{ARTICLE_CSS}{POST_CSS}{page_css}</style>
 </head>"""
 
 def bar(l, paths, active_blog=True):
@@ -1092,11 +1093,35 @@ def write(path, text):
     with open(full, "w", encoding="utf-8") as f: f.write(text)
 
 STYLE = ""
+STYLE_HREF = ""
+
+
+def publish_shared_style(pages):
+    """Write the shared stylesheet once, under a content hash, so every page after the first loads it from cache."""
+    global STYLE, STYLE_HREF
+    import hashlib, glob
+    STYLE = extract_style(pages["en"])
+    digest = hashlib.sha256(STYLE.encode("utf-8")).hexdigest()[:10]
+    STYLE_HREF = f"/assets/site.{digest}.css"
+    for old in glob.glob(os.path.join(ROOT, "assets", "site.*.css")):
+        if not old.endswith(f"site.{digest}.css"):
+            os.remove(old)
+    write(STYLE_HREF, STYLE.strip() + "\n")
+    for l in ORDER:
+        path = os.path.join(ROOT, LANGS[l]["prefix"].lstrip("/"), "index.html")
+        with open(path, encoding="utf-8") as f:
+            html_text = f.read()
+        inline = "<style>" + STYLE + "</style>"
+        if inline not in html_text:
+            raise SystemExit(f"[{l}] shared style block not found in homepage")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html_text.replace(inline, f'<link rel="stylesheet" href="{STYLE_HREF}">', 1))
+
+
 def main():
-    global STYLE
     posts = load_posts()
     pages = build_home(posts)
-    STYLE = extract_style(pages["en"])
+    publish_shared_style(pages)
     for l in ORDER:
         build_blog_index(posts, l)
         build_talks(posts, l)

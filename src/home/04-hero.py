@@ -3,10 +3,10 @@
 # In tr/es/pt use the typographic apostrophe ’, never a straight one.
 
 T = [
-('<h1 class="name">Mehmet Akcin</h1>Founder &amp; CEO of EdgeUno. Engineer in Miami, born in Istanbul.</div>',
- '<h1 class="name">Mehmet Akcin</h1>EdgeUno’nun kurucusu ve CEO’su. Miami’de yaşayan, İstanbul doğumlu bir mühendis.</div>',
- '<h1 class="name">Mehmet Akcin</h1>Fundador y CEO de EdgeUno. Ingeniero en Miami, nacido en Estambul.</div>',
- '<h1 class="name">Mehmet Akcin</h1>Fundador e CEO da EdgeUno. Engenheiro em Miami, nascido em Istambul.</div>'),
+('<h1 class="name">Mehmet Akcin</h1>Engineer in Miami. Born in Istanbul.</div>',
+ '<h1 class="name">Mehmet Akcin</h1>Miami’de yaşayan bir mühendis. İstanbul doğumlu.</div>',
+ '<h1 class="name">Mehmet Akcin</h1>Ingeniero en Miami. Nacido en Estambul.</div>',
+ '<h1 class="name">Mehmet Akcin</h1>Engenheiro em Miami. Nascido em Istambul.</div>'),
 ('<p class="headline">I build small tools for the parts of the internet nobody sees.</p>',
  '<p class="headline">İnternetin kimsenin görmediği kısımları için küçük araçlar yapıyorum.</p>',
  '<p class="headline">Hago herramientas pequeñas para las partes de internet que nadie ve.</p>',
