@@ -43,4 +43,8 @@ T = [
  '<a class="navcta" href="https://mehmet.edgeuno.com">Randevu al</a>',
  '<a class="navcta" href="https://mehmet.edgeuno.com">Agendar</a>',
  '<a class="navcta" href="https://mehmet.edgeuno.com">Agendar</a>'),
+('<a class="skip" href="#top">Skip to content</a>',
+ '<a class="skip" href="#top">İçeriğe geç</a>',
+ '<a class="skip" href="#top">Saltar al contenido</a>',
+ '<a class="skip" href="#top">Pular para o conteúdo</a>'),
 ]

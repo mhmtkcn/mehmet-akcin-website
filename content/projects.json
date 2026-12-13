@@ -565,7 +565,7 @@
     "en": "Recursive DNS resolver that validates DNSSEC",
     "tr": "DNSSEC doğrulayan özyinelemeli DNS çözümleyici",
     "es": "Resolvedor DNS recursivo que valida DNSSEC",
-    "pt": "Resolvedor DNS recursivo que valida DNSSEC"
+    "pt": "Resolvedor DNS recursivo com validação DNSSEC"
    },
    "origin": {
     "en": "peyk: the runner sent out with a question",

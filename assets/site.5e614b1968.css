@@ -241,6 +241,8 @@
   @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
 
   /* tools: homepage list, featured cards, status lights */
+  .skip { position: absolute; left: 12px; top: -48px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--signal); color: var(--on-signal, #fff); font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 10px; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .led { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dim) 18%, transparent); }
   .led.ready { background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
