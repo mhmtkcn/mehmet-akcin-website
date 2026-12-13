@@ -71,6 +71,112 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Every routing, registry and RPKI result in Derbent comes from <a href="https://stat.ripe.net/">RIPEstat</a>, run by RIPE NCC, and the route collector data behind it comes from RIPE NCC’s <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a>. That service only works because hundreds of networks around the world share their BGP feeds with it. Derbent uses the data under the <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat terms and conditions</a>, for non-commercial use, and every report links each figure back to its source and retrieval time. Thank you to RIPE NCC and to every network that peers with RIS.</p>]]></content:encoded>
   </item>
   <item>
+    <title>Nabız: Taking a Server’s Pulse</title>
+    <link>https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.</description>
+    <content:encoded><![CDATA[<p><i>Hekim keeps my servers patched. Nabız is the nurse who checks the pulse: a small watchdog that watches CPU, memory, disks, bandwidth and services, and tells you on Slack when something is wrong, and when it’s fine again.</i></p><h2>The short version</h2>
+<ul>
+<li><b>What it is.</b> Nabız is a small open-source watchdog for Linux servers. One Go binary, standard library only, no central server, no telemetry.</li>
+<li><b>What it watches.</b> CPU, memory, swap, disk space and inodes, network bandwidth in each direction, interface state, and the systemd services you name.</li>
+<li><b>How it tells you.</b> A message on Slack or your own webhook when something goes wrong, a reminder every hour while it stays wrong, and one message when it’s fine again.</li>
+<li><b>Calm by design.</b> A single spike doesn’t page anyone. It waits for three bad readings in a row, and it only says “recovered” once things are clearly better.</li>
+<li><b>Post-quantum alerts.</b> Alerts go out over TLS 1.3 with hybrid ML-KEM key exchange, and a strict mode refuses to send at all without it.</li>
+</ul>
+
+<p>Every outage I remember started quietly. A disk filling up over a weekend, a log that grew a little faster than usual, a service that died at 3 a.m. and nobody noticed until customers did. The machine knew. It just had no way to tell anyone.</p>
+
+<p>The big monitoring systems solve this well, and if you already run Zabbix, Nagios or Prometheus, keep running them. But they all need a central server, and the small boxes, the lab machines and the one-off VMs often never get added. I wanted something I could drop onto any Linux server in a minute, that watches its own vital signs and speaks up in a channel I already read. Nothing to host, nothing phoning home. So I wrote Nabız.</p>
+
+<h2>Why the name</h2>
+<p><i>Nabız</i> is Turkish for pulse. It’s the first thing a doctor checks, before any test or scan, because it tells you in a few seconds whether something is badly wrong. Hekim, the physician, already keeps my servers patched. Nabız is the hand on the wrist. It joins the rest of the family: Ferman, Peyk, Zamantp, Sancak, Hekim and Kalkan.</p>
+
+<style>
+.nbz-fig{margin:10px 0 28px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.nbz-fig figcaption{font-size:13.5px;color:var(--muted);margin:10px 4px 0;line-height:1.5}
+.nbz-pulse{width:100%;height:auto;display:block}
+.nbz-pulse text{font-family:var(--body);fill:var(--ink)}
+.nbz-pulse .tl{font-size:15px;fill:var(--muted)}.nbz-pulse .tn{font-size:14px;font-weight:600}.nbz-pulse .ml{font-size:16px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.nbz-pulse .axis{stroke:var(--line);stroke-width:1.5}
+.nbz-pulse .bandw{fill:#e8a317;fill-opacity:.08}.nbz-pulse .bandc{fill:#e5484d;fill-opacity:.08}
+.nbz-pulse line.crit{stroke:#e5484d;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.warn{stroke:#e8a317;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.rec{stroke:var(--ready);stroke-width:1.5;stroke-dasharray:2 5}
+.nbz-pulse .critt{fill:#e5484d}.nbz-pulse .warnt{fill:#b97f00}.nbz-pulse .rect{fill:var(--ready)}
+.nbz-pulse .ln{fill:none;stroke:var(--signal);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.nbz-pulse .obs{fill:var(--bg);stroke:#e8a317;stroke-width:2.5}
+.nbz-pulse .mk{stroke:var(--bg);stroke-width:3}.nbz-pulse .mk.warn{fill:#e8a317}.nbz-pulse .mk.crit{fill:#e5484d}.nbz-pulse .mk.rec{fill:var(--ready)}
+.nbz-pulse .ring{fill:none;stroke-width:2;opacity:0}.nbz-pulse .ring.warn{stroke:#e8a317}.nbz-pulse .ring.crit{stroke:#e5484d}.nbz-pulse .ring.rec{stroke:var(--ready)}
+.js .nbz-pulse .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nbzdraw 3.2s ease-out .2s forwards}
+.js .nbz-pulse .ring.crit{animation:nbzbeat 1.6s ease-out 3s infinite}
+@keyframes nbzdraw{to{stroke-dashoffset:0}}
+@keyframes nbzbeat{0%{opacity:.9;r:8}100%{opacity:0;r:24}}
+.nbz-chat{display:grid;gap:10px}
+.nbz-chan{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:0 4px 4px;border-bottom:1px solid var(--line)}
+.nbz-msg{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel-2);border-left:4px solid}
+.nbz-msg b{display:block;font-size:14.5px;margin-bottom:3px}.nbz-msg code{display:block;font-size:13px;white-space:pre-wrap;word-break:break-word;background:none;padding:0}.nbz-msg small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.nbz-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor}
+.nbz-msg.warn{border-color:#e8a317;color:inherit}.nbz-msg.warn .nbz-dot{color:#e8a317}
+.nbz-msg.crit{border-color:#e5484d}.nbz-msg.crit .nbz-dot{color:#e5484d}
+.nbz-msg.rec{border-color:var(--ready)}.nbz-msg.rec .nbz-dot{color:var(--ready)}
+.nbz-msg.info{border-color:var(--signal)}.nbz-msg.info .nbz-dot{color:var(--signal)}
+.nbz-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.nbz-modes{grid-template-columns:1fr}}
+.nbz-mode{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
+.nbz-mode p{font-size:14px;margin:6px 0 10px!important;line-height:1.5}
+.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
+.nbz-mhead span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--ready);background:var(--ready-soft)}
+.nbz-mode.strict{border-color:var(--ready)}
+.nbz-lock{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.nbz-lock span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){.js .nbz-pulse .ln{animation:none;stroke-dashoffset:0}.js .nbz-pulse .ring.crit{animation:none}}
+</style><figure class="nbz-fig"><svg class="nbz-pulse" viewBox="0 0 1000 440" role="img" aria-label="Line chart of one metric over an hour: it crosses 80 percent and becomes a warning after three readings, hits 97 percent and becomes critical, drops back to a warning, and recovers below 75 percent." xmlns="http://www.w3.org/2000/svg">
+<rect class="bandw" x="64" y="78.9" width="912" height="68.6"/>
+<rect class="bandc" x="64" y="56" width="912" height="22.9"/>
+<line class="crit" x1="64" x2="976" y1="78.9" y2="78.9"/><text class="tl" x="54" y="83.9" text-anchor="end">95%</text><text class="tn critt" x="972" y="71.9" text-anchor="end">critical</text><line class="warn" x1="64" x2="976" y1="147.4" y2="147.4"/><text class="tl" x="54" y="152.4" text-anchor="end">80%</text><text class="tn warnt" x="972" y="140.4" text-anchor="end">warning</text><line class="rec" x1="64" x2="976" y1="170.3" y2="170.3"/><text class="tl" x="54" y="175.3" text-anchor="end">75%</text><text class="tn rect" x="972" y="163.3" text-anchor="end">recovered</text>
+<line class="axis" x1="64" x2="976" y1="376" y2="376"/>
+<text class="tl" x="64" y="404">0 min</text><text class="tl" x="976" y="404" text-anchor="end">60 min</text>
+<text class="tl" x="520" y="404" text-anchor="middle">one reading a minute, simplified</text>
+<polyline class="ln" pathLength="1" points="64.0,321.1 112.0,302.9 160.0,280.0 208.0,225.1 256.0,152.0 304.0,133.7 352.0,120.0 400.0,110.9 448.0,97.1 496.0,74.3 544.0,69.7 592.0,88.0 640.0,110.9 688.0,129.1 736.0,156.6 784.0,179.4 832.0,220.6 880.0,261.7 928.0,289.1 976.0,302.9"/><circle class="obs" cx="304.0" cy="133.7" r="4"/><circle class="obs" cx="352.0" cy="120.0" r="4"/><circle class="obs" cx="400.0" cy="110.9" r="4"/>
+<circle class="mk warn" cx="400.0" cy="110.9" r="8"/><circle class="ring warn" cx="400.0" cy="110.9" r="8"/><text class="ml warnt" x="400.0" y="144.9" text-anchor="start">WARN · 3rd reading</text><circle class="mk crit" cx="496.0" cy="74.3" r="8"/><circle class="ring crit" cx="496.0" cy="74.3" r="8"/><text class="ml critt" x="496.0" y="52.3" text-anchor="middle">CRIT · right away</text><circle class="mk warn" cx="592.0" cy="88.0" r="8"/><circle class="ring warn" cx="592.0" cy="88.0" r="8"/><text class="ml warnt" x="592.0" y="66.0" text-anchor="start">back to WARN</text><circle class="mk rec" cx="784.0" cy="179.4" r="8"/><circle class="ring rec" cx="784.0" cy="179.4" r="8"/><text class="ml rect" x="784.0" y="213.4" text-anchor="middle">RECOVERED</text>
+</svg><figcaption>One bad hour on one disk. A single spike doesn’t page you: it takes three readings in a row above 80% to raise a warning. Crossing 95% is critical at once. The all-clear waits until the reading drops under 75%, so a value bouncing around the line doesn’t flood the channel.</figcaption></figure>
+
+<h2>How it decides something is wrong</h2>
+<p>The hard part of monitoring isn’t measuring. It’s deciding when to bother a person. Page too often and people mute the channel; page too late and it doesn’t matter. Nabız uses three numbers, all of them in the config:</p>
+<ol>
+<li><b>Warning at 80%</b>, but only after three readings in a row. A backup job that pins the CPU for one minute is not news.</li>
+<li><b>Critical at 95%</b>, right away. A disk at 96% doesn’t need a second opinion.</li>
+<li><b>Recovered under 75%.</b> The gap between 75 and 80 is deliberate. Without it, a value hovering at 80% would send “warning, recovered, warning, recovered” all afternoon.</li>
+</ol>
+<p>While something stays wrong, you get one reminder an hour, not one a minute. If a measurement itself fails, say a disk it can’t read, that counts as a fault, never as healthy. Silence should mean fine, not “couldn’t check”.</p>
+
+<figure class="nbz-fig nbz-chat" aria-label="Example Slack channel showing four Nabız messages"><div class="nbz-chan"># ops-alerts</div><div class="nbz-msg warn"><span class="nbz-dot"></span><div><b>WARNING · disk / on edge-mia-01</b><code>disk / 86% used (3 readings ≥ 80%)</code><small>10:07</small></div></div><div class="nbz-msg crit"><span class="nbz-dot"></span><div><b>CRITICAL · disk / on edge-mia-01</b><code>disk / 96% used</code><small>10:09</small></div></div><div class="nbz-msg info"><span class="nbz-dot"></span><div><b>REMINDER · still critical</b><code>disk / 95% used, 1h since first alert</code><small>11:09</small></div></div><div class="nbz-msg rec"><span class="nbz-dot"></span><div><b>RECOVERED · disk / on edge-mia-01</b><code>disk / 73% used</code><small>11:24</small></div></div><figcaption>What the channel looks like (illustrative). One message when it starts, one if it gets worse, a reminder every hour while it lasts, one when it’s over.</figcaption></figure>
+
+<h2>Two ways to run it</h2>
+<p><code>nabiz check</code> takes two readings about a second apart, prints what it found and exits. It sends nothing and changes nothing, so it’s safe to try on any machine. <code>nabiz watch</code> is the long-running version: it runs as an unprivileged systemd service, writes every change of state to the journal, and sends the alerts.</p>
+<p>You tell it what matters on that box: which disks, which network links and how fast they are, which services. By default it only watches the root filesystem. For example, <code>"interfaces_mbps": {"eth0": 10000}</code> watches both directions of a 10 Gbps link, and <code>"services": ["nginx.service"]</code> watches nginx.</p>
+
+<h2>The one thing it can fix, and why it’s off</h2>
+<p>When a disk fills up on a Linux server, the systemd journal is a common culprit. Nabız can clean out archived journal files older than 14 days when a disk goes critical, at most once an hour. That’s the only action it knows. It never deletes other files, restarts services, kills processes or reboots.</p>
+<p>It’s off by default, and the systemd service I ship refuses to start with it turned on, because those archived logs can be audit records you’re required to keep. Turn it on only after you’ve checked your retention rules, and try it on a throwaway VM first.</p>
+
+<h2>Is it ready for quantum computers?</h2>
+<p>For the alerts, yes. Your alerts say which servers are struggling and why, and someone recording that traffic today could decrypt it later with a quantum computer. So every alert goes out over TLS 1.3, and Nabız offers three hybrid key exchanges that combine a classical curve with ML-KEM: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. There’s no TLS 1.2 fallback, no redirects and no skipping certificate checks.</p>
+
+<figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>default</span></div><p>Offers hybrid ML-KEM first. If the webhook can’t do it, falls back to classical TLS 1.3 and warns you locally.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>Never below TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>safest</span></div><p>Offers only the three hybrid groups. If the handshake isn’t hybrid, it stops before a single byte of the alert leaves.</p><div class="nbz-lock"><span>Hybrid or nothing</span><span>Alert stays queued and retries</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>quietest</span></div><p>Still offers hybrids, but accepts classical TLS 1.3 without a warning. For endpoints you can’t change.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>No warning on fallback</span></div></div></div><figcaption>The three <code>pq_mode</code> settings. All of them require TLS 1.3, verify the certificate and hostname, and refuse redirects and proxies.</figcaption></figure>
+
+<p>You can check your own endpoint with <code>nabiz pq</code>. It does a real handshake, sends nothing, and reports the key exchange it actually got, separately from the certificate’s algorithms. Two things aren’t post-quantum yet: certificate signatures, until certificate authorities issue post-quantum ones, and whatever happens after your webhook provider decrypts the message. Hybrid key exchange protects the trip, not the destination.</p>
+
+<h2>What’s not there yet</h2>
+<p>Version 0.1 is experimental. Disk health (SMART and NVMe), temperatures, GPUs, packet errors, forecasting when a disk will fill, HTTP checks, Prometheus output, email and SNMP are on the list, not in the code. It also can’t tell you when the whole machine goes dark: a server without power can’t send a message. Keep an external heartbeat for that.</p>
+
+<h2>Try it</h2>
+<pre><code>git clone https://github.com/mhmtkcn/nabiz
+cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check</code></pre>
+<p>It needs Go 1.27.5 or newer to build. It’s Apache-licensed and lives at <a href="https://github.com/mhmtkcn/nabiz">github.com/mhmtkcn/nabiz</a>. If you run it on your servers, I’d like to hear what it caught. Open an issue, or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Running AI at Home: NVIDIA DGX Spark vs. Mac Studio</title>
     <link>https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/</guid>
