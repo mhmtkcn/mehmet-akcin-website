@@ -1,0 +1,38 @@
+<h2>Kısaca</h2>
+<ul>
+<li><b>Derbent ücretsiz bir BGP check-up aracı:</b> <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün.</li>
+<li><b>Puan değil, kanıt gösterir.</b> Her sayı RIPE NCC’nin Routing Information Service verisinden gelir ve yanında kaynağı ile alındığı zaman yazar. Bir kaynak cevap vermezse tahmin yürütmez, bunu açıkça söyler.</li>
+<li><b>Kuantum sonrasına hazır.</b> Tarayıcınız onunla HTTP/2 ve HTTP/3 üzerinden, hibrit X25519 + ML-KEM-768 kullanan TLS 1.3 ile konuşur. Kendi aracım <a href="https://pq.akcin.net/">PQ Ready</a> de onu “Hazır” olarak değerlendiriyor.</li>
+<li><b>Her ağa aynı gözle bakar,</b> EdgeUno’nunki dahil. Kod, BSD lisansıyla açık kaynak.</li>
+</ul>
+
+<p>Ağ işleten herkes her hafta aynı birkaç soruyu sorar. Yeni prefix’im her yerden görünüyor mu, yoksa sadece bazı yerlerden mi? Az önce oluşturduğum ROA duyuruyla gerçekten eşleşiyor mu? Bu ağın komşuları kimler? Yönlendirme kayıtları BGP’nin söylediğiyle aynı şeyi mi söylüyor? Bunların hepsini cevaplayacak veri herkese açık, ama birkaç farklı API’ye dağılmış durumda. Gece ikide ham JSON okumak da pek keyifli değil.</p>
+
+<p>Derbent bu cevapları tek sayfada topluyor.</p>
+
+<h2>Neden bu isim?</h2>
+<p>Osmanlı’da <i>derbent</i>, ana yollar üzerindeki korunan geçitlere verilen addı. Çevredeki köyler yolun güvenliğini sağlar, geçenleri gözler, karşılığında bazı vergilerden muaf tutulurdu. Her kervan mutlaka bir derbentten geçerdi. BGP rotaları da aynı türden bir yol: internetteki her şey onların üzerinden gider ve birinin, o yolu kimin kullandığına göz kulak olması gerekir.</p>
+
+<h2>Neler gösteriyor?</h2>
+<ol>
+<li><b>Bir ağ (ASN) için:</b> sahibinin kim olduğu, dünyanın kaç IPv4 ve IPv6 prefix’ini gördüğü, RIPE’ın rota toplayıcılarından kaçının onu görebildiği, komşularından bir örneklemin grafiği ve duyurularının yönlendirme kayıtlarına (IRR) yazdıklarıyla tutup tutmadığı.</li>
+<li><b>Bir IP adresi ya da prefix için:</b> duyurulup duyurulmadığı, hangi ağların onu kaynak olarak duyurduğu ve her kaynak için bir RPKI kontrolü: geçerli, geçersiz ya da bir ROA kapsamında değil.</li>
+<li><b>Hızlı kaynak kontrolü:</b> bir ASN ile bir prefix verin, RPKI’nin bu ikiliye izin verip vermediğini söylesin.</li>
+</ol>
+<p>Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.</p>
+
+<h2>Neyi iddia etmiyor?</h2>
+<p>Yönlendirme araçları tek bir “sağlık puanı” vermeyi sever. Derbent’in böyle bir puanı yok, çünkü dürüstçe hesaplamanın bir yolu yok. Onun yerine verinin ne anlama geldiği konusunda dikkatli davranıyor. RIS verisi canlı bir akış değil, bir anlık görüntü. İki ağın komşu olması kimin kime ödeme yaptığı hakkında bir şey söylemez. RPKI yolun tamamını değil, bir prefix’i kimin duyurmaya yetkili olduğunu kontrol eder. Bu yüzden Derbent hiçbir şeye “hijack” ya da “sızıntı” demez. Cevap vermeyen bir kaynak da asla sıfır olarak değil, “alınamadı” olarak gösterilir.</p>
+
+<h2>Kuantum bilgisayarlara hazır mı?</h2>
+<p>Önemli olan yerde, evet. Tarayıcınızla Derbent arasındaki her şey, hem HTTP/2 hem HTTP/3’te, hibrit X25519 + ML-KEM-768 anahtar değişimi kullanan TLS 1.3 ile gidiyor. Eski TLS sürümleri kapalı. ML-KEM bilmeyen çok eski bir istemci yine de klasik X25519 ile bağlanabilir, ama güncel tarayıcıların hepsi hibrit olanı kullanır. PQ Ready ona 100 üzerinden 96 veriyor.</p>
+<p>Henüz değil: elimde olmayan iki şey. Sertifika, her web sitesinde olduğu gibi hâlâ klasik bir algoritmayla imzalı, çünkü kamu sertifika otoriteleri tarayıcılar için henüz kuantum sonrası sertifika veremiyor. Derbent’ten RIPE sunucularına giden bağlantı da hâlâ klasik anahtar değişimi kullanıyor, çünkü RIPE henüz ML-KEM sunmuyor. Sundukları gün Derbent kendiliğinden ona geçecek. Zaten oradan aldığı her şey herkese açık yönlendirme verisi.</p>
+
+<h2>Deneyin</h2>
+<p><a href="https://bgp.akcin.net/">bgp.akcin.net</a> adresini açıp kendi ASN’nizi yazın. Terminalden:</p>
+<pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+<p>Ya da kendi kopyanızı çalıştırın. Veritabanı gerektirmeyen, küçük tek bir Go programı:</p>
+<pre><code>git clone https://github.com/mhmtkcn/derbent
+cd derbent &amp;&amp; go run .</code></pre>
+<p>Derbent erken aşamada, ticari olmayan bir sürüm. Veriler RIPE NCC’ye ait ve onların kullanım koşullarına tabi. Kod <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a> adresinde. Ağınız hakkında yanlış bir şey gösterirse ya da henüz olmayan bir kontrol isterseniz bir issue açın ya da bana <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mehmet.akcin.net/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/tr/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/es/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/pt/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -189,7 +189,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/tr/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -200,7 +200,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/es/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -211,7 +211,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/pt/blog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -219,6 +219,50 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/blog/derbent-bgp-checkup/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/</loc>

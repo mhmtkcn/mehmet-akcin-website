@@ -1,0 +1,38 @@
+<h2>The short version</h2>
+<ul>
+<li><b>Derbent is a free BGP checkup</b> at <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Type an ASN, an IP address or a prefix and see how the internet routes it.</li>
+<li><b>It shows evidence, not a score.</b> Every number comes from RIPE NCC’s Routing Information Service, with the source and the time it was fetched. When a source doesn’t answer, it says so instead of guessing.</li>
+<li><b>It’s post-quantum ready.</b> Your browser talks to it over TLS 1.3 with hybrid X25519 + ML-KEM-768, over HTTP/2 and HTTP/3, and my own <a href="https://pq.akcin.net/">PQ Ready</a> rates it Ready.</li>
+<li><b>It treats every network the same,</b> including EdgeUno’s. The code is open source under the BSD license.</li>
+</ul>
+
+<p>Anyone who runs a network asks the same few questions every week. Is my new prefix visible everywhere, or only in some places? Did the ROA I just created actually match the announcement? Who is this network next to? Do the routing registries say what BGP says? The data to answer all of them is public, but it’s spread across a handful of APIs, and reading the raw JSON at two in the morning is no fun.</p>
+
+<p>Derbent puts those answers on one page.</p>
+
+<h2>Why the name</h2>
+<p>In the Ottoman Empire, a <i>derbent</i> was a guarded pass on a main road. The villages around it kept the road safe and watched who came through, and in return they were spared some taxes. Every caravan had to cross one. BGP routes are the same kind of road: everything on the internet travels over them, and somebody has to keep an eye on who is using them.</p>
+
+<h2>What it shows</h2>
+<ol>
+<li><b>For a network (ASN):</b> who holds it, how many IPv4 and IPv6 prefixes the world sees, how many of RIPE’s route collectors can see it, a sample of its neighbors drawn as a graph, and whether its announcements match what it has registered in the routing registries (IRR).</li>
+<li><b>For an IP address or prefix:</b> whether it’s announced, which networks originate it, and an RPKI check for each origin: valid, invalid, or not covered by a ROA.</li>
+<li><b>A quick origin check:</b> give it an ASN and a prefix and it tells you whether RPKI allows that pair.</li>
+</ol>
+<p>The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.</p>
+
+<h2>What it doesn’t claim</h2>
+<p>Routing tools love a single health score. Derbent doesn’t have one, because there’s no honest way to make one. Instead it’s careful about what the data means. RIS data is a snapshot, not a live feed. Two networks being neighbors says nothing about who pays whom. RPKI checks who is allowed to originate a prefix, not the whole path, so Derbent never calls something a hijack or a leak. And a source that didn’t answer is shown as unavailable, never as zero.</p>
+
+<h2>Is it ready for quantum computers?</h2>
+<p>Yes, where it counts. Everything between your browser and Derbent uses TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, on both HTTP/2 and HTTP/3. Older TLS versions are switched off. A client too old for ML-KEM can still connect with classical X25519, but every current browser gets the hybrid. PQ Ready gives it 96 out of 100.</p>
+<p>Not yet: two things that aren’t up to me. The certificate is still signed with a classical algorithm, like every website’s, because public certificate authorities can’t issue post-quantum certificates for browsers yet. And the connection from Derbent to RIPE’s servers still uses classical key exchange, because they don’t offer ML-KEM yet. Derbent will switch to it on its own the day they do. Everything it fetches there is public routing data anyway.</p>
+
+<h2>Try it</h2>
+<p>Open <a href="https://bgp.akcin.net/">bgp.akcin.net</a> and type your own ASN. From a terminal:</p>
+<pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+<p>Or run your own copy. It’s one small Go program with no database:</p>
+<pre><code>git clone https://github.com/mhmtkcn/derbent
+cd derbent &amp;&amp; go run .</code></pre>
+<p>Derbent is an early, non-commercial version, and the data belongs to RIPE NCC under their terms of use. The code is at <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a>. If it shows something wrong about your network, or you want a check it doesn’t have yet, open an issue or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>

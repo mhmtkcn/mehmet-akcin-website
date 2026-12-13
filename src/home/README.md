@@ -10,7 +10,7 @@ Spanish and Portuguese pages from the matching `.py` translation files.
 | 02-style | page CSS (no translations) |
 | 03-header | top bar, navigation, language switcher |
 | 04-hero | name, headline, the two try-it forms, route strip |
-| 05-projects | PQ Ready, Menzil, DEHA, the anycast kit, patents, Infrapedia |
+| 05-projects | PQ Ready, Menzil, Derbent, DEHA, the anycast kit, patents, Infrapedia |
 | 06-work | EdgeUno, AIB, how I lead |
 | 07-path | career |
 | 08-about | bio, education, life |

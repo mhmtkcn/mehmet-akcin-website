@@ -530,7 +530,7 @@
   .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
   .jcap b { color: var(--ink); font-weight: 600; }
   .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 2fr 1fr 2fr; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 2fr; }
   .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
   .jz { position: relative; padding: 0 3px; }
   .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
@@ -553,7 +553,7 @@
   .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
     box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
   .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
-  .js .routebox .pkt { animation: travel 3.85s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  .js .routebox .pkt { animation: travel 4.35s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
   @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
   @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
@@ -818,14 +818,15 @@
       <li class="jz" style="--n:2"><span class="jzl">finding the server</span><ol>
         <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
         <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">getting there</span><ol>
+      <li class="jz" style="--n:3"><span class="jzl">getting there</span><ol>
         <li style="--i:3"><a href="#p-sancak"><code>sancak</code><span>announces the route</span></a></li>
-        <li style="--i:4"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
+        <li style="--i:4"><a href="#p-derbent"><code>derbent</code><span>checks the route</span></a></li>
+        <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
       <li class="jz" style="--n:1"><span class="jzl">on the wire</span><ol>
-        <li style="--i:5"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
+        <li style="--i:6"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
       <li class="jz" style="--n:2"><span class="jzl">at the server</span><ol>
-        <li style="--i:6"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
-        <li style="--i:7"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li></ol></li>
+        <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
     </div>
@@ -839,6 +840,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/blog/derbent-bgp-checkup/">
+          <time datetime="2026-12-13">December 13, 2026 · 3 min read</time>
+          <h3>Derbent: A BGP Checkup That Shows Its Evidence</h3>
+          <p>Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.</p>
+          <span class="more">Read →</span>
+        </a>
         <a class="card post-card" href="/blog/local-ai-dgx-spark-vs-mac-studio/">
           <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
           <h3>Running AI at Home: NVIDIA DGX Spark vs. Mac Studio</h3>
@@ -849,12 +856,6 @@
           <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
           <h3>The Day We Generated the DNS Root Key</h3>
           <p>I was ICANN’s Ceremony Administrator when we generated the first production root KSK in 2010. Here are the recordings, the script and the log.</p>
-          <span class="more">Read →</span>
-        </a>
-        <a class="card post-card" href="/blog/deha-logic-game-for-kids/">
-          <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
-          <h3>DEHA: A Logic Game I Built to Make My Kids Think</h3>
-          <p>DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.</p>
           <span class="more">Read →</span>
         </a>
       </div>
@@ -890,9 +891,9 @@
           <div class="pname"><code>Derbent</code><small>derbent: the guarded pass every caravan had to cross</small><small class="project-date">Repository created: <time datetime="2026-12-12">December 12, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-12">December 12, 2026</time></small></div>
           <div class="pbody">
             <p>A BGP checkup. Type an ASN, IP address or prefix and see how the internet routes it: who announces it, which networks it connects to, whether the routing registries agree, and whether RPKI allows that origin. The data comes from RIPE NCC’s RIS, with every source and timestamp shown.</p>
-            <p class="pq"><b class="na">No crypto of its own</b><span>Derbent does no cryptography itself. It reads public routing data, and its post-quantum status is whatever the web server in front of it offers.</span></p>
+            <p class="pq"><b>Post-quantum ready</b><span>Served over TLS 1.3 only, with X25519 + ML-KEM-768 on HTTP/2 and HTTP/3. Not yet: the certificate signature, and its own lookups to RIPE, which doesn’t offer post-quantum key exchange yet.</span></p>
           </div>
-          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Open Derbent</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Source</a></div>
+          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Open Derbent</a><a class="btn" href="/blog/derbent-bgp-checkup/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Source</a></div>
         </article>
 
         <article class="proj" id="p-deha">
@@ -1144,7 +1145,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
     <span id="site-visits" hidden>Site visits: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T23:12+00:00">2026-12-12 23:12 UTC</time> · v1.120</span>
+    <span class="buildinfo">updated <time datetime="2026-12-12T23:31+00:00">2026-12-12 23:31 UTC</time> · v1.121</span>
   </div>
 </footer>
 

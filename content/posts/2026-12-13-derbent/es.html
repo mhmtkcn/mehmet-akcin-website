@@ -1,0 +1,38 @@
+<h2>En resumen</h2>
+<ul>
+<li><b>Derbent es un chequeo gratuito de BGP</b> en <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet.</li>
+<li><b>Muestra evidencia, no un puntaje.</b> Cada número viene del Routing Information Service de RIPE NCC, con la fuente y la hora en que se consultó. Si una fuente no responde, lo dice en vez de adivinar.</li>
+<li><b>Está listo para la era poscuántica.</b> Tu navegador se conecta con TLS 1.3 y el intercambio híbrido X25519 + ML-KEM-768, por HTTP/2 y HTTP/3, y mi propia herramienta <a href="https://pq.akcin.net/">PQ Ready</a> lo califica como listo.</li>
+<li><b>Trata a todas las redes por igual,</b> incluida la de EdgeUno. El código es abierto, con licencia BSD.</li>
+</ul>
+
+<p>Quien opera una red se hace las mismas preguntas todas las semanas. ¿Mi prefijo nuevo se ve en todas partes o solo en algunas? ¿El ROA que acabo de crear sí coincide con el anuncio? ¿Con qué redes está conectada esta red? ¿Los registros de enrutamiento dicen lo mismo que BGP? Los datos para responder todo eso son públicos, pero están repartidos en varias API, y leer JSON crudo a las dos de la mañana no tiene nada de divertido.</p>
+
+<p>Derbent reúne esas respuestas en una sola página.</p>
+
+<h2>Por qué ese nombre</h2>
+<p>En el Imperio otomano, un <i>derbent</i> era un paso custodiado en un camino principal. Los pueblos vecinos mantenían el camino seguro y vigilaban quién pasaba, y a cambio quedaban exentos de algunos impuestos. Toda caravana tenía que cruzar uno. Las rutas BGP son el mismo tipo de camino: todo lo que viaja por internet pasa por ellas, y alguien tiene que estar pendiente de quién las usa.</p>
+
+<h2>Qué muestra</h2>
+<ol>
+<li><b>Para una red (ASN):</b> quién la tiene, cuántos prefijos IPv4 e IPv6 ve el mundo, cuántos de los colectores de rutas de RIPE la ven, una muestra de sus vecinos dibujada como grafo y si sus anuncios coinciden con lo que tiene registrado en los registros de enrutamiento (IRR).</li>
+<li><b>Para una dirección IP o un prefijo:</b> si está anunciado, qué redes lo originan y una verificación RPKI para cada origen: válido, inválido o sin ROA que lo cubra.</li>
+<li><b>Una verificación rápida de origen:</b> dale un ASN y un prefijo y te dice si RPKI autoriza esa pareja.</li>
+</ol>
+<p>La página funciona en español, inglés, portugués y turco, y todo lo que muestra también está disponible en JSON, así que puedes usarla desde un script.</p>
+
+<h2>Lo que no afirma</h2>
+<p>A las herramientas de enrutamiento les encanta dar un solo puntaje de salud. Derbent no tiene uno, porque no hay una forma honesta de calcularlo. En cambio, es cuidadoso con lo que significan los datos. Los datos de RIS son una foto, no una transmisión en vivo. Que dos redes sean vecinas no dice nada sobre quién le paga a quién. RPKI verifica quién está autorizado a originar un prefijo, no la ruta completa, así que Derbent nunca dice que algo es un secuestro o una fuga de rutas. Y una fuente que no respondió aparece como no disponible, nunca como cero.</p>
+
+<h2>¿Está listo para las computadoras cuánticas?</h2>
+<p>Sí, donde importa. Todo lo que va entre tu navegador y Derbent usa TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, tanto en HTTP/2 como en HTTP/3. Las versiones antiguas de TLS están desactivadas. Un cliente demasiado viejo para ML-KEM todavía puede conectarse con X25519 clásico, pero todos los navegadores actuales usan el híbrido. PQ Ready le da 96 de 100.</p>
+<p>Todavía no: dos cosas que no dependen de mí. El certificado sigue firmado con un algoritmo clásico, como el de cualquier sitio web, porque las autoridades de certificación públicas aún no pueden emitir certificados poscuánticos para navegadores. Y la conexión de Derbent a los servidores de RIPE todavía usa intercambio de claves clásico, porque ellos aún no ofrecen ML-KEM. El día que lo ofrezcan, Derbent lo usará por sí solo. De todos modos, lo que consulta allí son datos públicos de enrutamiento.</p>
+
+<h2>Pruébalo</h2>
+<p>Abre <a href="https://bgp.akcin.net/">bgp.akcin.net</a> y escribe tu propio ASN. Desde una terminal:</p>
+<pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+<p>O corre tu propia copia. Es un solo programa pequeño en Go, sin base de datos:</p>
+<pre><code>git clone https://github.com/mhmtkcn/derbent
+cd derbent &amp;&amp; go run .</code></pre>
+<p>Derbent es una versión temprana y no comercial, y los datos son de RIPE NCC, sujetos a sus condiciones de uso. El código está en <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a>. Si muestra algo equivocado sobre tu red, o quieres una verificación que todavía no tiene, abre un issue o escríbeme en <a href="https://x.com/mhmdatx">X</a> o <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>

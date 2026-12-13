@@ -563,6 +563,28 @@
       ]
     }
   },
+  "2026-12-13-derbent": {
+    "en": {"type": "steps", "title": "What Derbent checks", "sequence": false, "items": [
+      ["Visibility", "How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6."],
+      ["Neighbors", "A sample of observed adjacent networks. Adjacency is not a commercial relationship."],
+      ["Registries", "Whether BGP announcements match the routes registered in the IRR."],
+      ["RPKI", "Whether each origin network is authorized by a ROA: valid, invalid or not covered."]]},
+    "tr": {"type": "steps", "title": "Derbent neleri kontrol eder", "sequence": false, "items": [
+      ["Görünürlük", "RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı."],
+      ["Komşular", "Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez."],
+      ["Kayıtlar", "BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı."],
+      ["RPKI", "Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı."]]},
+    "es": {"type": "steps", "title": "Qué revisa Derbent", "sequence": false, "items": [
+      ["Visibilidad", "Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6."],
+      ["Vecinos", "Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial."],
+      ["Registros", "Si los anuncios BGP coinciden con las rutas registradas en el IRR."],
+      ["RPKI", "Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura."]]},
+    "pt": {"type": "steps", "title": "O que o Derbent verifica", "sequence": false, "items": [
+      ["Visibilidade", "Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6."],
+      ["Vizinhos", "Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial."],
+      ["Registros", "Se os anúncios BGP batem com as rotas registradas no IRR."],
+      ["RPKI", "Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura."]]}
+  },
   "2026-12-12-kalkan": {
     "en": {
       "type": "steps",
