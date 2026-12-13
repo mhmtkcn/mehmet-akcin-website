@@ -10,7 +10,9 @@ import unittest
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 
-from build import LANGS, PRIVACY, SITE, load_posts
+from build import LANGS, PRIVACY, SITE, load_posts, PROJ
+
+TOOL_SLUGS = [t["slug"] for t in PROJ["tools"]]
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,8 +52,11 @@ class SiteBuildTest(unittest.TestCase):
             {l: lang["prefix"] for l, lang in LANGS.items()},
             {l: lang["prefix"] + "blog/" for l, lang in LANGS.items()},
             {l: lang["prefix"] + "talks/" for l, lang in LANGS.items()},
+            {l: lang["prefix"] + "press/" for l, lang in LANGS.items()},
+            {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()},
             {l: PRIVACY[l]["path"] for l in LANGS},
-        ] + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts]
+        ] + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts] + [
+            {l: lang["prefix"] + "tools/" + slug + "/" for l, lang in LANGS.items()} for slug in TOOL_SLUGS]
         cls.build_site()
 
     @classmethod
@@ -91,7 +96,7 @@ class SiteBuildTest(unittest.TestCase):
         import re
         records = json.loads((ROOT / "content" / "project-dates.json").read_text(encoding="utf-8"))
         for l, lang in LANGS.items():
-            page = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            page = (self.site / lang["prefix"].lstrip("/") / "tools" / "index.html").read_text(encoding="utf-8")
             cards = dict(re.findall(r'<article class="proj" id="p-([a-z0-9-]+)">(.*?)</article>', page, re.S))
             self.assertEqual(set(cards), set(records))
             for key, record in records.items():
@@ -158,6 +163,40 @@ class SiteBuildTest(unittest.TestCase):
         self.assertIn("14.31 s", text)
         self.assertNotIn(".cmap{width:", text)
         self.assertIn("OAI-SearchBot", (self.site / "robots.txt").read_text())
+
+    def test_no_third_party_assets(self):
+        """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
+        import re
+        pattern = re.compile(r'<(?:script|img|source|iframe)[^>]+src="(https?://[^"]+)"|<link[^>]+rel="(?:stylesheet|preload|modulepreload|icon)"[^>]*href="(https?://[^"]+)"')
+        for page in self.site.rglob("*.html"):
+            for m in pattern.finditer(page.read_text(encoding="utf-8")):
+                src = m.group(1) or m.group(2)
+                with self.subTest(page=str(page.relative_to(self.site)), src=src):
+                    self.assertTrue(src.startswith(SITE + "/"), src)
+
+    def test_homepage_weight_budget(self):
+        """Each homepage plus the local files it loads stays under 300 KB."""
+        import re
+        for l, lang in LANGS.items():
+            page = self.site / lang["prefix"].lstrip("/") / "index.html"
+            text = page.read_text(encoding="utf-8")
+            total = len(text.encode("utf-8"))
+            refs = set(re.findall(r'<(?:script|img)[^>]+src="(/[^"]+)"', text)) | set(
+                re.findall(r'<link[^>]+rel="(?:stylesheet|preload)"[^>]*href="(/[^"]+)"', text))
+            for ref in refs:
+                f = self.site / ref.lstrip("/").split("?")[0]
+                if not f.is_file():
+                    f = ROOT / ref.lstrip("/").split("?")[0]
+                if f.is_file():
+                    total += f.stat().st_size
+            with self.subTest(lang=l):
+                self.assertLess(total, 300 * 1024, f"{l} homepage is {total // 1024} KB")
+
+    def test_every_tool_has_a_page(self):
+        for l, lang in LANGS.items():
+            for slug in TOOL_SLUGS:
+                with self.subTest(lang=l, tool=slug):
+                    self.assertTrue((self.site / lang["prefix"].lstrip("/") / "tools" / slug / "index.html").is_file())
 
     def test_invalid_build_epoch(self):
         env = dict(self.env, SOURCE_DATE_EPOCH="not-a-date")

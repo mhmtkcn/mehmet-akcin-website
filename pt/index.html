@@ -343,12 +343,12 @@
     --line: #d3dcec;
     --ink: #0b1636;
     --muted: #4b5878;
-    --dim: #67749a;
+    --dim: #56628a;
     --signal: #2142ff;
     --signal-2: #5b8cff;
     --signal-soft: rgba(33,66,255,.08);
     --on-signal: #ffffff;
-    --ready: #0b7f63;
+    --ready: #0a6e56;
     --ready-soft: rgba(11,127,99,.10);
     --cyan: #1d3ce0;
     --amber: #1d3ce0;
@@ -382,6 +382,8 @@
   a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  main p a:not([class]), main li p a:not([class]), .meta a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  [data-scrolls]:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
   code, kbd { font-family: var(--mono); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   ::selection { background: var(--signal); color: var(--on-signal); }
@@ -397,6 +399,8 @@
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 15px; color: var(--muted); padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
   .nav a:hover, .nav a.on { color: var(--ink); background: var(--panel-2); text-decoration: none; }
+  .nav a.navcta { color: var(--signal); border: 1px solid color-mix(in srgb, var(--signal) 45%, var(--line)); margin-left: 6px; border-radius: 999px; padding: 5px 13px; }
+  .nav a.navcta:hover { background: var(--signal); color: var(--bg); }
   .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--signal); }
   .kbd { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
   .kbd:hover { color: var(--ink); border-color: var(--signal); }
@@ -492,6 +496,28 @@
     body { font-size: 11pt; background: #fff; }
   }
 
+  /* projects */
+  .group { margin-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .group-h h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+  .group-h p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .proj { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 80px; }
+  .proj:target { background: linear-gradient(90deg, var(--signal-soft), transparent 70%); }
+  .pname code { display: block; font-size: 24px; color: var(--ink); letter-spacing: -.3px; line-height: 1.15; }
+  .pname small { display: block; font-size: 14px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
+  .pbody p { margin: 0 0 10px; max-width: 64ch; }
+  .pq { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+  .pq b { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ready); background: var(--ready-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .pq b.na { color: var(--muted); background: var(--panel-2); }
+  .install { display: inline-flex; align-items: center; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); max-width: 100%; }
+  .install code { font-size: 13.5px; padding: 7px 10px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+  .install code::before { content: "$ "; color: var(--dim); }
+  .install button { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--body); font-size: 13px; padding: 7px 10px; cursor: pointer; border-radius: 0 9px 9px 0; }
+  .install button:hover { color: var(--signal); }
+  .plinks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 150px; }
+  .plinks .btn { justify-content: center; font-size: 14.5px; padding: 9px 14px; }
+  .kitnote { font-size: 14px; color: var(--dim); margin: 16px 0 0; max-width: 80ch; }
   /* refresh: project cards */
   .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
   .group-h { border-bottom: 0; padding-bottom: 0; }
@@ -542,6 +568,31 @@
     .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
   }
   @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
+
+  /* tools: homepage list, featured cards, status lights */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .led { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dim) 18%, transparent); }
+  .led.ready { background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  .feat { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+  .feat .fhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .feat .fhead code { font-family: var(--mono); font-size: 21px; color: var(--ink); background: none; padding: 0; }
+  .feat p { margin: 0; color: var(--muted); font-size: 16px; flex: 1; }
+  .feat .plinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; }
+  .tgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; margin-top: 34px; }
+  .tgroup h3 { font-size: 13px; font-family: var(--mono); font-weight: 500; color: var(--dim); letter-spacing: .02em; margin: 0 0 6px; }
+  .tlist { list-style: none; margin: 0; padding: 0; }
+  .trow { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+  .trow:last-child { border-bottom: 1px solid var(--line); }
+  .trow a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 0; color: var(--ink); text-decoration: none; }
+  .trow a:hover code, .trow a:focus-visible code { color: var(--signal); }
+  .trow code { font-family: var(--mono); font-size: 15.5px; background: none; padding: 0; color: var(--ink); }
+  .trow span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+  .trow:target { background: var(--signal-soft); }
+  .alltools { margin: 22px 0 0; font-size: 15.5px; }
+  .tool-page .tlist { max-width: 68ch; }
+  @media (max-width: 980px) { .tgroups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .feats, .tgroups { grid-template-columns: minmax(0, 1fr); } .feat { padding: 18px; } }
 </style>
 <style>
   /* ---------- homepage ---------- */
@@ -600,28 +651,6 @@
   .try button:hover { filter: brightness(1.08); }
   .try .by { font-size: 13px; color: var(--dim); margin: 10px 0 0; }
 
-  /* projects */
-  .group { margin-top: 8px; }
-  .group + .group { margin-top: 56px; }
-  .group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-  .group-h h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
-  .group-h p { margin: 0; color: var(--muted); font-size: 15.5px; }
-  .proj { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 80px; }
-  .proj:target { background: linear-gradient(90deg, var(--signal-soft), transparent 70%); }
-  .pname code { display: block; font-size: 24px; color: var(--ink); letter-spacing: -.3px; line-height: 1.15; }
-  .pname small { display: block; font-size: 14px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
-  .pbody p { margin: 0 0 10px; max-width: 64ch; }
-  .pq { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
-  .pq b { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ready); background: var(--ready-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
-  .pq b.na { color: var(--muted); background: var(--panel-2); }
-  .install { display: inline-flex; align-items: center; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); max-width: 100%; }
-  .install code { font-size: 13.5px; padding: 7px 10px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
-  .install code::before { content: "$ "; color: var(--dim); }
-  .install button { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--body); font-size: 13px; padding: 7px 10px; cursor: pointer; border-radius: 0 9px 9px 0; }
-  .install button:hover { color: var(--signal); }
-  .plinks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 150px; }
-  .plinks .btn { justify-content: center; font-size: 14.5px; padding: 9px 14px; }
-  .kitnote { font-size: 14px; color: var(--dim); margin: 16px 0 0; max-width: 80ch; }
   .earlier { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .earlier .card h3 { font-size: 19px; }
   .earlier details summary { cursor: pointer; color: var(--signal); font-weight: 500; font-size: 15px; margin-top: 10px; width: max-content; }
@@ -732,56 +761,6 @@
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
-  /* refresh: project cards */
-  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-  .group-h { border-bottom: 0; padding-bottom: 0; }
-  .proj { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); position: relative; transition: border-color .2s, transform .2s; }
-  .proj:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
-  .proj:target { background: var(--panel); border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft), var(--shadow); }
-  .pname { padding-right: 168px; min-height: 30px; margin-bottom: 14px; }
-  .pname code { font-size: 22px; }
-  .pname small { font-size: 13.5px; margin-top: 4px; }
-  .pbody { display: flex; flex-direction: column; flex: 1; }
-  .pbody p { font-size: 16px; }
-  .pbody .pq { font-size: 14px; line-height: 1.55; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); max-width: none; display: block; }
-  .pq b { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; gap: 7px; }
-  .pq b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
-  .js .pq b:not(.na)::before { animation: led 2.8s ease-in-out infinite; }
-  @keyframes led { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 10%, transparent); } }
-  .proj, .pbody { min-width: 0; }
-  .install { margin-top: 14px; align-self: flex-start; }
-  .install code { min-width: 0; }
-  .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: auto; padding-top: 16px; }
-  .plinks .btn { flex: 0 0 auto; }
-  .kitnote { margin-top: 14px; }
-
-  /* refresh: section permalinks, current job */
-  .sh h2 { position: relative; }
-  .hlink { position: absolute; left: -0.9em; top: 0; padding-right: .2em; color: var(--dim); font-family: var(--mono); font-weight: 400; opacity: 0; text-decoration: none; transition: opacity .15s; }
-  .sh:hover .hlink, .hlink:focus-visible { opacity: 1; }
-  .hlink:hover { color: var(--signal); text-decoration: none; }
-  .hops li:last-child h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
-
-  /* refresh: bio expand */
-  .biomore { display: none; }
-
-  @media (max-width: 720px) {
-    .pgrid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .proj { padding: 20px 18px; }
-    .pname { padding-right: 0; }
-    .pq b { position: static; margin-bottom: 6px; }
-    .pbody .pq { display: flex; }
-    .hlink { display: none; }
-    /* swipe rows instead of long stacks */
-    .posts, .life { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none; }
-    .posts::-webkit-scrollbar, .life::-webkit-scrollbar { display: none; }
-    .posts > *, .life > * { scroll-snap-align: start; }
-    .js .bio.clamp #biotext { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
-    .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
 </style>
 
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
@@ -795,13 +774,12 @@
     <button class="mobile-menu" id="menu-toggle" aria-expanded="false" aria-controls="section-links" type="button">Menu</button>
     <a class="mobile-contact" href="#contact">Contato</a>
     <nav id="section-links" class="nav" aria-label="Seções">
-      <a href="#projects">Projetos</a>
+      <a href="#projects">Ferramentas</a>
       <a href="/pt/blog/">Blog</a>
-      <a href="/pt/talks/">Palestras</a>
-      <a href="#work">EdgeUno</a>
-      <a href="#path">Carreira</a>
+      <a href="/pt/press/">Imprensa e palestras</a>
       <a href="#about">Sobre mim</a>
       <a href="#contact">Contato</a>
+      <a class="navcta" href="https://mehmet.edgeuno.com">Agendar</a>
     </nav>
     <details class="lang"><summary aria-label="Escolher idioma"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span><span class="lcode">PT</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="kbd" id="palbtn" type="button" aria-label="Abrir navegação rápida">⌘K</button>
@@ -820,7 +798,7 @@
       <div class="intro">
       <div class="hello">
         <img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="52" height="52">
-        <div><h1 class="name">Mehmet Akcin</h1>Engenheiro em Miami. Nascido em Istambul.</div>
+        <div><h1 class="name">Mehmet Akcin</h1>Fundador e CEO da EdgeUno. Engenheiro em Miami, nascido em Istambul.</div>
       </div>
       <p class="headline">Eu crio ferramentas pequenas para as partes da internet que ninguém vê.</p>
       <p class="lede">Para onde foi aquele pacote? Por que o DNS falhou? À noite e nos fins de semana, crio ferramentas para responder a perguntas como essas. A maioria tem código aberto.</p>
@@ -895,144 +873,53 @@
     </section>
 
     <section id="projects">
-      <div class="sh"><span class="num">02</span><h2>Projetos</h2><p>Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho.</p></div>
-
-      <div class="group">
-        <div class="group-h"><h3>Na web</h3><p>Use no navegador. Nada para instalar.</p></div>
-        <div class="pgrid">
-
-        <article class="proj" id="p-pq">
-          <div class="pname"><code>PQ Ready</code><small>pq.akcin.net</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>É servido via TLS 1.3 com X25519 + ML-KEM-768 e roda o próprio teste em si mesmo. Ainda não: a assinatura do certificado, até as autoridades certificadoras públicas emitirem certificados pós-quânticos.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">Abrir o PQ Ready</a><a class="btn" href="https://github.com/mhmtkcn/pq">Código-fonte</a></div>
+      <!-- The tools list is generated from content/projects.json. Add or change tools there. -->
+      <div class="sh"><span class="num">02</span><h2>Ferramentas</h2><p>Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho.</p></div>
+      <div class="feats">
+        <article class="feat card" id="p-pq">
+          <div class="fhead"><code>PQ Ready</code><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></div>
+          <p>Verifica se um domínio está pronto para a criptografia pós-quântica</p>
+          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">Abrir o PQ Ready</a><a class="btn" href="/pt/tools/pq/">Detalhes</a></div>
         </article>
-
-        <article class="proj" id="p-menzil">
-          <div class="pname"><code>Menzil</code><small>uma etapa da viagem, onde a caravana descansa</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz.</p>
-            <p class="pq"><b class="na">Sem criptografia própria</b><span>O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Abrir o Menzil</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Código-fonte</a></div>
+        <article class="feat card" id="p-piri">
+          <div class="fhead"><code>piri</code><b class="led ready" title="Pronto para a era pós-quântica"><span class="vh">Pronto para a era pós-quântica</span></b></div>
+          <p>Um mapa de cabos submarinos, data centers e IXPs</p>
+          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">Abrir o piri</a><a class="btn" href="/pt/tools/piri/">Detalhes</a></div>
         </article>
-
-        <article class="proj" id="p-derbent">
-          <div class="pname"><code>Derbent</code><small>derbent: a passagem vigiada que toda caravana tinha de atravessar</small><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, quais caminhos chegam até ele, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra.</p>
-            <p class="pq"><b>Pronto para a era pós-quântica</b><span>Servido só por TLS 1.3, com X25519 + ML-KEM-768 no HTTP/2 e no HTTP/3. Ainda não: a assinatura do certificado e as consultas que ele mesmo faz ao RIPE, que ainda não oferece troca de chaves pós-quântica.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Abrir o Derbent</a><a class="btn" href="/pt/blog/derbent-check-up-bgp/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Código-fonte</a></div>
+        <article class="feat card" id="p-bekchi">
+          <div class="fhead"><code>Bekchi</code><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></div>
+          <p>Verifica cada aparelho da rede de casa (Mac)</p>
+          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Baixar para Mac</a><a class="btn" href="/pt/tools/bekchi/">Detalhes</a></div>
         </article>
-
-        <article class="proj" id="p-piri">
-          <div class="pname"><code>piri</code><small>em homenagem a Piri Reis, o almirante otomano que mapeou as costas do mundo</small><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o banco de dados.</p>
-            <p class="pq"><b>Pronto para a era pós-quântica</b><span>É servido por TLS 1.3 com X25519 + ML-KEM-768, e a política de segurança só deixa a página se conectar a servidores que também usam isso. Ainda não: a assinatura do certificado, até que as autoridades certificadoras públicas emitam certificados pós-quânticos.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">Abrir o piri</a><a class="btn" href="/pt/blog/piri-mapa-infraestrutura-internet/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/piri">Código-fonte</a></div>
-        </article>
-
-        <article class="proj" id="p-deha">
-          <div class="pname"><code>DEHA</code><small>deha: gênio, uma mente brilhante</small><small class="project-date">Publicado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um jogo de lógica que fiz para os meus filhos pensarem. Vinte enigmas dentro de uma história de resgate, com dicas e sem relógio, e um resumo honesto no final.</p>
-            <p class="pq"><b class="na">Jogo de lógica</b><span>Jogue no navegador sem instalar nada nem criar uma conta.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="/games/deha/">Jogar DEHA</a><a class="btn" href="/pt/blog/deha-jogo-de-logica-para-criancas/">Por que eu fiz</a></div>
-        </article>
-        </div>
       </div>
-
-      <div class="group">
-        <div class="group-h"><h3>O kit anycast</h3><p>Rode o seu próprio serviço de DNS e de hora no seu próprio espaço de IP. Cada um é um binário pequeno para Linux, sem dependências.</p></div>
-        <div class="pgrid">
-
-        <article class="proj" id="p-ferman">
-          <div class="pname"><code>Ferman DNS</code><small>ferman: o decreto do sultão, a palavra final</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Servidor autoritativo para zonas assinadas com DNSSEC. A <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">ferramenta opcional de rotação</a> verifica assinaturas, registros DS da zona superior e prazos antes da publicação.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>O servidor usa segredos compartilhados para TSIG. A segurança do DNSSEC depende do assinante da zona e dos algoritmos usados. A ferramenta em Python verifica assinaturas com chaves públicas.</span></p>
-            <div class="install"><code>brew install mhmtkcn/tap/ferman</code><button type="button" class="copy">Copiar</button></div>
-          </div>
-          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Código-fonte</a></div>
-        </article>
-
-        <article class="proj" id="p-peyk">
-          <div class="pname"><code>Peyk DNS</code><small>peyk: o mensageiro que saía com uma pergunta</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje.</span></p>
-            <div class="install"><code>brew install mhmtkcn/tap/peyk</code><button type="button" class="copy">Copiar</button></div>
-          </div>
-          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/peyk-dns">Código-fonte</a></div>
-        </article>
-
-        <article class="proj" id="p-zamantp">
-          <div class="pname"><code>Zamantp</code><small>zaman: tempo, em turco</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um servidor NTP. Entrega a hora da máquina e avisa os clientes com honestidade quando não dá para confiar nela.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>As chaves do Network Time Security vêm de X25519 + ML-KEM-768. Ainda não: clientes que usam NTP comum em vez de NTS.</span></p>
-            <div class="install"><code>brew install mhmtkcn/tap/zamantp</code><button type="button" class="copy">Copiar</button></div>
-          </div>
-          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/zamantp">Código-fonte</a></div>
-        </article>
-
-        <article class="proj" id="p-sancak">
-          <div class="pname"><code>Sancak</code><small>sancak: o estandarte erguido sobre uma província</small><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>Com TCP-AO, que usa segredos compartilhados. Ainda não: sessões que continuam em TCP-MD5 e as assinaturas RSA dentro do RPKI.</span></p>
-            <div class="install"><code>brew install mhmtkcn/tap/sancak</code><button type="button" class="copy">Copiar</button></div>
-          </div>
-          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Código-fonte</a></div>
-        </article>
-        </div>
-        <p class="kitnote">Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos.</p>
+      <div class="tgroups">
+      <div class="tgroup">
+        <h3>Na web</h3>
+        <ul class="tlist">
+          <li class="trow" id="p-menzil"><a href="/pt/tools/menzil/"><code>Menzil</code><span>Um traceroute visual no mapa</span></a><b class="led na" title="Sem criptografia própria"><span class="vh">Sem criptografia própria</span></b></li>
+          <li class="trow" id="p-derbent"><a href="/pt/tools/derbent/"><code>Derbent</code><span>Um check-up de BGP para qualquer ASN, IP ou prefixo</span></a><b class="led ready" title="Pronto para a era pós-quântica"><span class="vh">Pronto para a era pós-quântica</span></b></li>
+          <li class="trow" id="p-deha"><a href="/pt/tools/deha/"><code>DEHA</code><span>Um jogo de lógica que fiz para meus filhos</span></a><b class="led na" title="Jogo de lógica"><span class="vh">Jogo de lógica</span></b></li>
+        </ul>
       </div>
-
-      <div class="group">
-        <div class="group-h"><h3>Nos seus servidores</h3><p>Cuida das máquinas em que todo o resto roda.</p></div>
-        <div class="pgrid">
-
-        <article class="proj" id="p-kalkan">
-          <div class="pname"><code>Kalkan</code><small>kalkan: o escudo que recebe o primeiro golpe</small><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com <code>kalkan audit</code>: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes.</p>
-            <p class="pq"><b class="na">Sem criptografia própria</b><span>O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="/pt/blog/kalkan-hardening-de-servidores/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Código-fonte</a></div>
-        </article>
-        <article class="proj" id="p-hekim">
-          <div class="pname"><code>Hekim</code><small>hekim: o médico que cuidava do palácio todos os dias</small><small class="project-date">Publicado: <time datetime="2026-12-10">10 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um aplicador de patches de segurança para Linux. Duas vezes por dia ele lê os feeds de CVEs críticas e instala as atualizações de segurança da sua distribuição. Se você preferir decidir, ele não instala nada e só avisa o que está pendente. Nos dois casos, o aviso chega por mensagem no login, e-mail e trap SNMP. Experimente com <code>hekim scan</code>: não precisa de root e não muda nada.</p>
-            <p class="pq"><b>Pronto para o pós-quântico</b><span>Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Exploradas nesta semana</a><a class="btn" href="https://github.com/mhmtkcn/hekim">Código-fonte</a></div>
-        </article>
-        <article class="proj" id="p-nabiz">
-          <div class="pname"><code>Nabız</code><small>nabız: o pulso, a primeira coisa que o médico confere</small><small class="project-date">Publicado: <time datetime="2026-12-13">13 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um vigia de saúde para servidores Linux. Ele fica de olho em CPU, memória, swap, discos, banda de rede e nos serviços do systemd que você indicar, e avisa pelo Slack ou pelo seu próprio webhook quando algo passa do limite, e de novo quando volta ao normal. Experimente com <code>nabiz check</code>: ele faz duas leituras, não envia nada e não muda nada. A versão 0.1 é experimental.</p>
-            <p class="pq"><b>Pronto para o pós-quântico</b><span>Os alertas saem por TLS 1.3 com troca de chaves híbrida ML-KEM, e o modo estrito não envia nada sem ela. Ainda não: as assinaturas dos certificados, e o modo padrão ainda volta para o TLS clássico se o webhook não suportar ML-KEM.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="/pt/blog/nabiz-vigia-de-saude-linux/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Código-fonte</a></div>
-        </article>
-        <article class="proj" id="p-bekchi">
-          <div class="pname"><code>Bekchi</code><small>bekçi: o vigia que anda pelas ruas de madrugada para todo mundo poder dormir</small><small class="project-date">Publicado: <time datetime="2026-12-11">11 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-11">11 de dezembro de 2026</time></small></div>
-          <div class="pbody">
-            <p>Um app gratuito para Mac que confere cada aparelho da rede da sua casa, da TV e das câmeras às tomadas inteligentes e à geladeira. Quando dá, ele lê o firmware exato de cada um, compara com as falhas exploradas agora e explica em palavras simples o que resolver. É grátis, mas não é open source.</p>
-            <p class="pq"><b>Pronta para a era pós-quântica</b><span>As consultas sobre os seus aparelhos só aceitam TLS 1.3 com X25519 + ML-KEM-768, e ele mostra quais aparelhos ainda usam criptografia clássica. As atualizações são assinadas com ML-DSA-65. Ainda não: assinatura de código da Apple.</span></p>
-          </div>
-          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Baixar para Mac</a><a class="btn" href="/pt/blog/bekchi-seguranca-rede-de-casa/">Ler mais</a></div>
-        </article>
-        </div>
+      <div class="tgroup">
+        <h3>O kit anycast</h3>
+        <ul class="tlist">
+          <li class="trow" id="p-ferman"><a href="/pt/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo com DNSSEC</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
+          <li class="trow" id="p-peyk"><a href="/pt/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo que valida DNSSEC</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
+          <li class="trow" id="p-zamantp"><a href="/pt/tools/zamantp/"><code>Zamantp</code><span>Servidor NTP com Network Time Security</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
+          <li class="trow" id="p-sancak"><a href="/pt/tools/sancak/"><code>Sancak</code><span>Speaker BGP só de anúncios para anycast</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
+        </ul>
       </div>
+      <div class="tgroup">
+        <h3>Nos seus servidores</h3>
+        <ul class="tlist">
+          <li class="trow" id="p-kalkan"><a href="/pt/tools/kalkan/"><code>Kalkan</code><span>Hardening cuidadoso para servidores Linux e BSD</span></a><b class="led na" title="Sem criptografia própria"><span class="vh">Sem criptografia própria</span></b></li>
+          <li class="trow" id="p-hekim"><a href="/pt/tools/hekim/"><code>Hekim</code><span>Mantém servidores Linux atualizados contra CVEs críticos</span></a><b class="led ready" title="Pronto para o pós-quântico"><span class="vh">Pronto para o pós-quântico</span></b></li>
+          <li class="trow" id="p-nabiz"><a href="/pt/tools/nabiz/"><code>Nabız</code><span>Vigia de saúde para servidores Linux</span></a><b class="led ready" title="Pronto para o pós-quântico"><span class="vh">Pronto para o pós-quântico</span></b></li>
+        </ul>
+      </div>
+      </div>
+      <p class="alltools"><a href="/pt/tools/">Ver as 13 ferramentas →</a></p>
 
       <div class="earlier">
         <div class="card" id="patents">
@@ -1106,7 +993,7 @@
           <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
         </div>
         <div>
-          <div class="quote-box" id="aibquote" aria-label="Cotação da ação da AIB"></div>
+          <div class="quote-box" id="aibquote" role="region" aria-label="Cotação da ação da AIB"></div>
           <div class="quote-note">Cotação do TradingView, pode ter atraso. Não é recomendação de investimento.</div>
         </div>
       </div>
@@ -1194,7 +1081,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
     <span id="site-visits" hidden>Visitas ao site: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-13T03:07+00:00">2026-12-13 03:07 UTC</time> · v1.142</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T03:11+00:00">2026-12-13 03:11 UTC</time> · v1.143</span>
   </div>
 </footer>
 
@@ -1392,6 +1279,13 @@
     function done() { bc.textContent = 'copiada ✓'; setTimeout(function () { bc.textContent = 'copiar biografia'; }, 1600); }
     try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
   });
+  function markScrollers() {
+    document.querySelectorAll('.posts, .life, .install code').forEach(function (el) {
+      el.setAttribute('data-scrolls', '');
+      if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex');
+    });
+  }
+  markScrollers(); addEventListener('resize', markScrollers);
   var bm = document.getElementById('biomore');
   if (bm) bm.addEventListener('click', function () { document.getElementById('bio').classList.remove('clamp'); bc.focus(); });
   document.querySelectorAll('main section[id] > .sh h2').forEach(function (h) {

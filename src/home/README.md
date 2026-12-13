@@ -30,3 +30,12 @@ Translations should read naturally in each language, not word for word.
 The build stops if a row's English text is not in its section.
 
 `%%WRITING%%` (latest posts) and the other `%%...%%` markers are filled in by `build.py`.
+
+## Tools
+
+The tools section is generated. Every tool lives in `content/projects.json`
+(name, tagline, the meaning of its name, description, post-quantum status,
+install command and links, each in all four languages), with its dates in
+`content/project-dates.json`. One entry produces the homepage row, the card on
+`/tools/` and the tool's own page at `/tools/<slug>/` in every language. List a
+slug under `featured` to show it as one of the three cards at the top.
