@@ -213,6 +213,71 @@ sudo ./kalkan audit</code></pre>
 <p>Essa é a ideia de publicar tudo isso. Se alguma delas poupar um fim de semana seu, já valeu. Se algo quebrar, ou se você tiver um script seu que merece virar ferramenta, abra uma issue ou me encontre no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>
   <item>
+    <title>piri: a Infrapedia está de volta, construída ao contrário</title>
+    <link>https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>O piri é um mapa aberto, gratuito e pronto para a era pós-quântica com 715 cabos submarinos, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, feito com dados do PeeringDB, da TeleGeography e do AfTerFibre.</description>
+    <content:encoded><![CDATA[<p><i>Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem contas, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.</i></p><h2>Em resumo</h2>
+<ul>
+<li><b>O que é.</b> O piri é um mapa aberto e gratuito da camada física da internet: 715 cabos submarinos, 1.930 estações de ancoragem, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, tudo num só mapa em que dá para buscar.</li>
+<li><b>Por que existe.</b> Anos atrás criei a Infrapedia para mapear a infraestrutura da internet no mundo. O piri retoma essa ideia com uma abordagem bem diferente.</li>
+<li><b>O que muda.</b> Sem banco de dados, sem contas, sem editores para agradar. O piri se monta sozinho a partir de fontes abertas que o próprio setor já mantém atualizadas e publica o resultado como arquivos simples.</li>
+<li><b>Como ele se mantém atualizado.</b> Um script busca dados novos toda semana. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
+<li><b>Pronto para a era pós-quântica.</b> Toda conexão que o seu navegador faz para carregar o mapa usa troca de chaves pós-quântica.</li>
+</ul>
+
+<p class="cta"><a class="btn primary" href="https://piri.akcin.net">Abrir o piri</a> <span class="meta">Grátis · sem cadastro · <a href="https://github.com/mhmtkcn/piri">código no GitHub</a></span></p>
+
+<p>Pergunte à maioria das pessoas onde fica a internet e elas apontam para cima, para “a nuvem”. Na verdade ela está embaixo: em cabos no fundo do oceano, em prédios cheios de servidores à beira das rodovias e em salas onde centenas de redes se ligam ao mesmo switch para trocar tráfego. Onde cada coisa fica decide a velocidade com que uma página carrega, quanto custa a banda e o que quebra quando um navio arrasta a âncora.</p>
+
+<p>Passei boa parte da minha carreira nesses prédios e em cima desses cabos, e sempre quis um único mapa que mostrasse tudo junto.</p>
+
+<h2>De onde vem a Infrapedia</h2>
+<p>Foi por isso que criei a Infrapedia. A meta era um atlas das redes e dos data centers do mundo, a referência que o setor vivia pedindo. Apresentei o projeto no IX Fórum, em São Paulo, em 2019 e de novo em 2022, e a reação me mostrou que a necessidade era real.</p>
+
+<p>Construí-la também me ensinou outra coisa: um atlas de infraestrutura que você mesmo faz a curadoria é um peso grande de carregar. Alguém precisa juntar os dados, conferir, guardar, manter logins e permissões funcionando e correr atrás de cada operador cuja rede mudou no mês passado. O mapa é a parte fácil. O trabalho de verdade é a manutenção.</p>
+
+<h2>Uma abordagem bem diferente</h2>
+<p>O piri é a minha volta à mesma ideia, só que construída ao contrário. Em vez de eu mesmo coletar e fazer a curadoria dos dados, o piri se apoia em fontes que o setor já mantém atualizadas:</p>
+<ul>
+<li><b>PeeringDB</b> para data centers e pontos de troca de tráfego. As redes cuidam dos próprios registros lá porque o peering delas depende disso, então os dados ficam mais frescos do que qualquer equipe de fora conseguiria manter.</li>
+<li><b>O Submarine Cable Map da TeleGeography</b> para os cabos submarinos e as estações onde eles chegam à terra.</li>
+<li><b>AfTerFibre</b> para a fibra terrestre na África. Steve Song mantém esse mapa comunitário vivo desde 2011 e o compartilha com uma licença aberta.</li>
+</ul>
+
+<p>Um script curto em Python baixa as três fontes, faz a limpeza e gera alguns arquivos de mapa. Uma tarefa agendada no GitHub roda isso toda semana. O site em si é uma única página, sem código de servidor por trás. Não há onde fazer login nem banco de dados para cair, e se eu sumisse amanhã, qualquer pessoa poderia fazer um fork do repositório e seguir em frente.</p>
+
+<p>Era essa a troca que eu queria: menos controle sobre os dados, muito menos manutenção e um mapa que continua atualizado sem mim.</p>
+
+<h2>O que dá para fazer</h2>
+<ul>
+<li><b>Buscar qualquer coisa.</b> Digite um cabo, um ponto de troca, um data center, uma operadora ou uma cidade, e o mapa voa até lá.</li>
+<li><b>Seguir um cabo.</b> Clique em um para acender a rota inteira e ver o comprimento e o ano em que entrou em operação.</li>
+<li><b>Seguir a fibra por terra.</b> Na África, clique numa rota de fibra para ver quem a opera e desde quando está no ar. Rotas planejadas ou em obra aparecem tracejadas.</li>
+<li><b>Ver o que chega aonde.</b> Clique numa estação de ancoragem e todos os cabos que chegam ali se acendem.</li>
+<li><b>Olhar dentro de um ponto de troca.</b> Clique num ponto de troca de tráfego para ver quantas redes estão nele, com linhas traçadas até cada data center a que ele chega. O DE-CIX Frankfurt, por exemplo, mostra 1.020 redes espalhadas por 26 prédios.</li>
+<li><b>Ver o tamanho de relance.</b> Data centers e pontos de troca aparecem maiores quanto mais redes têm, então os lugares que realmente importam se destacam sozinhos.</li>
+</ul>
+
+<h2>Pós-quântico por padrão</h2>
+<p>Como tudo o que venho publicando, o piri está pronto para a era pós-quântica. O site é servido por TLS 1.3 com X25519 + ML-KEM-768, a troca de chaves híbrida que impede que o tráfego gravado hoje seja decifrado amanhã por um computador quântico. A biblioteca do mapa é servida pelo próprio piri, e não por uma CDN, e o mapa de base vem do OpenFreeMap, que usa a mesma troca de chaves. Uma política de segurança rígida impede que a página se conecte a qualquer outro lugar, então uma dependência nova não consegue enfiar, sem ninguém ver, uma conexão que não seja pós-quântica. Você pode conferir por conta própria no <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>.</p>
+<p>O que ainda não é pós-quântico é a assinatura do certificado. Isso tem de esperar até que as autoridades certificadoras públicas emitam certificados pós-quânticos.</p>
+
+<h2>Por que “piri”</h2>
+<p>O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de 1513, juntava cartas de muitas fontes, algumas já antigas na época, numa só imagem das costas em que os navegadores confiavam. O piri faz algo parecido com as costas da internet.</p>
+
+<h2>O que ele ainda não faz</h2>
+<ul>
+<li><b>Fibra terrestre fora da África.</b> Os cabos no fundo do mar estão bem mapeados. Os que passam embaixo das estradas, na maioria, não, pelo menos em dados abertos. A África é a exceção, graças ao AfTerFibre. Vou incluir outras regiões conforme surgirem dados abertos, e mesmo assim a fibra terrestre sempre vai ser mais incompleta que a camada submarina.</li>
+<li><b>Localização exata dos pontos de troca.</b> O PeeringDB lista os prédios a que um ponto de troca chega, não um ponto no mapa. O piri coloca cada um no prédio mais central. Para os que não listam prédio nenhum, usa o data center com mais redes da cidade e marca a localização como aproximada.</li>
+<li><b>Uso comercial dos dados de cabos.</b> A TeleGeography compartilha o mapa de cabos com uma licença não comercial, então a camada de cabos do piri segue as mesmas condições.</li>
+</ul>
+
+<p>Se você vir algo errado no mapa, o melhor quase sempre é corrigir na fonte. Atualize o registro no PeeringDB e o piri pega a mudança na semana seguinte.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Bekchi: um vigia noturno para cada aparelho da sua casa</title>
     <link>https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/</guid>

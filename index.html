@@ -290,6 +290,22 @@
         },
         "url": "https://bgp.akcin.net/"
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "piri",
+        "description": "An open map of the internet's physical layer: subsea cables, landing stations, African terrestrial fibre, data centers and internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.",
+        "codeRepository": "https://github.com/mhmtkcn/piri",
+        "programmingLanguage": "JavaScript",
+        "license": "https://spdx.org/licenses/MIT.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        },
+        "url": "https://piri.akcin.net/"
+      }
     }
   ]
 }
@@ -896,6 +912,15 @@
           <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Open Derbent</a><a class="btn" href="/blog/derbent-bgp-checkup/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Source</a></div>
         </article>
 
+        <article class="proj" id="p-piri">
+          <div class="pname"><code>piri</code><small>after Piri Reis, the Ottoman admiral who mapped the world’s coasts</small><small class="project-date">Repository created: <time datetime="2026-12-12">December 12, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-13">December 13, 2026</time></small></div>
+          <div class="pbody">
+            <p>A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the database.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>Served over TLS 1.3 with X25519 + ML-KEM-768, and its security policy only lets the page connect to hosts that use it too. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">Open piri</a><a class="btn" href="/blog/piri-internet-infrastructure-map/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/piri">Source</a></div>
+        </article>
+
         <article class="proj" id="p-deha">
           <div class="pname"><code>DEHA</code><small>deha: genius, a brilliant mind</small><small class="project-date">Published: <time datetime="2026-12-12">December 12, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-12">December 12, 2026</time></small></div>
           <div class="pbody">
@@ -1145,7 +1170,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
     <span id="site-visits" hidden>Site visits: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">updated <time datetime="2026-12-12T23:31+00:00">2026-12-12 23:31 UTC</time> · v1.121</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T00:03+00:00">2026-12-13 00:03 UTC</time> · v1.122</span>
   </div>
 </footer>
 
@@ -1271,6 +1296,7 @@
     { t: 'Check a domain with PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Trace a route with Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
     { t: 'Check routing with Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },
+    { t: 'Explore the internet map piri', k: 'map subsea submarine cables fibre fiber data centers ixp peering infrapedia', h: 'https://piri.akcin.net/', s: 'piri.akcin.net' },
     { t: 'Ferman DNS', k: 'dns authoritative server zone dnssec', h: '#p-ferman', s: '#ferman' },
     { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
