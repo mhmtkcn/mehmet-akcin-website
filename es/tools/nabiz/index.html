@@ -223,10 +223,10 @@
   <p class="origin"><span>El nombre:</span> nabız: el pulso, lo primero que revisa el médico</p>
   <div class="plinks"><a class="btn primary" href="/es/blog/nabiz-vigilante-de-salud-linux/">Leer más</a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Código fuente</a></div>
 </header>
-<section class="tsec about"><p>Un vigilante de salud para servidores Linux. Está pendiente de la CPU, la memoria, el swap, los discos, el ancho de banda de red y los servicios de systemd que usted indique, y avisa por Slack o por su propio webhook cuando algo se pasa del límite, y otra vez cuando se recupera. Pruébelo con <code>nabiz check</code>: toma dos lecturas, no envía nada y no cambia nada. La versión 0.1 es experimental.</p></section>
+<section class="tsec about"><p>Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba <code>nabiz check</code>: solo lectura, sin alertas. Software experimental.</p></section>
 
 <section class="tsec"><h2>Estado poscuántico</h2>
-  <p class="pqbox"><b>Listo para la era post-cuántica</b><span>Las alertas salen por TLS 1.3 con intercambio de claves híbrido ML-KEM, y el modo estricto no envía nada sin él. Todavía no: las firmas de los certificados, y el modo por defecto todavía vuelve a TLS clásico si el webhook no soporta ML-KEM.</span></p>
+  <p class="pqbox"><b>Listo para la era post-cuántica</b><span>HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</span></p>
   
 </section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-13">13 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-13">13 de diciembre de 2026</time></small></p>
