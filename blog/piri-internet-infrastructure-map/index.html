@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-en.png",
       "keywords": "internet infrastructure map, subsea cables, terrestrial fibre, submarine cable map, data centers, internet exchange points, PeeringDB, Infrapedia, open data, post-quantum",
-      "wordCount": 2076,
+      "wordCount": 2111,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -488,11 +488,11 @@
       <h1>piri: Infrapedia Is Back, Built the Other Way Round</h1>
       <p class="dek">Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-12">December 12, 2026</time> · Updated <time datetime="2026-12-13">December 13, 2026</time> · 9 min read</span></div>
+        <time datetime="2026-12-12">December 12, 2026</time> · Updated <time datetime="2026-12-13">December 13, 2026</time> · 10 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 12, 2026</div></div>
-      <div><div class="k">Reading time</div><div class="v">9 <small>min</small></div></div>
+      <div><div class="k">Reading time</div><div class="v">10 <small>min</small></div></div>
       <div><div class="k">Sections</div><div class="v">9</div></div>
       <div><div class="k">Sources</div><div class="v">15</div></div>
       <div><div class="k">Languages</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -548,7 +548,7 @@
 <li><b>Size at a glance.</b> Data centers and exchanges are drawn bigger the more networks they hold, so the places that really matter stand out.</li>
 <li><b>Turn the world.</b> piri opens as a globe. Switch to a flat map, a tilted perspective, NASA’s Blue Marble imagery or terrain, each with a day or night base map. In 23 cities you can zoom right in and see the buildings in 3D.</li>
 <li><b>See what nature is doing.</b> Switch on the Earth &amp; space layers to show recent earthquakes, storms, wildfires, floods and volcanoes next to the cables and buildings they could hit. They’re off by default, so the map stays fast.</li>
-<li><b>Look up.</b> Switch on satellites to see where the active catalogue is right now, then narrow it down to Starlink, OneWeb, Amazon Kuiper or Iridium, or filter by operator, hardware type and launch year. Historical aircraft and shipping density show where traffic flows, without tracking anyone.</li>
+<li><b>Look up.</b> Switch on satellites to see where the active catalogue is right now, then narrow it down to Starlink, OneWeb, Amazon Kuiper or Iridium, or filter by operator, hardware type and launch year.</li>
 <li><b>Look up a network.</b> Type an AS number such as AS13335, or a name like Cloudflare, to see where that network shows up: the data centers and exchanges it reports, lit up on the map. Open an exchange to see who’s connected there, or choose a country for a quick profile.</li>
 </ul>
 
@@ -568,6 +568,8 @@
 
 <h2 id="whats-changed">What’s changed</h2>
 <ul>
+<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.</li>
+<li><b>0.8.1, December 13, 2026.</b> Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.</li>
 <li><b>0.8.0, December 13, 2026.</b> Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.</li>
 <li><b>0.7.1, December 13, 2026.</b> On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.</li>
 <li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.</li>
@@ -586,7 +588,7 @@
 </ul>
 
 <h2 id="data-credits">Data credits</h2>
-<p>piri only exists because other people share their data. Data centers, internet exchanges and the network lookups come from <a href="https://www.peeringdb.com/">PeeringDB</a>, under its <a href="https://www.peeringdb.com/aup">acceptable use policy</a>, kept current by the networks themselves. Subsea cables and landing stations are © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, which is why piri is non-commercial. African terrestrial fibre is © <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a> contributors under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The base map is from <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Earth imagery is NASA’s Blue Marble from NASA Earth Observatory and NASA GIBS, terrain is from <a href="https://mapterhorn.com/attribution/">Mapterhorn and its data contributors</a>, earthquakes come from the <a href="https://earthquake.usgs.gov/">USGS</a> and natural events from <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. Cable ownership for 12 systems comes from public disclosures by Google Cloud, Meta Engineering, Telxius, Seaborn Networks and Global Cloud Xchange. Cable ownership also comes from <a href="https://www.wikidata.org/">Wikidata</a> contributors (CC0). Satellite positions are estimated from <a href="https://celestrak.org/">CelesTrak</a> data, satellite operators and hardware come from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/">GCAT</a> (CC BY 4.0), aircraft density from the <a href="https://github.com/adsblol/globe_history_2026">ADSB.lol</a> archive (ODbL) and shipping density from the IMF and <a href="https://datacatalog.worldbank.org/search/dataset/0037580/global-shipping-traffic-density">World Bank</a> (CC BY 4.0). The full list, including sources used only when switched on, is on piri’s <a href="https://piri.akcin.net/web/credits.html">credits page</a>. Thank you to all of them.</p>
+<p>piri only exists because other people share their data. Data centers, internet exchanges and the network lookups come from <a href="https://www.peeringdb.com/">PeeringDB</a>, under its <a href="https://www.peeringdb.com/aup">acceptable use policy</a>, kept current by the networks themselves. Subsea cables and landing stations are © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, which is why piri is non-commercial. African terrestrial fibre is © <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a> contributors under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The base map is from <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Earth imagery is NASA’s Blue Marble from NASA Earth Observatory and NASA GIBS, terrain is from <a href="https://mapterhorn.com/attribution/">Mapterhorn and its data contributors</a>, earthquakes come from the <a href="https://earthquake.usgs.gov/">USGS</a> and natural events from <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. Cable ownership for 12 systems comes from public disclosures by Google Cloud, Meta Engineering, Telxius, Seaborn Networks and Global Cloud Xchange. Cable ownership also comes from <a href="https://www.wikidata.org/">Wikidata</a> contributors (CC0). Satellite positions are estimated from <a href="https://celestrak.org/">CelesTrak</a> data, satellite operators and hardware come from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/">GCAT</a> (CC BY 4.0). The full list, including sources used only when switched on, is on piri’s <a href="https://piri.akcin.net/web/credits.html">credits page</a>. Thank you to all of them.</p>
 <p>If something on the map is wrong, the best fix is usually at the source. Update the PeeringDB record and piri picks up the change the following week.</p>
         <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://piri.akcin.net" rel="noopener">piri, the live map</a></li><li><a href="https://github.com/mhmtkcn/piri" rel="noopener">piri source code on GitHub</a></li><li><a href="https://www.peeringdb.com" rel="noopener">PeeringDB, the interconnection database</a></li><li><a href="https://www.submarinecablemap.com" rel="noopener">TeleGeography, Submarine Cable Map</a></li><li><a href="https://afterfibre.opentelecomdata.org" rel="noopener">AfTerFibre, African terrestrial fibre map</a></li><li><a href="https://pq.akcin.net/?d=piri.akcin.net" rel="noopener">PQ Ready report for piri.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md" rel="noopener">piri changelog</a></li><li><a href="https://piri.akcin.net/web/credits.html" rel="noopener">piri data credits</a></li><li><a href="https://www.earthdata.nasa.gov/gibs" rel="noopener">NASA GIBS, Blue Marble imagery</a></li><li><a href="https://mapterhorn.com/attribution/" rel="noopener">Mapterhorn terrain attribution</a></li><li><a href="https://earthquake.usgs.gov/" rel="noopener">USGS earthquake feeds</a></li><li><a href="https://eonet.gsfc.nasa.gov/" rel="noopener">NASA EONET natural events</a></li><li><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap base map</a></li><li><a href="https://forum.ix.br/2019/" rel="noopener">IX Fórum 13 (2019), Infrapedia talk</a></li><li><a href="https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf" rel="noopener">IX Fórum 16 (2022), Infrapedia talk slides</a></li></ol></section>
         <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/derbent-bgp-checkup/">Derbent: A BGP Checkup That Shows Its Evidence</a></li><li><a href="/blog/latin-america-data-centers-market-by-market/">Latin America&#x27;s Internet Lands on a Few Beaches. Is That Enough for What Comes Next?</a></li></ul></nav>
@@ -628,7 +630,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T02:04+00:00">2026-12-13 02:04 UTC</time> · v1.137</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T02:14+00:00">2026-12-13 02:14 UTC</time> · v1.138</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
