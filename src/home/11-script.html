@@ -184,6 +184,13 @@
     function done() { bc.textContent = 'copied ✓'; setTimeout(function () { bc.textContent = 'copy bio'; }, 1600); }
     try { navigator.clipboard.writeText(t).then(done, function () {}); } catch (e) {}
   });
+  function markScrollers() {
+    document.querySelectorAll('.posts, .life, .install code').forEach(function (el) {
+      el.setAttribute('data-scrolls', '');
+      if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex');
+    });
+  }
+  markScrollers(); addEventListener('resize', markScrollers);
   var bm = document.getElementById('biomore');
   if (bm) bm.addEventListener('click', function () { document.getElementById('bio').classList.remove('clamp'); bc.focus(); });
   document.querySelectorAll('main section[id] > .sh h2').forEach(function (h) {

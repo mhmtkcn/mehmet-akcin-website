@@ -14,7 +14,8 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press
+from content import journal, talks, press, projects
+PROJ = projects.load()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://mehmet.akcin.net"
@@ -233,6 +234,18 @@ PROJECT_DATE_LABELS = {
     "pt": {"published": "Publicado", "repository_created": "Repositório criado", "updated": "Última atualização"},
 }
 
+def project_date_tags(key, l):
+    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+        record = json.load(f)[key]
+    first = "published" if "published" in record else "repository_created"
+    out = ""
+    for label in (first, "updated"):
+        d = dt.date.fromisoformat(record[label])
+        out += (f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
+                f'<time datetime="{d.isoformat()}">{fdate(d, l)}</time></small>')
+    return out, record["updated"]
+
+
 def project_dates(page, l):
     with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
         records = json.load(f)
@@ -297,9 +310,9 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
+              .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
               .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
-        s = project_dates(s, l)
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
@@ -508,6 +521,7 @@ def bar(l, paths, active_blog=True):
     <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
     <nav class="nav" aria-label="{u['blog']}">
       <a href="{LANGS[l]['prefix']}">./{u['home'].lower().replace(' ', '-')}</a>
+      <a href="{LANGS[l]['prefix']}tools/">./{ {'en':'tools','tr':'araclar','es':'herramientas','pt':'ferramentas'}[l] }</a>
       <a href="{LANGS[l]['prefix']}blog/" class="{'on' if active_blog else ''}">./blog</a>
       <a href="https://mehmet.edgeuno.com">./{'book' if l=='en' else {'tr':'randevu','es':'agendar','pt':'agendar'}[l]}</a>
     </nav>
@@ -754,6 +768,38 @@ def build_talks(posts, l):
 
 
 PRESS = {l: lang["prefix"] + "press/" for l, lang in LANGS.items()}
+TOOLS = {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()}
+
+
+def build_tools(l):
+    prefix = LANGS[l]["prefix"]
+    css = talks.CSS + projects.CSS
+    title = projects.LABELS["meta_title"][projects.LANG_INDEX.index(l)]
+    intro = re.sub(r"<[^>]+>", "", PROJ["section"]["intro"][l])
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "isPartOf": {"@id": SITE + "/#website"},
+          "name": title, "url": url(TOOLS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON,
+          "hasPart": [{"@type": "SoftwareApplication", "name": t["name"], "url": url(projects.tool_path(prefix, t["slug"]))}
+                      for t in PROJ["tools"]]}
+    body = project_dates(projects.index_body(PROJ, l, prefix), l)
+    page = head(l, title, intro, TOOLS[l], TOOLS, "website", url("/og/default.png"), "Mehmet Akcin", ld, page_css=css)
+    write(TOOLS[l] + "index.html", page + bar(l, TOOLS, False) + body + foot(l, TOOLS))
+    for t in PROJ["tools"]:
+        paths = {o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}
+        dates, updated = project_date_tags(t["slug"], l)
+        desc = t["tagline"][l] + ". " + re.sub(r"<[^>]+>", "", t["about"][l][0])
+        repo = next((a["href"]["en"] for a in t["links"] if "github.com" in a["href"]["en"]), None)
+        app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"],
+               "description": t["tagline"][l], "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
+               "applicationCategory": "UtilitiesApplication" if t["slug"] == "deha" else "DeveloperApplication",
+               "operatingSystem": {"bekchi": "macOS", "pq": "Web", "menzil": "Web", "derbent": "Web", "piri": "Web", "deha": "Web"}.get(t["slug"], "Linux"),
+               "isAccessibleForFree": True, "dateModified": updated, "author": PERSON,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+        if repo:
+            app["codeRepository"] = repo
+            app["sameAs"] = repo
+        page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc[:300], paths[l], paths, "website",
+                    url("/og/default.png"), "Mehmet Akcin", app, page_css=css)
+        write(paths[l] + "index.html", page + bar(l, paths, False) + projects.tool_body(PROJ, t, l, prefix, dates) + foot(l, paths))
 
 
 def build_press(l):
@@ -823,6 +869,11 @@ def build_sitemap(posts):
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     out += entry(TALKS, TALKS_REVISED)
     out += entry(PRESS, PRESS_REVISED)
+    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+        pdates = json.load(f)
+    out += entry(TOOLS, max(r["updated"] for r in pdates.values()))
+    for t in PROJ["tools"]:
+        out += entry({o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}, pdates[t["slug"]]["updated"])
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, max(p["updated"] for p in posts).isoformat())
@@ -882,6 +933,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Kalkan: a careful hardening tool for Linux and BSD servers (Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD, OpenBSD). It audits effective SSH settings and the native firewall (nftables, PF), writes a reviewable JSON plan, and applies changes only as root from an out-of-band console with explicit approval: staged sshd_config with backup and validation, one-command rollback, and an optional Linux nftables rule limiting SSH to trusted management networks. Version 0.1, experimental. https://github.com/mhmtkcn/kalkan (Apache-2.0). Does no cryptography and makes no network connections; it does not yet check SSH post-quantum key exchange.
 - Nabız: an independent health watchdog for Linux servers, standard library only, no telemetry. It watches CPU, memory, swap, disk space and inodes on chosen paths, RX/TX bandwidth against configured capacity, interface state and named systemd units; `nabiz check` takes two samples and changes nothing, `nabiz watch` reports transitions and sends alerts and recoveries to Slack or a JSON webhook. Version 0.1, experimental. https://github.com/mhmtkcn/nabiz (Apache-2.0). Post-quantum: webhook delivery uses TLS 1.3 offering hybrid ML-KEM key exchange (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024); strict mode refuses non-hybrid handshakes, the default mode falls back to classical TLS 1.3 with a warning; certificate signatures are not post-quantum yet.
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
+- Every tool has its own page in four languages, listed at https://mehmet.akcin.net/tools/ (for example https://mehmet.akcin.net/tools/pq/ and https://mehmet.akcin.net/tr/tools/pq/)
 
 ## Free app (not open source)
 
@@ -1049,6 +1101,7 @@ def main():
         build_blog_index(posts, l)
         build_talks(posts, l)
         build_press(l)
+        build_tools(l)
         build_feed(posts, l)
         for p in posts: build_post(p, l, posts)
         build_privacy(l)

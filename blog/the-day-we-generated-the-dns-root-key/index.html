@@ -164,12 +164,12 @@
     --line: #d3dcec;
     --ink: #0b1636;
     --muted: #4b5878;
-    --dim: #67749a;
+    --dim: #56628a;
     --signal: #2142ff;
     --signal-2: #5b8cff;
     --signal-soft: rgba(33,66,255,.08);
     --on-signal: #ffffff;
-    --ready: #0b7f63;
+    --ready: #0a6e56;
     --ready-soft: rgba(11,127,99,.10);
     --cyan: #1d3ce0;
     --amber: #1d3ce0;
@@ -203,6 +203,8 @@
   a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  main p a:not([class]), main li p a:not([class]), .meta a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  [data-scrolls]:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
   code, kbd { font-family: var(--mono); }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
   ::selection { background: var(--signal); color: var(--on-signal); }
@@ -218,6 +220,8 @@
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 15px; color: var(--muted); padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
   .nav a:hover, .nav a.on { color: var(--ink); background: var(--panel-2); text-decoration: none; }
+  .nav a.navcta { color: var(--signal); border: 1px solid color-mix(in srgb, var(--signal) 45%, var(--line)); margin-left: 6px; border-radius: 999px; padding: 5px 13px; }
+  .nav a.navcta:hover { background: var(--signal); color: var(--bg); }
   .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--signal); }
   .kbd { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
   .kbd:hover { color: var(--ink); border-color: var(--signal); }
@@ -313,6 +317,28 @@
     body { font-size: 11pt; background: #fff; }
   }
 
+  /* projects */
+  .group { margin-top: 8px; }
+  .group + .group { margin-top: 56px; }
+  .group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .group-h h3 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.3px; }
+  .group-h p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .proj { display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: start; scroll-margin-top: 80px; }
+  .proj:target { background: linear-gradient(90deg, var(--signal-soft), transparent 70%); }
+  .pname code { display: block; font-size: 24px; color: var(--ink); letter-spacing: -.3px; line-height: 1.15; }
+  .pname small { display: block; font-size: 14px; color: var(--dim); margin-top: 6px; line-height: 1.4; }
+  .pbody p { margin: 0 0 10px; max-width: 64ch; }
+  .pq { display: flex; gap: 10px; align-items: baseline; font-size: 14.5px; color: var(--muted); margin-top: 12px; max-width: 70ch; }
+  .pq b { flex: none; font-size: 12.5px; font-weight: 600; color: var(--ready); background: var(--ready-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .pq b.na { color: var(--muted); background: var(--panel-2); }
+  .install { display: inline-flex; align-items: center; gap: 0; margin-top: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); max-width: 100%; }
+  .install code { font-size: 13.5px; padding: 7px 10px; color: var(--ink); overflow-x: auto; white-space: nowrap; }
+  .install code::before { content: "$ "; color: var(--dim); }
+  .install button { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--muted); font-family: var(--body); font-size: 13px; padding: 7px 10px; cursor: pointer; border-radius: 0 9px 9px 0; }
+  .install button:hover { color: var(--signal); }
+  .plinks { display: flex; flex-direction: column; gap: 8px; align-items: stretch; min-width: 150px; }
+  .plinks .btn { justify-content: center; font-size: 14.5px; padding: 9px 14px; }
+  .kitnote { font-size: 14px; color: var(--dim); margin: 16px 0 0; max-width: 80ch; }
   /* refresh: project cards */
   .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
   .group-h { border-bottom: 0; padding-bottom: 0; }
@@ -363,6 +389,31 @@
     .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
   }
   @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
+
+  /* tools: homepage list, featured cards, status lights */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .led { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--dim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dim) 18%, transparent); }
+  .led.ready { background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
+  .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
+  .feat { display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+  .feat .fhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .feat .fhead code { font-family: var(--mono); font-size: 21px; color: var(--ink); background: none; padding: 0; }
+  .feat p { margin: 0; color: var(--muted); font-size: 16px; flex: 1; }
+  .feat .plinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; }
+  .tgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 28px; margin-top: 34px; }
+  .tgroup h3 { font-size: 13px; font-family: var(--mono); font-weight: 500; color: var(--dim); letter-spacing: .02em; margin: 0 0 6px; }
+  .tlist { list-style: none; margin: 0; padding: 0; }
+  .trow { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); }
+  .trow:last-child { border-bottom: 1px solid var(--line); }
+  .trow a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 0; color: var(--ink); text-decoration: none; }
+  .trow a:hover code, .trow a:focus-visible code { color: var(--signal); }
+  .trow code { font-family: var(--mono); font-size: 15.5px; background: none; padding: 0; color: var(--ink); }
+  .trow span { font-size: 14.5px; color: var(--muted); line-height: 1.4; }
+  .trow:target { background: var(--signal-soft); }
+  .alltools { margin: 22px 0 0; font-size: 15.5px; }
+  .tool-page .tlist { max-width: 68ch; }
+  @media (max-width: 980px) { .tgroups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .feats, .tgroups { grid-template-columns: minmax(0, 1fr); } .feat { padding: 18px; } }
 
   .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
@@ -464,6 +515,7 @@
     <a class="brand" href="/">mehmet.akcin.net<span>:~$</span></a>
     <nav class="nav" aria-label="Blog">
       <a href="/">./home</a>
+      <a href="/tools/">./tools</a>
       <a href="/blog/" class="on">./blog</a>
       <a href="https://mehmet.edgeuno.com">./book</a>
     </nav>
@@ -579,7 +631,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T03:07+00:00">2026-12-13 03:07 UTC</time> · v1.142</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T03:11+00:00">2026-12-13 03:11 UTC</time> · v1.143</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
