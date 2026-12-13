@@ -394,8 +394,8 @@
         <article class="proj" id="p-nabiz">
           <div class="pname"><code>Nabız</code><small>nabız: the pulse, the first thing a physician checks</small><small class="project-date">Published: <time datetime="2026-12-13">December 13, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-13">December 13, 2026</time></small></div>
           <div class="pbody">
-            <p>A health watchdog for Linux servers. It keeps an eye on CPU, memory, swap, disks, network bandwidth and the systemd services you name, and posts to Slack or your own webhook when something crosses the line, and again when it recovers. Try it with <code>nabiz check</code>: it takes two readings, sends nothing and changes nothing. Version 0.1 is experimental.</p>
-            <p class="pq"><b>Post-quantum ready</b><span>Alerts go out over TLS 1.3 with hybrid ML-KEM key exchange, and strict mode refuses to send at all without it. Not yet: certificate signatures, and the default mode still falls back to classical TLS if the webhook can’t do ML-KEM.</span></p>
+            <p>An independent Linux health watchdog with predictive disk and inode alerts, optional hardware checks, an external heartbeat and restricted remediation. Slack, JSON, email and SNMPv3 in v0.3; independent queues and Teams in the v0.4 development branch. Try <code>nabiz check</code>: read-only, no alerts sent. Experimental software.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.</span></p>
             
           </div>
           <div class="plinks"><a class="btn primary" href="/blog/nabiz-linux-health-watchdog/">Read more</a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Source</a></div>
