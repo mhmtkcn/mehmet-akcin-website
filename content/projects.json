@@ -1,1065 +1,1147 @@
 {
- "_how": "Every tool on the site comes from this file: the homepage list, /tools/ and each /tools/<slug>/ page, in four languages. To add a tool, add an entry to tools (and its dates to project-dates.json). Text must be written for each language, never word for word.",
- "section": {
-  "title": {
-   "en": "Tools",
-   "tr": "Araçlar",
-   "es": "Herramientas",
-   "pt": "Ferramentas"
+  "_how": "Every tool on the site comes from this file: the homepage list, /tools/ and each /tools/<slug>/ page, in four languages. To add a tool, add an entry to tools (and its dates to project-dates.json). Text must be written for each language, never word for word.",
+  "section": {
+    "title": {
+      "en": "Tools",
+      "tr": "Araçlar",
+      "es": "Herramientas",
+      "pt": "Ferramentas"
+    },
+    "intro": {
+      "en": "Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.",
+      "tr": "Buradaki her şey ücretsiz; Bekchi ve DEHA dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.",
+      "es": "Todo aquí es gratis, y todo menos Bekchi y DEHA es de código abierto. Los nombres vienen de la historia otomana, donde cada palabra cumplía más o menos la misma función.",
+      "pt": "Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho."
+    }
   },
-  "intro": {
-   "en": "Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.",
-   "tr": "Buradaki her şey ücretsiz; Bekchi ve DEHA dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.",
-   "es": "Todo aquí es gratis, y todo menos Bekchi y DEHA es de código abierto. Los nombres vienen de la historia otomana, donde cada palabra cumplía más o menos la misma función.",
-   "pt": "Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho."
-  }
- },
- "featured": [
-  "pq",
-  "piri",
-  "bekchi"
- ],
- "groups": [
-  {
-   "id": "web",
-   "title": {
-    "en": "On the web",
-    "tr": "Web’de",
-    "es": "En la web",
-    "pt": "Na web"
-   },
-   "intro": {
-    "en": "Use them in your browser. Nothing to install.",
-    "tr": "Tarayıcınızda kullanın. Kurulacak bir şey yok.",
-    "es": "Úselas en su navegador. No hay nada que instalar.",
-    "pt": "Use no navegador. Nada para instalar."
-   }
-  },
-  {
-   "id": "kit",
-   "title": {
-    "en": "The anycast kit",
-    "tr": "Anycast seti",
-    "es": "El kit anycast",
-    "pt": "O kit anycast"
-   },
-   "intro": {
-    "en": "Run your own DNS and time service on your own IP space. Each is a single small Linux binary with no dependencies.",
-    "tr": "Kendi DNS ve zaman servisinizi kendi IP alanınızda çalıştırın. Her biri bağımlılığı olmayan, tek ve küçük bir Linux programı.",
-    "es": "Opere su propio servicio de DNS y de hora en su propio espacio de IP. Cada uno es un binario pequeño para Linux, sin dependencias.",
-    "pt": "Rode o seu próprio serviço de DNS e de hora no seu próprio espaço de IP. Cada um é um binário pequeno para Linux, sem dependências."
-   },
-   "note": {
-    "en": "All four are BSD-licensed and ship as .deb, .rpm and Homebrew packages. Release signatures still use ECDSA; signing with ML-DSA is planned.",
-    "tr": "Dördü de BSD lisanslı; .deb, .rpm ve Homebrew paketleri olarak geliyor. Sürüm imzaları hâlâ ECDSA kullanıyor; ML-DSA ile imzalama planlanıyor.",
-    "es": "Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.",
-    "pt": "Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos."
-   }
-  },
-  {
-   "id": "servers",
-   "title": {
-    "en": "On your servers",
-    "tr": "Sunucularınızda",
-    "es": "En tus servidores",
-    "pt": "Nos seus servidores"
-   },
-   "intro": {
-    "en": "Looks after the machines everything else runs on.",
-    "tr": "Her şeyin üzerinde çalıştığı makinelerin sağlığına bakar.",
-    "es": "Cuida las máquinas sobre las que corre todo lo demás.",
-    "pt": "Cuida das máquinas em que todo o resto roda."
-   }
-  }
- ],
- "tools": [
-  {
-   "slug": "pq",
-   "group": "web",
-   "name": "PQ Ready",
-   "tagline": {
-    "en": "Post-quantum readiness check for any domain",
-    "tr": "Her alan adı için kuantum sonrası hazırlık testi",
-    "es": "Revisa si un dominio está listo para la criptografía poscuántica",
-    "pt": "Verifica se um domínio está pronto para a criptografia pós-quântica"
-   },
-   "origin": {
-    "en": "pq.akcin.net",
-    "tr": "pq.akcin.net",
-    "es": "pq.akcin.net",
-    "pt": "pq.akcin.net"
-   },
-   "about": {
-    "en": [
-     "Type in a domain and see whether its website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography. It gives a readiness score from 0 to 100 and the fix for each gap."
-    ],
-    "tr": [
-     "Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar."
-    ],
-    "es": [
-     "Escriba un dominio y vea si su sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha."
-    ],
-    "pt": [
-     "Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
-    },
-    "detail": {
-     "en": "Served over TLS 1.3 with X25519 + ML-KEM-768, and it runs its own test on itself. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.",
-     "tr": "TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.",
-     "es": "Se sirve sobre TLS 1.3 con X25519 + ML-KEM-768 y se aplica su propia prueba. Aún no: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.",
-     "pt": "É servido via TLS 1.3 com X25519 + ML-KEM-768 e roda o próprio teste em si mesmo. Ainda não: a assinatura do certificado, até as autoridades certificadoras públicas emitirem certificados pós-quânticos."
-    }
-   },
-   "links": [
+  "featured": [
+    "pq",
+    "piri",
+    "bekchi"
+  ],
+  "groups": [
     {
-     "primary": true,
-     "href": {
-      "en": "https://pq.akcin.net/",
-      "tr": "https://pq.akcin.net/",
-      "es": "https://pq.akcin.net/",
-      "pt": "https://pq.akcin.net/"
-     },
-     "label": {
-      "en": "Open PQ Ready",
-      "tr": "PQ Ready’yi aç",
-      "es": "Abrir PQ Ready",
-      "pt": "Abrir o PQ Ready"
-     }
+      "id": "web",
+      "title": {
+        "en": "On the web",
+        "tr": "Web’de",
+        "es": "En la web",
+        "pt": "Na web"
+      },
+      "intro": {
+        "en": "Use them in your browser. Nothing to install.",
+        "tr": "Tarayıcınızda kullanın. Kurulacak bir şey yok.",
+        "es": "Úselas en su navegador. No hay nada que instalar.",
+        "pt": "Use no navegador. Nada para instalar."
+      }
     },
     {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/pq",
-      "tr": "https://github.com/mhmtkcn/pq",
-      "es": "https://github.com/mhmtkcn/pq",
-      "pt": "https://github.com/mhmtkcn/pq"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "menzil",
-   "group": "web",
-   "name": "Menzil",
-   "tagline": {
-    "en": "A visual traceroute on a map",
-    "tr": "Haritada görsel traceroute",
-    "es": "Un traceroute visual sobre un mapa",
-    "pt": "Um traceroute visual no mapa"
-   },
-   "origin": {
-    "en": "a stage of a journey, where the caravan rests",
-    "tr": "yolculuğun bir durağı, kervanın konakladığı yer",
-    "es": "una etapa del viaje, donde descansa la caravana",
-    "pt": "uma etapa da viagem, onde a caravana descansa"
-   },
-   "about": {
-    "en": [
-     "A visual traceroute. Type a hostname and see every hop on a map, placed by router names, exchange records, RIPE measurements and the speed of light."
-    ],
-    "tr": [
-     "Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir."
-    ],
-    "es": [
-     "Un traceroute visual. Escriba un nombre de host y vea cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz."
-    ],
-    "pt": [
-     "Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz."
-    ]
-   },
-   "pq": {
-    "state": "none",
-    "label": {
-     "en": "No crypto of its own",
-     "tr": "Kendi şifrelemesi yok",
-     "es": "Sin criptografía propia",
-     "pt": "Sem criptografia própria"
-    },
-    "detail": {
-     "en": "Menzil does no cryptography itself. Its post-quantum status is whatever the web server in front of it offers.",
-     "tr": "Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.",
-     "es": "Menzil no hace criptografía por sí mismo. Su estado poscuántico es el que ofrezca el servidor web que tiene adelante.",
-     "pt": "O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "https://miami.akcin.net/mtr/",
-      "tr": "https://miami.akcin.net/mtr/",
-      "es": "https://miami.akcin.net/mtr/",
-      "pt": "https://miami.akcin.net/mtr/"
-     },
-     "label": {
-      "en": "Open Menzil",
-      "tr": "Menzil’i aç",
-      "es": "Abrir Menzil",
-      "pt": "Abrir o Menzil"
-     }
+      "id": "kit",
+      "title": {
+        "en": "The anycast kit",
+        "tr": "Anycast seti",
+        "es": "El kit anycast",
+        "pt": "O kit anycast"
+      },
+      "intro": {
+        "en": "Run your own DNS and time service on your own IP space. Each is a single small Linux binary with no dependencies.",
+        "tr": "Kendi DNS ve zaman servisinizi kendi IP alanınızda çalıştırın. Her biri bağımlılığı olmayan, tek ve küçük bir Linux programı.",
+        "es": "Opere su propio servicio de DNS y de hora en su propio espacio de IP. Cada uno es un binario pequeño para Linux, sin dependencias.",
+        "pt": "Rode o seu próprio serviço de DNS e de hora no seu próprio espaço de IP. Cada um é um binário pequeno para Linux, sem dependências."
+      },
+      "note": {
+        "en": "All four are BSD-licensed and ship as .deb, .rpm and Homebrew packages. Release signatures still use ECDSA; signing with ML-DSA is planned.",
+        "tr": "Dördü de BSD lisanslı; .deb, .rpm ve Homebrew paketleri olarak geliyor. Sürüm imzaları hâlâ ECDSA kullanıyor; ML-DSA ile imzalama planlanıyor.",
+        "es": "Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.",
+        "pt": "Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos."
+      }
     },
     {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/menzil",
-      "tr": "https://github.com/mhmtkcn/menzil",
-      "es": "https://github.com/mhmtkcn/menzil",
-      "pt": "https://github.com/mhmtkcn/menzil"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
+      "id": "servers",
+      "title": {
+        "en": "On your servers",
+        "tr": "Sunucularınızda",
+        "es": "En tus servidores",
+        "pt": "Nos seus servidores"
+      },
+      "intro": {
+        "en": "Looks after the machines everything else runs on.",
+        "tr": "Her şeyin üzerinde çalıştığı makinelerin sağlığına bakar.",
+        "es": "Cuida las máquinas sobre las que corre todo lo demás.",
+        "pt": "Cuida das máquinas em que todo o resto roda."
+      }
     }
-   ]
-  },
-  {
-   "slug": "derbent",
-   "group": "web",
-   "name": "Derbent",
-   "tagline": {
-    "en": "A BGP checkup for any ASN, IP or prefix",
-    "tr": "Her ASN, IP veya prefix için BGP kontrolü",
-    "es": "Un chequeo BGP para cualquier ASN, IP o prefijo",
-    "pt": "Um check-up de BGP para qualquer ASN, IP ou prefixo"
-   },
-   "origin": {
-    "en": "derbent: the guarded pass every caravan had to cross",
-    "tr": "derbent: her kervanın geçmek zorunda olduğu, korunan geçit",
-    "es": "derbent: el paso custodiado que toda caravana tenía que cruzar",
-    "pt": "derbent: a passagem vigiada que toda caravana tinha de atravessar"
-   },
-   "about": {
-    "en": [
-     "A BGP checkup. Type an ASN, IP address or prefix and see how the internet routes it: who announces it, which networks it connects to, which paths reach it, whether the routing registries agree, and whether RPKI allows that origin. The data comes from RIPE NCC’s RIS, with every source and timestamp shown."
-    ],
-    "tr": [
-     "BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir."
-    ],
-    "es": [
-     "Un chequeo de BGP. Escriba un ASN, una dirección IP o un prefijo y vea cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista."
-    ],
-    "pt": [
-     "Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, quais caminhos chegam até ele, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Listo para la era poscuántica",
-     "pt": "Pronto para a era pós-quântica"
-    },
-    "detail": {
-     "en": "Served over TLS 1.3 only, with X25519 + ML-KEM-768 on HTTP/2 and HTTP/3. Not yet: the certificate signature, and its own lookups to RIPE, which doesn’t offer post-quantum key exchange yet.",
-     "tr": "Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.",
-     "es": "Se sirve solo por TLS 1.3, con X25519 + ML-KEM-768 en HTTP/2 y HTTP/3. Todavía no: la firma del certificado y sus propias consultas a RIPE, que aún no ofrece intercambio de claves poscuántico.",
-     "pt": "Servido só por TLS 1.3, com X25519 + ML-KEM-768 no HTTP/2 e no HTTP/3. Ainda não: a assinatura do certificado e as consultas que ele mesmo faz ao RIPE, que ainda não oferece troca de chaves pós-quântica."
-    }
-   },
-   "links": [
+  ],
+  "tools": [
     {
-     "primary": true,
-     "href": {
-      "en": "https://bgp.akcin.net/",
-      "tr": "https://bgp.akcin.net/",
-      "es": "https://bgp.akcin.net/",
-      "pt": "https://bgp.akcin.net/"
-     },
-     "label": {
-      "en": "Open Derbent",
-      "tr": "Derbent’i aç",
-      "es": "Abrir Derbent",
-      "pt": "Abrir o Derbent"
-     }
-    },
-    {
-     "primary": false,
-     "href": {
-      "en": "/blog/derbent-bgp-checkup/",
-      "tr": "/tr/blog/derbent-bgp-kontrolu/",
-      "es": "/es/blog/derbent-chequeo-bgp/",
-      "pt": "/pt/blog/derbent-check-up-bgp/"
-     },
-     "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
-     }
-    },
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/derbent",
-      "tr": "https://github.com/mhmtkcn/derbent",
-      "es": "https://github.com/mhmtkcn/derbent",
-      "pt": "https://github.com/mhmtkcn/derbent"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "piri",
-   "group": "web",
-   "name": "piri",
-   "tagline": {
-    "en": "A map of subsea cables, data centers and exchanges",
-    "tr": "Denizaltı kabloları, veri merkezleri ve IX’lerin haritası",
-    "es": "Un mapa de cables submarinos, centros de datos e IX",
-    "pt": "Um mapa de cabos submarinos, data centers e IXPs"
-   },
-   "origin": {
-    "en": "after Piri Reis, the Ottoman admiral who mapped the world’s coasts",
-    "tr": "dünyanın kıyılarını haritalayan Osmanlı amirali Piri Reis’ten",
-    "es": "por Piri Reis, el almirante otomano que cartografió las costas del mundo",
-    "pt": "em homenagem a Piri Reis, o almirante otomano que mapeou as costas do mundo"
-   },
-   "about": {
-    "en": [
-     "A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the database."
-    ],
-    "tr": [
-     "İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor."
-    ],
-    "es": [
-     "Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin la base de datos."
-    ],
-    "pt": [
-     "Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o banco de dados."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronto para a era pós-quântica"
-    },
-    "detail": {
-     "en": "Served over TLS 1.3 with X25519 + ML-KEM-768, and its security policy only lets the page connect to hosts that use it too. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.",
-     "tr": "TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor; güvenlik politikası da sayfanın yalnızca aynısını kullanan sunuculara bağlanmasına izin veriyor. Henüz değil: sertifika imzası, herkese açık sertifika otoriteleri kuantum sonrası sertifika verene kadar.",
-     "es": "Se sirve por TLS 1.3 con X25519 + ML-KEM-768, y su política de seguridad solo deja que la página se conecte a servidores que también lo usan. Pendiente: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.",
-     "pt": "É servido por TLS 1.3 com X25519 + ML-KEM-768, e a política de segurança só deixa a página se conectar a servidores que também usam isso. Ainda não: a assinatura do certificado, até que as autoridades certificadoras públicas emitam certificados pós-quânticos."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "https://piri.akcin.net/",
-      "tr": "https://piri.akcin.net/",
-      "es": "https://piri.akcin.net/",
-      "pt": "https://piri.akcin.net/"
-     },
-     "label": {
-      "en": "Open piri",
-      "tr": "piri’yi aç",
-      "es": "Abrir piri",
-      "pt": "Abrir o piri"
-     }
+      "slug": "pq",
+      "group": "web",
+      "name": "PQ Ready",
+      "tagline": {
+        "en": "Post-quantum readiness check for any domain",
+        "tr": "Her alan adı için kuantum sonrası hazırlık testi",
+        "es": "Revisa si un dominio está listo para la criptografía poscuántica",
+        "pt": "Verifica se um domínio está pronto para a criptografia pós-quântica"
+      },
+      "origin": {
+        "en": "pq.akcin.net",
+        "tr": "pq.akcin.net",
+        "es": "pq.akcin.net",
+        "pt": "pq.akcin.net"
+      },
+      "about": {
+        "en": [
+          "Type in a domain and see whether its website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography. It gives a readiness score from 0 to 100 and the fix for each gap."
+        ],
+        "tr": [
+          "Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar."
+        ],
+        "es": [
+          "Escriba un dominio y vea si su sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha."
+        ],
+        "pt": [
+          "Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "Served over TLS 1.3 with X25519 + ML-KEM-768, and it runs its own test on itself. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.",
+          "tr": "TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.",
+          "es": "Se sirve sobre TLS 1.3 con X25519 + ML-KEM-768 y se aplica su propia prueba. Aún no: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.",
+          "pt": "É servido via TLS 1.3 com X25519 + ML-KEM-768 e roda o próprio teste em si mesmo. Ainda não: a assinatura do certificado, até as autoridades certificadoras públicas emitirem certificados pós-quânticos."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://pq.akcin.net/",
+            "tr": "https://pq.akcin.net/",
+            "es": "https://pq.akcin.net/",
+            "pt": "https://pq.akcin.net/"
+          },
+          "label": {
+            "en": "Open PQ Ready",
+            "tr": "PQ Ready’yi aç",
+            "es": "Abrir PQ Ready",
+            "pt": "Abrir o PQ Ready"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/pq",
+            "tr": "https://github.com/mhmtkcn/pq",
+            "es": "https://github.com/mhmtkcn/pq",
+            "pt": "https://github.com/mhmtkcn/pq"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
     },
     {
-     "primary": false,
-     "href": {
-      "en": "/blog/piri-internet-infrastructure-map/",
-      "tr": "/tr/blog/piri-internet-altyapisi-haritasi/",
-      "es": "/es/blog/piri-mapa-infraestructura-internet/",
-      "pt": "/pt/blog/piri-mapa-infraestrutura-internet/"
-     },
-     "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
-     }
+      "slug": "menzil",
+      "group": "web",
+      "name": "Menzil",
+      "tagline": {
+        "en": "A visual traceroute on a map",
+        "tr": "Haritada görsel traceroute",
+        "es": "Un traceroute visual sobre un mapa",
+        "pt": "Um traceroute visual no mapa"
+      },
+      "origin": {
+        "en": "a stage of a journey, where the caravan rests",
+        "tr": "yolculuğun bir durağı, kervanın konakladığı yer",
+        "es": "una etapa del viaje, donde descansa la caravana",
+        "pt": "uma etapa da viagem, onde a caravana descansa"
+      },
+      "about": {
+        "en": [
+          "A visual traceroute. Type a hostname and see every hop on a map, placed by router names, exchange records, RIPE measurements and the speed of light."
+        ],
+        "tr": [
+          "Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir."
+        ],
+        "es": [
+          "Un traceroute visual. Escriba un nombre de host y vea cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz."
+        ],
+        "pt": [
+          "Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz."
+        ]
+      },
+      "pq": {
+        "state": "none",
+        "label": {
+          "en": "No crypto of its own",
+          "tr": "Kendi şifrelemesi yok",
+          "es": "Sin criptografía propia",
+          "pt": "Sem criptografia própria"
+        },
+        "detail": {
+          "en": "Menzil does no cryptography itself. Its post-quantum status is whatever the web server in front of it offers.",
+          "tr": "Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.",
+          "es": "Menzil no hace criptografía por sí mismo. Su estado poscuántico es el que ofrezca el servidor web que tiene adelante.",
+          "pt": "O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://miami.akcin.net/mtr/",
+            "tr": "https://miami.akcin.net/mtr/",
+            "es": "https://miami.akcin.net/mtr/",
+            "pt": "https://miami.akcin.net/mtr/"
+          },
+          "label": {
+            "en": "Open Menzil",
+            "tr": "Menzil’i aç",
+            "es": "Abrir Menzil",
+            "pt": "Abrir o Menzil"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/menzil",
+            "tr": "https://github.com/mhmtkcn/menzil",
+            "es": "https://github.com/mhmtkcn/menzil",
+            "pt": "https://github.com/mhmtkcn/menzil"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
     },
     {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/piri",
-      "tr": "https://github.com/mhmtkcn/piri",
-      "es": "https://github.com/mhmtkcn/piri",
-      "pt": "https://github.com/mhmtkcn/piri"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "deha",
-   "group": "web",
-   "name": "DEHA",
-   "tagline": {
-    "en": "A logic game I built for my kids",
-    "tr": "Çocuklarım için yaptığım bir mantık oyunu",
-    "es": "Un juego de lógica que hice para mis hijos",
-    "pt": "Um jogo de lógica que fiz para meus filhos"
-   },
-   "origin": {
-    "en": "deha: genius, a brilliant mind",
-    "tr": "deha: üstün zekâ, parlak bir akıl",
-    "es": "deha: genio, una mente brillante",
-    "pt": "deha: gênio, uma mente brilhante"
-   },
-   "about": {
-    "en": [
-     "A logic game I built for my kids to make them think. Twenty puzzles inside a rescue story, with hints and no timer, plus an honest debrief at the end."
-    ],
-    "tr": [
-     "Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme."
-    ],
-    "es": [
-     "Un juego de lógica que hice para poner a pensar a mis hijos. Veinte acertijos dentro de una historia de rescate, con pistas y sin reloj, y un balance honesto al final."
-    ],
-    "pt": [
-     "Um jogo de lógica que fiz para os meus filhos pensarem. Vinte enigmas dentro de uma história de resgate, com dicas e sem relógio, e um resumo honesto no final."
-    ]
-   },
-   "pq": {
-    "state": "none",
-    "label": {
-     "en": "Logic game",
-     "tr": "Mantık oyunu",
-     "es": "Juego de lógica",
-     "pt": "Jogo de lógica"
-    },
-    "detail": {
-     "en": "Play in your browser. No installation or account needed.",
-     "tr": "Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.",
-     "es": "Juegue en su navegador sin instalar nada ni crear una cuenta.",
-     "pt": "Jogue no navegador sem instalar nada nem criar uma conta."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "/games/deha/",
-      "tr": "/games/deha/",
-      "es": "/games/deha/",
-      "pt": "/games/deha/"
-     },
-     "label": {
-      "en": "Play DEHA",
-      "tr": "DEHA’yı oyna",
-      "es": "Jugar DEHA",
-      "pt": "Jogar DEHA"
-     }
-    },
-    {
-     "primary": false,
-     "href": {
-      "en": "/blog/deha-logic-game-for-kids/",
-      "tr": "/tr/blog/deha-cocuklar-icin-mantik-oyunu/",
-      "es": "/es/blog/deha-juego-de-logica-para-ninos/",
-      "pt": "/pt/blog/deha-jogo-de-logica-para-criancas/"
-     },
-     "label": {
-      "en": "Why I built it",
-      "tr": "Neden yaptım?",
-      "es": "Por qué lo hice",
-      "pt": "Por que eu fiz"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "ferman",
-   "group": "kit",
-   "name": "Ferman DNS",
-   "tagline": {
-    "en": "Authoritative DNS server with DNSSEC",
-    "tr": "DNSSEC destekli yetkili DNS sunucusu",
-    "es": "Servidor DNS autoritativo con DNSSEC",
-    "pt": "Servidor DNS autoritativo com DNSSEC"
-   },
-   "origin": {
-    "en": "ferman: the sultan’s decree, the final word",
-    "tr": "ferman: padişahın buyruğu, son söz",
-    "es": "ferman: el decreto del sultán, la última palabra",
-    "pt": "ferman: o decreto do sultão, a palavra final"
-   },
-   "about": {
-    "en": [
-     "An authoritative server that serves DNSSEC-signed zones. The optional <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">rollover checker</a> checks signatures, parent DS records and key timing before publication."
-    ],
-    "tr": [
-     "DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">anahtar geçiş aracı</a> yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler."
-    ],
-    "es": [
-     "Servidor autoritativo para zonas firmadas con DNSSEC. La <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">herramienta opcional de rotación</a> verifica las firmas, los registros DS de la zona superior y los tiempos antes de publicar."
-    ],
-    "pt": [
-     "Servidor autoritativo para zonas assinadas com DNSSEC. A <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">ferramenta opcional de rotação</a> verifica assinaturas, registros DS da zona superior e prazos antes da publicação."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
-    },
-    "detail": {
-     "en": "The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.",
-     "tr": "Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.",
-     "es": "El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.",
-     "pt": "O servidor usa segredos compartilhados para TSIG. A segurança do DNSSEC depende do assinante da zona e dos algoritmos usados. A ferramenta em Python verifica assinaturas com chaves públicas."
-    }
-   },
-   "install": "brew install mhmtkcn/tap/ferman",
-   "links": [
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/ferman-dns",
-      "tr": "https://github.com/mhmtkcn/ferman-dns",
-      "es": "https://github.com/mhmtkcn/ferman-dns",
-      "pt": "https://github.com/mhmtkcn/ferman-dns"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "peyk",
-   "group": "kit",
-   "name": "Peyk DNS",
-   "tagline": {
-    "en": "Recursive DNS resolver that validates DNSSEC",
-    "tr": "DNSSEC doğrulayan özyinelemeli DNS çözümleyici",
-    "es": "Resolvedor DNS recursivo que valida DNSSEC",
-    "pt": "Resolvedor DNS recursivo com validação DNSSEC"
-   },
-   "origin": {
-    "en": "peyk: the runner sent out with a question",
-    "tr": "peyk: soruyla yola çıkan haberci",
-    "es": "peyk: el mensajero que salía con una pregunta",
-    "pt": "peyk: o mensageiro que saía com uma pergunta"
-   },
-   "about": {
-    "en": [
-     "A recursive resolver. It starts at the root servers, follows the delegations itself, validates DNSSEC and answers only the clients you allow."
-    ],
-    "tr": [
-     "Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir."
-    ],
-    "es": [
-     "Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que usted autorice."
-    ],
-    "pt": [
-     "Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
-    },
-    "detail": {
-     "en": "DNS over TLS and DNS over HTTPS use X25519 + ML-KEM-768. Not yet: plain DNS on port 53 and today’s DNSSEC signatures.",
-     "tr": "DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.",
-     "es": "DNS sobre TLS y DNS sobre HTTPS usan X25519 + ML-KEM-768. Aún no: el DNS plano en el puerto 53 y las firmas DNSSEC de hoy.",
-     "pt": "DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje."
-    }
-   },
-   "install": "brew install mhmtkcn/tap/peyk",
-   "links": [
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/peyk-dns",
-      "tr": "https://github.com/mhmtkcn/peyk-dns",
-      "es": "https://github.com/mhmtkcn/peyk-dns",
-      "pt": "https://github.com/mhmtkcn/peyk-dns"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "zamantp",
-   "group": "kit",
-   "name": "Zamantp",
-   "tagline": {
-    "en": "NTP server with Network Time Security",
-    "tr": "Network Time Security destekli NTP sunucusu",
-    "es": "Servidor NTP con Network Time Security",
-    "pt": "Servidor NTP com Network Time Security"
-   },
-   "origin": {
-    "en": "zaman: time",
-    "tr": "zaman + NTP",
-    "es": "zaman: tiempo, en turco",
-    "pt": "zaman: tempo, em turco"
-   },
-   "about": {
-    "en": [
-     "An NTP server. It hands out the host’s clock and tells clients honestly when that clock shouldn’t be trusted."
-    ],
-    "tr": [
-     "Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler."
-    ],
-    "es": [
-     "Un servidor NTP. Entrega la hora del equipo y les dice con honestidad a los clientes cuándo no deben confiar en ella."
-    ],
-    "pt": [
-     "Um servidor NTP. Entrega a hora da máquina e avisa os clientes com honestidade quando não dá para confiar nela."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
-    },
-    "detail": {
-     "en": "Network Time Security keys come from X25519 + ML-KEM-768. Not yet: clients that use plain NTP instead of NTS.",
-     "tr": "Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.",
-     "es": "Las llaves de Network Time Security salen de X25519 + ML-KEM-768. Aún no: los clientes que usan NTP plano en vez de NTS.",
-     "pt": "As chaves do Network Time Security vêm de X25519 + ML-KEM-768. Ainda não: clientes que usam NTP comum em vez de NTS."
-    }
-   },
-   "install": "brew install mhmtkcn/tap/zamantp",
-   "links": [
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/zamantp",
-      "tr": "https://github.com/mhmtkcn/zamantp",
-      "es": "https://github.com/mhmtkcn/zamantp",
-      "pt": "https://github.com/mhmtkcn/zamantp"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "sancak",
-   "group": "kit",
-   "name": "Sancak",
-   "tagline": {
-    "en": "Announce-only BGP speaker for anycast",
-    "tr": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
-    "es": "Speaker BGP solo de anuncios para anycast",
-    "pt": "Speaker BGP só de anúncios para anycast"
-   },
-   "origin": {
-    "en": "sancak: the banner raised over a province",
-    "tr": "sancak: bir vilayetin üzerine dikilen bayrak",
-    "es": "sancak: el estandarte que se izaba sobre una provincia",
-    "pt": "sancak: o estandarte erguido sobre uma província"
-   },
-   "about": {
-    "en": [
-     "An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t."
-    ],
-    "tr": [
-     "Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker."
-    ],
-    "es": [
-     "Un BGP speaker que solo anuncia. Anuncia sus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa."
-    ],
-    "pt": [
-     "Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
-    },
-    "detail": {
-     "en": "With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.",
-     "tr": "Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.",
-     "es": "Con TCP-AO, que usa secretos compartidos. Aún no: las sesiones que siguen en TCP-MD5 y las firmas RSA dentro de RPKI.",
-     "pt": "Com TCP-AO, que usa segredos compartilhados. Ainda não: sessões que continuam em TCP-MD5 e as assinaturas RSA dentro do RPKI."
-    }
-   },
-   "install": "brew install mhmtkcn/tap/sancak",
-   "links": [
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/sancak",
-      "tr": "https://github.com/mhmtkcn/sancak",
-      "es": "https://github.com/mhmtkcn/sancak",
-      "pt": "https://github.com/mhmtkcn/sancak"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "kalkan",
-   "group": "servers",
-   "name": "Kalkan",
-   "tagline": {
-    "en": "Careful hardening for Linux and BSD servers",
-    "tr": "Linux ve BSD sunucular için dikkatli sıkılaştırma",
-    "es": "Endurecimiento cuidadoso para servidores Linux y BSD",
-    "pt": "Hardening cuidadoso para servidores Linux e BSD"
-   },
-   "origin": {
-    "en": "kalkan: the shield that takes the first blow",
-    "tr": "kalkan: ilk darbeyi karşılayan siper",
-    "es": "kalkan: el escudo que recibe el primer golpe",
-    "pt": "kalkan: o escudo que recebe o primeiro golpe"
-   },
-   "about": {
-    "en": [
-     "A careful hardening tool for Linux and BSD servers. It checks your SSH and firewall settings, writes out a plan, and changes nothing until you approve it from the console, with a backup and a one-line rollback. Start with <code>kalkan audit</code>: it only reads, and changes nothing. Version 0.1 is experimental, so try it on a test machine first."
-    ],
-    "tr": [
-     "Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. <code>kalkan audit</code> ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin."
-    ],
-    "es": [
-     "Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que usted lo apruebe desde la consola, con copia de respaldo y reversión en una sola línea. Empiece con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébela primero en una máquina de pruebas."
-    ],
-    "pt": [
-     "Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com <code>kalkan audit</code>: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes."
-    ]
-   },
-   "pq": {
-    "state": "none",
-    "label": {
-     "en": "No crypto of its own",
-     "tr": "Kendi şifrelemesi yok",
-     "es": "Sin criptografía propia",
-     "pt": "Sem criptografia própria"
-    },
-    "detail": {
-     "en": "Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.",
-     "tr": "Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.",
-     "es": "Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si su servidor SSH ofrece intercambio de claves post-cuántico. Ese es el próximo chequeo.",
-     "pt": "O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "/blog/kalkan-server-hardening/",
-      "tr": "/tr/blog/kalkan-sunucu-sertlestirme/",
-      "es": "/es/blog/kalkan-endurecimiento-de-servidores/",
-      "pt": "/pt/blog/kalkan-hardening-de-servidores/"
-     },
-     "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
-     }
+      "slug": "derbent",
+      "group": "web",
+      "name": "Derbent",
+      "tagline": {
+        "en": "A BGP checkup for any ASN, IP or prefix",
+        "tr": "Her ASN, IP veya prefix için BGP kontrolü",
+        "es": "Un chequeo BGP para cualquier ASN, IP o prefijo",
+        "pt": "Um check-up de BGP para qualquer ASN, IP ou prefixo"
+      },
+      "origin": {
+        "en": "derbent: the guarded pass every caravan had to cross",
+        "tr": "derbent: her kervanın geçmek zorunda olduğu, korunan geçit",
+        "es": "derbent: el paso custodiado que toda caravana tenía que cruzar",
+        "pt": "derbent: a passagem vigiada que toda caravana tinha de atravessar"
+      },
+      "about": {
+        "en": [
+          "A BGP checkup. Type an ASN, IP address or prefix and see how the internet routes it: who announces it, which networks it connects to, which paths reach it, whether the routing registries agree, and whether RPKI allows that origin. The data comes from RIPE NCC’s RIS, with every source and timestamp shown."
+        ],
+        "tr": [
+          "BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir."
+        ],
+        "es": [
+          "Un chequeo de BGP. Escriba un ASN, una dirección IP o un prefijo y vea cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista."
+        ],
+        "pt": [
+          "Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, quais caminhos chegam até ele, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Listo para la era poscuántica",
+          "pt": "Pronto para a era pós-quântica"
+        },
+        "detail": {
+          "en": "Served over TLS 1.3 only, with X25519 + ML-KEM-768 on HTTP/2 and HTTP/3. Not yet: the certificate signature, and its own lookups to RIPE, which doesn’t offer post-quantum key exchange yet.",
+          "tr": "Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.",
+          "es": "Se sirve solo por TLS 1.3, con X25519 + ML-KEM-768 en HTTP/2 y HTTP/3. Todavía no: la firma del certificado y sus propias consultas a RIPE, que aún no ofrece intercambio de claves poscuántico.",
+          "pt": "Servido só por TLS 1.3, com X25519 + ML-KEM-768 no HTTP/2 e no HTTP/3. Ainda não: a assinatura do certificado e as consultas que ele mesmo faz ao RIPE, que ainda não oferece troca de chaves pós-quântica."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://bgp.akcin.net/",
+            "tr": "https://bgp.akcin.net/",
+            "es": "https://bgp.akcin.net/",
+            "pt": "https://bgp.akcin.net/"
+          },
+          "label": {
+            "en": "Open Derbent",
+            "tr": "Derbent’i aç",
+            "es": "Abrir Derbent",
+            "pt": "Abrir o Derbent"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "/blog/derbent-bgp-checkup/",
+            "tr": "/tr/blog/derbent-bgp-kontrolu/",
+            "es": "/es/blog/derbent-chequeo-bgp/",
+            "pt": "/pt/blog/derbent-check-up-bgp/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/derbent",
+            "tr": "https://github.com/mhmtkcn/derbent",
+            "es": "https://github.com/mhmtkcn/derbent",
+            "pt": "https://github.com/mhmtkcn/derbent"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
     },
     {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/kalkan",
-      "tr": "https://github.com/mhmtkcn/kalkan",
-      "es": "https://github.com/mhmtkcn/kalkan",
-      "pt": "https://github.com/mhmtkcn/kalkan"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "hekim",
-   "group": "servers",
-   "name": "Hekim",
-   "tagline": {
-    "en": "Keeps Linux servers patched against critical CVEs",
-    "tr": "Linux sunucuları kritik CVE’lere karşı yamalı tutar",
-    "es": "Mantiene los servidores Linux al día contra CVE críticos",
-    "pt": "Mantém servidores Linux atualizados contra CVEs críticos"
-   },
-   "origin": {
-    "en": "hekim: the physician who looked after the palace every day",
-    "tr": "hekim: sarayın sağlığına her gün bakan hekim",
-    "es": "hekim: el médico que cuidaba el palacio todos los días",
-    "pt": "hekim: o médico que cuidava do palácio todos os dias"
-   },
-   "about": {
-    "en": [
-     "A security patcher for Linux. Twice a day it reads the critical CVE feeds and installs your distribution’s security updates, or, if you’d rather decide yourself, just tells you what’s waiting. Either way, you hear about it by login notice, email and SNMP trap. Try it with <code>hekim scan</code>: no root, and it changes nothing."
-    ],
-    "tr": [
-     "Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. <code>hekim scan</code> ile deneyin: root gerekmez, hiçbir şeyi değiştirmez."
-    ],
-    "es": [
-     "Un parchador de seguridad para Linux. Dos veces al día revisa las fuentes de CVE críticas e instala las actualizaciones de seguridad de tu distribución. Si prefieres decidir tú, no instala nada y solo te dice qué está pendiente. En ambos casos te enteras por un mensaje al iniciar sesión, un correo y un trap SNMP. Pruébalo con <code>hekim scan</code>: no necesita root y no cambia nada."
-    ],
-    "pt": [
-     "Um aplicador de patches de segurança para Linux. Duas vezes por dia ele lê os feeds de CVEs críticas e instala as atualizações de segurança da sua distribuição. Se você preferir decidir, ele não instala nada e só avisa o que está pendente. Nos dois casos, o aviso chega por mensagem no login, e-mail e trap SNMP. Experimente com <code>hekim scan</code>: não precisa de root e não muda nada."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Post-kuantuma hazır",
-     "es": "Listo para la era post-cuántica",
-     "pt": "Pronto para o pós-quântico"
-    },
-    "detail": {
-     "en": "Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.",
-     "tr": "CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.",
-     "es": "Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.",
-     "pt": "Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "https://mhmtkcn.github.io/hekim/exploited/",
-      "tr": "https://mhmtkcn.github.io/hekim/exploited/",
-      "es": "https://mhmtkcn.github.io/hekim/exploited/",
-      "pt": "https://mhmtkcn.github.io/hekim/exploited/"
-     },
-     "label": {
-      "en": "Exploited this week",
-      "tr": "Bu hafta istismar edilenler",
-      "es": "Explotadas esta semana",
-      "pt": "Exploradas nesta semana"
-     }
-    },
-    {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/hekim",
-      "tr": "https://github.com/mhmtkcn/hekim",
-      "es": "https://github.com/mhmtkcn/hekim",
-      "pt": "https://github.com/mhmtkcn/hekim"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "nabiz",
-   "group": "servers",
-   "name": "Nabız",
-   "tagline": {
-    "en": "Health watchdog for Linux servers",
-    "tr": "Linux sunucular için sağlık bekçisi",
-    "es": "Vigilante de salud para servidores Linux",
-    "pt": "Vigia de saúde para servidores Linux"
-   },
-   "origin": {
-    "en": "nabız: the pulse, the first thing a physician checks",
-    "tr": "nabız: hekimin ilk baktığı şey",
-    "es": "nabız: el pulso, lo primero que revisa el médico",
-    "pt": "nabız: o pulso, a primeira coisa que o médico confere"
-   },
-   "about": {
-    "en": [
-     "An independent Linux health watchdog with predictive disk and inode alerts, optional hardware checks, an external heartbeat and restricted remediation. Slack, JSON, email and SNMPv3 in v0.3; independent queues and Teams in the v0.4 development branch. Try <code>nabiz check</code>: read-only, no alerts sent. Experimental software."
-    ],
-    "tr": [
-     "Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. <code>nabiz check</code> salt okunurdur, bildirim göndermez. Deneysel yazılım."
-    ],
-    "es": [
-     "Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba <code>nabiz check</code>: solo lectura, sin alertas. Software experimental."
-    ],
-    "pt": [
-     "Vigia independente para Linux com previsão de disco e inodes, verificações opcionais de hardware, heartbeat externo e limpeza restrita. Slack, JSON, e-mail e SNMPv3 na versão 0.3; filas independentes e Teams no ramo 0.4. Experimente <code>nabiz check</code>: somente leitura, sem enviar alertas. Software experimental."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Post-kuantuma hazır",
-     "es": "Listo para la era post-cuántica",
-     "pt": "Pronto para o pós-quântico"
-    },
-    "detail": {
-     "en": "HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.",
-     "tr": "HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.",
-     "es": "HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.",
-     "pt": "HTTPS e SMTP com TLS implícito oferecem ML-KEM híbrido sobre TLS 1.3; o modo estrito recusa a troca clássica. O modo preferido pode voltar ao TLS clássico com aviso. As assinaturas de certificados são avaliadas separadamente; SNMPv3 clássico exige autorização explícita e é recusado no modo estrito."
-    }
-   },
-   "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "/blog/nabiz-linux-health-watchdog/",
-      "tr": "/tr/blog/nabiz-linux-saglik-bekcisi/",
-      "es": "/es/blog/nabiz-vigilante-de-salud-linux/",
-      "pt": "/pt/blog/nabiz-vigia-de-saude-linux/"
-     },
-     "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
-     }
+      "slug": "piri",
+      "group": "web",
+      "name": "piri",
+      "tagline": {
+        "en": "A map of subsea cables, data centers and exchanges",
+        "tr": "Denizaltı kabloları, veri merkezleri ve IX’lerin haritası",
+        "es": "Un mapa de cables submarinos, centros de datos e IX",
+        "pt": "Um mapa de cabos submarinos, data centers e IXPs"
+      },
+      "origin": {
+        "en": "after Piri Reis, the Ottoman admiral who mapped the world’s coasts",
+        "tr": "dünyanın kıyılarını haritalayan Osmanlı amirali Piri Reis’ten",
+        "es": "por Piri Reis, el almirante otomano que cartografió las costas del mundo",
+        "pt": "em homenagem a Piri Reis, o almirante otomano que mapeou as costas do mundo"
+      },
+      "about": {
+        "en": [
+          "A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the database."
+        ],
+        "tr": [
+          "İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor."
+        ],
+        "es": [
+          "Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin la base de datos."
+        ],
+        "pt": [
+          "Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o banco de dados."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronto para a era pós-quântica"
+        },
+        "detail": {
+          "en": "Served over TLS 1.3 with X25519 + ML-KEM-768, and its security policy only lets the page connect to hosts that use it too. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.",
+          "tr": "TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor; güvenlik politikası da sayfanın yalnızca aynısını kullanan sunuculara bağlanmasına izin veriyor. Henüz değil: sertifika imzası, herkese açık sertifika otoriteleri kuantum sonrası sertifika verene kadar.",
+          "es": "Se sirve por TLS 1.3 con X25519 + ML-KEM-768, y su política de seguridad solo deja que la página se conecte a servidores que también lo usan. Pendiente: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.",
+          "pt": "É servido por TLS 1.3 com X25519 + ML-KEM-768, e a política de segurança só deixa a página se conectar a servidores que também usam isso. Ainda não: a assinatura do certificado, até que as autoridades certificadoras públicas emitam certificados pós-quânticos."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://piri.akcin.net/",
+            "tr": "https://piri.akcin.net/",
+            "es": "https://piri.akcin.net/",
+            "pt": "https://piri.akcin.net/"
+          },
+          "label": {
+            "en": "Open piri",
+            "tr": "piri’yi aç",
+            "es": "Abrir piri",
+            "pt": "Abrir o piri"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "/blog/piri-internet-infrastructure-map/",
+            "tr": "/tr/blog/piri-internet-altyapisi-haritasi/",
+            "es": "/es/blog/piri-mapa-infraestructura-internet/",
+            "pt": "/pt/blog/piri-mapa-infraestrutura-internet/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/piri",
+            "tr": "https://github.com/mhmtkcn/piri",
+            "es": "https://github.com/mhmtkcn/piri",
+            "pt": "https://github.com/mhmtkcn/piri"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
     },
     {
-     "primary": false,
-     "href": {
-      "en": "https://github.com/mhmtkcn/nabiz",
-      "tr": "https://github.com/mhmtkcn/nabiz",
-      "es": "https://github.com/mhmtkcn/nabiz",
-      "pt": "https://github.com/mhmtkcn/nabiz"
-     },
-     "label": {
-      "en": "Source",
-      "tr": "Kaynak kodu",
-      "es": "Código fuente",
-      "pt": "Código-fonte"
-     }
-    }
-   ]
-  },
-  {
-   "slug": "bekchi",
-   "group": "servers",
-   "name": "Bekchi",
-   "tagline": {
-    "en": "Checks every device on your home network (Mac)",
-    "tr": "Ev ağınızdaki her cihazı kontrol eder (Mac)",
-    "es": "Revisa cada aparato de la red de la casa (Mac)",
-    "pt": "Verifica cada aparelho da rede de casa (Mac)"
-   },
-   "origin": {
-    "en": "bekçi: the night watchman who walks the streets so everyone can sleep",
-    "tr": "bekçi: herkes uyusun diye gece sokakları dolaşan bekçi",
-    "es": "bekçi: el sereno que recorre las calles de noche para que todos puedan dormir",
-    "pt": "bekçi: o vigia que anda pelas ruas de madrugada para todo mundo poder dormir"
-   },
-   "about": {
-    "en": [
-     "A free Mac app that checks every device on your home network, from the TV and cameras to smart plugs and the fridge. It reads each device’s exact firmware where it can, matches it against the bugs being exploited right now, and tells you in plain words what to fix. Free to use, but not open source."
-    ],
-    "tr": [
-     "Ev ağınızdaki her cihazı, televizyondan kameralara, akıllı prizlerden buzdolabına kadar kontrol eden ücretsiz bir Mac uygulaması. Mümkün olduğunda her cihazın tam yazılım sürümünü okuyor, şu anda istismar edilen açıklarla karşılaştırıyor ve neyi düzeltmeniz gerektiğini sade bir dille söylüyor. Kullanımı ücretsiz, ama açık kaynak değil."
-    ],
-    "es": [
-     "Una app gratuita para Mac que revisa cada aparato de la red de tu casa, del televisor y las cámaras a los enchufes inteligentes y la nevera. Cuando puede, lee el firmware exacto de cada uno, lo compara con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Es gratis, pero no de código abierto."
-    ],
-    "pt": [
-     "Um app gratuito para Mac que confere cada aparelho da rede da sua casa, da TV e das câmeras às tomadas inteligentes e à geladeira. Quando dá, ele lê o firmware exato de cada um, compara com as falhas exploradas agora e explica em palavras simples o que resolver. É grátis, mas não é open source."
-    ]
-   },
-   "pq": {
-    "state": "ready",
-    "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+      "slug": "mihenk",
+      "group": "web",
+      "name": "Mihenk",
+      "tagline": {
+        "en": "An open-source Internet performance index (BETA)",
+        "tr": "Açık kaynaklı internet performans endeksi (BETA)",
+        "es": "Un índice abierto de rendimiento de internet (BETA)",
+        "pt": "Um índice aberto de desempenho da internet (BETA)"
+      },
+      "origin": {
+        "en": "mihenk taşı: a touchstone used to judge quality",
+        "tr": "mihenk taşı: bir şeyin niteliğini sınamaya yarayan ölçü",
+        "es": "mihenk taşı: piedra de toque para evaluar la calidad",
+        "pt": "mihenk taşı: pedra de toque para avaliar a qualidade"
+      },
+      "about": {
+        "en": [
+          "<strong>BETA — Experimental research; live rankings are not yet validated.</strong>",
+          "Mihenk is an experimental project to compare autonomous systems using measured network performance rather than customer cone size. The first version uses public RIPE Atlas ICMP measurements to compare root-server reachability by country and IP family. Live rankings are not yet validated; the public dashboard is planned."
+        ],
+        "tr": [
+          "<strong>BETA — Deneysel araştırma; canlı sıralamalar henüz doğrulanmadı.</strong>",
+          "Mihenk, otonom sistemleri müşteri konisi büyüklüğü yerine ölçülen ağ performansıyla karşılaştırmayı amaçlayan deneysel bir proje. İlk sürüm, RIPE Atlas’ın açık ICMP ölçümleriyle ülke ve IP ailesi bazında kök sunuculara erişimi karşılaştırıyor. Canlı sıralamalar henüz doğrulanmadı; herkese açık arayüz planlanıyor."
+        ],
+        "es": [
+          "<strong>BETA — Investigación experimental; las clasificaciones en vivo aún no están validadas.</strong>",
+          "Mihenk es un proyecto experimental para comparar sistemas autónomos por el rendimiento medido de sus redes, no por el tamaño de su cono de clientes. La primera versión usa mediciones ICMP públicas de RIPE Atlas para comparar el acceso a servidores raíz por país y familia IP. Las clasificaciones en vivo aún no están validadas; el panel público está previsto."
+        ],
+        "pt": [
+          "<strong>BETA — Pesquisa experimental; os rankings ao vivo ainda não foram validados.</strong>",
+          "Mihenk é um projeto experimental para comparar sistemas autônomos pelo desempenho medido da rede, e não pelo tamanho do cone de clientes. A primeira versão usa medições ICMP públicas do RIPE Atlas para comparar o alcance dos servidores raiz por país e família IP. Os rankings ao vivo ainda não foram validados; o painel público está planejado."
+        ]
+      },
+      "pq": {
+        "state": "none",
+        "label": {
+          "en": "Not yet assessed",
+          "tr": "Henüz değerlendirilmedi",
+          "es": "Aún sin evaluar",
+          "pt": "Ainda não avaliado"
+        },
+        "detail": {
+          "en": "The public deployment and its TLS configuration have not been validated.",
+          "tr": "Herkese açık kurulum ve TLS yapılandırması henüz doğrulanmadı.",
+          "es": "El despliegue público y su configuración TLS aún no se han validado.",
+          "pt": "A implantação pública e sua configuração TLS ainda não foram validadas."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://github.com/mhmtkcn/mihenk",
+            "tr": "https://github.com/mhmtkcn/mihenk",
+            "es": "https://github.com/mhmtkcn/mihenk",
+            "pt": "https://github.com/mhmtkcn/mihenk"
+          },
+          "label": {
+            "en": "View source",
+            "tr": "Kaynak kodunu gör",
+            "es": "Ver código fuente",
+            "pt": "Ver código-fonte"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "/blog/mihenk-internet-performance-index/",
+            "tr": "/tr/blog/mihenk-internet-performans-endeksi/",
+            "es": "/es/blog/mihenk-indice-rendimiento-internet/",
+            "pt": "/pt/blog/mihenk-indice-desempenho-internet/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        }
+      ]
     },
-    "detail": {
-     "en": "Lookups about your devices accept only TLS 1.3 with X25519 + ML-KEM-768, and it shows which of your devices still use classical encryption. Updates are signed with ML-DSA-65. Not yet: Apple code signing.",
-     "tr": "Cihazlarınızla ilgili sorgular sadece X25519 + ML-KEM-768 ile TLS 1.3 kabul ediyor; hangi cihazlarınızın hâlâ klasik şifreleme kullandığını da gösteriyor. Güncellemeler ML-DSA-65 ile imzalı. Henüz değil: Apple kod imzası.",
-     "es": "Las consultas sobre tus aparatos solo aceptan TLS 1.3 con X25519 + ML-KEM-768, y te muestra cuáles de tus aparatos siguen con cifrado clásico. Las actualizaciones van firmadas con ML-DSA-65. Todavía no: la firma de código de Apple.",
-     "pt": "As consultas sobre os seus aparelhos só aceitam TLS 1.3 com X25519 + ML-KEM-768, e ele mostra quais aparelhos ainda usam criptografia clássica. As atualizações são assinadas com ML-DSA-65. Ainda não: assinatura de código da Apple."
-    }
-   },
-   "links": [
     {
-     "primary": true,
-     "href": {
-      "en": "/bekchi/Bekchi-mac.zip",
-      "tr": "/bekchi/Bekchi-mac.zip",
-      "es": "/bekchi/Bekchi-mac.zip",
-      "pt": "/bekchi/Bekchi-mac.zip"
-     },
-     "label": {
-      "en": "Download for Mac",
-      "tr": "Mac için indir",
-      "es": "Descargar para Mac",
-      "pt": "Baixar para Mac"
-     }
+      "slug": "deha",
+      "group": "web",
+      "name": "DEHA",
+      "tagline": {
+        "en": "A logic game I built for my kids",
+        "tr": "Çocuklarım için yaptığım bir mantık oyunu",
+        "es": "Un juego de lógica que hice para mis hijos",
+        "pt": "Um jogo de lógica que fiz para meus filhos"
+      },
+      "origin": {
+        "en": "deha: genius, a brilliant mind",
+        "tr": "deha: üstün zekâ, parlak bir akıl",
+        "es": "deha: genio, una mente brillante",
+        "pt": "deha: gênio, uma mente brilhante"
+      },
+      "about": {
+        "en": [
+          "A logic game I built for my kids to make them think. Twenty puzzles inside a rescue story, with hints and no timer, plus an honest debrief at the end."
+        ],
+        "tr": [
+          "Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme."
+        ],
+        "es": [
+          "Un juego de lógica que hice para poner a pensar a mis hijos. Veinte acertijos dentro de una historia de rescate, con pistas y sin reloj, y un balance honesto al final."
+        ],
+        "pt": [
+          "Um jogo de lógica que fiz para os meus filhos pensarem. Vinte enigmas dentro de uma história de resgate, com dicas e sem relógio, e um resumo honesto no final."
+        ]
+      },
+      "pq": {
+        "state": "none",
+        "label": {
+          "en": "Logic game",
+          "tr": "Mantık oyunu",
+          "es": "Juego de lógica",
+          "pt": "Jogo de lógica"
+        },
+        "detail": {
+          "en": "Play in your browser. No installation or account needed.",
+          "tr": "Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.",
+          "es": "Juegue en su navegador sin instalar nada ni crear una cuenta.",
+          "pt": "Jogue no navegador sem instalar nada nem criar uma conta."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "/games/deha/",
+            "tr": "/games/deha/",
+            "es": "/games/deha/",
+            "pt": "/games/deha/"
+          },
+          "label": {
+            "en": "Play DEHA",
+            "tr": "DEHA’yı oyna",
+            "es": "Jugar DEHA",
+            "pt": "Jogar DEHA"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "/blog/deha-logic-game-for-kids/",
+            "tr": "/tr/blog/deha-cocuklar-icin-mantik-oyunu/",
+            "es": "/es/blog/deha-juego-de-logica-para-ninos/",
+            "pt": "/pt/blog/deha-jogo-de-logica-para-criancas/"
+          },
+          "label": {
+            "en": "Why I built it",
+            "tr": "Neden yaptım?",
+            "es": "Por qué lo hice",
+            "pt": "Por que eu fiz"
+          }
+        }
+      ]
     },
     {
-     "primary": false,
-     "href": {
-      "en": "/blog/bekchi-home-network-security/",
-      "tr": "/tr/blog/bekchi-ev-agi-guvenligi/",
-      "es": "/es/blog/bekchi-seguridad-red-de-casa/",
-      "pt": "/pt/blog/bekchi-seguranca-rede-de-casa/"
-     },
-     "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
-     }
+      "slug": "ferman",
+      "group": "kit",
+      "name": "Ferman DNS",
+      "tagline": {
+        "en": "Authoritative DNS server with DNSSEC",
+        "tr": "DNSSEC destekli yetkili DNS sunucusu",
+        "es": "Servidor DNS autoritativo con DNSSEC",
+        "pt": "Servidor DNS autoritativo com DNSSEC"
+      },
+      "origin": {
+        "en": "ferman: the sultan’s decree, the final word",
+        "tr": "ferman: padişahın buyruğu, son söz",
+        "es": "ferman: el decreto del sultán, la última palabra",
+        "pt": "ferman: o decreto do sultão, a palavra final"
+      },
+      "about": {
+        "en": [
+          "An authoritative server that serves DNSSEC-signed zones. The optional <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">rollover checker</a> checks signatures, parent DS records and key timing before publication."
+        ],
+        "tr": [
+          "DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">anahtar geçiş aracı</a> yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler."
+        ],
+        "es": [
+          "Servidor autoritativo para zonas firmadas con DNSSEC. La <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">herramienta opcional de rotación</a> verifica las firmas, los registros DS de la zona superior y los tiempos antes de publicar."
+        ],
+        "pt": [
+          "Servidor autoritativo para zonas assinadas com DNSSEC. A <a href=\"https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks\">ferramenta opcional de rotação</a> verifica assinaturas, registros DS da zona superior e prazos antes da publicação."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.",
+          "tr": "Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.",
+          "es": "El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.",
+          "pt": "O servidor usa segredos compartilhados para TSIG. A segurança do DNSSEC depende do assinante da zona e dos algoritmos usados. A ferramenta em Python verifica assinaturas com chaves públicas."
+        }
+      },
+      "install": "brew install mhmtkcn/tap/ferman",
+      "links": [
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/ferman-dns",
+            "tr": "https://github.com/mhmtkcn/ferman-dns",
+            "es": "https://github.com/mhmtkcn/ferman-dns",
+            "pt": "https://github.com/mhmtkcn/ferman-dns"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "peyk",
+      "group": "kit",
+      "name": "Peyk DNS",
+      "tagline": {
+        "en": "Recursive DNS resolver that validates DNSSEC",
+        "tr": "DNSSEC doğrulayan özyinelemeli DNS çözümleyici",
+        "es": "Resolvedor DNS recursivo que valida DNSSEC",
+        "pt": "Resolvedor DNS recursivo com validação DNSSEC"
+      },
+      "origin": {
+        "en": "peyk: the runner sent out with a question",
+        "tr": "peyk: soruyla yola çıkan haberci",
+        "es": "peyk: el mensajero que salía con una pregunta",
+        "pt": "peyk: o mensageiro que saía com uma pergunta"
+      },
+      "about": {
+        "en": [
+          "A recursive resolver. It starts at the root servers, follows the delegations itself, validates DNSSEC and answers only the clients you allow."
+        ],
+        "tr": [
+          "Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir."
+        ],
+        "es": [
+          "Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que usted autorice."
+        ],
+        "pt": [
+          "Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "DNS over TLS and DNS over HTTPS use X25519 + ML-KEM-768. Not yet: plain DNS on port 53 and today’s DNSSEC signatures.",
+          "tr": "DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.",
+          "es": "DNS sobre TLS y DNS sobre HTTPS usan X25519 + ML-KEM-768. Aún no: el DNS plano en el puerto 53 y las firmas DNSSEC de hoy.",
+          "pt": "DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje."
+        }
+      },
+      "install": "brew install mhmtkcn/tap/peyk",
+      "links": [
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/peyk-dns",
+            "tr": "https://github.com/mhmtkcn/peyk-dns",
+            "es": "https://github.com/mhmtkcn/peyk-dns",
+            "pt": "https://github.com/mhmtkcn/peyk-dns"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "zamantp",
+      "group": "kit",
+      "name": "Zamantp",
+      "tagline": {
+        "en": "NTP server with Network Time Security",
+        "tr": "Network Time Security destekli NTP sunucusu",
+        "es": "Servidor NTP con Network Time Security",
+        "pt": "Servidor NTP com Network Time Security"
+      },
+      "origin": {
+        "en": "zaman: time",
+        "tr": "zaman + NTP",
+        "es": "zaman: tiempo, en turco",
+        "pt": "zaman: tempo, em turco"
+      },
+      "about": {
+        "en": [
+          "An NTP server. It hands out the host’s clock and tells clients honestly when that clock shouldn’t be trusted."
+        ],
+        "tr": [
+          "Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler."
+        ],
+        "es": [
+          "Un servidor NTP. Entrega la hora del equipo y les dice con honestidad a los clientes cuándo no deben confiar en ella."
+        ],
+        "pt": [
+          "Um servidor NTP. Entrega a hora da máquina e avisa os clientes com honestidade quando não dá para confiar nela."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "Network Time Security keys come from X25519 + ML-KEM-768. Not yet: clients that use plain NTP instead of NTS.",
+          "tr": "Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.",
+          "es": "Las llaves de Network Time Security salen de X25519 + ML-KEM-768. Aún no: los clientes que usan NTP plano en vez de NTS.",
+          "pt": "As chaves do Network Time Security vêm de X25519 + ML-KEM-768. Ainda não: clientes que usam NTP comum em vez de NTS."
+        }
+      },
+      "install": "brew install mhmtkcn/tap/zamantp",
+      "links": [
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/zamantp",
+            "tr": "https://github.com/mhmtkcn/zamantp",
+            "es": "https://github.com/mhmtkcn/zamantp",
+            "pt": "https://github.com/mhmtkcn/zamantp"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "sancak",
+      "group": "kit",
+      "name": "Sancak",
+      "tagline": {
+        "en": "Announce-only BGP speaker for anycast",
+        "tr": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
+        "es": "Speaker BGP solo de anuncios para anycast",
+        "pt": "Speaker BGP só de anúncios para anycast"
+      },
+      "origin": {
+        "en": "sancak: the banner raised over a province",
+        "tr": "sancak: bir vilayetin üzerine dikilen bayrak",
+        "es": "sancak: el estandarte que se izaba sobre una provincia",
+        "pt": "sancak: o estandarte erguido sobre uma província"
+      },
+      "about": {
+        "en": [
+          "An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t."
+        ],
+        "tr": [
+          "Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker."
+        ],
+        "es": [
+          "Un BGP speaker que solo anuncia. Anuncia sus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa."
+        ],
+        "pt": [
+          "Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.",
+          "tr": "Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.",
+          "es": "Con TCP-AO, que usa secretos compartidos. Aún no: las sesiones que siguen en TCP-MD5 y las firmas RSA dentro de RPKI.",
+          "pt": "Com TCP-AO, que usa segredos compartilhados. Ainda não: sessões que continuam em TCP-MD5 e as assinaturas RSA dentro do RPKI."
+        }
+      },
+      "install": "brew install mhmtkcn/tap/sancak",
+      "links": [
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/sancak",
+            "tr": "https://github.com/mhmtkcn/sancak",
+            "es": "https://github.com/mhmtkcn/sancak",
+            "pt": "https://github.com/mhmtkcn/sancak"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "kalkan",
+      "group": "servers",
+      "name": "Kalkan",
+      "tagline": {
+        "en": "Careful hardening for Linux and BSD servers",
+        "tr": "Linux ve BSD sunucular için dikkatli sıkılaştırma",
+        "es": "Endurecimiento cuidadoso para servidores Linux y BSD",
+        "pt": "Hardening cuidadoso para servidores Linux e BSD"
+      },
+      "origin": {
+        "en": "kalkan: the shield that takes the first blow",
+        "tr": "kalkan: ilk darbeyi karşılayan siper",
+        "es": "kalkan: el escudo que recibe el primer golpe",
+        "pt": "kalkan: o escudo que recebe o primeiro golpe"
+      },
+      "about": {
+        "en": [
+          "A careful hardening tool for Linux and BSD servers. It checks your SSH and firewall settings, writes out a plan, and changes nothing until you approve it from the console, with a backup and a one-line rollback. Start with <code>kalkan audit</code>: it only reads, and changes nothing. Version 0.1 is experimental, so try it on a test machine first."
+        ],
+        "tr": [
+          "Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. <code>kalkan audit</code> ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin."
+        ],
+        "es": [
+          "Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que usted lo apruebe desde la consola, con copia de respaldo y reversión en una sola línea. Empiece con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébela primero en una máquina de pruebas."
+        ],
+        "pt": [
+          "Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com <code>kalkan audit</code>: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes."
+        ]
+      },
+      "pq": {
+        "state": "none",
+        "label": {
+          "en": "No crypto of its own",
+          "tr": "Kendi şifrelemesi yok",
+          "es": "Sin criptografía propia",
+          "pt": "Sem criptografia própria"
+        },
+        "detail": {
+          "en": "Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.",
+          "tr": "Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.",
+          "es": "Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si su servidor SSH ofrece intercambio de claves post-cuántico. Ese es el próximo chequeo.",
+          "pt": "O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "/blog/kalkan-server-hardening/",
+            "tr": "/tr/blog/kalkan-sunucu-sertlestirme/",
+            "es": "/es/blog/kalkan-endurecimiento-de-servidores/",
+            "pt": "/pt/blog/kalkan-hardening-de-servidores/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/kalkan",
+            "tr": "https://github.com/mhmtkcn/kalkan",
+            "es": "https://github.com/mhmtkcn/kalkan",
+            "pt": "https://github.com/mhmtkcn/kalkan"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "hekim",
+      "group": "servers",
+      "name": "Hekim",
+      "tagline": {
+        "en": "Keeps Linux servers patched against critical CVEs",
+        "tr": "Linux sunucuları kritik CVE’lere karşı yamalı tutar",
+        "es": "Mantiene los servidores Linux al día contra CVE críticos",
+        "pt": "Mantém servidores Linux atualizados contra CVEs críticos"
+      },
+      "origin": {
+        "en": "hekim: the physician who looked after the palace every day",
+        "tr": "hekim: sarayın sağlığına her gün bakan hekim",
+        "es": "hekim: el médico que cuidaba el palacio todos los días",
+        "pt": "hekim: o médico que cuidava do palácio todos os dias"
+      },
+      "about": {
+        "en": [
+          "A security patcher for Linux. Twice a day it reads the critical CVE feeds and installs your distribution’s security updates, or, if you’d rather decide yourself, just tells you what’s waiting. Either way, you hear about it by login notice, email and SNMP trap. Try it with <code>hekim scan</code>: no root, and it changes nothing."
+        ],
+        "tr": [
+          "Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. <code>hekim scan</code> ile deneyin: root gerekmez, hiçbir şeyi değiştirmez."
+        ],
+        "es": [
+          "Un parchador de seguridad para Linux. Dos veces al día revisa las fuentes de CVE críticas e instala las actualizaciones de seguridad de tu distribución. Si prefieres decidir tú, no instala nada y solo te dice qué está pendiente. En ambos casos te enteras por un mensaje al iniciar sesión, un correo y un trap SNMP. Pruébalo con <code>hekim scan</code>: no necesita root y no cambia nada."
+        ],
+        "pt": [
+          "Um aplicador de patches de segurança para Linux. Duas vezes por dia ele lê os feeds de CVEs críticas e instala as atualizações de segurança da sua distribuição. Se você preferir decidir, ele não instala nada e só avisa o que está pendente. Nos dois casos, o aviso chega por mensagem no login, e-mail e trap SNMP. Experimente com <code>hekim scan</code>: não precisa de root e não muda nada."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Post-kuantuma hazır",
+          "es": "Listo para la era post-cuántica",
+          "pt": "Pronto para o pós-quântico"
+        },
+        "detail": {
+          "en": "Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.",
+          "tr": "CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.",
+          "es": "Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.",
+          "pt": "Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "https://mhmtkcn.github.io/hekim/exploited/",
+            "tr": "https://mhmtkcn.github.io/hekim/exploited/",
+            "es": "https://mhmtkcn.github.io/hekim/exploited/",
+            "pt": "https://mhmtkcn.github.io/hekim/exploited/"
+          },
+          "label": {
+            "en": "Exploited this week",
+            "tr": "Bu hafta istismar edilenler",
+            "es": "Explotadas esta semana",
+            "pt": "Exploradas nesta semana"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/hekim",
+            "tr": "https://github.com/mhmtkcn/hekim",
+            "es": "https://github.com/mhmtkcn/hekim",
+            "pt": "https://github.com/mhmtkcn/hekim"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "nabiz",
+      "group": "servers",
+      "name": "Nabız",
+      "tagline": {
+        "en": "Health watchdog for Linux servers",
+        "tr": "Linux sunucular için sağlık bekçisi",
+        "es": "Vigilante de salud para servidores Linux",
+        "pt": "Vigia de saúde para servidores Linux"
+      },
+      "origin": {
+        "en": "nabız: the pulse, the first thing a physician checks",
+        "tr": "nabız: hekimin ilk baktığı şey",
+        "es": "nabız: el pulso, lo primero que revisa el médico",
+        "pt": "nabız: o pulso, a primeira coisa que o médico confere"
+      },
+      "about": {
+        "en": [
+          "An independent Linux health watchdog with predictive disk and inode alerts, optional hardware checks, an external heartbeat and restricted remediation. Slack, JSON, email and SNMPv3 in v0.3; independent queues and Teams in the v0.4 development branch. Try <code>nabiz check</code>: read-only, no alerts sent. Experimental software."
+        ],
+        "tr": [
+          "Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. <code>nabiz check</code> salt okunurdur, bildirim göndermez. Deneysel yazılım."
+        ],
+        "es": [
+          "Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba <code>nabiz check</code>: solo lectura, sin alertas. Software experimental."
+        ],
+        "pt": [
+          "Vigia independente para Linux com previsão de disco e inodes, verificações opcionais de hardware, heartbeat externo e limpeza restrita. Slack, JSON, e-mail e SNMPv3 na versão 0.3; filas independentes e Teams no ramo 0.4. Experimente <code>nabiz check</code>: somente leitura, sem enviar alertas. Software experimental."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Post-kuantuma hazır",
+          "es": "Listo para la era post-cuántica",
+          "pt": "Pronto para o pós-quântico"
+        },
+        "detail": {
+          "en": "HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.",
+          "tr": "HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.",
+          "es": "HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.",
+          "pt": "HTTPS e SMTP com TLS implícito oferecem ML-KEM híbrido sobre TLS 1.3; o modo estrito recusa a troca clássica. O modo preferido pode voltar ao TLS clássico com aviso. As assinaturas de certificados são avaliadas separadamente; SNMPv3 clássico exige autorização explícita e é recusado no modo estrito."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "/blog/nabiz-linux-health-watchdog/",
+            "tr": "/tr/blog/nabiz-linux-saglik-bekcisi/",
+            "es": "/es/blog/nabiz-vigilante-de-salud-linux/",
+            "pt": "/pt/blog/nabiz-vigia-de-saude-linux/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "https://github.com/mhmtkcn/nabiz",
+            "tr": "https://github.com/mhmtkcn/nabiz",
+            "es": "https://github.com/mhmtkcn/nabiz",
+            "pt": "https://github.com/mhmtkcn/nabiz"
+          },
+          "label": {
+            "en": "Source",
+            "tr": "Kaynak kodu",
+            "es": "Código fuente",
+            "pt": "Código-fonte"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "bekchi",
+      "group": "servers",
+      "name": "Bekchi",
+      "tagline": {
+        "en": "Checks every device on your home network (Mac)",
+        "tr": "Ev ağınızdaki her cihazı kontrol eder (Mac)",
+        "es": "Revisa cada aparato de la red de la casa (Mac)",
+        "pt": "Verifica cada aparelho da rede de casa (Mac)"
+      },
+      "origin": {
+        "en": "bekçi: the night watchman who walks the streets so everyone can sleep",
+        "tr": "bekçi: herkes uyusun diye gece sokakları dolaşan bekçi",
+        "es": "bekçi: el sereno que recorre las calles de noche para que todos puedan dormir",
+        "pt": "bekçi: o vigia que anda pelas ruas de madrugada para todo mundo poder dormir"
+      },
+      "about": {
+        "en": [
+          "A free Mac app that checks every device on your home network, from the TV and cameras to smart plugs and the fridge. It reads each device’s exact firmware where it can, matches it against the bugs being exploited right now, and tells you in plain words what to fix. Free to use, but not open source."
+        ],
+        "tr": [
+          "Ev ağınızdaki her cihazı, televizyondan kameralara, akıllı prizlerden buzdolabına kadar kontrol eden ücretsiz bir Mac uygulaması. Mümkün olduğunda her cihazın tam yazılım sürümünü okuyor, şu anda istismar edilen açıklarla karşılaştırıyor ve neyi düzeltmeniz gerektiğini sade bir dille söylüyor. Kullanımı ücretsiz, ama açık kaynak değil."
+        ],
+        "es": [
+          "Una app gratuita para Mac que revisa cada aparato de la red de tu casa, del televisor y las cámaras a los enchufes inteligentes y la nevera. Cuando puede, lee el firmware exacto de cada uno, lo compara con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Es gratis, pero no de código abierto."
+        ],
+        "pt": [
+          "Um app gratuito para Mac que confere cada aparelho da rede da sua casa, da TV e das câmeras às tomadas inteligentes e à geladeira. Quando dá, ele lê o firmware exato de cada um, compara com as falhas exploradas agora e explica em palavras simples o que resolver. É grátis, mas não é open source."
+        ]
+      },
+      "pq": {
+        "state": "ready",
+        "label": {
+          "en": "Post-quantum ready",
+          "tr": "Kuantum sonrasına hazır",
+          "es": "Lista para la era poscuántica",
+          "pt": "Pronta para a era pós-quântica"
+        },
+        "detail": {
+          "en": "Lookups about your devices accept only TLS 1.3 with X25519 + ML-KEM-768, and it shows which of your devices still use classical encryption. Updates are signed with ML-DSA-65. Not yet: Apple code signing.",
+          "tr": "Cihazlarınızla ilgili sorgular sadece X25519 + ML-KEM-768 ile TLS 1.3 kabul ediyor; hangi cihazlarınızın hâlâ klasik şifreleme kullandığını da gösteriyor. Güncellemeler ML-DSA-65 ile imzalı. Henüz değil: Apple kod imzası.",
+          "es": "Las consultas sobre tus aparatos solo aceptan TLS 1.3 con X25519 + ML-KEM-768, y te muestra cuáles de tus aparatos siguen con cifrado clásico. Las actualizaciones van firmadas con ML-DSA-65. Todavía no: la firma de código de Apple.",
+          "pt": "As consultas sobre os seus aparelhos só aceitam TLS 1.3 com X25519 + ML-KEM-768, e ele mostra quais aparelhos ainda usam criptografia clássica. As atualizações são assinadas com ML-DSA-65. Ainda não: assinatura de código da Apple."
+        }
+      },
+      "links": [
+        {
+          "primary": true,
+          "href": {
+            "en": "/bekchi/Bekchi-mac.zip",
+            "tr": "/bekchi/Bekchi-mac.zip",
+            "es": "/bekchi/Bekchi-mac.zip",
+            "pt": "/bekchi/Bekchi-mac.zip"
+          },
+          "label": {
+            "en": "Download for Mac",
+            "tr": "Mac için indir",
+            "es": "Descargar para Mac",
+            "pt": "Baixar para Mac"
+          }
+        },
+        {
+          "primary": false,
+          "href": {
+            "en": "/blog/bekchi-home-network-security/",
+            "tr": "/tr/blog/bekchi-ev-agi-guvenligi/",
+            "es": "/es/blog/bekchi-seguridad-red-de-casa/",
+            "pt": "/pt/blog/bekchi-seguranca-rede-de-casa/"
+          },
+          "label": {
+            "en": "Read more",
+            "tr": "Devamını oku",
+            "es": "Leer más",
+            "pt": "Ler mais"
+          }
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }
