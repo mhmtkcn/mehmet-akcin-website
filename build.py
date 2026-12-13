@@ -625,6 +625,7 @@ RELATED = {
     "ceremony": ("nsa-post-quantum", "latam-data-centers"),
     "latam-data-centers": ("ceremony", "ai-desktop"),
     "nsa-post-quantum": ("ceremony", "kalkan"),
+    "piri": ("derbent", "latam-data-centers"),
 }
 
 def related_links(p, l, posts):

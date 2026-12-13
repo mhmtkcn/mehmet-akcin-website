@@ -1,0 +1,57 @@
+<h2>Kısaca</h2>
+<ul>
+<li><b>Ne bu?</b> piri, internetin fiziksel katmanını gösteren ücretsiz ve açık bir harita: 715 denizaltı kablosu, 1.930 karaya çıkış istasyonu, Afrika genelinde 144 karasal fiber ağı, 5.305 veri merkezi ve 1.167 internet değişim noktası, hepsi içinde arama yapabileceğiniz tek bir haritada.</li>
+<li><b>Neden var?</b> Yıllar önce dünyanın internet altyapısını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri bambaşka bir yaklaşımla geri getiriyor.</li>
+<li><b>Farkı ne?</b> Veritabanı yok, hesap yok, memnun edilmesi gereken editörler yok. piri kendini sektörün zaten güncel tuttuğu açık kaynaklardan kuruyor ve sonucu düz dosyalar olarak yayımlıyor.</li>
+<li><b>Nasıl güncel kalıyor?</b> Bir betik her hafta taze veriyi çekiyor. Sitenin tamamı, kopyalayabileceğiniz, çatallayabileceğiniz ya da kendiniz barındırabileceğiniz birkaç statik dosyadan ibaret.</li>
+<li><b>Kuantum sonrasına hazır.</b> Tarayıcınızın haritayı yüklemek için kurduğu her bağlantı kuantum sonrası anahtar değişimi kullanıyor.</li>
+</ul>
+
+<p class="cta"><a class="btn primary" href="https://piri.akcin.net">piri’yi aç</a> <span class="meta">Ücretsiz · üyelik yok · <a href="https://github.com/mhmtkcn/piri">kaynak kodu GitHub’da</a></span></p>
+
+<p>Çoğu insana internetin nerede olduğunu sorsanız yukarıyı, “bulutu” gösterir. Oysa internet aşağıda: okyanus tabanında yatan kablolarda, otoyol kavşaklarının yanındaki sunucu dolu binalarda ve yüzlerce ağın trafik alışverişi için aynı switch’e bağlandığı odalarda. Bunların nerede durduğu; bir sayfanın ne kadar hızlı açılacağını, bant genişliğinin kaça mal olacağını ve bir gemi çapasını sürüklediğinde neyin bozulacağını belirliyor.</p>
+
+<p>Kariyerimin büyük kısmını o binalarda ve o kabloların başında geçirdim. Hepsini bir arada gösteren tek bir harita hep istedim.</p>
+
+<h2>Infrapedia nereden çıktı?</h2>
+<p>Infrapedia’yı bu isteğin peşinden kurdum. Amaç, dünyanın ağlarını ve veri merkezlerini gösteren bir atlastı; sektörün sürekli aradığı türden bir başvuru kaynağı. 2019’da ve ardından 2022’de São Paulo’daki IX Fórum’da bunu anlattım; aldığım tepkiler ihtiyacın gerçek olduğunu gösterdi.</p>
+
+<p>Onu kurmak bana başka bir şey de öğretti: Kendi derleyip düzenlediğiniz bir altyapı atlası taşıması ağır bir yük. Birinin veriyi toplaması, kontrol etmesi, saklaması, giriş ve yetkileri çalışır durumda tutması ve geçen ay ağı değişen her operatörün peşine düşmesi gerekiyor. Harita işin kolay kısmı. Asıl iş, onu ayakta tutmak.</p>
+
+<h2>Bambaşka bir yaklaşım</h2>
+<p>piri, aynı fikre tersinden kurgulanmış bir dönüş. Veriyi kendim toplayıp düzenlemek yerine, piri sektörün zaten güncel tuttuğu kaynaklara dayanıyor:</p>
+<ul>
+<li>Veri merkezleri ve internet değişim noktaları için <b>PeeringDB</b>. Ağlar kayıtlarını orada kendileri tutuyor, çünkü peering ilişkileri buna bağlı. Bu yüzden veri, dışarıdan bir ekibin tutabileceğinden çok daha taze kalıyor.</li>
+<li>Denizaltı kabloları ve karaya çıktıkları istasyonlar için <b>TeleGeography’nin Submarine Cable Map</b>’i.</li>
+<li>Afrika’daki karasal fiber için <b>AfTerFibre</b>. Steve Song bu topluluk haritasını 2011’den beri yaşatıyor ve açık bir lisansla paylaşıyor.</li>
+</ul>
+
+<p>Kısa bir Python betiği üçünü de indiriyor, temizliyor ve birkaç harita dosyası yazıyor. GitHub’daki zamanlanmış bir görev bunu her hafta çalıştırıyor. Sitenin kendisi, arkasında hiçbir sunucu kodu olmayan tek bir sayfa. Giriş yapılacak bir yer, çökecek bir veritabanı yok. Yarın ortadan kaybolsam bile herkes depoyu çatallayıp kaldığı yerden devam edebilir.</p>
+
+<p>İstediğim takas tam olarak buydu: Veri üzerinde daha az kontrol, çok daha az bakım ve ben olmadan da güncel kalan bir harita.</p>
+
+<h2>Neler yapabilirsiniz?</h2>
+<ul>
+<li><b>Her şeyi arayın.</b> Bir kablo, değişim noktası, veri merkezi, operatör ya da şehir adı yazın; harita oraya uçsun.</li>
+<li><b>Bir kabloyu takip edin.</b> Tıkladığınızda tüm güzergâhı parlıyor; uzunluğunu ve hizmete girdiği yılı görüyorsunuz.</li>
+<li><b>Karadaki fiberi izleyin.</b> Afrika’da bir fiber güzergâhına tıklayın; kimin işlettiğini ve ne zaman devreye girdiğini görün. Planlanan ya da yapımı süren güzergâhlar kesikli çizgiyle gösteriliyor.</li>
+<li><b>Nereye ne çıkıyor, görün.</b> Bir karaya çıkış istasyonuna tıklayın; oraya çıkan bütün kablolar parlasın.</li>
+<li><b>Bir değişim noktasının içine bakın.</b> Bir internet değişim noktasına tıkladığınızda kaç ağın bağlı olduğunu görüyor, uzandığı her veri merkezine çizilen hatları izliyorsunuz. Örneğin DE-CIX Frankfurt, 26 binaya yayılmış 1.020 ağ gösteriyor.</li>
+<li><b>Büyüklüğü bir bakışta anlayın.</b> Veri merkezleri ve değişim noktaları, barındırdıkları ağ sayısı arttıkça daha büyük çiziliyor; böylece gerçekten önemli yerler hemen göze çarpıyor.</li>
+</ul>
+
+<h2>Varsayılan olarak kuantum sonrası</h2>
+<p>Yayımladığım diğer her şey gibi piri de kuantum sonrasına hazır. Site, TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor. Bu hibrit anahtar değişimi, bugün kaydedilen trafiğin ileride bir kuantum bilgisayarla çözülmesini engelliyor. Harita kütüphanesi bir CDN’den değil, doğrudan piri’nin kendisinden geliyor; temel harita ise aynı anahtar değişimini kullanan OpenFreeMap’ten. Sıkı bir güvenlik politikası sayfanın başka hiçbir yere bağlanmasına izin vermiyor; böylece yeni bir bağımlılık, kuantum sonrası olmayan bir bağlantıyı sessizce ekleyemiyor. Bunu <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a> ile kendiniz kontrol edebilirsiniz.</p>
+<p>Henüz kuantum sonrası olmayan tek şey sertifika imzası. O da herkese açık sertifika otoritelerinin kuantum sonrası sertifika vermeye başlamasını bekliyor.</p>
+
+<h2>Neden “piri”?</h2>
+<p>Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli dünya haritası, bazıları o gün bile eski olan pek çok kaynağı bir araya getirip denizcilerin güvendiği kıyıları tek bir resimde topluyordu. piri de internetin kıyıları için benzer bir şey yapıyor.</p>
+
+<h2>Henüz neler yapmıyor?</h2>
+<ul>
+<li><b>Afrika dışındaki karasal fiber.</b> Denizin altındaki kablolar iyi haritalanmış durumda. Yolların altındakiler ise, en azından açık veride, çoğunlukla haritalanmamış. AfTerFibre sayesinde Afrika bunun istisnası. Başka bölgeler için açık veri setleri çıktıkça onları da ekleyeceğim; yine de karadaki fiber her zaman denizaltı katmanından daha eksik kalacak.</li>
+<li><b>Değişim noktalarının tam konumu.</b> PeeringDB, bir değişim noktasının ulaştığı binaları listeliyor; haritada tek bir nokta vermiyor. piri her değişim noktasını en merkezdeki binasına yerleştiriyor. Hiç bina listelemeyenler için şehirlerindeki en yoğun veri merkezini kullanıyor ve konumu “yaklaşık” diye işaretliyor.</li>
+<li><b>Kablo verisinin ticari kullanımı.</b> TeleGeography kablo haritasını ticari olmayan bir lisansla paylaşıyor; piri’nin kablo katmanı da aynı koşullara tabi.</li>
+</ul>
+
+<p>Haritada yanlış bir şey görürseniz, en iyi düzeltme genellikle kaynakta yapılır. PeeringDB kaydını güncelleyin; piri değişikliği bir sonraki hafta alır.</p>

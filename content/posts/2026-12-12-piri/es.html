@@ -1,0 +1,57 @@
+<h2>En pocas palabras</h2>
+<ul>
+<li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
+<li><b>Por qué existe.</b> Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.</li>
+<li><b>Qué cambia.</b> Sin base de datos, sin cuentas, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
+<li><b>Cómo se mantiene al día.</b> Un script trae datos frescos cada semana. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
+<li><b>Lista para la era poscuántica.</b> Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.</li>
+</ul>
+
+<p class="cta"><a class="btn primary" href="https://piri.akcin.net">Abrir piri</a> <span class="meta">Gratis · sin registro · <a href="https://github.com/mhmtkcn/piri">código en GitHub</a></span></p>
+
+<p>Si le preguntas a la mayoría de la gente dónde está internet, señala hacia arriba, a “la nube”. En realidad está abajo: en cables tendidos en el fondo del océano, en edificios llenos de servidores junto a las autopistas y en salas donde cientos de redes se conectan al mismo switch para intercambiar tráfico. Dónde está cada cosa decide qué tan rápido carga una página, cuánto cuesta el ancho de banda y qué se rompe cuando un barco arrastra el ancla.</p>
+
+<p>Pasé buena parte de mi carrera en esos edificios y sobre esos cables, y siempre quise un solo mapa que lo mostrara todo junto.</p>
+
+<h2>De dónde viene Infrapedia</h2>
+<p>Por eso fundé Infrapedia. La meta era un atlas de las redes y los centros de datos del mundo, la referencia que la industria pedía una y otra vez. Lo presenté en el IX Fórum de São Paulo en 2019 y de nuevo en 2022, y la respuesta me confirmó que la necesidad era real.</p>
+
+<p>Construirlo también me enseñó otra cosa: un atlas de infraestructura que curas tú mismo es una carga pesada. Alguien tiene que juntar los datos, revisarlos, guardarlos, mantener funcionando los accesos y los permisos, y perseguir a cada operador cuya red cambió el mes pasado. El mapa es lo fácil. El trabajo de verdad es mantenerlo.</p>
+
+<h2>Un enfoque muy distinto</h2>
+<p>piri es mi regreso a la misma idea, pero construida al revés. En lugar de recolectar y curar los datos yo mismo, piri se apoya en fuentes que la industria ya mantiene al día:</p>
+<ul>
+<li><b>PeeringDB</b> para centros de datos y puntos de intercambio. Las redes mantienen ahí sus propios registros porque de eso depende su peering, así que los datos están más frescos de lo que podría lograr cualquier equipo externo.</li>
+<li><b>El Submarine Cable Map de TeleGeography</b> para los cables submarinos y las estaciones donde llegan a tierra.</li>
+<li><b>AfTerFibre</b> para la fibra terrestre en África. Steve Song mantiene vivo este mapa comunitario desde 2011 y lo comparte con una licencia abierta.</li>
+</ul>
+
+<p>Un pequeño script en Python descarga las tres fuentes, las limpia y genera unos cuantos archivos de mapa. Una tarea programada en GitHub lo ejecuta cada semana. El sitio es una sola página sin código de servidor detrás. No hay dónde iniciar sesión ni base de datos que se caiga, y si yo desapareciera mañana, cualquiera podría bifurcar el repositorio y seguir.</p>
+
+<p>Ese era el intercambio que buscaba: menos control sobre los datos, mucho menos mantenimiento y un mapa que se mantiene al día sin mí.</p>
+
+<h2>Qué puedes hacer</h2>
+<ul>
+<li><b>Buscar cualquier cosa.</b> Escribe un cable, un punto de intercambio, un centro de datos, un operador o una ciudad, y el mapa vuela hasta ahí.</li>
+<li><b>Seguir un cable.</b> Haz clic en uno para iluminar toda su ruta y ver su longitud y el año en que entró en servicio.</li>
+<li><b>Seguir la fibra por tierra.</b> En África, haz clic en una ruta de fibra para ver quién la opera y desde cuándo funciona. Las rutas planeadas o en construcción aparecen punteadas.</li>
+<li><b>Ver qué llega a cada lugar.</b> Haz clic en una estación de aterrizaje y se iluminan todos los cables que llegan ahí.</li>
+<li><b>Mirar dentro de un punto de intercambio.</b> Haz clic en uno para ver cuántas redes tiene, con líneas trazadas hasta cada centro de datos al que llega. DE-CIX Frankfurt, por ejemplo, muestra 1.020 redes repartidas en 26 edificios.</li>
+<li><b>Ver el tamaño de un vistazo.</b> Los centros de datos y los puntos de intercambio se dibujan más grandes cuantas más redes tienen, así que los lugares que de verdad importan resaltan solos.</li>
+</ul>
+
+<h2>Poscuántico por defecto</h2>
+<p>Como todo lo que estoy publicando, piri está listo para la era poscuántica. El sitio se sirve por TLS 1.3 con X25519 + ML-KEM-768, el intercambio de claves híbrido que impide que el tráfico grabado hoy se descifre mañana con una computadora cuántica. La biblioteca del mapa se sirve desde el propio piri y no desde una CDN, y el mapa base viene de OpenFreeMap, que usa el mismo intercambio de claves. Una política de seguridad estricta impide que la página se conecte a cualquier otro lugar, así que una dependencia nueva no puede colar en silencio una conexión que no sea poscuántica. Puedes comprobarlo tú mismo con <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>.</p>
+<p>Lo que todavía no es poscuántico es la firma del certificado. Eso tiene que esperar a que las autoridades de certificación públicas emitan certificados poscuánticos.</p>
+
+<h2>Por qué “piri”</h2>
+<p>El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1513 reunía cartas de muchas fuentes, algunas ya antiguas en su época, en una sola imagen de las costas en las que confiaban los navegantes. piri hace algo parecido con las costas de internet.</p>
+
+<h2>Lo que todavía no hace</h2>
+<ul>
+<li><b>Fibra terrestre fuera de África.</b> Los cables bajo el mar están bien mapeados. Los que van bajo las carreteras, en su mayoría no, al menos en datos abiertos. África es la excepción, gracias a AfTerFibre. Iré sumando otras regiones a medida que aparezcan datos abiertos, y aun así la fibra terrestre siempre será más incompleta que la capa submarina.</li>
+<li><b>Ubicación exacta de los puntos de intercambio.</b> PeeringDB lista los edificios a los que llega un punto de intercambio, no un punto en el mapa. piri ubica cada uno en su edificio más céntrico. Para los que no listan ningún edificio, usa el centro de datos con más redes de su ciudad y marca la ubicación como aproximada.</li>
+<li><b>Uso comercial de los datos de cables.</b> TeleGeography comparte su mapa de cables con una licencia no comercial, así que la capa de cables de piri lleva las mismas condiciones.</li>
+</ul>
+
+<p>Si ves algo mal en el mapa, lo mejor casi siempre es corregirlo en la fuente. Actualiza el registro en PeeringDB y piri toma el cambio a la semana siguiente.</p>

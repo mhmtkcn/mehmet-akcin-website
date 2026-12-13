@@ -290,6 +290,22 @@
         },
         "url": "https://bgp.akcin.net/"
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "piri",
+        "description": "An open map of the internet's physical layer: subsea cables, landing stations, African terrestrial fibre, data centers and internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.",
+        "codeRepository": "https://github.com/mhmtkcn/piri",
+        "programmingLanguage": "JavaScript",
+        "license": "https://spdx.org/licenses/MIT.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        },
+        "url": "https://piri.akcin.net/"
+      }
     }
   ]
 }
@@ -896,6 +912,15 @@
           <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Abrir o Derbent</a><a class="btn" href="/pt/blog/derbent-check-up-bgp/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Código-fonte</a></div>
         </article>
 
+        <article class="proj" id="p-piri">
+          <div class="pname"><code>piri</code><small>em homenagem a Piri Reis, o almirante otomano que mapeou as costas do mundo</small><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-13">13 de dezembro de 2026</time></small></div>
+          <div class="pbody">
+            <p>Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o banco de dados.</p>
+            <p class="pq"><b>Pronto para a era pós-quântica</b><span>É servido por TLS 1.3 com X25519 + ML-KEM-768, e a política de segurança só deixa a página se conectar a servidores que também usam isso. Ainda não: a assinatura do certificado, até que as autoridades certificadoras públicas emitam certificados pós-quânticos.</span></p>
+          </div>
+          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">Abrir o piri</a><a class="btn" href="/pt/blog/piri-mapa-infraestrutura-internet/">Ler mais</a><a class="btn" href="https://github.com/mhmtkcn/piri">Código-fonte</a></div>
+        </article>
+
         <article class="proj" id="p-deha">
           <div class="pname"><code>DEHA</code><small>deha: gênio, uma mente brilhante</small><small class="project-date">Publicado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-12">12 de dezembro de 2026</time></small></div>
           <div class="pbody">
@@ -1145,7 +1170,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
     <span id="site-visits" hidden>Visitas ao site: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-12T23:31+00:00">2026-12-12 23:31 UTC</time> · v1.121</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T00:03+00:00">2026-12-13 00:03 UTC</time> · v1.122</span>
   </div>
 </footer>
 
@@ -1271,6 +1296,7 @@
     { t: 'Verificar um domínio com o PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Traçar uma rota com o Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
     { t: 'Verificar o roteamento com o Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },
+    { t: 'Explorar o mapa da internet piri', k: 'map subsea submarine cables fibre fiber data centers ixp peering infrapedia', h: 'https://piri.akcin.net/', s: 'piri.akcin.net' },
     { t: 'Ferman DNS', k: 'dns authoritative server zone dnssec', h: '#p-ferman', s: '#ferman' },
     { t: 'Peyk DNS', k: 'dns resolver recursive doh dot', h: '#p-peyk', s: '#peyk' },
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },

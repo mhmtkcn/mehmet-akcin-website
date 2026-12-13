@@ -1270,5 +1270,99 @@
       ],
       "note": "Barras longas indicam mais largura de banda ou saída por segundo; para espera, quanto menor melhor. Fonte: AIMultiple, novembro de 2026; teste de relatórios, não do M5 Max."
     }
+  },
+  "2026-12-12-piri": {
+    "en": {
+      "type": "steps",
+      "title": "How piri builds itself every week",
+      "sequence": true,
+      "items": [
+        [
+          "Collect",
+          "Download data centers and exchanges from PeeringDB, cables and landing stations from TeleGeography, and African fibre from AfTerFibre."
+        ],
+        [
+          "Clean",
+          "Merge cable segments, place each exchange at its most central building, and drop records with no location."
+        ],
+        [
+          "Publish",
+          "Write plain map files and commit them; a weekly GitHub job repeats this on its own."
+        ],
+        [
+          "Explore",
+          "The map loads those files over post-quantum TLS. No server code, no database, no accounts."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "piri her hafta kendini nasıl kuruyor?",
+      "sequence": true,
+      "items": [
+        [
+          "Topla",
+          "Veri merkezlerini ve değişim noktalarını PeeringDB’den, kabloları ve karaya çıkış istasyonlarını TeleGeography’den, Afrika fiberini AfTerFibre’dan indir."
+        ],
+        [
+          "Temizle",
+          "Kablo parçalarını birleştir, her değişim noktasını en merkezdeki binasına yerleştir, konumu olmayan kayıtları ayıkla."
+        ],
+        [
+          "Yayımla",
+          "Düz harita dosyalarını yaz ve depoya işle; GitHub’daki haftalık görev bunu kendiliğinden tekrarlar."
+        ],
+        [
+          "Keşfet",
+          "Harita bu dosyaları kuantum sonrası TLS üzerinden yükler. Sunucu kodu yok, veritabanı yok, hesap yok."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Cómo se arma piri cada semana",
+      "sequence": true,
+      "items": [
+        [
+          "Recolectar",
+          "Descarga centros de datos y puntos de intercambio de PeeringDB, cables y estaciones de aterrizaje de TeleGeography, y la fibra africana de AfTerFibre."
+        ],
+        [
+          "Limpiar",
+          "Une los tramos de cada cable, ubica cada punto de intercambio en su edificio más céntrico y descarta los registros sin ubicación."
+        ],
+        [
+          "Publicar",
+          "Genera archivos de mapa simples y los sube al repositorio; una tarea semanal en GitHub lo repite sola."
+        ],
+        [
+          "Explorar",
+          "El mapa carga esos archivos por TLS poscuántico. Sin código de servidor, sin base de datos, sin cuentas."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Como o piri se monta toda semana",
+      "sequence": true,
+      "items": [
+        [
+          "Coletar",
+          "Baixa data centers e pontos de troca do PeeringDB, cabos e estações de ancoragem da TeleGeography e a fibra africana do AfTerFibre."
+        ],
+        [
+          "Limpar",
+          "Junta os trechos de cada cabo, coloca cada ponto de troca no prédio mais central e descarta registros sem localização."
+        ],
+        [
+          "Publicar",
+          "Gera arquivos de mapa simples e envia para o repositório; uma tarefa semanal no GitHub repete isso sozinha."
+        ],
+        [
+          "Explorar",
+          "O mapa carrega esses arquivos por TLS pós-quântico. Sem código de servidor, sem banco de dados, sem contas."
+        ]
+      ]
+    }
   }
 }

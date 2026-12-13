@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-12",
+  "updated": "2026-12-13",
+  "langs": {
+    "en": {
+      "slug": "piri-internet-infrastructure-map",
+      "title": "piri: Infrapedia Is Back, Built the Other Way Round",
+      "seo_title": "piri: A Free Open Map of Subsea Cables, Data Centers and Internet Exchanges | Mehmet Akcin",
+      "subtitle": "Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.",
+      "description": "piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.",
+      "keywords": [
+        "internet infrastructure map",
+        "subsea cables",
+        "terrestrial fibre",
+        "submarine cable map",
+        "data centers",
+        "internet exchange points",
+        "PeeringDB",
+        "Infrapedia",
+        "open data",
+        "post-quantum"
+      ],
+      "card": "piri: Infrapedia is back, built the other way round."
+    },
+    "tr": {
+      "slug": "piri-internet-altyapisi-haritasi",
+      "title": "piri: Infrapedia Geri Döndü, Bu Kez Tersinden Kurgulanarak",
+      "seo_title": "piri: Denizaltı Kabloları, Veri Merkezleri ve İnternet Değişim Noktaları İçin Ücretsiz Açık Harita | Mehmet Akcin",
+      "subtitle": "Yıllar önce internetin fiziksel katmanını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri veritabanı ve hesap gerektirmeden, tamamen her hafta kendini yenileyen açık verilerle yeniden hayata geçiriyor.",
+      "description": "piri; 715 denizaltı kablosunu, Afrika’daki 144 karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını gösteren, PeeringDB, TeleGeography ve AfTerFibre verileriyle kurulan, kuantum sonrasına hazır, ücretsiz ve açık bir harita.",
+      "keywords": [
+        "internet altyapısı haritası",
+        "denizaltı kabloları",
+        "karasal fiber",
+        "veri merkezleri",
+        "internet değişim noktaları",
+        "PeeringDB",
+        "Infrapedia",
+        "açık veri",
+        "kuantum sonrası"
+      ],
+      "card": "piri: Infrapedia geri döndü, bu kez tersinden kurgulanarak."
+    },
+    "es": {
+      "slug": "piri-mapa-infraestructura-internet",
+      "title": "piri: Infrapedia vuelve, construida al revés",
+      "seo_title": "piri: mapa abierto y gratuito de cables submarinos, centros de datos e IXP | Mehmet Akcin",
+      "subtitle": "Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni cuentas, armada por completo con datos abiertos que se actualizan solos cada semana.",
+      "description": "piri es un mapa abierto, gratuito y listo para la era poscuántica con 715 cables submarinos, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, hecho con datos de PeeringDB, TeleGeography y AfTerFibre.",
+      "keywords": [
+        "mapa de infraestructura de internet",
+        "cables submarinos",
+        "fibra terrestre",
+        "centros de datos",
+        "puntos de intercambio de internet",
+        "IXP",
+        "PeeringDB",
+        "Infrapedia",
+        "datos abiertos",
+        "poscuántico"
+      ],
+      "card": "piri: Infrapedia vuelve, construida al revés."
+    },
+    "pt": {
+      "slug": "piri-mapa-infraestrutura-internet",
+      "title": "piri: a Infrapedia está de volta, construída ao contrário",
+      "seo_title": "piri: mapa aberto e gratuito de cabos submarinos, data centers e IXPs | Mehmet Akcin",
+      "subtitle": "Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem contas, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.",
+      "description": "O piri é um mapa aberto, gratuito e pronto para a era pós-quântica com 715 cabos submarinos, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, feito com dados do PeeringDB, da TeleGeography e do AfTerFibre.",
+      "keywords": [
+        "mapa da infraestrutura da internet",
+        "cabos submarinos",
+        "fibra terrestre",
+        "data centers",
+        "pontos de troca de tráfego",
+        "IXP",
+        "PeeringDB",
+        "Infrapedia",
+        "dados abertos",
+        "pós-quântico"
+      ],
+      "card": "piri: a Infrapedia está de volta, construída ao contrário."
+    }
+  },
+  "sources": [
+    [
+      "piri, the live map",
+      "https://piri.akcin.net"
+    ],
+    [
+      "piri source code on GitHub",
+      "https://github.com/mhmtkcn/piri"
+    ],
+    [
+      "PeeringDB, the interconnection database",
+      "https://www.peeringdb.com"
+    ],
+    [
+      "TeleGeography, Submarine Cable Map",
+      "https://www.submarinecablemap.com"
+    ],
+    [
+      "AfTerFibre, African terrestrial fibre map",
+      "https://afterfibre.opentelecomdata.org"
+    ],
+    [
+      "PQ Ready report for piri.akcin.net",
+      "https://pq.akcin.net/?d=piri.akcin.net"
+    ],
+    [
+      "IX Fórum 13 (2019), Infrapedia talk",
+      "https://forum.ix.br/2019/"
+    ],
+    [
+      "IX Fórum 16 (2022), Infrapedia talk slides",
+      "https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf"
+    ]
+  ]
+}

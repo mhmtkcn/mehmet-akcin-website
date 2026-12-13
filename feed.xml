@@ -218,6 +218,71 @@ sudo ./kalkan audit</code></pre>
 <p>That’s the whole idea behind publishing these. If one of them saves you a weekend, it was worth it. If something breaks, or you have a script of your own that deserves to be a tool, open an issue or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>
   <item>
+    <title>piri: Infrapedia Is Back, Built the Other Way Round</title>
+    <link>https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/</guid>
+    <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.</description>
+    <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
+<ul>
+<li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
+<li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
+<li><b>What’s different.</b> No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
+<li><b>How it stays current.</b> A script pulls fresh data every week. The whole site is a few static files you can copy, fork or host yourself.</li>
+<li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
+</ul>
+
+<p class="cta"><a class="btn primary" href="https://piri.akcin.net">Open piri</a> <span class="meta">Free · no sign-up · <a href="https://github.com/mhmtkcn/piri">source on GitHub</a></span></p>
+
+<p>Ask most people where the internet is and they’ll point up, at “the cloud”. It’s really down: in cables lying on the ocean floor, in buildings full of servers next to motorway junctions, and in rooms where hundreds of networks plug into the same switch so they can swap traffic. Where those things sit decides how fast a page loads, what bandwidth costs and what breaks when a ship drags its anchor.</p>
+
+<p>I’ve spent most of my career in those buildings and on those cables, and I’ve always wanted one map that shows all of it together.</p>
+
+<h2>Where Infrapedia comes in</h2>
+<p>That wish is why I started Infrapedia. The goal was an atlas of the world’s networks and data centers, the kind of reference the industry kept asking for. I talked about it at IX Fórum in São Paulo in 2019 and again in 2022, and the reaction told me the need was real.</p>
+
+<p>Building it taught me something else too. An infrastructure atlas that you curate yourself is a heavy thing to carry. Someone has to collect the data, check it, store it, keep logins and permissions working, and chase every operator whose network changed last month. The map is the easy part. The upkeep is the work.</p>
+
+<h2>A much different approach</h2>
+<p>piri is my return to the same idea, built the other way round. Instead of collecting and curating data myself, piri leans on sources the industry already keeps up to date:</p>
+<ul>
+<li><b>PeeringDB</b> for data centers and internet exchanges. Networks maintain their own records there because their peering depends on it, so the data stays fresher than any outside team could keep it.</li>
+<li><b>TeleGeography’s Submarine Cable Map</b> for subsea cables and the stations where they land.</li>
+<li><b>AfTerFibre</b> for terrestrial fibre across Africa. Steve Song has kept this community map going since 2011, and it’s shared under an open licence.</li>
+</ul>
+
+<p>A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The site itself is a single page with no server code behind it. There’s nothing to log in to and no database to fall over, and if I disappeared tomorrow anyone could fork the repository and carry on.</p>
+
+<p>That’s the trade I wanted: less control over the data, much less upkeep, and a map that stays current without me.</p>
+
+<h2>What you can do with it</h2>
+<ul>
+<li><b>Search anything.</b> Type a cable, an exchange, a data center, an operator or a city and the map flies there.</li>
+<li><b>Follow a cable.</b> Click one to light up its whole route and see its length and the year it entered service.</li>
+<li><b>Trace fibre over land.</b> Across Africa, click a fibre route to see who operates it and when it went live. Routes that are planned or still being built are dashed.</li>
+<li><b>See what lands where.</b> Click a landing station and every cable that comes ashore there lights up.</li>
+<li><b>Open up an exchange.</b> Click an internet exchange to see how many networks are on it, with lines drawn to every data center it reaches. DE-CIX Frankfurt, for example, shows 1,020 networks across 26 buildings.</li>
+<li><b>Size at a glance.</b> Data centers and exchanges are drawn bigger the more networks they hold, so the places that really matter stand out.</li>
+</ul>
+
+<h2>Post-quantum by default</h2>
+<p>Like everything else I’m putting out, piri is post-quantum ready. The site is served over TLS 1.3 with X25519 + ML-KEM-768, the hybrid key exchange that protects traffic recorded today from being decrypted by a quantum computer later. The map library is served from piri itself rather than a CDN, and the base map comes from OpenFreeMap, which uses the same key exchange. A strict security policy stops the page from connecting anywhere else, so a new dependency can’t quietly add a connection that isn’t post-quantum. You can check it yourself with <a href="https://pq.akcin.net/?d=piri.akcin.net">PQ Ready</a>.</p>
+<p>What isn’t post-quantum yet is the certificate signature. That has to wait until public certificate authorities issue post-quantum certificates.</p>
+
+<h2>Why “piri”</h2>
+<p>The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map of 1513 pulled together charts from many sources, some of them already old, into one picture of the coasts sailors relied on. piri does something similar for the coasts of the internet.</p>
+
+<h2>What it doesn’t do yet</h2>
+<ul>
+<li><b>Terrestrial fibre outside Africa.</b> The cables under the sea are well mapped. The ones under the roads mostly aren’t, at least not in open data. Africa is the exception, thanks to AfTerFibre. I’ll add other regions as open datasets turn up, and land fibre will always be patchier than the subsea layer.</li>
+<li><b>Exact exchange locations.</b> PeeringDB lists the buildings an exchange reaches, not one point on a map. piri places each exchange at its most central building. For exchanges that list no building at all, it uses the busiest data center in their city and labels the location as approximate.</li>
+<li><b>Commercial use of the cable data.</b> TeleGeography shares its cable map under a non-commercial licence, so piri’s cable layer carries the same terms.</li>
+</ul>
+
+<p>If something on the map is wrong, the best fix is usually at the source. Update the PeeringDB record and piri picks up the change the following week.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Bekchi: A Night Watchman for Every Device in Your Home</title>
     <link>https://mehmet.akcin.net/blog/bekchi-home-network-security/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/bekchi-home-network-security/</guid>
