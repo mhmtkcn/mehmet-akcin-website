@@ -71,6 +71,19 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Todos os resultados de roteamento, registros e RPKI do Derbent vêm do <a href="https://stat.ripe.net/">RIPEstat</a>, operado pelo RIPE NCC, e os dados dos coletores de rotas por trás dele vêm do <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> do RIPE NCC. Esse serviço só existe porque centenas de redes no mundo todo compartilham com ele as suas sessões BGP. O Derbent usa os dados de acordo com os <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">termos e condições do RIPEstat</a>, para uso não comercial, e cada relatório liga cada número à sua fonte e ao horário da consulta. Obrigado ao RIPE NCC e a todas as redes que compartilham suas rotas com o RIS.</p>]]></content:encoded>
   </item>
   <item>
+    <title>Mihenk: além do cone de clientes (BETA)</title>
+    <link>https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>BETA — Um índice aberto de desempenho da internet. Uma rede grande não é necessariamente rápida ou confiável. O Mihenk parte de outra pergunta: qual é o seu desempenho?</description>
+    <content:encoded><![CDATA[<p><i>Uma rede grande não é necessariamente rápida ou confiável. O Mihenk parte de outra pergunta: qual é o seu desempenho?</i></p><p><strong>BETA — Pesquisa experimental; os rankings ao vivo ainda não foram validados.</strong></p>
+<p>Os cones de clientes dizem algo importante sobre a estrutura da internet. Não dizem quais redes têm menor latência, menos perda de pacotes ou conectividade mais confiável. Comecei o Mihenk para explorar essa diferença.</p>
+<h2>O que medimos hoje</h2><p>O primeiro motor em Python usa medições ICMP públicas do RIPE Atlas até servidores raiz, separando IPv4 de IPv6. A pontuação considera a mediana do tempo de ida e volta, a latência em percentis altos e a perda observada, com requisitos mínimos de sondas, prefixos de origem e dias de medição. As pontuações são relativas às redes elegíveis de cada país. O alcance de servidores raiz não mede toda a qualidade da rede nem isola trechos de trânsito.</p>
+<h2>O que vem depois</h2><p>Painéis de medição nacionais e internacionais, grupos comparáveis de redes de acesso, taxa de transferência, evidências de interrupções, segurança de roteamento e estimativas de incerteza. Tamanho e topologia são contexto, não substitutos do desempenho. O painel planejado em miami.akcin.net/mihenk/ ainda não está no ar e nenhum ranking nacional validado foi publicado.</p>
+<p>O código está disponível sob Apache 2.0. A metodologia, a cobertura e as limitações serão públicas, com as mesmas regras para todas as redes, inclusive a EdgeUno. <a href="https://github.com/mhmtkcn/mihenk">Confira o código e contribua</a>.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Nabız: medindo o pulso de um servidor</title>
     <link>https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/</guid>

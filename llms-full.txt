@@ -1,6 +1,6 @@
 # Mehmet Akcin
 
-> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Mihenk, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -20,6 +20,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
 - Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ (version 0.4.0; summary for LLMs at https://bgp.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause). Data: RIPE NCC RIPEstat and RIS, under the RIPEstat terms and conditions.
 - piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm and satellite layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 1.0.0; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak and GCAT (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
+- Mihenk (BETA): experimental country-relative ASN performance research using public RIPE Atlas root-server reachability measurements, separately for IPv4 and IPv6. Live rankings are not validated. Source: https://github.com/mhmtkcn/mihenk (Apache-2.0). Dashboard planned at miami.akcin.net/mihenk/.
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
@@ -216,6 +217,46 @@ Whether each origin network is authorized by a ROA: valid, invalid or not covere
 - RIPEstat service terms and conditions: https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/
 - RFC 6811: BGP prefix origin validation with RPKI: https://www.rfc-editor.org/rfc/rfc6811
 - PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# Mihenk: Beyond the Customer Cone (BETA)
+
+A large network is not necessarily a fast or reliable network. Mihenk starts with a different question: how well does it perform?
+
+By Mehmet Akcin, December 13, 2026. URL: https://mehmet.akcin.net/blog/mihenk-internet-performance-index/
+
+BETA — Experimental research; live rankings are not yet validated.
+
+Customer cones tell us something important about the internet's structure. They don't tell us which networks provide the lowest latency, the least packet loss or the most reliable connectivity. I started Mihenk to explore that distinction.
+
+## What is measured today
+The initial Python engine uses public RIPE Atlas measurements of ICMP reachability to root servers, separating IPv4 and IPv6. It scores median round-trip time, tail latency and observed packet loss, with minimum coverage requirements for probes, source prefixes and measurement days. Scores are relative to eligible networks within a country. Root-server reachability is not a complete measure of a network's quality, and it does not isolate transit segments.
+
+## What comes next
+Domestic and international measurement panels, matched access-network cohorts, throughput, outage evidence, routing security and uncertainty estimates. I want size and topology to remain useful context, not substitutes for performance. The planned dashboard at miami.akcin.net/mihenk/ is not live yet, and no verified national rankings have been published.
+
+The code is available under Apache 2.0. Methodology, coverage and limitations will be public, with the same rules for every network, including EdgeUno. Explore the source and contribute.
+
+How the beta score works
+01. Collect
+Public RIPE Atlas ICMP measurements, grouped by country and IP family.
+
+02. Check coverage
+Require multiple probes, prefixes and measurement days.
+
+03. Score
+40% median RTT, 25% tail RTT, 35% observed packet loss.
+
+04. Validate
+No verified national rankings yet; root-server reachability is only one metric.
+
+## Sources
+
+- Mihenk: https://github.com/mhmtkcn/mihenk
+- RIPE Atlas: https://atlas.ripe.net/
+- CAIDA AS Rank: https://asrank.caida.org/
 
 
 ---
