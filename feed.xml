@@ -71,6 +71,114 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Every routing, registry and RPKI result in Derbent comes from <a href="https://stat.ripe.net/">RIPEstat</a>, run by RIPE NCC, and the route collector data behind it comes from RIPE NCC’s <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a>. That service only works because hundreds of networks around the world share their BGP feeds with it. Derbent uses the data under the <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat terms and conditions</a>, for non-commercial use, and every report links each figure back to its source and retrieval time. Thank you to RIPE NCC and to every network that peers with RIS.</p>]]></content:encoded>
   </item>
   <item>
+    <title>Nabız: Taking a Server’s Pulse</title>
+    <link>https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.</description>
+    <content:encoded><![CDATA[<p><i>Hekim keeps my servers patched. Nabız is the nurse who checks the pulse: a small watchdog that watches CPU, memory, disks, bandwidth and services, and tells you on Slack when something is wrong, and when it’s fine again.</i></p><h2>The short version</h2>
+<ul>
+<li><b>What it is.</b> Nabız is a small open-source watchdog for Linux servers. One Go binary, standard library only, no central server, no telemetry.</li>
+<li><b>What it watches.</b> CPU, memory, swap, disk space and inodes, bandwidth, systemd services, pressure stalls, missing mounts and network errors. Optional SMART/NVMe, NVIDIA GPU, temperature and ECC checks.</li>
+<li><b>How it tells you.</b> Slack, JSON webhooks, email and SNMPv3 informs in v0.3; separate queues, Teams and optional SNMPv3 traps in the v0.4 development branch. An independent HTTPS heartbeat can reveal a missing host.</li>
+<li><b>Calm by design.</b> Utilization warnings wait for three consecutive readings by default; critical readings are immediate. Recovery requires a lower reading.</li>
+<li><b>Post-quantum alerts.</b> HTTPS and implicit-TLS email offer hybrid ML-KEM over TLS 1.3. Strict mode requires it; classical SNMPv3 is explicitly opt-in and rejected in strict mode.</li>
+</ul>
+
+<p>Every outage I remember started quietly. A disk filling up over a weekend, a log that grew a little faster than usual, a service that died at 3 a.m. and nobody noticed until customers did. The machine knew. It just had no way to tell anyone.</p>
+
+<p>The big monitoring systems solve this well, and if you already run Zabbix, Nagios or Prometheus, keep running them. But they all need a central server, and the small boxes, the lab machines and the one-off VMs often never get added. I wanted something I could drop onto any Linux server in a minute, that watches its own vital signs and speaks up in a channel I already read. Nothing to host, nothing phoning home. So I wrote Nabız.</p>
+
+<h2>Why the name</h2>
+<p><i>Nabız</i> is Turkish for pulse. It’s the first thing a doctor checks, before any test or scan, because it tells you in a few seconds whether something is badly wrong. Hekim, the physician, already keeps my servers patched. Nabız is the hand on the wrist. It joins the rest of the family: Ferman, Peyk, Zamantp, Sancak, Hekim and Kalkan.</p>
+
+<style>
+.nbz-fig{margin:10px 0 28px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.nbz-fig figcaption{font-size:13.5px;color:var(--muted);margin:10px 4px 0;line-height:1.5}
+.nbz-pulse{width:100%;height:auto;display:block}
+.nbz-pulse text{font-family:var(--body);fill:var(--ink)}
+.nbz-pulse .tl{font-size:15px;fill:var(--muted)}.nbz-pulse .tn{font-size:14px;font-weight:600}.nbz-pulse .ml{font-size:16px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.nbz-pulse .axis{stroke:var(--line);stroke-width:1.5}
+.nbz-pulse .bandw{fill:#e8a317;fill-opacity:.08}.nbz-pulse .bandc{fill:#e5484d;fill-opacity:.08}
+.nbz-pulse line.crit{stroke:#e5484d;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.warn{stroke:#e8a317;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.rec{stroke:var(--ready);stroke-width:1.5;stroke-dasharray:2 5}
+.nbz-pulse .critt{fill:#e5484d}.nbz-pulse .warnt{fill:#b97f00}.nbz-pulse .rect{fill:var(--ready)}
+.nbz-pulse .ln{fill:none;stroke:var(--signal);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.nbz-pulse .obs{fill:var(--bg);stroke:#e8a317;stroke-width:2.5}
+.nbz-pulse .mk{stroke:var(--bg);stroke-width:3}.nbz-pulse .mk.warn{fill:#e8a317}.nbz-pulse .mk.crit{fill:#e5484d}.nbz-pulse .mk.rec{fill:var(--ready)}
+.nbz-pulse .ring{fill:none;stroke-width:2;opacity:0}.nbz-pulse .ring.warn{stroke:#e8a317}.nbz-pulse .ring.crit{stroke:#e5484d}.nbz-pulse .ring.rec{stroke:var(--ready)}
+.js .nbz-pulse .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nbzdraw 3.2s ease-out .2s forwards}
+.js .nbz-pulse .ring.crit{animation:nbzbeat 1.6s ease-out 3s infinite}
+@keyframes nbzdraw{to{stroke-dashoffset:0}}
+@keyframes nbzbeat{0%{opacity:.9;r:8}100%{opacity:0;r:24}}
+.nbz-chat{display:grid;gap:10px}
+.nbz-chan{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:0 4px 4px;border-bottom:1px solid var(--line)}
+.nbz-msg{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel-2);border-left:4px solid}
+.nbz-msg b{display:block;font-size:14.5px;margin-bottom:3px}.nbz-msg code{display:block;font-size:13px;white-space:pre-wrap;word-break:break-word;background:none;padding:0}.nbz-msg small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.nbz-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor}
+.nbz-msg.warn{border-color:#e8a317;color:inherit}.nbz-msg.warn .nbz-dot{color:#e8a317}
+.nbz-msg.crit{border-color:#e5484d}.nbz-msg.crit .nbz-dot{color:#e5484d}
+.nbz-msg.rec{border-color:var(--ready)}.nbz-msg.rec .nbz-dot{color:var(--ready)}
+.nbz-msg.info{border-color:var(--signal)}.nbz-msg.info .nbz-dot{color:var(--signal)}
+.nbz-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.nbz-modes{grid-template-columns:1fr}}
+.nbz-mode{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
+.nbz-mode p{font-size:14px;margin:6px 0 10px!important;line-height:1.5}
+.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
+.nbz-mhead span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--ready);background:var(--ready-soft)}
+.nbz-mode.strict{border-color:var(--ready)}
+.nbz-lock{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.nbz-lock span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){.js .nbz-pulse .ln{animation:none;stroke-dashoffset:0}.js .nbz-pulse .ring.crit{animation:none}}
+</style><figure class="nbz-fig"><svg class="nbz-pulse" viewBox="0 0 1000 440" role="img" aria-label="Line chart of one metric over an hour: it crosses 80 percent and becomes a warning after three readings, hits 97 percent and becomes critical, drops back to a warning, and recovers below 75 percent." xmlns="http://www.w3.org/2000/svg">
+<rect class="bandw" x="64" y="78.9" width="912" height="68.6"/>
+<rect class="bandc" x="64" y="56" width="912" height="22.9"/>
+<line class="crit" x1="64" x2="976" y1="78.9" y2="78.9"/><text class="tl" x="54" y="83.9" text-anchor="end">95%</text><text class="tn critt" x="972" y="71.9" text-anchor="end">critical</text><line class="warn" x1="64" x2="976" y1="147.4" y2="147.4"/><text class="tl" x="54" y="152.4" text-anchor="end">80%</text><text class="tn warnt" x="972" y="140.4" text-anchor="end">warning</text><line class="rec" x1="64" x2="976" y1="170.3" y2="170.3"/><text class="tl" x="54" y="175.3" text-anchor="end">75%</text><text class="tn rect" x="972" y="163.3" text-anchor="end">recovered</text>
+<line class="axis" x1="64" x2="976" y1="376" y2="376"/>
+<text class="tl" x="64" y="404">0 min</text><text class="tl" x="976" y="404" text-anchor="end">60 min</text>
+<text class="tl" x="520" y="404" text-anchor="middle">one reading a minute, simplified</text>
+<polyline class="ln" pathLength="1" points="64.0,321.1 112.0,302.9 160.0,280.0 208.0,225.1 256.0,152.0 304.0,133.7 352.0,120.0 400.0,110.9 448.0,97.1 496.0,74.3 544.0,69.7 592.0,88.0 640.0,110.9 688.0,129.1 736.0,156.6 784.0,179.4 832.0,220.6 880.0,261.7 928.0,289.1 976.0,302.9"/><circle class="obs" cx="304.0" cy="133.7" r="4"/><circle class="obs" cx="352.0" cy="120.0" r="4"/><circle class="obs" cx="400.0" cy="110.9" r="4"/>
+<circle class="mk warn" cx="400.0" cy="110.9" r="8"/><circle class="ring warn" cx="400.0" cy="110.9" r="8"/><text class="ml warnt" x="400.0" y="144.9" text-anchor="start">WARN · 3rd reading</text><circle class="mk crit" cx="496.0" cy="74.3" r="8"/><circle class="ring crit" cx="496.0" cy="74.3" r="8"/><text class="ml critt" x="496.0" y="52.3" text-anchor="middle">CRIT · right away</text><circle class="mk warn" cx="592.0" cy="88.0" r="8"/><circle class="ring warn" cx="592.0" cy="88.0" r="8"/><text class="ml warnt" x="592.0" y="66.0" text-anchor="start">back to WARN</text><circle class="mk rec" cx="784.0" cy="179.4" r="8"/><circle class="ring rec" cx="784.0" cy="179.4" r="8"/><text class="ml rect" x="784.0" y="213.4" text-anchor="middle">RECOVERED</text>
+</svg><figcaption>One bad hour on one disk. A single spike doesn’t page you: it takes three readings in a row above 80% to raise a warning. Crossing 95% is critical at once. The all-clear waits until the reading drops under 75%, so a value bouncing around the line doesn’t flood the channel.</figcaption></figure>
+
+<h2>How it decides something is wrong</h2>
+<p>The hard part of monitoring isn’t measuring. It’s deciding when to bother a person. Page too often and people mute the channel; page too late and it doesn’t matter. Nabız uses three numbers, all of them in the config:</p>
+<ol>
+<li><b>Warning at 80%</b>, but only after three readings in a row. A backup job that pins the CPU for one minute is not news.</li>
+<li><b>Critical at 95%</b>, right away. A disk at 96% doesn’t need a second opinion.</li>
+<li><b>Recovered under 75%.</b> The gap between 75 and 80 is deliberate. Without it, a value hovering at 80% would send “warning, recovered, warning, recovered” all afternoon.</li>
+</ol>
+<p>While something stays wrong, you get one reminder an hour, not one a minute. If a measurement itself fails, say a disk it can’t read, that counts as a fault, never as healthy. Silence should mean fine, not “couldn’t check”.</p>
+
+<figure class="nbz-fig nbz-chat" aria-label="Example Slack channel showing four Nabız messages"><div class="nbz-chan"># ops-alerts</div><div class="nbz-msg warn"><span class="nbz-dot"></span><div><b>WARNING · disk / on edge-mia-01</b><code>disk / 86% used (3 readings ≥ 80%)</code><small>10:07</small></div></div><div class="nbz-msg crit"><span class="nbz-dot"></span><div><b>CRITICAL · disk / on edge-mia-01</b><code>disk / 96% used</code><small>10:09</small></div></div><div class="nbz-msg info"><span class="nbz-dot"></span><div><b>REMINDER · still critical</b><code>disk / 95% used, 1h since first alert</code><small>11:09</small></div></div><div class="nbz-msg rec"><span class="nbz-dot"></span><div><b>RECOVERED · disk / on edge-mia-01</b><code>disk / 73% used</code><small>11:24</small></div></div><figcaption>What the channel looks like (illustrative). One message when it starts, one if it gets worse, a reminder every hour while it lasts, one when it’s over.</figcaption></figure>
+
+<h2>Two ways to run it</h2>
+<p><code>nabiz check</code> takes two readings about a second apart, prints what it found and exits. It sends nothing and changes nothing, so it’s safe to try on any machine. <code>nabiz watch</code> is the long-running version: it runs as an unprivileged systemd service, writes every change of state to the journal, and sends the alerts.</p>
+<p>You tell it what matters on that box: which disks, which network links and how fast they are, which services. By default it only watches the root filesystem. For example, <code>"interfaces_mbps": {"eth0": 10000}</code> watches both directions of a 10 Gbps link, and <code>"services": ["nginx.service"]</code> watches nginx.</p>
+
+<h2>The one thing it can fix, and why it’s off</h2>
+<p>The long-running watchdog is unprivileged and never deletes files. A separate, optional root-only systemd timer can vacuum archived systemd journals older than 14 days, at most hourly, only when the journal filesystem is confirmed critical. It rechecks usage and reports the result. No arbitrary file deletion, service restarts or reboots.</p>
+<p>The helper is disabled by default and starts in dry-run mode. Check audit-log retention requirements and test in a disposable VM before enabling real cleanup.</p>
+
+<h2>Is it ready for quantum computers?</h2>
+<p>HTTPS and implicit-TLS SMTP are designed for post-quantum key exchange, not fully quantum-resistant authentication. Nabız offers three hybrid groups: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. TLS 1.3 and certificate verification are required. SNMPv3 uses classical cryptography and needs explicit opt-in; strict mode rejects it.</p>
+
+<figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>default</span></div><p>Offers hybrid ML-KEM first. If the webhook can’t do it, falls back to classical TLS 1.3 and warns you locally.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>Never below TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>safest</span></div><p>Offers only the three hybrid groups. If the handshake isn’t hybrid, it stops before a single byte of the alert leaves.</p><div class="nbz-lock"><span>Hybrid or nothing</span><span>Alert stays queued and retries</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>quietest</span></div><p>Still offers hybrids, but accepts classical TLS 1.3 without a warning. For endpoints you can’t change.</p><div class="nbz-lock"><span>Hybrid when possible</span><span>No warning on fallback</span></div></div></div><figcaption>The three <code>pq_mode</code> settings. All of them require TLS 1.3, verify the certificate and hostname, and refuse redirects and proxies.</figcaption></figure>
+
+<p>You can check your own endpoint with <code>nabiz pq</code>. It does a real handshake, sends nothing, and reports the key exchange it actually got, separately from the certificate’s algorithms. Two things aren’t post-quantum yet: certificate signatures, until certificate authorities issue post-quantum ones, and whatever happens after your webhook provider decrypts the message. Hybrid key exchange protects the trip, not the destination.</p>
+
+<h2>What’s not there yet</h2>
+<p>The v0.3 development code on main now includes disk and inode exhaustion forecasts, Linux pressure metrics, NIC errors and drops, hardware checks, bounded directory growth diagnostics, Prometheus textfile output, SMTP and SNMPv3 informs. An external HTTPS heartbeat receiver must alert on missed pings. Hardware checks depend on the operating system, permissions and optional tools.</p>
+<p>The v0.4 notification upgrade has passed CI and is available in <a href="https://github.com/mhmtkcn/nabiz/pull/2">pull request #2</a>: independent persistent queues, severity routing, Teams Adaptive Cards, optional SNMPv3 traps, a configurable MIB and <code>nabiz notify test</code> / <code>nabiz notify status</code>. A failed Slack delivery should not hold up an SNMP alert to the NOC.</p>
+<p>Both versions remain experimental. Real hardware, live notification endpoints, rendered MIB interoperability and destructive remediation need production-like testing. HTTP service checks are still planned. Keep independent monitoring for host failures.</p>
+
+<h2>Try it</h2>
+<pre><code>git clone https://github.com/mhmtkcn/nabiz
+cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check</code></pre>
+<p>It needs Go 1.27.5 or newer to build. It’s Apache-licensed and lives at <a href="https://github.com/mhmtkcn/nabiz">github.com/mhmtkcn/nabiz</a>. If you run it on your servers, I’d like to hear what it caught. Open an issue, or find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Running AI at Home: NVIDIA DGX Spark vs. Mac Studio</title>
     <link>https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/</guid>
@@ -246,7 +354,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
 <li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
 <li><b>What’s different.</b> No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
-<li><b>How it stays current.</b> Infrastructure data refreshes every week and earthquakes and storms every 30 minutes, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
+<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
 <li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
 </ul>
 
@@ -283,7 +391,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Size at a glance.</b> Data centers and exchanges are drawn bigger the more networks they hold, so the places that really matter stand out.</li>
 <li><b>Turn the world.</b> piri opens as a globe. Switch to a flat map, a tilted perspective, NASA’s Blue Marble imagery or terrain, each with a day or night base map. In 23 cities you can zoom right in and see the buildings in 3D.</li>
 <li><b>See what nature is doing.</b> Switch on the Earth &amp; space layers to show recent earthquakes, storms, wildfires, floods and volcanoes next to the cables and buildings they could hit. They’re off by default, so the map stays fast.</li>
-<li><b>Look up.</b> Switch on satellites to see where the active catalogue is right now, then narrow it down to Starlink, OneWeb, Amazon Kuiper or Iridium, or filter by operator, hardware type and launch year. Historical aircraft and shipping density show where traffic flows, without tracking anyone.</li>
+<li><b>Look up.</b> Switch on satellites to see where the active catalogue is right now, then narrow it down to Starlink, OneWeb, Amazon Kuiper or Iridium, or filter by operator, hardware type and launch year.</li>
 <li><b>Look up a network.</b> Type an AS number such as AS13335, or a name like Cloudflare, to see where that network shows up: the data centers and exchanges it reports, lit up on the map. Open an exchange to see who’s connected there, or choose a country for a quick profile.</li>
 </ul>
 
@@ -303,6 +411,13 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>0.14.0, December 13, 2026.</b> Map views (globe, flat, perspective, Earth imagery, terrain and 3D cities) now open at the top of the menu. If a satellite refresh fails, the map keeps the last good positions instead of losing them.</li>
+<li><b>0.13.0, December 13, 2026.</b> Fresher data without rebuilding the site. Earthquakes, natural events and satellite positions are checked for updates every two hours, the network catalogue twice a day and the infrastructure data daily. Every file is checked before it goes live, and older data can never replace newer data.</li>
+<li><b>0.12.0, December 13, 2026.</b> Faster on phones and slow connections. Searching for a network now downloads a small name index instead of the whole catalogue, map search no longer stutters while you type, and phones use less memory.</li>
+<li><b>0.11.0, December 13, 2026.</b> Every cable, landing station, data center and exchange now has a permanent ID that stays the same if its name or position changes, and each record notes where its information came from and when.</li>
+<li><b>0.10.0, December 13, 2026.</b> Safer updates: each new version of the site is switched in all at once and checked, and the old one comes back automatically if something is wrong. If one layer fails to load, the rest still appear, and the list of sources under the menu became a single Data credits link.</li>
+<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.</li>
+<li><b>0.8.1, December 13, 2026.</b> Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.</li>
 <li><b>0.8.0, December 13, 2026.</b> Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.</li>
 <li><b>0.7.1, December 13, 2026.</b> On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.</li>
 <li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.</li>
@@ -321,7 +436,7 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>Data credits</h2>
-<p>piri only exists because other people share their data. Data centers, internet exchanges and the network lookups come from <a href="https://www.peeringdb.com/">PeeringDB</a>, under its <a href="https://www.peeringdb.com/aup">acceptable use policy</a>, kept current by the networks themselves. Subsea cables and landing stations are © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, which is why piri is non-commercial. African terrestrial fibre is © <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a> contributors under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The base map is from <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Earth imagery is NASA’s Blue Marble from NASA Earth Observatory and NASA GIBS, terrain is from <a href="https://mapterhorn.com/attribution/">Mapterhorn and its data contributors</a>, earthquakes come from the <a href="https://earthquake.usgs.gov/">USGS</a> and natural events from <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. Cable ownership for 12 systems comes from public disclosures by Google Cloud, Meta Engineering, Telxius, Seaborn Networks and Global Cloud Xchange. Cable ownership also comes from <a href="https://www.wikidata.org/">Wikidata</a> contributors (CC0). Satellite positions are estimated from <a href="https://celestrak.org/">CelesTrak</a> data, satellite operators and hardware come from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/">GCAT</a> (CC BY 4.0), aircraft density from the <a href="https://github.com/adsblol/globe_history_2026">ADSB.lol</a> archive (ODbL) and shipping density from the IMF and <a href="https://datacatalog.worldbank.org/search/dataset/0037580/global-shipping-traffic-density">World Bank</a> (CC BY 4.0). The full list, including sources used only when switched on, is on piri’s <a href="https://piri.akcin.net/web/credits.html">credits page</a>. Thank you to all of them.</p>
+<p>piri only exists because other people share their data. Data centers, internet exchanges and the network lookups come from <a href="https://www.peeringdb.com/">PeeringDB</a>, under its <a href="https://www.peeringdb.com/aup">acceptable use policy</a>, kept current by the networks themselves. Subsea cables and landing stations are © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, which is why piri is non-commercial. African terrestrial fibre is © <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a> contributors under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The base map is from <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles and © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Earth imagery is NASA’s Blue Marble from NASA Earth Observatory and NASA GIBS, terrain is from <a href="https://mapterhorn.com/attribution/">Mapterhorn and its data contributors</a>, earthquakes come from the <a href="https://earthquake.usgs.gov/">USGS</a> and natural events from <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. Cable ownership for 12 systems comes from public disclosures by Google Cloud, Meta Engineering, Telxius, Seaborn Networks and Global Cloud Xchange. Cable ownership also comes from <a href="https://www.wikidata.org/">Wikidata</a> contributors (CC0). Satellite positions are estimated from <a href="https://celestrak.org/">CelesTrak</a> data, satellite operators and hardware come from Jonathan McDowell’s <a href="https://planet4589.org/space/gcat/">GCAT</a> (CC BY 4.0). The full list, including sources used only when switched on, is on piri’s <a href="https://piri.akcin.net/web/credits.html">credits page</a>. Thank you to all of them.</p>
 <p>If something on the map is wrong, the best fix is usually at the source. Update the PeeringDB record and piri picks up the change the following week.</p>]]></content:encoded>
   </item>
   <item>
@@ -340,7 +455,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Free, but not open source.</b> Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.24.0 · macOS 13 or later · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.25.0 · macOS 13 or later · 21 MB</span></p>
 
 <p>A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.</p>
 
@@ -375,6 +490,12 @@ sudo ./kalkan audit</code></pre>
 </ol>
 <p>Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows <b>Update now</b>: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run <code>bekchi config --auto-update on</code>.</p>
 <h2>What’s new</h2>
+<p><b>0.25.0</b> (December 12, 2026)</p>
+<ul>
+<li><b>No more Terminal.</b> Rename a device, mark it as checked, or hide a vulnerability that doesn’t apply, right from the device panel.</li>
+<li><b>Settings in the app.</b> Turn on daily scans, new-device alerts and automatic updates with a tick.</li>
+<li><b>A friendlier first run.</b> The first scan shows what it’s doing and why macOS asks about your local network. If a scan fails, you get one plain sentence and a Scan again button.</li>
+</ul>
 <p><b>0.24.0</b> (December 11, 2026)</p>
 <ul>
 <li><b>Post-quantum signed updates.</b> Every release is signed with ML-DSA-65 (FIPS 204), and Bekchi refuses any update that isn’t signed with its own key.</li>
@@ -385,10 +506,6 @@ sudo ./kalkan audit</code></pre>
 <p><b>0.23.1</b></p>
 <ul>
 <li>Fixed a crash in <code>bekchi update</code> on Macs that also had a developer copy of the code.</li>
-</ul>
-<p><b>0.23.0</b></p>
-<ul>
-<li><b>Fewer false alarms.</b> An eero could show up as high risk because of 2014 Python bugs. Its web server mentions the Python version it runs, and NIST’s database compared version numbers as text. Bekchi now compares them as real numbers and stops treating a language listed in a server banner as the device’s own software.</li>
 </ul>
 <p>Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the <a href="/bekchi/License.txt">license</a>. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>

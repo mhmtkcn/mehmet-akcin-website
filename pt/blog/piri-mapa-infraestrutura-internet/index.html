@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-pt.png",
       "keywords": "mapa da infraestrutura da internet, cabos submarinos, fibra terrestre, data centers, pontos de troca de tráfego, IXP, PeeringDB, Infrapedia, dados abertos, pós-quântico",
-      "wordCount": 2365,
+      "wordCount": 2662,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/pt/blog/#blog",
@@ -143,223 +143,8 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/assets/site.5e614b1968.css">
 <style>
-  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin.woff2) format("woff2");
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url(/assets/fonts/instrument-sans-latin-ext.woff2) format("woff2");
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin.woff2) format("woff2");
-    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-  @font-face { font-family: "Fragment Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/fragment-mono-latin-ext.woff2) format("woff2");
-    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-
-  :root {
-    --bg: #eef2f9;
-    --panel: #ffffff;
-    --panel-2: #e5ebf6;
-    --line: #d3dcec;
-    --ink: #0b1636;
-    --muted: #4b5878;
-    --dim: #67749a;
-    --signal: #2142ff;
-    --signal-2: #5b8cff;
-    --signal-soft: rgba(33,66,255,.08);
-    --on-signal: #ffffff;
-    --ready: #0b7f63;
-    --ready-soft: rgba(11,127,99,.10);
-    --cyan: #1d3ce0;
-    --amber: #1d3ce0;
-    --route: #b9c7f5;
-    --shadow: 0 1px 2px rgba(11,22,54,.04), 0 10px 30px -12px rgba(11,22,54,.10);
-    --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  }
-  :root[data-theme="dark"] {
-    --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
-    --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
-    --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
-    --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
-    --shadow: none;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
-      --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
-      --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
-      --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --amber: #9db3ff; --route: #2a3a6b;
-      --shadow: none;
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; font-feature-settings: "ss01"; }
-  h1, h2, h3 { font-family: var(--display); }
-  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  code, kbd { font-family: var(--mono); }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-  ::selection { background: var(--signal); color: var(--on-signal); }
-
-  /* ---------- top bar (shared with blog pages) ---------- */
-  .bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-  .bar .wrap { display: flex; align-items: center; gap: 12px; height: 58px; position: relative; }
-  .brand { font-family: var(--mono); font-size: 14px; color: var(--ink); white-space: nowrap; }
-  .brand:hover { text-decoration: none; color: var(--signal); }
-  .brand span { color: var(--dim); }
-  .nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { font-size: 15px; color: var(--muted); padding: 6px 11px; border-radius: 8px; white-space: nowrap; }
-  .nav a:hover, .nav a.on { color: var(--ink); background: var(--panel-2); text-decoration: none; }
-  .prog { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--signal); }
-  .kbd { font-family: var(--mono); font-size: 12px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; cursor: pointer; white-space: nowrap; }
-  .kbd:hover { color: var(--ink); border-color: var(--signal); }
-  .theme { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 11px; font-size: 13px; color: var(--ink);
-    background: var(--panel); border: 1px solid var(--line); border-radius: 999px; cursor: pointer; white-space: nowrap; transition: border-color .15s; font-family: var(--body); }
-  .theme:hover { border-color: var(--signal); }
-  .theme svg { width: 16px; height: 16px; fill: none; stroke: var(--signal); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .theme .moon { fill: var(--signal); stroke: none; }
-  .theme .sun { display: none; }
-  :root[data-theme="dark"] .theme .sun { display: block; } :root[data-theme="dark"] .theme .moon { display: none; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme .sun { display: block; } :root:not([data-theme="light"]) .theme .moon { display: none; } }
-
-  /* language switcher */
-  .lang { position: relative; }
-  .lang > summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--panel); cursor: pointer; font-size: 13px; color: var(--ink); user-select: none; }
-  .lang > summary::-webkit-details-marker { display: none; }
-  .lang > summary:hover, .lang[open] > summary { border-color: var(--signal); }
-  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,22,54,.12); }
-  .fl svg { display: block; width: 100%; height: 100%; }
-  .lang ul { position: absolute; right: 0; top: 42px; z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--panel);
-    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,22,54,.16); }
-  .lang li a { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; color: var(--ink); font-size: 14px; text-decoration: none; }
-  .lang li a:hover { background: var(--panel-2); }
-  .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
-  .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
-  @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
-  .langhint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
-    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,22,54,.18); font-size: 14px; max-width: calc(100% - 32px); }
-  .langhint a { font-weight: 600; } .langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 2px; }
-  .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
-
-  /* ---------- shared pieces ---------- */
-  section { padding: 96px 0 0; }
-  .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
-  .sh h2 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.05; }
-  .sh p { margin: 0; color: var(--muted); max-width: 60ch; flex-basis: 100%; }
-  .sh .num { display: none; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; position: relative; box-shadow: var(--shadow); }
-  .card h3 { font-size: 21px; font-weight: 600; margin: 0 0 4px; letter-spacing: -.3px; }
-  .meta { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
-  p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: border-color .15s; font-family: var(--body); }
-  .btn:hover { text-decoration: none; border-color: var(--signal); }
-  .btn.primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); font-weight: 600; }
-  .btn.primary:hover { filter: brightness(1.08); }
-
-  /* latest writing (shared with blog index) */
-  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
-  .post-card { display: flex; flex-direction: column; gap: 8px; color: var(--ink); text-decoration: none; transition: border-color .2s; }
-  .post-card:hover { text-decoration: none; border-color: var(--signal); }
-  .post-card time { font-size: 13px; color: var(--muted); }
-  .post-card h3 { font-size: 21px; line-height: 1.25; margin: 0; }
-  .post-card p { color: var(--muted); font-size: 15.5px; margin: 0; }
-  .post-card .more { font-size: 14px; font-weight: 600; color: var(--signal); margin-top: auto; }
-  .allposts { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; }
-  #writing-latest .sh .cmd { display: none; }
-
-  footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
-  footer a { color: var(--muted); }
-  .buildinfo { font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
-
-  /* command palette */
-  .pal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: start center; padding: 14vh 16px 0; background: rgba(3,6,16,.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-  .pal[hidden] { display: none; }
-  .pal-box { width: min(560px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-  .pal-in { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); color: var(--signal); }
-  .pal-in input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--ink); font-family: var(--mono); font-size: 15px; min-width: 0; }
-  .pal ul { list-style: none; margin: 0; padding: 6px; max-height: 46vh; overflow: auto; }
-  .pal li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; }
-  .pal li small { font-family: var(--mono); font-size: 11.5px; color: var(--dim); white-space: nowrap; }
-  .pal li.sel { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
-  .pal-foot { padding: 9px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
-
-  @media (max-width: 560px) {
-    .brand, .bar .kbd { display: none; } .nav { margin-left: 0; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-    .theme .tlabel { display: none; } .theme { padding: 0 9px; }
-    .wrap { padding: 0 16px; }
-    .card { padding: 18px; }
-    section { padding-top: 72px; }
-  }
-  @media (min-width: 561px) and (max-width: 1000px) {
-    .bar .kbd { display: none; }
-    .nav { min-width: 0; flex: 1; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
-  }
-  @media (hover: none) { .bar .kbd { display: none; } }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  @media print {
-    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #1d3ce0; --cyan: #000; }
-    .bar, .pal, .try, .routebox .pkt { display: none !important; }
-    body { font-size: 11pt; background: #fff; }
-  }
-
-  /* refresh: project cards */
-  .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-  .group-h { border-bottom: 0; padding-bottom: 0; }
-  .proj { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); position: relative; transition: border-color .2s, transform .2s; }
-  .proj:hover { border-color: color-mix(in srgb, var(--signal) 45%, var(--line)); }
-  .proj:target { background: var(--panel); border-color: var(--signal); box-shadow: 0 0 0 3px var(--signal-soft), var(--shadow); }
-  .pname { padding-right: 168px; min-height: 30px; margin-bottom: 14px; }
-  .pname code { font-size: 22px; }
-  .pname small { font-size: 13.5px; margin-top: 4px; }
-  .pbody { display: flex; flex-direction: column; flex: 1; }
-  .pbody p { font-size: 16px; }
-  .pbody .pq { font-size: 14px; line-height: 1.55; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); max-width: none; display: block; }
-  .pq b { position: absolute; top: 24px; right: 24px; display: inline-flex; align-items: center; gap: 7px; }
-  .pq b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 22%, transparent); }
-  .js .pq b:not(.na)::before { animation: led 2.8s ease-in-out infinite; }
-  @keyframes led { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 10%, transparent); } }
-  .proj, .pbody { min-width: 0; }
-  .install { margin-top: 14px; align-self: flex-start; }
-  .install code { min-width: 0; }
-  .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; margin-top: auto; padding-top: 16px; }
-  .plinks .btn { flex: 0 0 auto; }
-  .kitnote { margin-top: 14px; }
-
-  /* refresh: section permalinks, current job */
-  .sh h2 { position: relative; }
-  .hlink { position: absolute; left: -0.9em; top: 0; padding-right: .2em; color: var(--dim); font-family: var(--mono); font-weight: 400; opacity: 0; text-decoration: none; transition: opacity .15s; }
-  .sh:hover .hlink, .hlink:focus-visible { opacity: 1; }
-  .hlink:hover { color: var(--signal); text-decoration: none; }
-  .hops li:last-child h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; vertical-align: middle; border-radius: 50%; background: var(--ready); box-shadow: 0 0 0 3px var(--ready-soft); }
-
-  /* refresh: bio expand */
-  .biomore { display: none; }
-
-  @media (max-width: 720px) {
-    .pgrid { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .proj { padding: 20px 18px; }
-    .pname { padding-right: 0; }
-    .pq b { position: static; margin-bottom: 6px; }
-    .pbody .pq { display: flex; }
-    .hlink { display: none; }
-    /* swipe rows instead of long stacks */
-    .posts, .life { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-left: -16px; margin-right: -16px; padding: 4px 16px 14px; scroll-padding: 0 16px; scrollbar-width: none; }
-    .posts::-webkit-scrollbar, .life::-webkit-scrollbar { display: none; }
-    .posts > *, .life > * { scroll-snap-align: start; }
-    .js .bio.clamp #biotext { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
-    .js .bio.clamp .biomore { display: inline-flex; margin-right: 8px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .js .pq b::before { animation: none !important; } }
-
   .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
   .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
@@ -455,11 +240,13 @@
 .visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
 </style>
 </head><body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/pt/">mehmet.akcin.net<span>:~$</span></a>
     <nav class="nav" aria-label="Blog">
       <a href="/pt/">./início</a>
+      <a href="/pt/tools/">./ferramentas</a>
       <a href="/pt/blog/" class="on">./blog</a>
       <a href="https://mehmet.edgeuno.com">./agendar</a>
     </nav>
@@ -472,7 +259,7 @@
     <div class="prog" id="prog" aria-hidden="true"></div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   <article class="post">
     <div class="crumbs"><a href="/pt/">mehmet.akcin.net</a> / <a href="/pt/blog/">blog</a></div>
     <header class="post-head">
@@ -480,11 +267,11 @@
       <h1>piri: a Infrapedia está de volta, construída ao contrário</h1>
       <p class="dek">Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem contas, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/pt/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-12">12 de dezembro de 2026</time> · Atualizado <time datetime="2026-12-13">13 de dezembro de 2026</time> · 11 min de leitura</span></div>
+        <time datetime="2026-12-12">12 de dezembro de 2026</time> · Atualizado <time datetime="2026-12-13">13 de dezembro de 2026</time> · 12 min de leitura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">12 de dezembro de 2026</div></div>
-      <div><div class="k">Leitura</div><div class="v">11 <small>min</small></div></div>
+      <div><div class="k">Leitura</div><div class="v">12 <small>min</small></div></div>
       <div><div class="k">Seções</div><div class="v">9</div></div>
       <div><div class="k">Fontes</div><div class="v">15</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -503,7 +290,7 @@
 <li><b>O que é.</b> O piri é um mapa aberto e gratuito da camada física da internet: 715 cabos submarinos, 1.930 estações de ancoragem, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, tudo num só mapa em que dá para buscar.</li>
 <li><b>Por que existe.</b> Anos atrás criei a Infrapedia para mapear a infraestrutura da internet no mundo. O piri retoma essa ideia com uma abordagem bem diferente.</li>
 <li><b>O que muda.</b> Sem banco de dados, sem contas, sem editores para agradar. O piri se monta sozinho a partir de fontes abertas que o próprio setor já mantém atualizadas e publica o resultado como arquivos simples.</li>
-<li><b>Como ele se mantém atualizado.</b> Os dados de infraestrutura são atualizados toda semana, e os terremotos e tempestades a cada 30 minutos, sempre conferidos antes de entrar no ar. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
+<li><b>Como ele se mantém atualizado.</b> Os dados de infraestrutura são atualizados toda semana, e o mapa recebe os novos terremotos e tempestades duas vezes por dia, sempre conferidos antes de entrar no ar. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
 <li><b>Pronto para a era pós-quântica.</b> Toda conexão que o seu navegador faz para carregar o mapa usa troca de chaves pós-quântica.</li>
 </ul><figure class="post-visual"><figcaption>Como o piri se monta toda semana</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Coletar</summary><p>Baixa data centers e pontos de troca do PeeringDB, cabos e estações de ancoragem da TeleGeography e a fibra africana do AfTerFibre.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Limpar</summary><p>Junta os trechos de cada cabo, coloca cada ponto de troca no prédio mais central e descarta registros sem localização.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Publicar</summary><p>Gera arquivos de mapa simples e envia para o repositório; uma tarefa semanal no GitHub repete isso sozinha.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Explorar</summary><p>O mapa carrega esses arquivos por TLS pós-quântico. Sem código de servidor, sem banco de dados, sem contas.</p></details></div></figure>
 
@@ -540,7 +327,7 @@
 <li><b>Ver o tamanho de relance.</b> Data centers e pontos de troca aparecem maiores quanto mais redes têm, então os lugares que realmente importam se destacam sozinhos.</li>
 <li><b>Girar o mundo.</b> O piri abre como um globo. Dá para trocar para um mapa plano, uma perspectiva inclinada, as imagens Blue Marble da NASA ou o relevo, cada um com mapa base diurno ou noturno. Em 23 cidades dá para chegar bem perto e ver os prédios em 3D.</li>
 <li><b>Ver o que a natureza está aprontando.</b> Ligue as camadas de Terra e espaço para ver terremotos, tempestades, queimadas, enchentes e vulcões recentes ao lado dos cabos e prédios que eles podem atingir. Elas vêm desligadas para o mapa continuar rápido.</li>
-<li><b>Olhar para cima.</b> Ligue os satélites para ver onde está o catálogo ativo agora, depois restrinja a Starlink, OneWeb, Amazon Kuiper ou Iridium, ou filtre por operadora, tipo de hardware e ano de lançamento. A densidade histórica de aviões e navios mostra por onde o tráfego passa, sem rastrear ninguém.</li>
+<li><b>Olhar para cima.</b> Ligue os satélites para ver onde está o catálogo ativo agora, depois restrinja a Starlink, OneWeb, Amazon Kuiper ou Iridium, ou filtre por operadora, tipo de hardware e ano de lançamento.</li>
 <li><b>Procurar uma rede.</b> Digite um número de AS como AS13335, ou um nome como Cloudflare, para ver onde essa rede aparece: os data centers e pontos de troca que ela declara, destacados no mapa. Abra um ponto de troca para ver quem está conectado ali, ou escolha um país para ver um perfil rápido.</li>
 </ul>
 
@@ -560,6 +347,13 @@
 
 <h2 id="o-que-mudou">O que mudou</h2>
 <ul>
+<li><b>0.14.0, 13 de dezembro de 2026.</b> As visualizações do mapa (globo, plano, perspectiva, imagens da Terra, relevo e cidades em 3D) agora aparecem abertas no topo do menu. Se a atualização dos satélites falhar, o mapa mantém as últimas posições boas em vez de perdê-las.</li>
+<li><b>0.13.0, 13 de dezembro de 2026.</b> Dados mais frescos sem reconstruir o site. Terremotos, eventos naturais e posições de satélites são verificados a cada duas horas, o catálogo de redes duas vezes por dia e os dados de infraestrutura diariamente. Cada arquivo é conferido antes de ir ao ar, e um dado mais antigo nunca substitui um mais novo.</li>
+<li><b>0.12.0, 13 de dezembro de 2026.</b> Mais rápido no celular e em conexões lentas. Ao buscar uma rede, agora só um pequeno índice de nomes é baixado, e não o catálogo inteiro; a busca no mapa não trava mais enquanto você digita, e os celulares usam menos memória.</li>
+<li><b>0.11.0, 13 de dezembro de 2026.</b> Cada cabo, estação de ancoragem, data center e ponto de troca agora tem um identificador permanente, que não muda mesmo se o nome ou a posição mudarem. Cada registro também guarda de onde veio a informação e quando.</li>
+<li><b>0.10.0, 13 de dezembro de 2026.</b> Atualizações mais seguras: cada nova versão do site entra de uma vez só e é verificada, e se algo der errado a anterior volta sozinha. Se uma camada não carregar, as outras continuam aparecendo, e a lista de fontes embaixo do menu virou um único link para os créditos de dados.</li>
+<li><b>0.9.0, 13 de dezembro de 2026.</b> Um menu mais limpo, que coloca a infraestrutura em primeiro lugar, com um botão de Atualizar no topo. As estações de ancoragem agora aparecem como âncoras turquesa. As camadas de aviões e navios saíram: o piri fica só com a internet.</li>
+<li><b>0.8.1, 13 de dezembro de 2026.</b> Escolha uma rede ou uma empresa e o mapa se aproxima da sua presença, destaca cada local que ela declara e esmaece todo o resto.</li>
 <li><b>0.8.0, 13 de dezembro de 2026.</b> Procure qualquer rede pelo número de AS ou pelo nome da empresa e veja todos os data centers e pontos de troca de tráfego onde ela declara presença. Abra um ponto de troca para ver quem está conectado ali, ou escolha um país para ver um perfil dos seus data centers, pontos de troca, cabos e redes.</li>
 <li><b>0.7.1, 13 de dezembro de 2026.</b> No celular, o menu agora começa recolhido, então você vê o mapa primeiro. Nos bastidores, cada publicação confere se os blocos do mapa estão mesmo sendo servidos.</li>
 <li><b>0.7.0, 13 de dezembro de 2026.</b> A camada de satélites agora cobre todo o catálogo ativo, não só o Starlink, e a maioria dos satélites mostra a operadora e o hardware. Nos bastidores, o piri já consegue carregar o mapa em partes, como blocos vetoriais, para o navegador baixar só a área que você está vendo. Esse modo foi ligado no mesmo dia.</li>
@@ -578,7 +372,7 @@
 </ul>
 
 <h2 id="crditos-dos-dados">Créditos dos dados</h2>
-<p>O piri só existe porque outras pessoas compartilham seus dados. Data centers, pontos de troca de tráfego e a busca de redes vêm do <a href="https://www.peeringdb.com/">PeeringDB</a>, conforme a sua <a href="https://www.peeringdb.com/aup">política de uso aceitável</a>, e são mantidos em dia pelas próprias redes. Cabos submarinos e estações de ancoragem são © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartilhados sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; é por isso que o piri não é comercial. A fibra terrestre na África é © dos colaboradores do <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. O mapa base é do <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles e © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>. As imagens são o Blue Marble da NASA, via NASA Earth Observatory e NASA GIBS; o relevo vem do <a href="https://mapterhorn.com/attribution/">Mapterhorn e seus colaboradores</a>; os terremotos, do <a href="https://earthquake.usgs.gov/">USGS</a>; e os eventos naturais, do <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. A propriedade de 12 cabos vem de divulgações públicas do Google Cloud, da Meta Engineering, da Telxius, da Seaborn Networks e da Global Cloud Xchange. A propriedade dos cabos também vem dos colaboradores do <a href="https://www.wikidata.org/">Wikidata</a> (CC0). As posições dos satélites são estimadas com dados do <a href="https://celestrak.org/">CelesTrak</a>; operadoras e hardware vêm do <a href="https://planet4589.org/space/gcat/">GCAT</a> de Jonathan McDowell (CC BY 4.0); a densidade de aviões, do arquivo do <a href="https://github.com/adsblol/globe_history_2026">ADSB.lol</a> (ODbL); e a de navios, do FMI e do <a href="https://datacatalog.worldbank.org/search/dataset/0037580/global-shipping-traffic-density">Banco Mundial</a> (CC BY 4.0). A lista completa, incluindo as fontes usadas só quando ligadas, está na <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> do piri. Obrigado a todos.</p>
+<p>O piri só existe porque outras pessoas compartilham seus dados. Data centers, pontos de troca de tráfego e a busca de redes vêm do <a href="https://www.peeringdb.com/">PeeringDB</a>, conforme a sua <a href="https://www.peeringdb.com/aup">política de uso aceitável</a>, e são mantidos em dia pelas próprias redes. Cabos submarinos e estações de ancoragem são © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartilhados sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; é por isso que o piri não é comercial. A fibra terrestre na África é © dos colaboradores do <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, sob <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. O mapa base é do <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles e © <a href="https://www.openstreetmap.org/copyright">colaboradores do OpenStreetMap</a>. As imagens são o Blue Marble da NASA, via NASA Earth Observatory e NASA GIBS; o relevo vem do <a href="https://mapterhorn.com/attribution/">Mapterhorn e seus colaboradores</a>; os terremotos, do <a href="https://earthquake.usgs.gov/">USGS</a>; e os eventos naturais, do <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. A propriedade de 12 cabos vem de divulgações públicas do Google Cloud, da Meta Engineering, da Telxius, da Seaborn Networks e da Global Cloud Xchange. A propriedade dos cabos também vem dos colaboradores do <a href="https://www.wikidata.org/">Wikidata</a> (CC0). As posições dos satélites são estimadas com dados do <a href="https://celestrak.org/">CelesTrak</a>; operadoras e hardware vêm do <a href="https://planet4589.org/space/gcat/">GCAT</a> de Jonathan McDowell (CC BY 4.0). A lista completa, incluindo as fontes usadas só quando ligadas, está na <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> do piri. Obrigado a todos.</p>
 <p>Se você vir algo errado no mapa, o melhor quase sempre é corrigir na fonte. Atualize o registro no PeeringDB e o piri pega a mudança na semana seguinte.</p>
         <section class="srcs"><h2 id="sources">Fontes</h2><ol><li><a href="https://piri.akcin.net" rel="noopener">piri, the live map</a></li><li><a href="https://github.com/mhmtkcn/piri" rel="noopener">piri source code on GitHub</a></li><li><a href="https://www.peeringdb.com" rel="noopener">PeeringDB, the interconnection database</a></li><li><a href="https://www.submarinecablemap.com" rel="noopener">TeleGeography, Submarine Cable Map</a></li><li><a href="https://afterfibre.opentelecomdata.org" rel="noopener">AfTerFibre, African terrestrial fibre map</a></li><li><a href="https://pq.akcin.net/?d=piri.akcin.net" rel="noopener">PQ Ready report for piri.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md" rel="noopener">piri changelog</a></li><li><a href="https://piri.akcin.net/web/credits.html" rel="noopener">piri data credits</a></li><li><a href="https://www.earthdata.nasa.gov/gibs" rel="noopener">NASA GIBS, Blue Marble imagery</a></li><li><a href="https://mapterhorn.com/attribution/" rel="noopener">Mapterhorn terrain attribution</a></li><li><a href="https://earthquake.usgs.gov/" rel="noopener">USGS earthquake feeds</a></li><li><a href="https://eonet.gsfc.nasa.gov/" rel="noopener">NASA EONET natural events</a></li><li><a href="https://openfreemap.org/" rel="noopener">OpenFreeMap base map</a></li><li><a href="https://forum.ix.br/2019/" rel="noopener">IX Fórum 13 (2019), Infrapedia talk</a></li><li><a href="https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf" rel="noopener">IX Fórum 16 (2022), Infrapedia talk slides</a></li></ol></section>
         <nav aria-label="Artigos relacionados" class="srcs"><h2>Artigos relacionados</h2><ul><li><a href="/pt/blog/derbent-check-up-bgp/">Derbent: um check-up de BGP que mostra as evidências</a></li><li><a href="/pt/blog/data-centers-america-latina-mercado-a-mercado/">A internet da América Latina chega por poucas praias. Isso basta para o que vem aí?</a></li></ul></nav>
@@ -620,7 +414,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-13T02:12+00:00">2026-12-13 02:12 UTC</time> · v1.140</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T16:03+00:00">2026-12-13 16:03 UTC</time> · v1.142</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";
