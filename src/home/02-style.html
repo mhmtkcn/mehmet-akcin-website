@@ -233,7 +233,7 @@
   .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
   .jcap b { color: var(--ink); font-weight: 600; }
   .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 2fr 1fr 2fr; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 2fr; }
   .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
   .jz { position: relative; padding: 0 3px; }
   .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
@@ -256,7 +256,7 @@
   .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
     box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
   .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
-  .js .routebox .pkt { animation: travel 3.85s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  .js .routebox .pkt { animation: travel 4.35s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
   @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
   @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 

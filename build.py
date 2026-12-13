@@ -621,6 +621,7 @@ RELATED = {
     "bekchi": ("hekim", "kalkan"),
     "hekim": ("kalkan", "bekchi"),
     "kalkan": ("hekim", "nsa-post-quantum"),
+    "derbent": ("nsa-post-quantum", "kalkan"),
     "ceremony": ("nsa-post-quantum", "latam-data-centers"),
     "latam-data-centers": ("ceremony", "ai-desktop"),
     "nsa-post-quantum": ("ceremony", "kalkan"),

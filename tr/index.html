@@ -530,7 +530,7 @@
   .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
   .jcap b { color: var(--ink); font-weight: 600; }
   .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 2fr 1fr 2fr; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 2fr; }
   .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
   .jz { position: relative; padding: 0 3px; }
   .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
@@ -553,7 +553,7 @@
   .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
     box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
   .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
-  .js .routebox .pkt { animation: travel 3.85s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
+  .js .routebox .pkt { animation: travel 4.35s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
   @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
   @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
@@ -818,14 +818,15 @@
       <li class="jz" style="--n:2"><span class="jzl">sunucuyu bulmak</span><ol>
         <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>soruyu sorar</span></a></li>
         <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>cevabı verir</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">oraya varmak</span><ol>
+      <li class="jz" style="--n:3"><span class="jzl">oraya varmak</span><ol>
         <li style="--i:3"><a href="#p-sancak"><code>sancak</code><span>rotayı duyurur</span></a></li>
-        <li style="--i:4"><a href="#p-menzil"><code>menzil</code><span>yolu çizer</span></a></li></ol></li>
+        <li style="--i:4"><a href="#p-derbent"><code>derbent</code><span>rotayı denetler</span></a></li>
+        <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>yolu çizer</span></a></li></ol></li>
       <li class="jz" style="--n:1"><span class="jzl">hattın üstünde</span><ol>
-        <li style="--i:5"><a href="#p-pq"><code>pq</code><span>kilidi kontrol eder</span></a></li></ol></li>
+        <li style="--i:6"><a href="#p-pq"><code>pq</code><span>kilidi kontrol eder</span></a></li></ol></li>
       <li class="jz" style="--n:2"><span class="jzl">sunucuda</span><ol>
-        <li style="--i:6"><a href="#p-kalkan"><code>kalkan</code><span>kapıyı korur</span></a></li>
-        <li style="--i:7"><a href="#p-hekim"><code>hekim</code><span>sağlığını korur</span></a></li></ol></li>
+        <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>kapıyı korur</span></a></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>sağlığını korur</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
     </div>
@@ -839,6 +840,12 @@
     <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">01</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/tr/blog/derbent-bgp-kontrolu/">
+          <time datetime="2026-12-13">13 Aralık 2026 · 3 dk okuma</time>
+          <h3>Derbent: Kanıtını Gösteren Bir BGP Check-up’ı</h3>
+          <p>Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.</p>
+          <span class="more">Oku →</span>
+        </a>
         <a class="card post-card" href="/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/">
           <time datetime="2026-12-12">12 Aralık 2026 · 2 dk okuma</time>
           <h3>Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?</h3>
@@ -849,12 +856,6 @@
           <time datetime="2026-12-12">12 Aralık 2026 · 2 dk okuma</time>
           <h3>DNS kök anahtarını ürettiğimiz gün</h3>
           <p>2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.</p>
-          <span class="more">Oku →</span>
-        </a>
-        <a class="card post-card" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">
-          <time datetime="2026-12-12">12 Aralık 2026 · 3 dk okuma</time>
-          <h3>DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu</h3>
-          <p>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</p>
           <span class="more">Oku →</span>
         </a>
       </div>
@@ -890,9 +891,9 @@
           <div class="pname"><code>Derbent</code><small>derbent: her kervanın geçmek zorunda olduğu, korunan geçit</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-12">12 Aralık 2026</time></small></div>
           <div class="pbody">
             <p>BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir.</p>
-            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>Derbent kendisi hiçbir kriptografi kullanmaz. Herkese açık yönlendirme verilerini okur; kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.</span></p>
+            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.</span></p>
           </div>
-          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Derbent’i aç</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Kaynak kodu</a></div>
+          <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Derbent’i aç</a><a class="btn" href="/tr/blog/derbent-bgp-kontrolu/">Devamını oku</a><a class="btn" href="https://github.com/mhmtkcn/derbent">Kaynak kodu</a></div>
         </article>
 
         <article class="proj" id="p-deha">
@@ -1144,7 +1145,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
     <span id="site-visits" hidden>Site ziyaretleri: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-12T23:12+00:00">2026-12-12 23:12 UTC</time> · v1.120</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-12T23:31+00:00">2026-12-12 23:31 UTC</time> · v1.121</span>
   </div>
 </footer>
 
