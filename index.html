@@ -66,7 +66,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Founder & CEO",
-    "description": "Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He is an engineer and the named inventor on 10 granted US patents. In his own time he builds open-source internet tools, including PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim and Kalkan.",
+    "description": "Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas. He is an engineer and the named inventor on 10 granted US patents. In his own time he builds open-source internet tools, including PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan and Nabız.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -305,6 +305,21 @@
           "@id": "https://mehmet.akcin.net/#person"
         },
         "url": "https://piri.akcin.net/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Nabız",
+        "description": "A health checker for Linux servers: CPU, memory, disk, load, temperature and network links, as a one-shot check with Nagios exit codes or a daemon serving /health and /metrics.",
+        "codeRepository": "https://github.com/mhmtkcn/nabiz",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
       }
     }
   ]
@@ -840,9 +855,10 @@
         <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
       <li class="jz" style="--n:1"><span class="jzl">on the wire</span><ol>
         <li style="--i:6"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">at the server</span><ol>
+      <li class="jz" style="--n:3"><span class="jzl">at the server</span><ol>
         <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
-        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li></ol></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li>
+        <li style="--i:9"><a href="#p-nabiz"><code>nabiz</code><span>takes its pulse</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
     </div>
@@ -998,6 +1014,14 @@
             <p class="pq"><b>Post-quantum ready</b><span>Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Exploited this week</a><a class="btn" href="https://github.com/mhmtkcn/hekim">Source</a></div>
+        </article>
+        <article class="proj" id="p-nabiz">
+          <div class="pname"><code>Nabız</code><small>nabız: the pulse, the first thing a physician checks</small><small class="project-date">Repository created: <time datetime="2026-12-13">December 13, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-13">December 13, 2026</time></small></div>
+          <div class="pbody">
+            <p>A health check for Linux servers. It reads CPU, memory, disk, load, temperature and network links straight from the kernel and tells you in about a second whether a machine is fine. Run it once, with the exit codes Nagios already understands, or leave it running to serve <code>/health</code> and <code>/metrics</code>. Try it with <code>nabiz -q</code>: it only reads, and shows just the problems.</p>
+            <p class="pq"><b>Post-quantum ready</b><span>With TLS turned on, the daemon speaks only TLS 1.3 and prefers X25519 + ML-KEM-768. Not yet: certificate signatures, and the default localhost mode, which has no encryption at all.</span></p>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/nabiz">Source</a></div>
         </article>
         <article class="proj" id="p-bekchi">
           <div class="pname"><code>Bekchi</code><small>bekçi: the night watchman who walks the streets so everyone can sleep</small><small class="project-date">Published: <time datetime="2026-12-11">December 11, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-11">December 11, 2026</time></small></div>
@@ -1170,7 +1194,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
     <span id="site-visits" hidden>Site visits: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T02:14+00:00">2026-12-13 02:14 UTC</time> · v1.138</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T02:38+00:00">2026-12-13 02:38 UTC</time> · v1.139</span>
   </div>
 </footer>
 
@@ -1302,6 +1326,7 @@
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
+    { t: 'Nabız', k: 'health check monitoring cpu memory disk load temperature nagios prometheus metrics', h: '#p-nabiz', s: '#nabiz' },
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patents', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/blog/', s: '/blog' },

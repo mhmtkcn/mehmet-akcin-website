@@ -66,7 +66,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Kurucu ve CEO",
-    "description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim ve Kalkan gibi açık kaynak internet araçları geliştirir.",
+    "description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan ve Nabız gibi açık kaynak internet araçları geliştirir.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -305,6 +305,21 @@
           "@id": "https://mehmet.akcin.net/#person"
         },
         "url": "https://piri.akcin.net/"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "item": {
+        "@type": "SoftwareSourceCode",
+        "name": "Nabız",
+        "description": "A health checker for Linux servers: CPU, memory, disk, load, temperature and network links, as a one-shot check with Nagios exit codes or a daemon serving /health and /metrics.",
+        "codeRepository": "https://github.com/mhmtkcn/nabiz",
+        "programmingLanguage": "Go",
+        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "author": {
+          "@id": "https://mehmet.akcin.net/#person"
+        }
       }
     }
   ]
@@ -840,9 +855,10 @@
         <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>yolu çizer</span></a></li></ol></li>
       <li class="jz" style="--n:1"><span class="jzl">hattın üstünde</span><ol>
         <li style="--i:6"><a href="#p-pq"><code>pq</code><span>kilidi kontrol eder</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">sunucuda</span><ol>
+      <li class="jz" style="--n:3"><span class="jzl">sunucuda</span><ol>
         <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>kapıyı korur</span></a></li>
-        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>sağlığını korur</span></a></li></ol></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>sağlığını korur</span></a></li>
+        <li style="--i:9"><a href="#p-nabiz"><code>nabiz</code><span>nabzını tutar</span></a></li></ol></li>
     </ol>
     <span class="pkt" aria-hidden="true"></span>
     </div>
@@ -998,6 +1014,14 @@
             <p class="pq"><b>Post-kuantuma hazır</b><span>CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.</span></p>
           </div>
           <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Bu hafta istismar edilenler</a><a class="btn" href="https://github.com/mhmtkcn/hekim">Kaynak kodu</a></div>
+        </article>
+        <article class="proj" id="p-nabiz">
+          <div class="pname"><code>Nabız</code><small>nabız: hekimin ilk baktığı şey</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-13">13 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-13">13 Aralık 2026</time></small></div>
+          <div class="pbody">
+            <p>Linux sunucular için sağlık kontrolü. İşlemci, bellek, disk, yük, sıcaklık ve ağ bağlantılarını doğrudan çekirdekten okur ve bir makinenin iyi olup olmadığını yaklaşık bir saniyede söyler. Bir kez çalıştırıp Nagios’un zaten anladığı çıkış kodlarını kullanabilir ya da arka planda bırakıp <code>/health</code> ve <code>/metrics</code> sunmasını sağlayabilirsiniz. <code>nabiz -q</code> ile deneyin: yalnızca okur ve sadece sorunları gösterir.</p>
+            <p class="pq"><b>Post-kuantuma hazır</b><span>TLS açıkken arka plan servisi yalnızca TLS 1.3 konuşur ve X25519 + ML-KEM-768’i tercih eder. Henüz değil: sertifika imzaları ve hiç şifreleme olmayan varsayılan localhost modu.</span></p>
+          </div>
+          <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/nabiz">Kaynak kodu</a></div>
         </article>
         <article class="proj" id="p-bekchi">
           <div class="pname"><code>Bekchi</code><small>bekçi: herkes uyusun diye gece sokakları dolaşan bekçi</small><small class="project-date">Yayımlandı: <time datetime="2026-12-11">11 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-11">11 Aralık 2026</time></small></div>
@@ -1170,7 +1194,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
     <span id="site-visits" hidden>Site ziyaretleri: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-13T02:14+00:00">2026-12-13 02:14 UTC</time> · v1.138</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-13T02:38+00:00">2026-12-13 02:38 UTC</time> · v1.139</span>
   </div>
 </footer>
 
@@ -1302,6 +1326,7 @@
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
+    { t: 'Nabız', k: 'health check monitoring cpu memory disk load temperature nagios prometheus metrics', h: '#p-nabiz', s: '#nabiz' },
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: '/blog' },
