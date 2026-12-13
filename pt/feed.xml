@@ -13,8 +13,8 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.</description>
-    <content:encoded><![CDATA[<p><i>Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</i></p><h2>Em resumo</h2>
+    <description>O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.</description>
+    <content:encoded><![CDATA[<p><i>Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</i></p><h2>Em resumo</h2>
 <ul>
 <li><b>O Derbent é um check-up gratuito de BGP</b> em <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia.</li>
 <li><b>Ele mostra evidências, não uma nota.</b> Cada número vem do Routing Information Service do RIPE NCC, com a fonte e o horário em que foi consultado. Quando uma fonte não responde, ele avisa em vez de chutar.</li>
@@ -33,9 +33,10 @@
 <ol>
 <li><b>Para uma rede (ASN):</b> quem é o titular, quantos prefixos IPv4 e IPv6 o mundo enxerga, quantos dos coletores de rotas do RIPE a veem, uma amostra dos vizinhos desenhada como grafo e se os anúncios batem com o que ela registrou nos registros de roteamento (IRR).</li>
 <li><b>Para um endereço IP ou prefixo:</b> se está anunciado, quais redes o originam e uma verificação RPKI para cada origem: válida, inválida ou sem ROA que a cubra.</li>
+<li><b>Para um prefixo, os caminhos que ele percorre:</b> o Derbent pode carregar uma amostra dos caminhos AS que os coletores do RIPE viram até ele, agrupados e ordenados pela quantidade de vezes que cada um apareceu. Assim você vê quais redes ficam entre os coletores e a origem. A ordem é a que o BGP anunciou, não um contrato entre essas redes.</li>
 <li><b>Uma verificação rápida de origem:</b> informe um ASN e um prefixo e ele diz se o RPKI autoriza esse par.</li>
 </ol>
-<p>A página funciona em português, inglês, espanhol e turco, e tudo o que ela mostra também sai em JSON, então dá para usar a partir de um script.</p>
+<p>A versão 0.3 divide cada relatório em abas: visão geral, prefixos relacionados, caminhos, segurança do roteamento e as evidências brutas. Clique em qualquer rede ou prefixo de um relatório para consultá-lo em seguida. As suas buscas recentes ficam só no seu navegador, e dá para apagá-las. A página funciona em português, inglês, espanhol e turco, e tudo o que ela mostra também sai em JSON, então dá para usar a partir de um script.</p>
 
 <h2>O que ele não afirma</h2>
 <p>Ferramentas de roteamento adoram dar uma única nota de saúde. O Derbent não tem uma, porque não existe um jeito honesto de calculá-la. Em vez disso, ele toma cuidado com o que os dados significam. Os dados do RIS são uma fotografia, não uma transmissão ao vivo. Duas redes serem vizinhas não diz nada sobre quem paga quem. O RPKI verifica quem pode originar um prefixo, não o caminho inteiro, por isso o Derbent nunca chama algo de sequestro ou de vazamento de rotas. E uma fonte que não respondeu aparece como indisponível, nunca como zero.</p>
@@ -47,7 +48,8 @@
 <h2>Experimente</h2>
 <p>Abra <a href="https://bgp.akcin.net/">bgp.akcin.net</a> e digite o seu ASN. Pelo terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Ou rode a sua própria cópia. É um único programa pequeno em Go, sem banco de dados:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>

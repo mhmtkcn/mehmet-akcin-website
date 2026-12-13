@@ -17,9 +17,10 @@
 <ol>
 <li><b>Bir ağ (ASN) için:</b> sahibinin kim olduğu, dünyanın kaç IPv4 ve IPv6 prefix’ini gördüğü, RIPE’ın rota toplayıcılarından kaçının onu görebildiği, komşularından bir örneklemin grafiği ve duyurularının yönlendirme kayıtlarına (IRR) yazdıklarıyla tutup tutmadığı.</li>
 <li><b>Bir IP adresi ya da prefix için:</b> duyurulup duyurulmadığı, hangi ağların onu kaynak olarak duyurduğu ve her kaynak için bir RPKI kontrolü: geçerli, geçersiz ya da bir ROA kapsamında değil.</li>
+<li><b>Bir prefix için izlediği yollar:</b> Derbent, RIPE toplayıcılarının o prefix’e giderken gördüğü AS yollarından bir örneklem yükleyebilir; yolları gruplar ve her birinin kaç kez görüldüğüne göre sıralar. Böylece toplayıcılarla kaynak ağ arasında hangi ağların durduğunu görürsünüz. Sıralama BGP’nin duyurduğu sıradır; o ağlar arasındaki bir sözleşmeyi göstermez.</li>
 <li><b>Hızlı kaynak kontrolü:</b> bir ASN ile bir prefix verin, RPKI’nin bu ikiliye izin verip vermediğini söylesin.</li>
 </ol>
-<p>Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.</p>
+<p>0.3 sürümü her raporu sekmelere ayırıyor: genel bakış, ilgili prefix’ler, yollar, yönlendirme güvenliği ve ham kanıtlar. Bir rapordaki herhangi bir ağa ya da prefix’e tıklayıp hemen onu sorgulayabilirsiniz. Son aramalarınız yalnızca kendi tarayıcınızda tutulur ve isterseniz silebilirsiniz. Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.</p>
 
 <h2>Neyi iddia etmiyor?</h2>
 <p>Yönlendirme araçları tek bir “sağlık puanı” vermeyi sever. Derbent’in böyle bir puanı yok, çünkü dürüstçe hesaplamanın bir yolu yok. Onun yerine verinin ne anlama geldiği konusunda dikkatli davranıyor. RIS verisi canlı bir akış değil, bir anlık görüntü. İki ağın komşu olması kimin kime ödeme yaptığı hakkında bir şey söylemez. RPKI yolun tamamını değil, bir prefix’i kimin duyurmaya yetkili olduğunu kontrol eder. Bu yüzden Derbent hiçbir şeye “hijack” ya da “sızıntı” demez. Cevap vermeyen bir kaynak da asla sıfır olarak değil, “alınamadı” olarak gösterilir.</p>
@@ -31,7 +32,8 @@
 <h2>Deneyin</h2>
 <p><a href="https://bgp.akcin.net/">bgp.akcin.net</a> adresini açıp kendi ASN’nizi yazın. Terminalden:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Ya da kendi kopyanızı çalıştırın. Veritabanı gerektirmeyen, küçük tek bir Go programı:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>

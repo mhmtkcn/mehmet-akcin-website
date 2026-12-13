@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derbent: check-up gratuito de BGP e RPKI, open source e pronto para a era pós-quântica | Mehmet Akcin</title>
-<meta name="description" content="O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.">
+<meta name="description" content="O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Derbent: check-up gratuito de BGP e RPKI, open source e pronto para a era pós-quântica | Mehmet Akcin">
-<meta property="og:description" content="O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.">
+<meta property="og:description" content="O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.">
 <meta property="og:url" content="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -60,7 +60,7 @@
       "@id": "https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/#post",
       "headline": "Derbent: um check-up de BGP que mostra as evidências",
       "alternativeHeadline": "Derbent: check-up gratuito de BGP e RPKI, open source e pronto para a era pós-quântica | Mehmet Akcin",
-      "description": "O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.",
+      "description": "O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.",
       "inLanguage": "pt-BR",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-pt.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, diagnóstico de roteamento, consulta ASN, pós-quântico, open source",
-      "wordCount": 754,
+      "wordCount": 864,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/pt/blog/#blog",
@@ -469,13 +469,13 @@
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · BGP</span>
       <h1>Derbent: um check-up de BGP que mostra as evidências</h1>
-      <p class="dek">Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</p>
+      <p class="dek">Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/pt/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-13">13 de dezembro de 2026</time> · 3 min de leitura</span></div>
+        <time datetime="2026-12-13">13 de dezembro de 2026</time> · 4 min de leitura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">13 de dezembro de 2026</div></div>
-      <div><div class="k">Leitura</div><div class="v">3 <small>min</small></div></div>
+      <div><div class="k">Leitura</div><div class="v">4 <small>min</small></div></div>
       <div><div class="k">Seções</div><div class="v">6</div></div>
       <div><div class="k">Fontes</div><div class="v">6</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -495,7 +495,7 @@
 <li><b>Ele mostra evidências, não uma nota.</b> Cada número vem do Routing Information Service do RIPE NCC, com a fonte e o horário em que foi consultado. Quando uma fonte não responde, ele avisa em vez de chutar.</li>
 <li><b>Está pronto para a era pós-quântica.</b> Seu navegador se conecta por TLS 1.3 com a troca híbrida X25519 + ML-KEM-768, via HTTP/2 e HTTP/3, e o meu próprio <a href="https://pq.akcin.net/">PQ Ready</a> o classifica como pronto.</li>
 <li><b>Trata todas as redes do mesmo jeito,</b> inclusive a da EdgeUno. O código é open source, com licença BSD.</li>
-</ul><figure class="post-visual"><figcaption>O que o Derbent verifica</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Visibilidade</summary><p>Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6.</p></details><details class="visual-step" open><summary>Vizinhos</summary><p>Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial.</p></details><details class="visual-step" open><summary>Registros</summary><p>Se os anúncios BGP batem com as rotas registradas no IRR.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura.</p></details></div></figure>
+</ul><figure class="post-visual"><figcaption>O que o Derbent verifica</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Visibilidade</summary><p>Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6.</p></details><details class="visual-step" open><summary>Vizinhos</summary><p>Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial.</p></details><details class="visual-step" open><summary>Caminhos</summary><p>Uma amostra dos caminhos AS observados até um prefixo, agrupados e ordenados pela frequência.</p></details><details class="visual-step" open><summary>Registros</summary><p>Se os anúncios BGP batem com as rotas registradas no IRR.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura.</p></details></div></figure>
 
 <p>Quem opera uma rede faz as mesmas perguntas toda semana. Meu prefixo novo aparece em todo lugar ou só em alguns? O ROA que acabei de criar bate mesmo com o anúncio? Com quais redes essa rede se conecta? Os registros de roteamento dizem o mesmo que o BGP? Os dados para responder tudo isso são públicos, mas estão espalhados por várias APIs, e ler JSON cru às duas da manhã não tem graça nenhuma.</p>
 
@@ -508,9 +508,10 @@
 <ol>
 <li><b>Para uma rede (ASN):</b> quem é o titular, quantos prefixos IPv4 e IPv6 o mundo enxerga, quantos dos coletores de rotas do RIPE a veem, uma amostra dos vizinhos desenhada como grafo e se os anúncios batem com o que ela registrou nos registros de roteamento (IRR).</li>
 <li><b>Para um endereço IP ou prefixo:</b> se está anunciado, quais redes o originam e uma verificação RPKI para cada origem: válida, inválida ou sem ROA que a cubra.</li>
+<li><b>Para um prefixo, os caminhos que ele percorre:</b> o Derbent pode carregar uma amostra dos caminhos AS que os coletores do RIPE viram até ele, agrupados e ordenados pela quantidade de vezes que cada um apareceu. Assim você vê quais redes ficam entre os coletores e a origem. A ordem é a que o BGP anunciou, não um contrato entre essas redes.</li>
 <li><b>Uma verificação rápida de origem:</b> informe um ASN e um prefixo e ele diz se o RPKI autoriza esse par.</li>
 </ol>
-<p>A página funciona em português, inglês, espanhol e turco, e tudo o que ela mostra também sai em JSON, então dá para usar a partir de um script.</p>
+<p>A versão 0.3 divide cada relatório em abas: visão geral, prefixos relacionados, caminhos, segurança do roteamento e as evidências brutas. Clique em qualquer rede ou prefixo de um relatório para consultá-lo em seguida. As suas buscas recentes ficam só no seu navegador, e dá para apagá-las. A página funciona em português, inglês, espanhol e turco, e tudo o que ela mostra também sai em JSON, então dá para usar a partir de um script.</p>
 
 <h2 id="o-que-ele-no-afirma">O que ele não afirma</h2>
 <p>Ferramentas de roteamento adoram dar uma única nota de saúde. O Derbent não tem uma, porque não existe um jeito honesto de calculá-la. Em vez disso, ele toma cuidado com o que os dados significam. Os dados do RIS são uma fotografia, não uma transmissão ao vivo. Duas redes serem vizinhas não diz nada sobre quem paga quem. O RPKI verifica quem pode originar um prefixo, não o caminho inteiro, por isso o Derbent nunca chama algo de sequestro ou de vazamento de rotas. E uma fonte que não respondeu aparece como indisponível, nunca como zero.</p>
@@ -522,7 +523,8 @@
 <h2 id="experimente">Experimente</h2>
 <p>Abra <a href="https://bgp.akcin.net/">bgp.akcin.net</a> e digite o seu ASN. Pelo terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Ou rode a sua própria cópia. É um único programa pequeno em Go, sem banco de dados:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
@@ -567,7 +569,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-13T00:03+00:00">2026-12-13 00:03 UTC</time> · v1.122</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T00:13+00:00">2026-12-13 00:13 UTC</time> · v1.123</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";
