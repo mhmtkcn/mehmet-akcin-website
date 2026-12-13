@@ -5,6 +5,12 @@ articles in this repository. English, Turkish, Spanish and Portuguese
 share the same generator. The published files are committed for GitHub
 Pages; edit the sources rather than generated pages.
 
+> **Before production use.** Use the software in this repository at your own
+> risk. We recommend testing each release in a staging environment that
+> mirrors production. In particular, validate the build and review what data
+> each tool sends to external services. See the [Bekchi
+> license](bekchi/License.txt) for terms specific to Bekchi.
+
 ## Build
 
 Use Python 3.12 and install the image-generation dependency:
