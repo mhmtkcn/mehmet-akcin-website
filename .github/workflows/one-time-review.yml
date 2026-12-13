@@ -1,0 +1,65 @@
+name: One-time repository review
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/vendor-neutral-content'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit public repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          pattern='openai|chatgpt|claude|anthropic'
+          scan() {
+            local repo="$1" folder="$2"
+            echo "REPO: $repo"
+            git -C "$folder" rev-parse HEAD
+            git -C "$folder" ls-files | grep -Ei "$pattern" || true
+            git -C "$folder" grep -Iil -E "$pattern" -- . ':!.github/workflows/one-time-review.yml' || test "$?" = 1
+            echo "END: $repo"
+          }
+          scan "mehmet-akcin-website (proposed)" .
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for repo in derbent ferman-dns hekim homebrew-tap kalkan menzil peyk-dns piri pq sancak zamantp; do
+            if git clone --quiet --depth=1 "https://github.com/mhmtkcn/$repo.git" "$tmp/$repo"; then
+              scan "$repo" "$tmp/$repo"
+            else
+              echo "FAILED: $repo"
+            fi
+          done
+  rebuild:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'maintenance/vendor-neutral-content'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: maintenance/vendor-neutral-content
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements-build.txt
+      - name: Rebuild and validate
+        run: |
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct HEAD)"
+          python build.py
+          python -m unittest discover -s tests -v
+      - name: Commit generated pages to review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate multilingual static pages"
+            git push origin HEAD:refs/heads/maintenance/vendor-neutral-content
+          fi
