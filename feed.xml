@@ -13,8 +13,8 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/derbent-bgp-checkup/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.</description>
-    <content:encoded><![CDATA[<p><i>Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, whether the registries agree and whether RPKI allows it. Every answer comes with its source.</i></p><h2>The short version</h2>
+    <description>Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.</description>
+    <content:encoded><![CDATA[<p><i>Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.</i></p><h2>The short version</h2>
 <ul>
 <li><b>Derbent is a free BGP checkup</b> at <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Type an ASN, an IP address or a prefix and see how the internet routes it.</li>
 <li><b>It shows evidence, not a score.</b> Every number comes from RIPE NCC’s Routing Information Service, with the source and the time it was fetched. When a source doesn’t answer, it says so instead of guessing.</li>
@@ -33,9 +33,10 @@
 <ol>
 <li><b>For a network (ASN):</b> who holds it, how many IPv4 and IPv6 prefixes the world sees, how many of RIPE’s route collectors can see it, a sample of its neighbors drawn as a graph, and whether its announcements match what it has registered in the routing registries (IRR).</li>
 <li><b>For an IP address or prefix:</b> whether it’s announced, which networks originate it, and an RPKI check for each origin: valid, invalid, or not covered by a ROA.</li>
+<li><b>For a prefix, the paths it takes:</b> Derbent can load a sample of the AS paths RIPE’s collectors saw on the way to it, grouped and sorted by how often each one appeared. You see which networks sit between the collectors and the origin. The order is what BGP announced, not a contract between those networks.</li>
 <li><b>A quick origin check:</b> give it an ASN and a prefix and it tells you whether RPKI allows that pair.</li>
 </ol>
-<p>The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.</p>
+<p>Version 0.3 splits each report into tabs: overview, related prefixes, paths, routing security and the raw evidence. Click any network or prefix in a report to look it up next. Your recent searches stay in your own browser, and you can clear them. The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.</p>
 
 <h2>What it doesn’t claim</h2>
 <p>Routing tools love a single health score. Derbent doesn’t have one, because there’s no honest way to make one. Instead it’s careful about what the data means. RIS data is a snapshot, not a live feed. Two networks being neighbors says nothing about who pays whom. RPKI checks who is allowed to originate a prefix, not the whole path, so Derbent never calls something a hijack or a leak. And a source that didn’t answer is shown as unavailable, never as zero.</p>
@@ -47,7 +48,8 @@
 <h2>Try it</h2>
 <p>Open <a href="https://bgp.akcin.net/">bgp.akcin.net</a> and type your own ASN. From a terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Or run your own copy. It’s one small Go program with no database:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>

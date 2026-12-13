@@ -18,7 +18,7 @@ All free and open source, built in his own time. Each states whether it is post-
 
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
-- Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ . Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause)
+- Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ . Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause)
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
@@ -110,7 +110,7 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 # Derbent: A BGP Checkup That Shows Its Evidence
 
-Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, whether the registries agree and whether RPKI allows it. Every answer comes with its source.
+Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.
 
 By Mehmet Akcin, December 13, 2026. URL: https://mehmet.akcin.net/blog/derbent-bgp-checkup/
 
@@ -138,9 +138,11 @@ In the Ottoman Empire, a derbent was a guarded pass on a main road. The villages
 
 - For an IP address or prefix: whether it’s announced, which networks originate it, and an RPKI check for each origin: valid, invalid, or not covered by a ROA.
 
+- For a prefix, the paths it takes: Derbent can load a sample of the AS paths RIPE’s collectors saw on the way to it, grouped and sorted by how often each one appeared. You see which networks sit between the collectors and the origin. The order is what BGP announced, not a contract between those networks.
+
 - A quick origin check: give it an ASN and a prefix and it tells you whether RPKI allows that pair.
 
-The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.
+Version 0.3 splits each report into tabs: overview, related prefixes, paths, routing security and the raw evidence. Click any network or prefix in a report to look it up next. Your recent searches stay in your own browser, and you can clear them. The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.
 
 ## What it doesn’t claim
 
@@ -158,6 +160,7 @@ Open bgp.akcin.net and type your own ASN. From a terminal:
 
 curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
 curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
 Or run your own copy. It’s one small Go program with no database:
 
 git clone https://github.com/mhmtkcn/derbent
@@ -170,6 +173,9 @@ How many of RIPE’s route collectors see the network or prefix, for IPv4 and IP
 
 Neighbors
 A sample of observed adjacent networks. Adjacency is not a commercial relationship.
+
+Paths
+A sample of observed AS paths to a prefix, grouped and sorted by how often they appear.
 
 Registries
 Whether BGP announcements match the routes registered in the IRR.

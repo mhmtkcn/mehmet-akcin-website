@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü, Kuantum Sonrasına Hazır | Mehmet Akcin</title>
-<meta name="description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.">
+<meta name="description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü, Kuantum Sonrasına Hazır | Mehmet Akcin">
-<meta property="og:description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.">
+<meta property="og:description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -60,7 +60,7 @@
       "@id": "https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/#post",
       "headline": "Derbent: Kanıtını Gösteren Bir BGP Check-up’ı",
       "alternativeHeadline": "Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü, Kuantum Sonrasına Hazır | Mehmet Akcin",
-      "description": "Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.",
+      "description": "Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.",
       "inLanguage": "tr",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-tr.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, yönlendirme, ASN sorgulama, kuantum sonrası, açık kaynak",
-      "wordCount": 589,
+      "wordCount": 674,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
@@ -469,7 +469,7 @@
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · BGP</span>
       <h1>Derbent: Kanıtını Gösteren Bir BGP Check-up’ı</h1>
-      <p class="dek">Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.</p>
+      <p class="dek">Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, ona hangi yollardan ulaşıldığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/tr/"><b>Mehmet Akcin</b></a><br>
         <time datetime="2026-12-13">13 Aralık 2026</time> · 3 dk okuma</span></div>
     </header>
@@ -495,7 +495,7 @@
 <li><b>Puan değil, kanıt gösterir.</b> Her sayı RIPE NCC’nin Routing Information Service verisinden gelir ve yanında kaynağı ile alındığı zaman yazar. Bir kaynak cevap vermezse tahmin yürütmez, bunu açıkça söyler.</li>
 <li><b>Kuantum sonrasına hazır.</b> Tarayıcınız onunla HTTP/2 ve HTTP/3 üzerinden, hibrit X25519 + ML-KEM-768 kullanan TLS 1.3 ile konuşur. Kendi aracım <a href="https://pq.akcin.net/">PQ Ready</a> de onu “Hazır” olarak değerlendiriyor.</li>
 <li><b>Her ağa aynı gözle bakar,</b> EdgeUno’nunki dahil. Kod, BSD lisansıyla açık kaynak.</li>
-</ul><figure class="post-visual"><figcaption>Derbent neleri kontrol eder</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Görünürlük</summary><p>RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı.</p></details><details class="visual-step" open><summary>Komşular</summary><p>Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez.</p></details><details class="visual-step" open><summary>Kayıtlar</summary><p>BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı.</p></details></div></figure>
+</ul><figure class="post-visual"><figcaption>Derbent neleri kontrol eder</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Görünürlük</summary><p>RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı.</p></details><details class="visual-step" open><summary>Komşular</summary><p>Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez.</p></details><details class="visual-step" open><summary>Yollar</summary><p>Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış.</p></details><details class="visual-step" open><summary>Kayıtlar</summary><p>BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı.</p></details></div></figure>
 
 <p>Ağ işleten herkes her hafta aynı birkaç soruyu sorar. Yeni prefix’im her yerden görünüyor mu, yoksa sadece bazı yerlerden mi? Az önce oluşturduğum ROA duyuruyla gerçekten eşleşiyor mu? Bu ağın komşuları kimler? Yönlendirme kayıtları BGP’nin söylediğiyle aynı şeyi mi söylüyor? Bunların hepsini cevaplayacak veri herkese açık, ama birkaç farklı API’ye dağılmış durumda. Gece ikide ham JSON okumak da pek keyifli değil.</p>
 
@@ -508,9 +508,10 @@
 <ol>
 <li><b>Bir ağ (ASN) için:</b> sahibinin kim olduğu, dünyanın kaç IPv4 ve IPv6 prefix’ini gördüğü, RIPE’ın rota toplayıcılarından kaçının onu görebildiği, komşularından bir örneklemin grafiği ve duyurularının yönlendirme kayıtlarına (IRR) yazdıklarıyla tutup tutmadığı.</li>
 <li><b>Bir IP adresi ya da prefix için:</b> duyurulup duyurulmadığı, hangi ağların onu kaynak olarak duyurduğu ve her kaynak için bir RPKI kontrolü: geçerli, geçersiz ya da bir ROA kapsamında değil.</li>
+<li><b>Bir prefix için izlediği yollar:</b> Derbent, RIPE toplayıcılarının o prefix’e giderken gördüğü AS yollarından bir örneklem yükleyebilir; yolları gruplar ve her birinin kaç kez görüldüğüne göre sıralar. Böylece toplayıcılarla kaynak ağ arasında hangi ağların durduğunu görürsünüz. Sıralama BGP’nin duyurduğu sıradır; o ağlar arasındaki bir sözleşmeyi göstermez.</li>
 <li><b>Hızlı kaynak kontrolü:</b> bir ASN ile bir prefix verin, RPKI’nin bu ikiliye izin verip vermediğini söylesin.</li>
 </ol>
-<p>Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.</p>
+<p>0.3 sürümü her raporu sekmelere ayırıyor: genel bakış, ilgili prefix’ler, yollar, yönlendirme güvenliği ve ham kanıtlar. Bir rapordaki herhangi bir ağa ya da prefix’e tıklayıp hemen onu sorgulayabilirsiniz. Son aramalarınız yalnızca kendi tarayıcınızda tutulur ve isterseniz silebilirsiniz. Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.</p>
 
 <h2 id="neyi-iddia-etmiyor">Neyi iddia etmiyor?</h2>
 <p>Yönlendirme araçları tek bir “sağlık puanı” vermeyi sever. Derbent’in böyle bir puanı yok, çünkü dürüstçe hesaplamanın bir yolu yok. Onun yerine verinin ne anlama geldiği konusunda dikkatli davranıyor. RIS verisi canlı bir akış değil, bir anlık görüntü. İki ağın komşu olması kimin kime ödeme yaptığı hakkında bir şey söylemez. RPKI yolun tamamını değil, bir prefix’i kimin duyurmaya yetkili olduğunu kontrol eder. Bu yüzden Derbent hiçbir şeye “hijack” ya da “sızıntı” demez. Cevap vermeyen bir kaynak da asla sıfır olarak değil, “alınamadı” olarak gösterilir.</p>
@@ -522,7 +523,8 @@
 <h2 id="deneyin">Deneyin</h2>
 <p><a href="https://bgp.akcin.net/">bgp.akcin.net</a> adresini açıp kendi ASN’nizi yazın. Terminalden:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Ya da kendi kopyanızı çalıştırın. Veritabanı gerektirmeyen, küçük tek bir Go programı:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
@@ -567,7 +569,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-13T00:03+00:00">2026-12-13 00:03 UTC</time> · v1.122</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-13T00:13+00:00">2026-12-13 00:13 UTC</time> · v1.123</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derbent: Free, Open-Source BGP and RPKI Checkup, Post-Quantum Ready | Mehmet Akcin</title>
-<meta name="description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.">
+<meta name="description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Derbent: Free, Open-Source BGP and RPKI Checkup, Post-Quantum Ready | Mehmet Akcin">
-<meta property="og:description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.">
+<meta property="og:description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.">
 <meta property="og:url" content="https://mehmet.akcin.net/blog/derbent-bgp-checkup/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -60,7 +60,7 @@
       "@id": "https://mehmet.akcin.net/blog/derbent-bgp-checkup/#post",
       "headline": "Derbent: A BGP Checkup That Shows Its Evidence",
       "alternativeHeadline": "Derbent: Free, Open-Source BGP and RPKI Checkup, Post-Quantum Ready | Mehmet Akcin",
-      "description": "Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.",
+      "description": "Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.",
       "inLanguage": "en",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/derbent-bgp-checkup/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-en.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, routing diagnostics, ASN lookup, post-quantum, ML-KEM, open source",
-      "wordCount": 701,
+      "wordCount": 802,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -477,13 +477,13 @@
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · BGP</span>
       <h1>Derbent: A BGP Checkup That Shows Its Evidence</h1>
-      <p class="dek">Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, whether the registries agree and whether RPKI allows it. Every answer comes with its source.</p>
+      <p class="dek">Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-13">December 13, 2026</time> · 3 min read</span></div>
+        <time datetime="2026-12-13">December 13, 2026</time> · 4 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 13, 2026</div></div>
-      <div><div class="k">Reading time</div><div class="v">3 <small>min</small></div></div>
+      <div><div class="k">Reading time</div><div class="v">4 <small>min</small></div></div>
       <div><div class="k">Sections</div><div class="v">6</div></div>
       <div><div class="k">Sources</div><div class="v">6</div></div>
       <div><div class="k">Languages</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -503,7 +503,7 @@
 <li><b>It shows evidence, not a score.</b> Every number comes from RIPE NCC’s Routing Information Service, with the source and the time it was fetched. When a source doesn’t answer, it says so instead of guessing.</li>
 <li><b>It’s post-quantum ready.</b> Your browser talks to it over TLS 1.3 with hybrid X25519 + ML-KEM-768, over HTTP/2 and HTTP/3, and my own <a href="https://pq.akcin.net/">PQ Ready</a> rates it Ready.</li>
 <li><b>It treats every network the same,</b> including EdgeUno’s. The code is open source under the BSD license.</li>
-</ul><figure class="post-visual"><figcaption>What Derbent checks</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Visibility</summary><p>How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6.</p></details><details class="visual-step" open><summary>Neighbors</summary><p>A sample of observed adjacent networks. Adjacency is not a commercial relationship.</p></details><details class="visual-step" open><summary>Registries</summary><p>Whether BGP announcements match the routes registered in the IRR.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Whether each origin network is authorized by a ROA: valid, invalid or not covered.</p></details></div></figure>
+</ul><figure class="post-visual"><figcaption>What Derbent checks</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Visibility</summary><p>How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6.</p></details><details class="visual-step" open><summary>Neighbors</summary><p>A sample of observed adjacent networks. Adjacency is not a commercial relationship.</p></details><details class="visual-step" open><summary>Paths</summary><p>A sample of observed AS paths to a prefix, grouped and sorted by how often they appear.</p></details><details class="visual-step" open><summary>Registries</summary><p>Whether BGP announcements match the routes registered in the IRR.</p></details><details class="visual-step" open><summary>RPKI</summary><p>Whether each origin network is authorized by a ROA: valid, invalid or not covered.</p></details></div></figure>
 
 <p>Anyone who runs a network asks the same few questions every week. Is my new prefix visible everywhere, or only in some places? Did the ROA I just created actually match the announcement? Who is this network next to? Do the routing registries say what BGP says? The data to answer all of them is public, but it’s spread across a handful of APIs, and reading the raw JSON at two in the morning is no fun.</p>
 
@@ -516,9 +516,10 @@
 <ol>
 <li><b>For a network (ASN):</b> who holds it, how many IPv4 and IPv6 prefixes the world sees, how many of RIPE’s route collectors can see it, a sample of its neighbors drawn as a graph, and whether its announcements match what it has registered in the routing registries (IRR).</li>
 <li><b>For an IP address or prefix:</b> whether it’s announced, which networks originate it, and an RPKI check for each origin: valid, invalid, or not covered by a ROA.</li>
+<li><b>For a prefix, the paths it takes:</b> Derbent can load a sample of the AS paths RIPE’s collectors saw on the way to it, grouped and sorted by how often each one appeared. You see which networks sit between the collectors and the origin. The order is what BGP announced, not a contract between those networks.</li>
 <li><b>A quick origin check:</b> give it an ASN and a prefix and it tells you whether RPKI allows that pair.</li>
 </ol>
-<p>The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.</p>
+<p>Version 0.3 splits each report into tabs: overview, related prefixes, paths, routing security and the raw evidence. Click any network or prefix in a report to look it up next. Your recent searches stay in your own browser, and you can clear them. The page works in English, Spanish, Portuguese and Turkish, and everything on it is also available as JSON, so you can use it from a script.</p>
 
 <h2 id="what-it-doesnt-claim">What it doesn’t claim</h2>
 <p>Routing tools love a single health score. Derbent doesn’t have one, because there’s no honest way to make one. Instead it’s careful about what the data means. RIS data is a snapshot, not a live feed. Two networks being neighbors says nothing about who pays whom. RPKI checks who is allowed to originate a prefix, not the whole path, so Derbent never calls something a hijack or a leak. And a source that didn’t answer is shown as unavailable, never as zero.</p>
@@ -530,7 +531,8 @@
 <h2 id="try-it">Try it</h2>
 <p>Open <a href="https://bgp.akcin.net/">bgp.akcin.net</a> and type your own ASN. From a terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>Or run your own copy. It’s one small Go program with no database:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
@@ -575,7 +577,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T00:03+00:00">2026-12-13 00:03 UTC</time> · v1.122</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T00:13+00:00">2026-12-13 00:13 UTC</time> · v1.123</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

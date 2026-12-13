@@ -17,9 +17,10 @@
 <ol>
 <li><b>Para una red (ASN):</b> quién la tiene, cuántos prefijos IPv4 e IPv6 ve el mundo, cuántos de los colectores de rutas de RIPE la ven, una muestra de sus vecinos dibujada como grafo y si sus anuncios coinciden con lo que tiene registrado en los registros de enrutamiento (IRR).</li>
 <li><b>Para una dirección IP o un prefijo:</b> si está anunciado, qué redes lo originan y una verificación RPKI para cada origen: válido, inválido o sin ROA que lo cubra.</li>
+<li><b>Para un prefijo, las rutas que toma:</b> Derbent puede cargar una muestra de los caminos AS que los colectores de RIPE vieron hacia él, agrupados y ordenados según cuántas veces apareció cada uno. Así ves qué redes hay entre los colectores y el origen. El orden es el que anunció BGP, no un contrato entre esas redes.</li>
 <li><b>Una verificación rápida de origen:</b> dale un ASN y un prefijo y te dice si RPKI autoriza esa pareja.</li>
 </ol>
-<p>La página funciona en español, inglés, portugués y turco, y todo lo que muestra también está disponible en JSON, así que puedes usarla desde un script.</p>
+<p>La versión 0.3 divide cada informe en pestañas: resumen, prefijos relacionados, rutas, seguridad del enrutamiento y la evidencia sin procesar. Haz clic en cualquier red o prefijo de un informe para consultarlo enseguida. Tus búsquedas recientes se guardan solo en tu navegador y puedes borrarlas. La página funciona en español, inglés, portugués y turco, y todo lo que muestra también está disponible en JSON, así que puedes usarla desde un script.</p>
 
 <h2>Lo que no afirma</h2>
 <p>A las herramientas de enrutamiento les encanta dar un solo puntaje de salud. Derbent no tiene uno, porque no hay una forma honesta de calcularlo. En cambio, es cuidadoso con lo que significan los datos. Los datos de RIS son una foto, no una transmisión en vivo. Que dos redes sean vecinas no dice nada sobre quién le paga a quién. RPKI verifica quién está autorizado a originar un prefijo, no la ruta completa, así que Derbent nunca dice que algo es un secuestro o una fuga de rutas. Y una fuente que no respondió aparece como no disponible, nunca como cero.</p>
@@ -31,7 +32,8 @@
 <h2>Pruébalo</h2>
 <p>Abre <a href="https://bgp.akcin.net/">bgp.akcin.net</a> y escribe tu propio ASN. Desde una terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
-curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
 <p>O corre tu propia copia. Es un solo programa pequeño en Go, sin base de datos:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
