@@ -302,7 +302,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
-<li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. That mode isn’t switched on yet.</li>
+<li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.</li>
 <li><b>0.6.7, December 13, 2026.</b> More room for the map: hide the menu and the map fills the screen, and on phones it becomes a drawer at the bottom. The controls are grouped into sections you can fold away, search sits at the top, <kbd>/</kbd> jumps to it, and the map draws faster.</li>
 <li><b>0.6.6, December 13, 2026.</b> Markers you can tell apart at a glance: blue squares for data centers, violet diamonds for exchanges and a seismic-wave icon for earthquakes. One satellite layer with filters by constellation, operator, hardware type and launch year, plus historical aircraft and shipping density.</li>
 <li><b>0.6.5, December 13, 2026.</b> Owners for 40 cables, up from 12: more operator disclosures, plus a weekly refresh from Wikidata where no disclosure exists. Starlink position estimates are now collected automatically, and still only appear when you switch the layer on. Returning visitors always get the latest data.</li>
