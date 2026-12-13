@@ -182,7 +182,6 @@ document.querySelectorAll('.copy').forEach(function (b) {{
     (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () {{
       b.textContent = b.dataset.done; setTimeout(function () {{ b.textContent = label; }}, 1600);
     }}).catch(function () {{}});
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({{path: 'event/install-copy/' + c.split('/').pop(), title: 'Install copied', event: true}});
   }});
 }});
 </script>"""
