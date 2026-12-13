@@ -71,19 +71,6 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Derbent’teki her yönlendirme, kayıt ve RPKI sonucu RIPE NCC’nin işlettiği <a href="https://stat.ripe.net/">RIPEstat</a>’ten gelir; arkasındaki rota toplayıcı verisi de RIPE NCC’nin <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> hizmetinden. Bu hizmet, dünyanın dört bir yanından yüzlerce ağın BGP akışlarını onunla paylaşması sayesinde var. Derbent bu veriyi <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat kullanım koşulları</a> çerçevesinde, ticari olmayan amaçla kullanıyor ve her rapor, her sayıyı kaynağına ve alındığı zamana bağlıyor. RIPE NCC’ye ve RIS ile eşleşen her ağa teşekkürler.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Mihenk: Müşteri Konisinin Ötesinde (BETA)</title>
-    <link>https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/</link>
-    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/</guid>
-    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
-    <dc:creator>Mehmet Akcin</dc:creator>
-    <description>BETA — Açık kaynaklı internet performans endeksi. Büyük bir ağ mutlaka hızlı veya güvenilir değildir. Mihenk farklı bir soruyla başlıyor: Ağ ne kadar iyi çalışıyor?</description>
-    <content:encoded><![CDATA[<p><i>Büyük bir ağ mutlaka hızlı veya güvenilir değildir. Mihenk farklı bir soruyla başlıyor: Ağ ne kadar iyi çalışıyor?</i></p><p><strong>BETA — Deneysel araştırma; canlı sıralamalar henüz doğrulanmadı.</strong></p>
-<p>Müşteri konileri internetin yapısı hakkında önemli bilgiler verir. Ancak hangi ağın daha düşük gecikme, daha az paket kaybı ya da daha güvenilir bağlantı sunduğunu söylemez. Mihenk’i bu farkı araştırmak için başlattım.</p>
-<h2>Bugün ne ölçülüyor?</h2><p>İlk Python motoru, RIPE Atlas’ın kök sunuculara yönelik açık ICMP ölçümlerini kullanıyor; IPv4 ve IPv6 ayrı değerlendiriliyor. Medyan gidiş-dönüş süresi, yüksek yüzdelik gecikme ve gözlenen paket kaybı puanlanıyor; prob, kaynak öneki ve ölçüm günü için asgari kapsama şartları var. Puanlar ülke içindeki uygun ağlara göre hesaplanıyor. Kök sunucu erişimi tek başına ağ kalitesini veya bir transit bölümünün performansını göstermez.</p>
-<h2>Sırada ne var?</h2><p>Yurt içi ve yurt dışı ölçümler, karşılaştırılabilir erişim ağları, veri aktarım hızı, kesinti verileri, yönlendirme güvenliği ve belirsizlik tahminleri. Ağ büyüklüğü ve topoloji performansın yerine geçmemeli. miami.akcin.net/mihenk/ adresinde planlanan arayüz henüz yayında değil; doğrulanmış ülke sıralamaları da yayımlanmadı.</p>
-<p>Kod Apache 2.0 lisansıyla açık. EdgeUno dahil her ağ için aynı kurallar uygulanacak; yöntem, kapsama ve sınırlamalar herkese açık olacak. <a href="https://github.com/mhmtkcn/mihenk">Kaynak kodunu inceleyin ve katkıda bulunun</a>.</p>]]></content:encoded>
-  </item>
-  <item>
     <title>Nabız: Sunucunun Nabzını Tutmak</title>
     <link>https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</guid>

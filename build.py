@@ -644,7 +644,6 @@ RELATED = {
     "latam-data-centers": ("ceremony", "ai-desktop"),
     "nsa-post-quantum": ("ceremony", "kalkan"),
     "piri": ("derbent", "latam-data-centers"),
-    "mihenk": ("piri", "derbent"),
 }
 
 def related_links(p, l, posts):
@@ -910,7 +909,7 @@ def strip_html(h):
 def build_llms(posts):
     facts = """# Mehmet Akcin
 
-> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Mihenk, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -930,7 +929,6 @@ All free and open source, built in his own time. Each states whether it is post-
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
 - Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ (version 0.4.0; summary for LLMs at https://bgp.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause). Data: RIPE NCC RIPEstat and RIS, under the RIPEstat terms and conditions.
 - piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm and satellite layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 1.0.0; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak and GCAT (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
-- Mihenk (BETA): experimental country-relative ASN performance research using public RIPE Atlas root-server reachability measurements, separately for IPv4 and IPv6. Live rankings are not validated. Source: https://github.com/mhmtkcn/mihenk (Apache-2.0). Dashboard planned at miami.akcin.net/mihenk/.
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
