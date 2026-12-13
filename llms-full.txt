@@ -157,6 +157,8 @@ Not yet: two things that aren’t up to me. The certificate is still signed with
 
 ## What’s changed
 
+- Site update, December 13, 2026. The appearance menu is now a clear day/night button in the top bar: one click cycles Auto, Day and Night. The site also tells search engines and AI assistants what it is, with a share image made from a real report, structured data, a plain-text summary at bgp.akcin.net/llms.txt and a short description for browsers without JavaScript.
+
 - 0.4, December 13, 2026. Faster. Results now appear piece by piece as each source answers, through the new streaming endpoint /api/v1/diagnose-stream, instead of after the slowest one. Identical lookups share a single request to RIPEstat, recent answers are cached for five minutes, and the page itself is smaller and cached by your browser. Very large networks can still take a while, because the speed of the first lookup depends on RIPEstat.
 
 - 0.3.1, December 13, 2026. Day, night or system appearance, remembered in your browser. The page now shows its version, build time and code revision, also available at /api/v1/version. A feedback form opens a ready-made email in your own mail app; Derbent itself sends and stores nothing.

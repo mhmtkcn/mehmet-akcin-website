@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-es.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, diagnóstico de enrutamiento, consulta ASN, poscuántico, código abierto",
-      "wordCount": 1208,
+      "wordCount": 1285,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -472,11 +472,11 @@
       <h1>Derbent: un chequeo de BGP que muestra su evidencia</h1>
       <p class="dek">Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/es/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-13">13 de diciembre de 2026</time> · 5 min de lectura</span></div>
+        <time datetime="2026-12-13">13 de diciembre de 2026</time> · 6 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">13 de diciembre de 2026</div></div>
-      <div><div class="k">Lectura</div><div class="v">5 <small>min</small></div></div>
+      <div><div class="k">Lectura</div><div class="v">6 <small>min</small></div></div>
       <div><div class="k">Secciones</div><div class="v">8</div></div>
       <div><div class="k">Fuentes</div><div class="v">7</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -523,6 +523,7 @@
 
 <h2 id="qu-ha-cambiado">Qué ha cambiado</h2>
 <ul>
+<li><b>Actualización del sitio, 13 de diciembre de 2026.</b> El menú de apariencia ahora es un botón de día/noche bien visible en la barra superior: cada clic alterna entre Automático, Día y Noche. El sitio también les explica a los buscadores y asistentes de IA de qué se trata, con una imagen para compartir hecha a partir de un informe real, datos estructurados, un resumen en texto plano en <a href="https://bgp.akcin.net/llms.txt">bgp.akcin.net/llms.txt</a> y una breve descripción para navegadores sin JavaScript.</li>
 <li><b>0.4, 13 de diciembre de 2026.</b> Más rápido. Los resultados ahora aparecen por partes, a medida que responde cada fuente, gracias al nuevo endpoint de transmisión <code>/api/v1/diagnose-stream</code>, en lugar de esperar a la más lenta. Las consultas idénticas comparten una sola solicitud a RIPEstat, las respuestas recientes se guardan cinco minutos y la página es más liviana y tu navegador la guarda en caché. Las redes muy grandes todavía pueden tardar, porque la velocidad de la primera consulta depende de RIPEstat.</li>
 <li><b>0.3.1, 13 de diciembre de 2026.</b> Apariencia de día, de noche o la del sistema, que tu navegador recuerda. La página ahora muestra su versión, la hora de compilación y la revisión del código, también disponibles en <code>/api/v1/version</code>. Un formulario de comentarios abre un correo ya redactado en tu propia aplicación de correo; Derbent no envía ni guarda nada.</li>
 <li><b>0.3, 12 de diciembre de 2026.</b> Informes divididos en pestañas, con clic para consultar cualquier red o prefijo. Caminos AS observados para un prefijo, con el nuevo <code>/api/v1/paths</code>. Prefijos relacionados, verificaciones RPKI individuales y búsquedas recientes guardadas solo en tu navegador.</li>
@@ -583,7 +584,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:45+00:00">2026-12-13 00:45 UTC</time> · v1.128</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:53+00:00">2026-12-13 00:53 UTC</time> · v1.129</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
