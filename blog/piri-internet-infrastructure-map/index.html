@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-en.png",
       "keywords": "internet infrastructure map, subsea cables, terrestrial fibre, submarine cable map, data centers, internet exchange points, PeeringDB, Infrapedia, open data, post-quantum",
-      "wordCount": 2071,
+      "wordCount": 2076,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -511,7 +511,7 @@
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
 <li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
 <li><b>What’s different.</b> No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
-<li><b>How it stays current.</b> Infrastructure data refreshes every week and earthquakes and storms every 30 minutes, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
+<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
 <li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
 </ul><figure class="post-visual"><figcaption>How piri builds itself every week</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Collect</summary><p>Download data centers and exchanges from PeeringDB, cables and landing stations from TeleGeography, and African fibre from AfTerFibre.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Clean</summary><p>Merge cable segments, place each exchange at its most central building, and drop records with no location.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Publish</summary><p>Write plain map files and commit them; a weekly GitHub job repeats this on its own.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Explore</summary><p>The map loads those files over post-quantum TLS. No server code, no database, no accounts.</p></details></div></figure>
 
@@ -628,7 +628,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T01:41+00:00">2026-12-13 01:41 UTC</time> · v1.136</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T02:04+00:00">2026-12-13 02:04 UTC</time> · v1.137</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
