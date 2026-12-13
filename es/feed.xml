@@ -513,7 +513,7 @@ sudo hekim -dry-run run</code></pre>
     <description>Los cinco skills de IA que más uso: una junta asesora de IA, primeros principios, humanizer, asistente en el navegador y el creador de skills. Cómo uso cada uno.</description>
     <content:encoded><![CDATA[<p><i>Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y el skill que escribe skills. Qué hace cada uno y la regla que no negocio: la IA discute, yo decido.</i></p><h2>En pocas palabras</h2>
 <ul>
-<li><b>Qué es un skill.</b> Una carpeta con instrucciones que le enseña al asistente de IA a hacer un tipo de trabajo tal como yo lo quiero. El asistente de IA lo carga solo cuando ese trabajo aparece.</li>
+<li><b>Qué es un skill.</b> Una carpeta con instrucciones que le enseña a el asistente de IA a hacer un tipo de trabajo tal como yo lo quiero. el asistente de IA lo carga solo cuando ese trabajo aparece.</li>
 <li><b>Por qué importa.</b> Sin skills, yo repetía las mismas preferencias en cada conversación. Con ellos, mi forma de trabajar queda escrita una vez y se usa siempre.</li>
 <li><b>Los cinco que más uso.</b> Dos los escribí yo (una junta asesora y una rutina de primeros principios), uno hace que el texto de la IA suene humano, uno trabaja en mi navegador y otro escribe skills nuevos.</li>
 <li><b>La regla que no negocio.</b> La IA discute; yo decido. Ninguno de estos skills toma una decisión por mí.</li>
