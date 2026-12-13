@@ -294,6 +294,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Neler değişti?</h2>
 <ul>
+<li><b>0.6.4, 13 Aralık 2026.</b> Yer ve uzay katmanlarının her biri artık verisinin eksik, eski ya da hatalı olup olmadığını açıkça söylüyor; bir de Yeniden dene düğmesi var. Perde arkasında her derleme haritanın indirme bütçesini aşmadığını kontrol ediyor ve yalnızca açıkça listelenmiş dosyalar yayımlanıyor.</li>
 <li><b>0.6.3, 13 Aralık 2026.</b> 23 şehre 3D olarak uçun; veri merkezlerinin çevresindeki binalar OpenStreetMap’teki gerçek yükseklikleriyle görünüyor. piri arama motorları ve yapay zekâ asistanları için de daha okunur hale geldi: kendi verisinden çizilen bir paylaşım görseli ve bir <code>llms.txt</code> eklendi.</li>
 <li><b>0.6.2, 13 Aralık 2026.</b> Kablonun sahibi kim: Ayrıntılarda artık bildirilen sahipler, kanıtın türü ve tarihi görünüyor; açıklama kısmi ya da eskiyse bir not da ekleniyor. Şimdilik 12 kablonun sahiplik bilgisi, Google Cloud, Meta, Telxius, Seaborn Networks ve Global Cloud Xchange’in kamuya açık açıklamalarından derlendi.</li>
 <li><b>0.6.1, 13 Aralık 2026.</b> Güvenilir haftalık anlık görüntüler: Boş, bozuk ya da geçen haftaya göre çok daha az kayıtla gelen bir kaynak reddediliyor ve son sağlam kopya yerinde kalıyor. Alt bilgi her kaynağın ne kadar güncel olduğunu gösteriyor. Küre artık ilk açılışta görünüyor; Blue Marble ve arazi görünümleri çalışıyor. Her kaynak artık haritanın üzerinde de anılıyor.</li>
