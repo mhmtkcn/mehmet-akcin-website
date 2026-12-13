@@ -638,7 +638,7 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
-- 0.7.0, December 13, 2026. The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. That mode isn’t switched on yet.
+- 0.7.0, December 13, 2026. The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.
 
 - 0.6.7, December 13, 2026. More room for the map: hide the menu and the map fills the screen, and on phones it becomes a drawer at the bottom. The controls are grouped into sections you can fold away, search sits at the top, / jumps to it, and the map draws faster.
 
