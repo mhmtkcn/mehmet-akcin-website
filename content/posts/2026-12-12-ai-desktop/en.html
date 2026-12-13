@@ -5,7 +5,7 @@
 <h2>Why Qwen comes last</h2>
 <p>It’s a question of space. I’d try the 17 GB Gemma download for a screenshot before loading a roughly 98 GB Qwen file. Those are file sizes, not total memory use. The operating system, image processing and conversation history need room too. Start with one model and a 4,096-token context on either machine.</p><p>For Qwen, the table links to an IQ3_M file, not the version tested below. The same publisher’s Q4_K_M file alone is about 131 GB. Check the format before downloading and use a compatible vision projector for images.</p>
 <h2>Where we have speed data</h2>
-<p>I found a head-to-head test for two of the five: OpenAI’s GPT-OSS 120B and Alibaba’s Qwen 3.8 Flash Next. I don’t have comparable figures for Gemma, Devstral or Llama on this pair of machines.</p>
+<p>I found a head-to-head test for two of the five: GPT-OSS 120B and Alibaba’s Qwen 3.8 Flash Next. I don’t have comparable figures for Gemma, Devstral or Llama on this pair of machines.</p>
 <p>Apple's M4 Max with a 40-core GPU has 546 GB/s of memory bandwidth; Spark has 273 GB/s. Think of that as how much data the chip can move each second. The Mac has twice the bandwidth, but that doesn't mean it is twice as fast at everything.</p>
 <p>A useful <a href="https://aimultiple.com/dgx-spark-alternatives">independent test by AIMultiple</a> ran both models on both computers with llama.cpp, using Metal on the Mac and CUDA on Spark. It fed each model 8,192 input tokens and requested 1,024 output tokens. The charts use these published measurements, not tests I ran myself. The weights were MXFP4 for GPT-OSS and mixed 4.27-bit for Qwen. One model ran at a time.</p>
 <!--benchmark-->

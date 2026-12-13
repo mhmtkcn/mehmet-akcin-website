@@ -632,9 +632,9 @@ def visual_panel(p, l):
     return "".join(out)
 
 RELATED = {
-    "ai-desktop": ("claude-skills", "latam-data-centers"),
-    "claude-skills": ("ai-desktop", "deha"),
-    "deha": ("claude-skills", "bekchi"),
+    "ai-desktop": ("ai-skills", "latam-data-centers"),
+    "ai-skills": ("ai-desktop", "deha"),
+    "deha": ("ai-skills", "bekchi"),
     "bekchi": ("hekim", "kalkan"),
     "hekim": ("nabiz", "kalkan"),
     "kalkan": ("hekim", "nsa-post-quantum"),
@@ -888,8 +888,7 @@ def build_sitemap(posts):
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{out}</urlset>\n')
 
 def build_robots():
-    bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User",
-            "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
+    bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
     txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt\n\n"
     txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
     write("/robots.txt", txt)

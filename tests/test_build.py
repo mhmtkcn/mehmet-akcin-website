@@ -162,7 +162,7 @@ class SiteBuildTest(unittest.TestCase):
         self.assertIn("48.29 tok/s", text)
         self.assertIn("14.31 s", text)
         self.assertNotIn(".cmap{width:", text)
-        self.assertIn("OAI-SearchBot", (self.site / "robots.txt").read_text())
+        self.assertIn("User-agent: *\nAllow: /", (self.site / "robots.txt").read_text())
 
     def test_no_third_party_assets(self):
         """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
