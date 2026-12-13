@@ -353,50 +353,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/piri/"/>
   </url>
   <url>
-    <loc>https://mehmet.akcin.net/tools/mihenk/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/mihenk/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/tr/tools/mihenk/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/mihenk/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/es/tools/mihenk/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/mihenk/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/pt/tools/mihenk/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/mihenk/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/mihenk/"/>
-  </url>
-  <url>
     <loc>https://mehmet.akcin.net/tools/deha/</loc>
     <lastmod>2026-12-12</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/deha/"/>
@@ -923,50 +879,6 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/blog/mihenk-internet-performance-index/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-  </url>
-  <url>
-    <loc>https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/mihenk-internet-performans-endeksi/"/>
-    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mihenk-indice-rendimiento-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/mihenk-indice-desempenho-internet/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/mihenk-internet-performance-index/"/>
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</loc>
