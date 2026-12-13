@@ -71,6 +71,112 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Derbent’teki her yönlendirme, kayıt ve RPKI sonucu RIPE NCC’nin işlettiği <a href="https://stat.ripe.net/">RIPEstat</a>’ten gelir; arkasındaki rota toplayıcı verisi de RIPE NCC’nin <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> hizmetinden. Bu hizmet, dünyanın dört bir yanından yüzlerce ağın BGP akışlarını onunla paylaşması sayesinde var. Derbent bu veriyi <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat kullanım koşulları</a> çerçevesinde, ticari olmayan amaçla kullanıyor ve her rapor, her sayıyı kaynağına ve alındığı zamana bağlıyor. RIPE NCC’ye ve RIS ile eşleşen her ağa teşekkürler.</p>]]></content:encoded>
   </item>
   <item>
+    <title>Nabız: Sunucunun Nabzını Tutmak</title>
+    <link>https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar post-kuantum TLS ile Slack’e ya da webhook’a gider.</description>
+    <content:encoded><![CDATA[<p><i>Hekim sunucularımı yamalı tutuyor. Nabız ise nabzı tutan el: işlemciyi, belleği, diskleri, bant genişliğini ve servisleri izleyen, bir şey ters gittiğinde ve düzeldiğinde Slack’ten haber veren küçük bir bekçi.</i></p><h2>Kısaca</h2>
+<ul>
+<li><b>Nedir?</b> Nabız, Linux sunucular için küçük, açık kaynak bir bekçi. Tek bir Go dosyası; yalnızca standart kütüphane, merkezi sunucu yok, telemetri yok.</li>
+<li><b>Neyi izler?</b> İşlemci, bellek, swap, disk alanı ve inode’lar, her iki yöndeki ağ bant genişliği, arayüz durumu ve adını verdiğiniz systemd servisleri.</li>
+<li><b>Nasıl haber verir?</b> Bir şey ters gidince Slack’e ya da kendi webhook’unuza bir mesaj, sorun sürdükçe saatte bir hatırlatma, düzelince tek bir mesaj.</li>
+<li><b>Sakin olacak şekilde tasarlandı.</b> Tek bir sıçrama kimseyi uyandırmaz. Üst üste üç kötü ölçüm bekler ve “düzeldi” demek için durumun gerçekten iyileşmesini bekler.</li>
+<li><b>Post-kuantum uyarılar.</b> Uyarılar hibrit ML-KEM anahtar değişimli TLS 1.3 ile gider; katı modda bu yoksa hiç gönderilmez.</li>
+</ul>
+
+<p>Hatırladığım her kesinti sessizce başladı. Hafta sonu dolan bir disk, her zamankinden biraz hızlı büyüyen bir log, gece üçte ölen ve müşteriler fark edene kadar kimsenin görmediği bir servis. Makine biliyordu. Sadece kimseye söyleyecek yolu yoktu.</p>
+
+<p>Büyük izleme sistemleri bunu iyi çözüyor; zaten Zabbix, Nagios ya da Prometheus kullanıyorsanız kullanmaya devam edin. Ama hepsi merkezi bir sunucu istiyor ve küçük makineler, test sunucuları, tek seferlik sanal makineler çoğu zaman hiç eklenmiyor. Herhangi bir Linux sunucuya bir dakikada kurabileceğim, kendi hayati belirtilerini izleyen ve zaten okuduğum bir kanalda konuşan bir şey istedim. Barındırılacak bir şey yok, dışarıya veri gönderen bir şey yok. Ben de Nabız’ı yazdım.</p>
+
+<h2>Neden bu isim?</h2>
+<p>Hekim, herhangi bir tahlilden önce ilk olarak nabza bakar; çünkü nabız birkaç saniyede ciddi bir sorun olup olmadığını söyler. Hekim zaten sunucularımı yamalı tutuyor. Nabız ise bileği tutan el. Ailenin geri kalanına katılıyor: Ferman, Peyk, Zamantp, Sancak, Hekim ve Kalkan.</p>
+
+<style>
+.nbz-fig{margin:10px 0 28px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.nbz-fig figcaption{font-size:13.5px;color:var(--muted);margin:10px 4px 0;line-height:1.5}
+.nbz-pulse{width:100%;height:auto;display:block}
+.nbz-pulse text{font-family:var(--body);fill:var(--ink)}
+.nbz-pulse .tl{font-size:15px;fill:var(--muted)}.nbz-pulse .tn{font-size:14px;font-weight:600}.nbz-pulse .ml{font-size:16px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.nbz-pulse .axis{stroke:var(--line);stroke-width:1.5}
+.nbz-pulse .bandw{fill:#e8a317;fill-opacity:.08}.nbz-pulse .bandc{fill:#e5484d;fill-opacity:.08}
+.nbz-pulse line.crit{stroke:#e5484d;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.warn{stroke:#e8a317;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.rec{stroke:var(--ready);stroke-width:1.5;stroke-dasharray:2 5}
+.nbz-pulse .critt{fill:#e5484d}.nbz-pulse .warnt{fill:#b97f00}.nbz-pulse .rect{fill:var(--ready)}
+.nbz-pulse .ln{fill:none;stroke:var(--signal);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.nbz-pulse .obs{fill:var(--bg);stroke:#e8a317;stroke-width:2.5}
+.nbz-pulse .mk{stroke:var(--bg);stroke-width:3}.nbz-pulse .mk.warn{fill:#e8a317}.nbz-pulse .mk.crit{fill:#e5484d}.nbz-pulse .mk.rec{fill:var(--ready)}
+.nbz-pulse .ring{fill:none;stroke-width:2;opacity:0}.nbz-pulse .ring.warn{stroke:#e8a317}.nbz-pulse .ring.crit{stroke:#e5484d}.nbz-pulse .ring.rec{stroke:var(--ready)}
+.js .nbz-pulse .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nbzdraw 3.2s ease-out .2s forwards}
+.js .nbz-pulse .ring.crit{animation:nbzbeat 1.6s ease-out 3s infinite}
+@keyframes nbzdraw{to{stroke-dashoffset:0}}
+@keyframes nbzbeat{0%{opacity:.9;r:8}100%{opacity:0;r:24}}
+.nbz-chat{display:grid;gap:10px}
+.nbz-chan{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:0 4px 4px;border-bottom:1px solid var(--line)}
+.nbz-msg{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel-2);border-left:4px solid}
+.nbz-msg b{display:block;font-size:14.5px;margin-bottom:3px}.nbz-msg code{display:block;font-size:13px;white-space:pre-wrap;word-break:break-word;background:none;padding:0}.nbz-msg small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.nbz-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor}
+.nbz-msg.warn{border-color:#e8a317;color:inherit}.nbz-msg.warn .nbz-dot{color:#e8a317}
+.nbz-msg.crit{border-color:#e5484d}.nbz-msg.crit .nbz-dot{color:#e5484d}
+.nbz-msg.rec{border-color:var(--ready)}.nbz-msg.rec .nbz-dot{color:var(--ready)}
+.nbz-msg.info{border-color:var(--signal)}.nbz-msg.info .nbz-dot{color:var(--signal)}
+.nbz-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.nbz-modes{grid-template-columns:1fr}}
+.nbz-mode{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
+.nbz-mode p{font-size:14px;margin:6px 0 10px!important;line-height:1.5}
+.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
+.nbz-mhead span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--ready);background:var(--ready-soft)}
+.nbz-mode.strict{border-color:var(--ready)}
+.nbz-lock{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.nbz-lock span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){.js .nbz-pulse .ln{animation:none;stroke-dashoffset:0}.js .nbz-pulse .ring.crit{animation:none}}
+</style><figure class="nbz-fig"><svg class="nbz-pulse" viewBox="0 0 1000 440" role="img" aria-label="Bir ölçümün bir saatlik çizgi grafiği: yüzde 80’i geçer ve üç ölçüm sonra uyarıya döner, yüzde 97’ye çıkıp kritik olur, tekrar uyarıya iner ve yüzde 75’in altında düzelir." xmlns="http://www.w3.org/2000/svg">
+<rect class="bandw" x="64" y="78.9" width="912" height="68.6"/>
+<rect class="bandc" x="64" y="56" width="912" height="22.9"/>
+<line class="crit" x1="64" x2="976" y1="78.9" y2="78.9"/><text class="tl" x="54" y="83.9" text-anchor="end">95%</text><text class="tn critt" x="972" y="71.9" text-anchor="end">kritik</text><line class="warn" x1="64" x2="976" y1="147.4" y2="147.4"/><text class="tl" x="54" y="152.4" text-anchor="end">80%</text><text class="tn warnt" x="972" y="140.4" text-anchor="end">uyarı</text><line class="rec" x1="64" x2="976" y1="170.3" y2="170.3"/><text class="tl" x="54" y="175.3" text-anchor="end">75%</text><text class="tn rect" x="972" y="163.3" text-anchor="end">düzeldi</text>
+<line class="axis" x1="64" x2="976" y1="376" y2="376"/>
+<text class="tl" x="64" y="404">0 dk</text><text class="tl" x="976" y="404" text-anchor="end">60 dk</text>
+<text class="tl" x="520" y="404" text-anchor="middle">dakikada bir ölçüm, sadeleştirilmiş</text>
+<polyline class="ln" pathLength="1" points="64.0,321.1 112.0,302.9 160.0,280.0 208.0,225.1 256.0,152.0 304.0,133.7 352.0,120.0 400.0,110.9 448.0,97.1 496.0,74.3 544.0,69.7 592.0,88.0 640.0,110.9 688.0,129.1 736.0,156.6 784.0,179.4 832.0,220.6 880.0,261.7 928.0,289.1 976.0,302.9"/><circle class="obs" cx="304.0" cy="133.7" r="4"/><circle class="obs" cx="352.0" cy="120.0" r="4"/><circle class="obs" cx="400.0" cy="110.9" r="4"/>
+<circle class="mk warn" cx="400.0" cy="110.9" r="8"/><circle class="ring warn" cx="400.0" cy="110.9" r="8"/><text class="ml warnt" x="400.0" y="144.9" text-anchor="start">UYARI · 3. ölçüm</text><circle class="mk crit" cx="496.0" cy="74.3" r="8"/><circle class="ring crit" cx="496.0" cy="74.3" r="8"/><text class="ml critt" x="496.0" y="52.3" text-anchor="middle">KRİTİK · hemen</text><circle class="mk warn" cx="592.0" cy="88.0" r="8"/><circle class="ring warn" cx="592.0" cy="88.0" r="8"/><text class="ml warnt" x="592.0" y="66.0" text-anchor="start">tekrar UYARI</text><circle class="mk rec" cx="784.0" cy="179.4" r="8"/><circle class="ring rec" cx="784.0" cy="179.4" r="8"/><text class="ml rect" x="784.0" y="213.4" text-anchor="middle">DÜZELDİ</text>
+</svg><figcaption>Bir diskin kötü bir saati. Tek bir sıçrama kimseyi uyandırmaz: uyarı için üst üste üç ölçümün %80’in üzerinde olması gerekir. %95’i geçmek anında kritiktir. “Düzeldi” mesajı ise değer %75’in altına inene kadar bekler; böylece çizginin etrafında gidip gelen bir değer kanalı doldurmaz.</figcaption></figure>
+
+<h2>Bir şeyin ters gittiğine nasıl karar verir?</h2>
+<p>İzlemenin zor kısmı ölçmek değil, birini ne zaman rahatsız edeceğine karar vermek. Çok sık haber verirseniz insanlar kanalı sessize alır; çok geç verirseniz bir anlamı kalmaz. Nabız, hepsi ayar dosyasında duran üç sayı kullanır:</p>
+<ol>
+<li><b>%80’de uyarı</b>, ama ancak üst üste üç ölçümden sonra. İşlemciyi bir dakika dolduran bir yedekleme işi haber değildir.</li>
+<li><b>%95’te kritik</b>, hemen. %96 dolu bir disk ikinci bir görüşe ihtiyaç duymaz.</li>
+<li><b>%75’in altında düzeldi.</b> 75 ile 80 arasındaki boşluk bilerek bırakıldı. O olmasa %80 civarında gezinen bir değer bütün öğleden sonra “uyarı, düzeldi, uyarı, düzeldi” yazardı.</li>
+</ol>
+<p>Sorun sürdüğü sürece dakikada bir değil, saatte bir hatırlatma gelir. Bir ölçüm başarısız olursa, örneğin okunamayan bir disk varsa, bu sağlıklı değil arıza sayılır. Sessizlik “kontrol edemedim” değil, “her şey yolunda” anlamına gelmeli.</p>
+
+<figure class="nbz-fig nbz-chat" aria-label="Dört Nabız mesajı gösteren örnek Slack kanalı"><div class="nbz-chan"># ops-alerts</div><div class="nbz-msg warn"><span class="nbz-dot"></span><div><b>UYARI · edge-mia-01 üzerinde disk /</b><code>disk / %86 dolu (üst üste 3 ölçüm ≥ %80)</code><small>10:07</small></div></div><div class="nbz-msg crit"><span class="nbz-dot"></span><div><b>KRİTİK · edge-mia-01 üzerinde disk /</b><code>disk / %96 dolu</code><small>10:09</small></div></div><div class="nbz-msg info"><span class="nbz-dot"></span><div><b>HATIRLATMA · hâlâ kritik</b><code>disk / %95 dolu, ilk uyarıdan bu yana 1 saat</code><small>11:09</small></div></div><div class="nbz-msg rec"><span class="nbz-dot"></span><div><b>DÜZELDİ · edge-mia-01 üzerinde disk /</b><code>disk / %73 dolu</code><small>11:24</small></div></div><figcaption>Kanalda nasıl göründüğü (örnektir). Başladığında bir mesaj, kötüleşirse bir mesaj, sürdüğü sürece saatte bir hatırlatma, bittiğinde bir mesaj.</figcaption></figure>
+
+<h2>İki çalışma şekli</h2>
+<p><code>nabiz check</code> yaklaşık bir saniye arayla iki ölçüm alır, bulduğunu yazar ve çıkar. Hiçbir şey göndermez, hiçbir şeyi değiştirmez; her makinede denemesi güvenlidir. <code>nabiz watch</code> ise sürekli çalışan hâli: yetkisiz bir systemd servisi olarak çalışır, her durum değişikliğini journal’a yazar ve uyarıları gönderir.</p>
+<p>O makinede neyin önemli olduğunu siz söylersiniz: hangi diskler, hangi ağ bağlantıları ve hızları, hangi servisler. Varsayılan olarak yalnızca kök dosya sistemini izler. Örneğin <code>"interfaces_mbps": {"eth0": 10000}</code> 10 Gbps’lik bir bağlantının iki yönünü de izler, <code>"services": ["nginx.service"]</code> ise nginx’i.</p>
+
+<h2>Düzeltebildiği tek şey ve neden kapalı?</h2>
+<p>Bir Linux sunucuda disk dolduğunda suçlulardan biri çoğu zaman systemd journal’dır. Nabız, bir disk kritik olduğunda 14 günden eski arşivlenmiş journal dosyalarını saatte en fazla bir kez temizleyebilir. Bildiği tek işlem bu. Başka dosya silmez, servis yeniden başlatmaz, süreç öldürmez, makineyi yeniden başlatmaz.</p>
+<p>Varsayılan olarak kapalı; birlikte gelen systemd servisi de bu özellik açıkken başlamayı reddeder. Çünkü o arşiv loglar saklamak zorunda olduğunuz denetim kayıtları olabilir. Saklama kurallarınızı kontrol etmeden açmayın ve önce silinip atılabilecek bir sanal makinede deneyin.</p>
+
+<h2>Kuantum bilgisayarlara hazır mı?</h2>
+<p>Uyarılar için evet. Uyarılarınız hangi sunucuların zorlandığını ve neden zorlandığını söyler; bu trafiği bugün kaydeden biri yarın bir kuantum bilgisayarla çözebilir. Bu yüzden her uyarı TLS 1.3 ile gider ve Nabız klasik bir eğriyi ML-KEM ile birleştiren üç hibrit anahtar değişimi önerir: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.2’ye dönüş yok, yönlendirme yok, sertifika kontrolünü atlamak yok.</p>
+
+<figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>varsayılan</span></div><p>Önce hibrit ML-KEM önerir. Webhook desteklemiyorsa klasik TLS 1.3’e döner ve sizi yerel olarak uyarır.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Asla TLS 1.3’ün altına inmez</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>en güvenli</span></div><p>Yalnızca üç hibrit grubu önerir. El sıkışma hibrit değilse uyarının tek baytı bile çıkmadan durur.</p><div class="nbz-lock"><span>Ya hibrit ya hiç</span><span>Uyarı kuyrukta bekler, yeniden dener</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>en sessiz</span></div><p>Yine hibrit önerir ama klasik TLS 1.3’ü uyarı vermeden kabul eder. Değiştiremediğiniz uç noktalar için.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Geri dönüşte uyarı yok</span></div></div></div><figcaption>Üç <code>pq_mode</code> ayarı. Hepsi TLS 1.3 ister, sertifikayı ve alan adını doğrular, yönlendirmeleri ve proxy’leri reddeder.</figcaption></figure>
+
+<p>Kendi uç noktanızı <code>nabiz pq</code> ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz post-kuantum değil: sertifika imzaları (sertifika otoriteleri post-kuantum sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.</p>
+
+<h2>Henüz olmayanlar</h2>
+<p>0.1 sürümü deneysel. Disk sağlığı (SMART ve NVMe), sıcaklıklar, GPU’lar, paket hataları, diskin ne zaman dolacağını tahmin etmek, HTTP kontrolleri, Prometheus çıktısı, e-posta ve SNMP listede ama kodda değil. Makinenin tamamen kararmasını da size söyleyemez: elektriği kesilmiş bir sunucu mesaj gönderemez. Bunun için dışarıdan bir kalp atışı kontrolü kullanın.</p>
+
+<h2>Deneyin</h2>
+<pre><code>git clone https://github.com/mhmtkcn/nabiz
+cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check</code></pre>
+<p>Derlemek için Go 1.27.5 ya da daha yenisi gerekiyor. Apache lisanslı ve <a href="https://github.com/mhmtkcn/nabiz">github.com/mhmtkcn/nabiz</a> adresinde. Sunucularınızda çalıştırırsanız neyi yakaladığını duymak isterim. Bir issue açın ya da bana <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?</title>
     <link>https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/</guid>

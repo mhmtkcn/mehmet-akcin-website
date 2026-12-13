@@ -1368,5 +1368,99 @@
         ]
       ]
     }
+  },
+  "2026-12-13-nabiz": {
+    "en": {
+      "type": "steps",
+      "title": "How Nabız works",
+      "sequence": true,
+      "items": [
+        [
+          "Measure",
+          "Read CPU, memory, disks, bandwidth and services from the kernel, once a minute."
+        ],
+        [
+          "Decide",
+          "Three readings above 80% for a warning, 95% for critical at once."
+        ],
+        [
+          "Tell",
+          "Slack or webhook over post-quantum TLS, with an hourly reminder."
+        ],
+        [
+          "Recover",
+          "One all-clear once the reading is back under 75%."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Nabız nasıl çalışır?",
+      "sequence": true,
+      "items": [
+        [
+          "Ölç",
+          "İşlemci, bellek, disk, bant genişliği ve servisleri dakikada bir çekirdekten oku."
+        ],
+        [
+          "Karar ver",
+          "Uyarı için üst üste üç ölçüm %80’in üzerinde; %95’te anında kritik."
+        ],
+        [
+          "Haber ver",
+          "Post-kuantum TLS ile Slack’e ya da webhook’a; saatte bir hatırlatma."
+        ],
+        [
+          "Düzeldi de",
+          "Değer %75’in altına inince tek bir “her şey yolunda”."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Cómo funciona Nabız",
+      "sequence": true,
+      "items": [
+        [
+          "Medir",
+          "Leer CPU, memoria, discos, ancho de banda y servicios del kernel, una vez por minuto."
+        ],
+        [
+          "Decidir",
+          "Tres lecturas sobre 80% para advertencia; 95% es crítico de inmediato."
+        ],
+        [
+          "Avisar",
+          "Slack o webhook con TLS post-cuántico, con un recordatorio cada hora."
+        ],
+        [
+          "Recuperar",
+          "Un solo aviso de “todo bien” cuando baja del 75%."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Como o Nabız funciona",
+      "sequence": true,
+      "items": [
+        [
+          "Medir",
+          "Ler CPU, memória, discos, banda e serviços do kernel, uma vez por minuto."
+        ],
+        [
+          "Decidir",
+          "Três leituras acima de 80% para alerta; 95% é crítico na hora."
+        ],
+        [
+          "Avisar",
+          "Slack ou webhook por TLS pós-quântico, com um lembrete por hora."
+        ],
+        [
+          "Recuperar",
+          "Um único “tudo certo” quando a leitura volta para baixo de 75%."
+        ]
+      ]
+    }
   }
 }
