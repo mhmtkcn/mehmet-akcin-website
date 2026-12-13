@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-pt.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, diagnóstico de roteamento, consulta ASN, pós-quântico, open source",
-      "wordCount": 1139,
+      "wordCount": 1214,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/pt/blog/#blog",
@@ -472,11 +472,11 @@
       <h1>Derbent: um check-up de BGP que mostra as evidências</h1>
       <p class="dek">Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/pt/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-13">13 de dezembro de 2026</time> · 5 min de leitura</span></div>
+        <time datetime="2026-12-13">13 de dezembro de 2026</time> · 6 min de leitura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">13 de dezembro de 2026</div></div>
-      <div><div class="k">Leitura</div><div class="v">5 <small>min</small></div></div>
+      <div><div class="k">Leitura</div><div class="v">6 <small>min</small></div></div>
       <div><div class="k">Seções</div><div class="v">8</div></div>
       <div><div class="k">Fontes</div><div class="v">7</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
@@ -523,6 +523,7 @@
 
 <h2 id="o-que-mudou">O que mudou</h2>
 <ul>
+<li><b>0.4, 13 de dezembro de 2026.</b> Mais rápido. Os resultados agora aparecem aos poucos, conforme cada fonte responde, pelo novo endpoint de streaming <code>/api/v1/diagnose-stream</code>, em vez de esperar pela mais lenta. Consultas idênticas compartilham uma única requisição ao RIPEstat, as respostas recentes ficam cinco minutos em cache e a página ficou mais leve e é guardada pelo seu navegador. Redes muito grandes ainda podem demorar, porque a velocidade da primeira consulta depende do RIPEstat.</li>
 <li><b>0.3.1, 13 de dezembro de 2026.</b> Aparência de dia, de noite ou a do sistema, lembrada pelo seu navegador. A página agora mostra a versão, o horário de compilação e a revisão do código, também disponíveis em <code>/api/v1/version</code>. Um formulário de feedback abre um e-mail pronto no seu próprio aplicativo de e-mail; o Derbent não envia nem guarda nada.</li>
 <li><b>0.3, 12 de dezembro de 2026.</b> Relatórios divididos em abas, com clique para consultar qualquer rede ou prefixo. Caminhos AS observados para um prefixo, pelo novo <code>/api/v1/paths</code>. Prefixos relacionados, verificações RPKI individuais e buscas recentes guardadas só no seu navegador.</li>
 <li><b>0.2, 12 de dezembro de 2026.</b> Um painel novo: números principais, barras de visibilidade no RIS, uma barra de consistência dos registros, um grafo dos vizinhos observados e uma tabela de prefixos com filtro.</li>
@@ -582,7 +583,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-13T00:33+00:00">2026-12-13 00:33 UTC</time> · v1.125</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-13T00:39+00:00">2026-12-13 00:39 UTC</time> · v1.126</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

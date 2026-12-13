@@ -31,6 +31,7 @@
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>0.4, 13 de diciembre de 2026.</b> Más rápido. Los resultados ahora aparecen por partes, a medida que responde cada fuente, gracias al nuevo endpoint de transmisión <code>/api/v1/diagnose-stream</code>, en lugar de esperar a la más lenta. Las consultas idénticas comparten una sola solicitud a RIPEstat, las respuestas recientes se guardan cinco minutos y la página es más liviana y tu navegador la guarda en caché. Las redes muy grandes todavía pueden tardar, porque la velocidad de la primera consulta depende de RIPEstat.</li>
 <li><b>0.3.1, 13 de diciembre de 2026.</b> Apariencia de día, de noche o la del sistema, que tu navegador recuerda. La página ahora muestra su versión, la hora de compilación y la revisión del código, también disponibles en <code>/api/v1/version</code>. Un formulario de comentarios abre un correo ya redactado en tu propia aplicación de correo; Derbent no envía ni guarda nada.</li>
 <li><b>0.3, 12 de diciembre de 2026.</b> Informes divididos en pestañas, con clic para consultar cualquier red o prefijo. Caminos AS observados para un prefijo, con el nuevo <code>/api/v1/paths</code>. Prefijos relacionados, verificaciones RPKI individuales y búsquedas recientes guardadas solo en tu navegador.</li>
 <li><b>0.2, 12 de diciembre de 2026.</b> Un tablero nuevo: cifras principales, barras de visibilidad en RIS, una barra de consistencia de registros, un grafo de vecinos observados y una tabla de prefijos con filtro.</li>
