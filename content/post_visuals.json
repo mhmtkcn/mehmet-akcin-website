@@ -564,114 +564,30 @@
     }
   },
   "2026-12-13-derbent": {
-    "en": {
-      "type": "steps",
-      "title": "What Derbent checks",
-      "sequence": false,
-      "items": [
-        [
-          "Visibility",
-          "How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6."
-        ],
-        [
-          "Neighbors",
-          "A sample of observed adjacent networks. Adjacency is not a commercial relationship."
-        ],
-        [
-          "Paths",
-          "A sample of observed AS paths to a prefix, grouped and sorted by how often they appear."
-        ],
-        [
-          "Registries",
-          "Whether BGP announcements match the routes registered in the IRR."
-        ],
-        [
-          "RPKI",
-          "Whether each origin network is authorized by a ROA: valid, invalid or not covered."
-        ]
-      ]
-    },
-    "tr": {
-      "type": "steps",
-      "title": "Derbent neleri kontrol eder",
-      "sequence": false,
-      "items": [
-        [
-          "Görünürlük",
-          "RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı."
-        ],
-        [
-          "Komşular",
-          "Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez."
-        ],
-        [
-          "Yollar",
-          "Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış."
-        ],
-        [
-          "Kayıtlar",
-          "BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı."
-        ],
-        [
-          "RPKI",
-          "Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı."
-        ]
-      ]
-    },
-    "es": {
-      "type": "steps",
-      "title": "Qué revisa Derbent",
-      "sequence": false,
-      "items": [
-        [
-          "Visibilidad",
-          "Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6."
-        ],
-        [
-          "Vecinos",
-          "Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial."
-        ],
-        [
-          "Rutas",
-          "Una muestra de los caminos AS observados hacia un prefijo, agrupados y ordenados según su frecuencia."
-        ],
-        [
-          "Registros",
-          "Si los anuncios BGP coinciden con las rutas registradas en el IRR."
-        ],
-        [
-          "RPKI",
-          "Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura."
-        ]
-      ]
-    },
-    "pt": {
-      "type": "steps",
-      "title": "O que o Derbent verifica",
-      "sequence": false,
-      "items": [
-        [
-          "Visibilidade",
-          "Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6."
-        ],
-        [
-          "Vizinhos",
-          "Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial."
-        ],
-        [
-          "Caminhos",
-          "Uma amostra dos caminhos AS observados até um prefixo, agrupados e ordenados pela frequência."
-        ],
-        [
-          "Registros",
-          "Se os anúncios BGP batem com as rotas registradas no IRR."
-        ],
-        [
-          "RPKI",
-          "Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura."
-        ]
-      ]
-    }
+    "en": {"type": "steps", "title": "What Derbent checks", "sequence": false, "items": [
+      ["Visibility", "How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6."],
+      ["Neighbors", "A sample of observed adjacent networks. Adjacency is not a commercial relationship."],
+      ["Paths", "A sample of observed AS paths to a prefix, grouped and sorted by how often they appear."],
+      ["Registries", "Whether BGP announcements match the routes registered in the IRR."],
+      ["RPKI", "Whether each origin network is authorized by a ROA: valid, invalid or not covered."]]},
+    "tr": {"type": "steps", "title": "Derbent neleri kontrol eder", "sequence": false, "items": [
+      ["Görünürlük", "RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı."],
+      ["Komşular", "Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez."],
+      ["Yollar", "Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış."],
+      ["Kayıtlar", "BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı."],
+      ["RPKI", "Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı."]]},
+    "es": {"type": "steps", "title": "Qué revisa Derbent", "sequence": false, "items": [
+      ["Visibilidad", "Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6."],
+      ["Vecinos", "Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial."],
+      ["Rutas", "Una muestra de los caminos AS observados hacia un prefijo, agrupados y ordenados según su frecuencia."],
+      ["Registros", "Si los anuncios BGP coinciden con las rutas registradas en el IRR."],
+      ["RPKI", "Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura."]]},
+    "pt": {"type": "steps", "title": "O que o Derbent verifica", "sequence": false, "items": [
+      ["Visibilidade", "Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6."],
+      ["Vizinhos", "Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial."],
+      ["Caminhos", "Uma amostra dos caminhos AS observados até um prefixo, agrupados e ordenados pela frequência."],
+      ["Registros", "Se os anúncios BGP batem com as rotas registradas no IRR."],
+      ["RPKI", "Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura."]]}
   },
   "2026-12-12-kalkan": {
     "en": {
@@ -1543,100 +1459,6 @@
         [
           "Recuperar",
           "Um único “tudo certo” quando a leitura volta para baixo de 75%."
-        ]
-      ]
-    }
-  },
-  "2026-12-13-mihenk": {
-    "en": {
-      "type": "steps",
-      "title": "How the beta score works",
-      "sequence": true,
-      "items": [
-        [
-          "Collect",
-          "Public RIPE Atlas ICMP measurements, grouped by country and IP family."
-        ],
-        [
-          "Check coverage",
-          "Require multiple probes, prefixes and measurement days."
-        ],
-        [
-          "Score",
-          "40% median RTT, 25% tail RTT, 35% observed packet loss."
-        ],
-        [
-          "Validate",
-          "No verified national rankings yet; root-server reachability is only one metric."
-        ]
-      ]
-    },
-    "tr": {
-      "type": "steps",
-      "title": "Beta puanı nasıl hesaplanıyor?",
-      "sequence": true,
-      "items": [
-        [
-          "Topla",
-          "RIPE Atlas açık ICMP ölçümlerini ülke ve IP ailesine göre grupla."
-        ],
-        [
-          "Kapsamı denetle",
-          "Birden çok prob, önek ve ölçüm günü şartı uygula."
-        ],
-        [
-          "Puanla",
-          "%40 medyan RTT, %25 yüksek yüzdelik RTT, %35 gözlenen paket kaybı."
-        ],
-        [
-          "Doğrula",
-          "Henüz doğrulanmış ülke sıralaması yok; kök sunucu erişimi tek bir ölçüt."
-        ]
-      ]
-    },
-    "es": {
-      "type": "steps",
-      "title": "Cómo funciona el puntaje beta",
-      "sequence": true,
-      "items": [
-        [
-          "Recolectar",
-          "Mediciones ICMP públicas de RIPE Atlas por país y familia IP."
-        ],
-        [
-          "Revisar cobertura",
-          "Exigir varias sondas, prefijos y días de medición."
-        ],
-        [
-          "Puntuar",
-          "40% RTT mediano, 25% RTT de cola y 35% pérdida observada."
-        ],
-        [
-          "Validar",
-          "Aún no hay rankings nacionales validados; el alcance de servidores raíz es solo una métrica."
-        ]
-      ]
-    },
-    "pt": {
-      "type": "steps",
-      "title": "Como funciona a pontuação beta",
-      "sequence": true,
-      "items": [
-        [
-          "Coletar",
-          "Medições ICMP públicas do RIPE Atlas por país e família IP."
-        ],
-        [
-          "Verificar cobertura",
-          "Exigir várias sondas, prefixos e dias de medição."
-        ],
-        [
-          "Pontuar",
-          "40% RTT mediano, 25% RTT de cauda e 35% perda observada."
-        ],
-        [
-          "Validar",
-          "Ainda não há rankings nacionais validados; o alcance de servidores raiz é apenas uma métrica."
         ]
       ]
     }
