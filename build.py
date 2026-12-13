@@ -516,7 +516,9 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 
 def bar(l, paths, active_blog=True):
     u = UI[l]
+    skip = {"en": "Skip to content", "tr": "İçeriğe geç", "es": "Saltar al contenido", "pt": "Pular para o conteúdo"}[l]
     return f"""<body>
+<a class="skip" href="#main">{skip}</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
@@ -535,7 +537,7 @@ def bar(l, paths, active_blog=True):
     <div class="prog" id="prog" aria-hidden="true"></div>
   </div>
 </header>
-<main class="wrap">"""
+<main class="wrap" id="main">"""
 
 def foot(l, paths, analytics=True):
     u = UI[l]
@@ -787,7 +789,9 @@ def build_tools(l):
     for t in PROJ["tools"]:
         paths = {o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}
         dates, updated = project_date_tags(t["slug"], l)
-        desc = t["tagline"][l] + ". " + re.sub(r"<[^>]+>", "", t["about"][l][0])
+        desc = re.sub(r"<[^>]+>", "", t["about"][l][0])
+        if len(desc) > 160:
+            desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
         repo = next((a["href"]["en"] for a in t["links"] if "github.com" in a["href"]["en"]), None)
         app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"],
                "description": t["tagline"][l], "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
@@ -798,7 +802,7 @@ def build_tools(l):
         if repo:
             app["codeRepository"] = repo
             app["sameAs"] = repo
-        page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc[:300], paths[l], paths, "website",
+        page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc, paths[l], paths, "website",
                     url("/og/default.png"), "Mehmet Akcin", app, page_css=css)
         write(paths[l] + "index.html", page + bar(l, paths, False) + projects.tool_body(PROJ, t, l, prefix, dates) + foot(l, paths))
 
@@ -1131,6 +1135,16 @@ def main():
         for p in posts: build_post(p, l, posts)
         build_privacy(l)
     build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
+    # Pages kept from an earlier build (privacy, without SITE_CONTACT_EMAIL) must point at the current stylesheet.
+    for l in ORDER:
+        kept = os.path.join(ROOT, PRIVACY[l]["path"].lstrip("/"), "index.html")
+        if os.path.exists(kept):
+            with open(kept, encoding="utf-8") as f:
+                old = f.read()
+            new = re.sub(r"/assets/site\.[0-9a-f]{10}\.css", STYLE_HREF, old)
+            if new != old:
+                with open(kept, "w", encoding="utf-8") as f:
+                    f.write(new)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print(f"built {len(ORDER)} languages, {len(posts)} post(s)")
 

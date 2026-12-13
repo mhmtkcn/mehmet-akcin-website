@@ -198,6 +198,14 @@ class SiteBuildTest(unittest.TestCase):
                 with self.subTest(lang=l, tool=slug):
                     self.assertTrue((self.site / lang["prefix"].lstrip("/") / "tools" / slug / "index.html").is_file())
 
+    def test_local_assets_exist(self):
+        """Every stylesheet, script, font and image a page asks for under /assets/ exists."""
+        import re
+        for page in list(self.site.rglob("*.html")) + list(ROOT.glob("privacy/index.html")) + list(ROOT.glob("*/gizlilik/index.html")) + list(ROOT.glob("*/privacidad/index.html")) + list(ROOT.glob("*/privacidade/index.html")):
+            for ref in set(re.findall(r'(?:href|src)="(/assets/[^"?#]+)"', page.read_text(encoding="utf-8"))):
+                with self.subTest(page=str(page), ref=ref):
+                    self.assertTrue((self.site / ref.lstrip("/")).is_file() or (ROOT / ref.lstrip("/")).is_file(), ref)
+
     def test_invalid_build_epoch(self):
         env = dict(self.env, SOURCE_DATE_EPOCH="not-a-date")
         result = subprocess.run([sys.executable, "build.py"], cwd=self.site,
