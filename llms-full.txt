@@ -1025,7 +1025,7 @@ By Mehmet Akcin, December 8, 2026. URL: https://mehmet.akcin.net/blog/ai-skills-
 
 ## The short version
 
-- What a skill is. A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. The AI assistant loads it only when the job comes up.
+- What a skill is. A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. the AI assistant loads it only when the job comes up.
 
 - Why it matters. Without skills, I explained the same preferences in every conversation. With them, the way I work is written down once and used every time.
 
