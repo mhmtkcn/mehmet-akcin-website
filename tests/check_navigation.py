@@ -1,10 +1,42 @@
-"""Exercise the built pages with the runner's installed Chrome."""
+"""Exercise the built pages with the runner's installed Chrome: navigation, layout and accessibility."""
+import functools
+import http.server
+import os
+import threading
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+AXE = Path(os.environ.get("AXE_JS", ROOT / "node_modules" / "axe-core" / "axe.min.js"))
+QUALITY_PAGES = ["", "tr/", "es/", "pt/", "press/", "talks/", "blog/", "tools/", "tools/pq/", "tr/tools/ferman/"]
+
+
+def serve():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server, f"http://127.0.0.1:{server.server_address[1]}/"
+
+
+def check_quality(page, base, path, width):
+    """No sideways scrolling, and no serious or critical accessibility issues (axe-core)."""
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(base + path)
+    page.evaluate("document.fonts.ready")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ("overflow", path, width)
+    if not AXE.is_file():
+        print("axe-core not installed; skipping accessibility check for", path)
+        return
+    page.add_script_tag(content=AXE.read_text(encoding="utf-8"))
+    problems = page.evaluate("""async () => (await axe.run(document, {resultTypes: ['violations']})).violations
+        .filter(v => v.impact === 'serious' || v.impact === 'critical')
+        .map(v => v.id + ': ' + v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', '))""")
+    assert not problems, (path, width, problems)
 
 
 def check_home(page, directory, width):
@@ -35,9 +67,16 @@ def check_home(page, directory, width):
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chrome")
+        browser = playwright.chromium.launch(channel=os.environ.get("CHROME_CHANNEL", "chrome") or None)
         page = browser.new_page()
         for language in (".", "tr", "es", "pt"):
             for viewport in (390, 1363):
                 check_home(page, language, viewport)
+        server, base = serve()
+        for scheme in ("light", "dark"):
+            page.emulate_media(color_scheme=scheme)
+            for path in QUALITY_PAGES:
+                for viewport in (390, 834, 1440):
+                    check_quality(page, base, path, viewport)
+        server.shutdown()
         browser.close()

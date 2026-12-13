@@ -71,6 +71,114 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Todos los resultados de enrutamiento, registros y RPKI de Derbent vienen de <a href="https://stat.ripe.net/">RIPEstat</a>, operado por RIPE NCC, y los datos de los colectores de rutas que hay detrás vienen del <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> de RIPE NCC. Ese servicio existe porque cientos de redes en todo el mundo comparten con él sus sesiones BGP. Derbent usa los datos según los <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">términos y condiciones de RIPEstat</a>, con fines no comerciales, y cada informe vincula cada cifra con su fuente y su hora de consulta. Gracias a RIPE NCC y a todas las redes que comparten sus rutas con RIS.</p>]]></content:encoded>
   </item>
   <item>
+    <title>Nabız: tomarle el pulso a un servidor</title>
+    <link>https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/</guid>
+    <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.</description>
+    <content:encoded><![CDATA[<p><i>Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.</i></p><h2>En corto</h2>
+<ul>
+<li><b>Qué es.</b> Nabız es un vigilante pequeño y de código abierto para servidores Linux. Un solo binario en Go, solo con la biblioteca estándar, sin servidor central y sin telemetría.</li>
+<li><b>Qué vigila.</b> CPU, memoria, swap, espacio en disco e inodos, ancho de banda, servicios de systemd, presión de recursos, montajes faltantes y errores de red. Chequeos opcionales de SMART/NVMe, GPU NVIDIA, temperatura y ECC.</li>
+<li><b>Cómo avisa.</b> Slack, webhooks JSON, correo e informs SNMPv3 en la versión 0.3; colas independientes, Teams y traps SNMPv3 opcionales en la rama 0.4. Un receptor externo de heartbeat HTTPS permite detectar la ausencia del servidor.</li>
+<li><b>Tranquilo por diseño.</b> Las advertencias de utilización esperan tres lecturas seguidas por defecto; las críticas se notifican de inmediato. La recuperación exige un valor más bajo.</li>
+<li><b>Alertas post-cuánticas.</b> HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</li>
+</ul>
+
+<p>Todas las caídas que recuerdo empezaron en silencio. Un disco que se llenó durante el fin de semana, un log que creció un poco más rápido de lo normal, un servicio que se murió a las 3 de la mañana y nadie lo notó hasta que lo notaron los clientes. La máquina lo sabía. Solo que no tenía cómo decírselo a nadie.</p>
+
+<p>Los grandes sistemas de monitoreo resuelven esto bien, y si ya usas Zabbix, Nagios o Prometheus, sigue usándolos. Pero todos necesitan un servidor central, y las máquinas pequeñas, los equipos de laboratorio y las VMs sueltas muchas veces nunca se agregan. Quería algo que pudiera instalar en cualquier servidor Linux en un minuto, que vigilara sus propios signos vitales y hablara en un canal que yo ya leo. Nada que alojar, nada que mande datos para afuera. Así que escribí Nabız.</p>
+
+<h2>Por qué el nombre</h2>
+<p><i>Nabız</i> significa pulso en turco. Es lo primero que revisa un médico, antes de cualquier examen, porque en pocos segundos te dice si algo anda muy mal. Hekim, el médico, ya mantiene mis servidores parchados. Nabız es la mano en la muñeca. Se suma al resto de la familia: Ferman, Peyk, Zamantp, Sancak, Hekim y Kalkan.</p>
+
+<style>
+.nbz-fig{margin:10px 0 28px;padding:16px 14px 12px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.nbz-fig figcaption{font-size:13.5px;color:var(--muted);margin:10px 4px 0;line-height:1.5}
+.nbz-pulse{width:100%;height:auto;display:block}
+.nbz-pulse text{font-family:var(--body);fill:var(--ink)}
+.nbz-pulse .tl{font-size:15px;fill:var(--muted)}.nbz-pulse .tn{font-size:14px;font-weight:600}.nbz-pulse .ml{font-size:16px;font-weight:700;paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
+.nbz-pulse .axis{stroke:var(--line);stroke-width:1.5}
+.nbz-pulse .bandw{fill:#e8a317;fill-opacity:.08}.nbz-pulse .bandc{fill:#e5484d;fill-opacity:.08}
+.nbz-pulse line.crit{stroke:#e5484d;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.warn{stroke:#e8a317;stroke-width:1.5;stroke-dasharray:6 6}.nbz-pulse line.rec{stroke:var(--ready);stroke-width:1.5;stroke-dasharray:2 5}
+.nbz-pulse .critt{fill:#e5484d}.nbz-pulse .warnt{fill:#b97f00}.nbz-pulse .rect{fill:var(--ready)}
+.nbz-pulse .ln{fill:none;stroke:var(--signal);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.nbz-pulse .obs{fill:var(--bg);stroke:#e8a317;stroke-width:2.5}
+.nbz-pulse .mk{stroke:var(--bg);stroke-width:3}.nbz-pulse .mk.warn{fill:#e8a317}.nbz-pulse .mk.crit{fill:#e5484d}.nbz-pulse .mk.rec{fill:var(--ready)}
+.nbz-pulse .ring{fill:none;stroke-width:2;opacity:0}.nbz-pulse .ring.warn{stroke:#e8a317}.nbz-pulse .ring.crit{stroke:#e5484d}.nbz-pulse .ring.rec{stroke:var(--ready)}
+.js .nbz-pulse .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:nbzdraw 3.2s ease-out .2s forwards}
+.js .nbz-pulse .ring.crit{animation:nbzbeat 1.6s ease-out 3s infinite}
+@keyframes nbzdraw{to{stroke-dashoffset:0}}
+@keyframes nbzbeat{0%{opacity:.9;r:8}100%{opacity:0;r:24}}
+.nbz-chat{display:grid;gap:10px}
+.nbz-chan{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;padding:0 4px 4px;border-bottom:1px solid var(--line)}
+.nbz-msg{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel-2);border-left:4px solid}
+.nbz-msg b{display:block;font-size:14.5px;margin-bottom:3px}.nbz-msg code{display:block;font-size:13px;white-space:pre-wrap;word-break:break-word;background:none;padding:0}.nbz-msg small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.nbz-dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor}
+.nbz-msg.warn{border-color:#e8a317;color:inherit}.nbz-msg.warn .nbz-dot{color:#e8a317}
+.nbz-msg.crit{border-color:#e5484d}.nbz-msg.crit .nbz-dot{color:#e5484d}
+.nbz-msg.rec{border-color:var(--ready)}.nbz-msg.rec .nbz-dot{color:var(--ready)}
+.nbz-msg.info{border-color:var(--signal)}.nbz-msg.info .nbz-dot{color:var(--signal)}
+.nbz-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:720px){.nbz-modes{grid-template-columns:1fr}}
+.nbz-mode{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
+.nbz-mode p{font-size:14px;margin:6px 0 10px!important;line-height:1.5}
+.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
+.nbz-mhead span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--ready);background:var(--ready-soft)}
+.nbz-mode.strict{border-color:var(--ready)}
+.nbz-lock{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.nbz-lock span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+@media (prefers-reduced-motion:reduce){.js .nbz-pulse .ln{animation:none;stroke-dashoffset:0}.js .nbz-pulse .ring.crit{animation:none}}
+</style><figure class="nbz-fig"><svg class="nbz-pulse" viewBox="0 0 1000 440" role="img" aria-label="Gráfico de línea de una métrica durante una hora: pasa del 80 por ciento y se vuelve advertencia tras tres lecturas, llega al 97 por ciento y se vuelve crítica, baja a advertencia y se recupera por debajo del 75 por ciento." xmlns="http://www.w3.org/2000/svg">
+<rect class="bandw" x="64" y="78.9" width="912" height="68.6"/>
+<rect class="bandc" x="64" y="56" width="912" height="22.9"/>
+<line class="crit" x1="64" x2="976" y1="78.9" y2="78.9"/><text class="tl" x="54" y="83.9" text-anchor="end">95%</text><text class="tn critt" x="972" y="71.9" text-anchor="end">crítico</text><line class="warn" x1="64" x2="976" y1="147.4" y2="147.4"/><text class="tl" x="54" y="152.4" text-anchor="end">80%</text><text class="tn warnt" x="972" y="140.4" text-anchor="end">advertencia</text><line class="rec" x1="64" x2="976" y1="170.3" y2="170.3"/><text class="tl" x="54" y="175.3" text-anchor="end">75%</text><text class="tn rect" x="972" y="163.3" text-anchor="end">recuperado</text>
+<line class="axis" x1="64" x2="976" y1="376" y2="376"/>
+<text class="tl" x="64" y="404">0 min</text><text class="tl" x="976" y="404" text-anchor="end">60 min</text>
+<text class="tl" x="520" y="404" text-anchor="middle">una lectura por minuto, simplificado</text>
+<polyline class="ln" pathLength="1" points="64.0,321.1 112.0,302.9 160.0,280.0 208.0,225.1 256.0,152.0 304.0,133.7 352.0,120.0 400.0,110.9 448.0,97.1 496.0,74.3 544.0,69.7 592.0,88.0 640.0,110.9 688.0,129.1 736.0,156.6 784.0,179.4 832.0,220.6 880.0,261.7 928.0,289.1 976.0,302.9"/><circle class="obs" cx="304.0" cy="133.7" r="4"/><circle class="obs" cx="352.0" cy="120.0" r="4"/><circle class="obs" cx="400.0" cy="110.9" r="4"/>
+<circle class="mk warn" cx="400.0" cy="110.9" r="8"/><circle class="ring warn" cx="400.0" cy="110.9" r="8"/><text class="ml warnt" x="400.0" y="144.9" text-anchor="start">ADVERTENCIA · 3.ª lectura</text><circle class="mk crit" cx="496.0" cy="74.3" r="8"/><circle class="ring crit" cx="496.0" cy="74.3" r="8"/><text class="ml critt" x="496.0" y="52.3" text-anchor="middle">CRÍTICO · de una</text><circle class="mk warn" cx="592.0" cy="88.0" r="8"/><circle class="ring warn" cx="592.0" cy="88.0" r="8"/><text class="ml warnt" x="592.0" y="66.0" text-anchor="start">vuelve a ADVERTENCIA</text><circle class="mk rec" cx="784.0" cy="179.4" r="8"/><circle class="ring rec" cx="784.0" cy="179.4" r="8"/><text class="ml rect" x="784.0" y="213.4" text-anchor="middle">RECUPERADO</text>
+</svg><figcaption>Una mala hora en un disco. Un pico aislado no despierta a nadie: hacen falta tres lecturas seguidas por encima del 80% para lanzar una advertencia. Pasar del 95% es crítico de inmediato. El aviso de recuperación espera a que la lectura baje del 75%, así un valor que oscila alrededor de la línea no inunda el canal.</figcaption></figure>
+
+<h2>Cómo decide que algo anda mal</h2>
+<p>Lo difícil del monitoreo no es medir. Es decidir cuándo molestar a una persona. Si avisas demasiado, la gente silencia el canal; si avisas tarde, ya no sirve. Nabız usa tres números, todos en la configuración:</p>
+<ol>
+<li><b>Advertencia al 80%</b>, pero solo después de tres lecturas seguidas. Un backup que satura la CPU por un minuto no es noticia.</li>
+<li><b>Crítico al 95%</b>, de inmediato. Un disco al 96% no necesita una segunda opinión.</li>
+<li><b>Recuperado por debajo del 75%.</b> El espacio entre 75 y 80 es a propósito. Sin él, un valor que ronda el 80% mandaría “advertencia, recuperado, advertencia, recuperado” toda la tarde.</li>
+</ol>
+<p>Mientras algo siga mal, llega un recordatorio por hora, no uno por minuto. Si una medición falla, por ejemplo un disco que no puede leer, cuenta como falla, nunca como sano. El silencio tiene que significar “todo bien”, no “no pude revisar”.</p>
+
+<figure class="nbz-fig nbz-chat" aria-label="Canal de Slack de ejemplo con cuatro mensajes de Nabız"><div class="nbz-chan"># ops-alerts</div><div class="nbz-msg warn"><span class="nbz-dot"></span><div><b>ADVERTENCIA · disco / en edge-mia-01</b><code>disco / 86% usado (3 lecturas ≥ 80%)</code><small>10:07</small></div></div><div class="nbz-msg crit"><span class="nbz-dot"></span><div><b>CRÍTICO · disco / en edge-mia-01</b><code>disco / 96% usado</code><small>10:09</small></div></div><div class="nbz-msg info"><span class="nbz-dot"></span><div><b>RECORDATORIO · sigue crítico</b><code>disco / 95% usado, 1 h desde la primera alerta</code><small>11:09</small></div></div><div class="nbz-msg rec"><span class="nbz-dot"></span><div><b>RECUPERADO · disco / en edge-mia-01</b><code>disco / 73% usado</code><small>11:24</small></div></div><figcaption>Así se ve el canal (ejemplo ilustrativo). Un mensaje cuando empieza, otro si empeora, un recordatorio cada hora mientras dura y uno cuando termina.</figcaption></figure>
+
+<h2>Dos formas de usarlo</h2>
+<p><code>nabiz check</code> toma dos lecturas con un segundo de diferencia, muestra lo que encontró y termina. No envía nada ni cambia nada, así que es seguro probarlo en cualquier máquina. <code>nabiz watch</code> es la versión que se queda corriendo: funciona como un servicio de systemd sin privilegios, escribe cada cambio de estado en el journal y envía las alertas.</p>
+<p>Tú le dices qué importa en esa máquina: qué discos, qué enlaces de red y de qué velocidad, qué servicios. Por defecto solo vigila el sistema de archivos raíz. Por ejemplo, <code>"interfaces_mbps": {"eth0": 10000}</code> vigila las dos direcciones de un enlace de 10 Gbps, y <code>"services": ["nginx.service"]</code> vigila nginx.</p>
+
+<h2>Lo único que puede arreglar, y por qué viene apagado</h2>
+<p>El vigilante continuo corre sin privilegios y nunca borra archivos. Un temporizador separado y opcional de systemd, ejecutado como root, puede limpiar archivos archivados del journal de más de 14 días, máximo una vez por hora, si confirma que el sistema de archivos del journal está crítico. Vuelve a medir y reporta el resultado. No borra archivos arbitrarios ni reinicia servicios o máquinas.</p>
+<p>El ayudante viene desactivado y en modo de simulación. Revisa la política de retención de registros de auditoría y prueba en una VM desechable antes de habilitar la limpieza real.</p>
+
+<h2>¿Está listo para las computadoras cuánticas?</h2>
+<p>En HTTPS y SMTP con TLS implícito, el intercambio de claves está preparado para la era poscuántica, no toda la autenticación. Nabız ofrece tres grupos híbridos: X25519MLKEM768, SecP256r1MLKEM768 y SecP384r1MLKEM1024. Exige TLS 1.3 y verificación de certificados. SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</p>
+
+<figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>por defecto</span></div><p>Ofrece primero ML-KEM híbrido. Si el webhook no lo soporta, vuelve a TLS 1.3 clásico y te avisa localmente.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Nunca por debajo de TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>el más seguro</span></div><p>Ofrece solo los tres grupos híbridos. Si el handshake no es híbrido, se detiene antes de que salga un solo byte de la alerta.</p><div class="nbz-lock"><span>Híbrido o nada</span><span>La alerta queda en cola y reintenta</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>el más silencioso</span></div><p>Sigue ofreciendo híbridos, pero acepta TLS 1.3 clásico sin advertir. Para endpoints que no puedes cambiar.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Sin aviso al volver a clásico</span></div></div></div><figcaption>Las tres opciones de <code>pq_mode</code>. Todas exigen TLS 1.3, verifican el certificado y el nombre del host, y rechazan redirecciones y proxies.</figcaption></figure>
+
+<p>Puedes revisar tu propio endpoint con <code>nabiz pq</code>. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son post-cuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados post-cuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.</p>
+
+<h2>Lo que todavía no tiene</h2>
+<p>La versión de desarrollo 0.3 en la rama principal incluye predicción de agotamiento de disco e inodos, presión de recursos en Linux, errores y pérdidas de red, chequeos de hardware, medición acotada del crecimiento de directorios, salida textfile para Prometheus, SMTP e informs SNMPv3. Un receptor externo de heartbeat HTTPS debe avisar si deja de recibir señales. Los chequeos de hardware dependen del sistema, permisos y herramientas opcionales.</p>
+<p>La actualización 0.4 de notificaciones pasó CI y está disponible en el <a href="https://github.com/mhmtkcn/nabiz/pull/2">pull request #2</a>: colas persistentes independientes, rutas por severidad, tarjetas adaptativas de Teams, traps SNMPv3 opcionales, MIB configurable y <code>nabiz notify test</code> / <code>nabiz notify status</code>. Una falla de Slack no debería frenar una alerta SNMP al NOC.</p>
+<p>Ambas versiones son experimentales. Falta validar hardware real, destinos de notificación, interoperabilidad del MIB y limpieza destructiva en entornos similares a producción. Los chequeos de servicios HTTP siguen planeados. Mantén el monitoreo externo para fallas del servidor.</p>
+
+<h2>Pruébalo</h2>
+<pre><code>git clone https://github.com/mhmtkcn/nabiz
+cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check</code></pre>
+<p>Necesita Go 1.27.5 o más nuevo para compilar. Tiene licencia Apache y está en <a href="https://github.com/mhmtkcn/nabiz">github.com/mhmtkcn/nabiz</a>. Si lo usas en tus servidores, me gustaría saber qué detectó. Abre un issue o búscame en <a href="https://x.com/mhmdatx">X</a> o <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>IA en casa: NVIDIA DGX Spark frente a Mac Studio</title>
     <link>https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/</guid>
@@ -241,7 +349,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
 <li><b>Por qué existe.</b> Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.</li>
 <li><b>Qué cambia.</b> Sin base de datos, sin cuentas, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
-<li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y los sismos y tormentas cada 30 minutos, siempre revisados antes de publicarse. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
+<li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y el mapa incorpora los nuevos sismos y tormentas dos veces al día, siempre revisados antes de publicarse. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
 <li><b>Lista para la era poscuántica.</b> Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.</li>
 </ul>
 
@@ -278,7 +386,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Ver el tamaño de un vistazo.</b> Los centros de datos y los puntos de intercambio se dibujan más grandes cuantas más redes tienen, así que los lugares que de verdad importan resaltan solos.</li>
 <li><b>Girar el mundo.</b> piri se abre como un globo. Puedes cambiar a un mapa plano, a una perspectiva inclinada, a las imágenes Blue Marble de la NASA o al relieve, cada uno con mapa base de día o de noche. En 23 ciudades puedes acercarte hasta ver los edificios en 3D.</li>
 <li><b>Ver qué está haciendo la naturaleza.</b> Activa las capas de Tierra y espacio para ver sismos, tormentas, incendios forestales, inundaciones y volcanes recientes junto a los cables y edificios que podrían afectar. Vienen apagadas para que el mapa siga siendo rápido.</li>
-<li><b>Mirar hacia arriba.</b> Activa los satélites para ver dónde está ahora el catálogo activo, y luego limítalo a Starlink, OneWeb, Amazon Kuiper o Iridium, o filtra por operador, tipo de hardware y año de lanzamiento. La densidad histórica de aviones y barcos muestra por dónde fluye el tráfico, sin rastrear a nadie.</li>
+<li><b>Mirar hacia arriba.</b> Activa los satélites para ver dónde está ahora el catálogo activo, y luego limítalo a Starlink, OneWeb, Amazon Kuiper o Iridium, o filtra por operador, tipo de hardware y año de lanzamiento.</li>
 <li><b>Buscar una red.</b> Escribe un número de AS como AS13335, o un nombre como Cloudflare, y verás dónde aparece esa red: los centros de datos y puntos de intercambio que declara, resaltados en el mapa. Abre un punto de intercambio para ver quién está conectado, o elige un país para ver un perfil rápido.</li>
 </ul>
 
@@ -298,6 +406,13 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>0.14.0, 13 de diciembre de 2026.</b> Las vistas del mapa (globo, plano, perspectiva, imágenes de la Tierra, relieve y ciudades en 3D) aparecen ahora abiertas arriba del todo en el menú. Si falla la actualización de los satélites, el mapa conserva las últimas posiciones buenas en lugar de perderlas.</li>
+<li><b>0.13.0, 13 de diciembre de 2026.</b> Datos más frescos sin reconstruir el sitio. Los terremotos, los fenómenos naturales y las posiciones de los satélites se revisan cada dos horas, el catálogo de redes dos veces al día y los datos de infraestructura a diario. Cada archivo se comprueba antes de publicarse, y nunca un dato más viejo reemplaza a uno más nuevo.</li>
+<li><b>0.12.0, 13 de diciembre de 2026.</b> Más rápido en el móvil y con conexiones lentas. Al buscar una red ya no se descarga el catálogo entero, sino un pequeño índice de nombres; la búsqueda en el mapa ya no se traba mientras escribes y los móviles usan menos memoria.</li>
+<li><b>0.11.0, 13 de diciembre de 2026.</b> Cada cable, estación de amarre, centro de datos y punto de intercambio tiene ahora un identificador permanente, que no cambia aunque cambien su nombre o su posición. Cada registro indica además de dónde salió su información y cuándo.</li>
+<li><b>0.10.0, 13 de diciembre de 2026.</b> Actualizaciones más seguras: cada versión nueva del sitio entra de una sola vez y se comprueba, y si algo falla vuelve sola la anterior. Si una capa no carga, las demás siguen apareciendo, y la lista de fuentes bajo el menú pasó a ser un único enlace a los créditos de datos.</li>
+<li><b>0.9.0, 13 de diciembre de 2026.</b> Un menú más limpio que pone la infraestructura primero, con un botón de Actualizar arriba. Las estaciones de aterrizaje ahora son anclas turquesa. Se quitaron las capas de aviones y barcos: piri se concentra en internet.</li>
+<li><b>0.8.1, 13 de diciembre de 2026.</b> Elige una red o una empresa y el mapa se acerca a su huella, resalta cada sitio que declara y atenúa todo lo demás.</li>
 <li><b>0.8.0, 13 de diciembre de 2026.</b> Busca cualquier red por su número de AS o por el nombre de la empresa y mira todos los centros de datos y puntos de intercambio donde declara presencia. Abre un punto de intercambio para ver quién está conectado, o elige un país para ver un perfil de sus centros de datos, puntos de intercambio, cables y redes.</li>
 <li><b>0.7.1, 13 de diciembre de 2026.</b> En el celular, el menú ahora empieza plegado, así que lo primero que ves es el mapa. Por dentro, cada publicación comprueba que las teselas del mapa realmente se estén sirviendo.</li>
 <li><b>0.7.0, 13 de diciembre de 2026.</b> La capa de satélites ahora abarca todo el catálogo activo, no solo Starlink, y la mayoría de los satélites muestra su operador y su hardware. Por dentro, piri ya puede cargar el mapa por partes en teselas vectoriales, para que el navegador descargue solo la zona que estás mirando. Ese modo se activó el mismo día.</li>
@@ -316,7 +431,7 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>Créditos de los datos</h2>
-<p>piri existe porque otras personas comparten sus datos. Los centros de datos, los puntos de intercambio y la búsqueda de redes vienen de <a href="https://www.peeringdb.com/">PeeringDB</a>, según su <a href="https://www.peeringdb.com/aup">política de uso aceptable</a>, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartidos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El mapa base es de <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles y © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de <a href="https://mapterhorn.com/attribution/">Mapterhorn y sus colaboradores</a>; los sismos, del <a href="https://earthquake.usgs.gov/">USGS</a>, y los eventos naturales, de <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La propiedad de los cables también viene de los colaboradores de <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Las posiciones de los satélites se estiman con datos de <a href="https://celestrak.org/">CelesTrak</a>; los operadores y el hardware vienen del <a href="https://planet4589.org/space/gcat/">GCAT</a> de Jonathan McDowell (CC BY 4.0); la densidad de aviones, del archivo de <a href="https://github.com/adsblol/globe_history_2026">ADSB.lol</a> (ODbL), y la de barcos, del FMI y el <a href="https://datacatalog.worldbank.org/search/dataset/0037580/global-shipping-traffic-density">Banco Mundial</a> (CC BY 4.0). La lista completa, con las fuentes que solo se usan al activarlas, está en la <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> de piri. Gracias a todos.</p>
+<p>piri existe porque otras personas comparten sus datos. Los centros de datos, los puntos de intercambio y la búsqueda de redes vienen de <a href="https://www.peeringdb.com/">PeeringDB</a>, según su <a href="https://www.peeringdb.com/aup">política de uso aceptable</a>, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © <a href="https://www.submarinecablemap.com/">TeleGeography</a>, compartidos con licencia <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de <a href="https://afterfibre.opentelecomdata.org/">AfTerFibre</a>, con licencia <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. El mapa base es de <a href="https://openfreemap.org/">OpenFreeMap</a>, © OpenMapTiles y © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de <a href="https://mapterhorn.com/attribution/">Mapterhorn y sus colaboradores</a>; los sismos, del <a href="https://earthquake.usgs.gov/">USGS</a>, y los eventos naturales, de <a href="https://eonet.gsfc.nasa.gov/">NASA EONET</a>. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La propiedad de los cables también viene de los colaboradores de <a href="https://www.wikidata.org/">Wikidata</a> (CC0). Las posiciones de los satélites se estiman con datos de <a href="https://celestrak.org/">CelesTrak</a>; los operadores y el hardware vienen del <a href="https://planet4589.org/space/gcat/">GCAT</a> de Jonathan McDowell (CC BY 4.0). La lista completa, con las fuentes que solo se usan al activarlas, está en la <a href="https://piri.akcin.net/web/credits.html">página de créditos</a> de piri. Gracias a todos.</p>
 <p>Si ves algo mal en el mapa, lo mejor casi siempre es corregirlo en la fuente. Actualiza el registro en PeeringDB y piri toma el cambio a la semana siguiente.</p>]]></content:encoded>
   </item>
   <item>
@@ -335,7 +450,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Gratis, pero no de código abierto.</b> A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.24.0 · macOS 13 o posterior · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.25.0 · macOS 13 o posterior · 21 MB</span></p>
 
 <p>Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.</p>
 
@@ -370,6 +485,12 @@ sudo ./kalkan audit</code></pre>
 </ol>
 <p>Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra <b>Update now</b>: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe <code>bekchi config --auto-update on</code>.</p>
 <h2>Qué hay de nuevo</h2>
+<p><b>0.25.0</b> (12 de diciembre de 2026)</p>
+<ul>
+<li><b>Adiós a la Terminal.</b> Cambia el nombre de un aparato, márcalo como revisado u oculta una vulnerabilidad que no aplica, todo desde el panel del aparato.</li>
+<li><b>Ajustes dentro de la app.</b> Activa los escaneos diarios, los avisos de aparatos nuevos y las actualizaciones automáticas con un clic.</li>
+<li><b>Un primer uso más amable.</b> El primer escaneo muestra qué está haciendo y por qué macOS pide acceso a tu red local. Si un escaneo falla, ves una frase clara y un botón para escanear de nuevo.</li>
+</ul>
 <p><b>0.24.0</b> (11 de diciembre de 2026)</p>
 <ul>
 <li><b>Actualizaciones con firma poscuántica.</b> Cada versión va firmada con ML-DSA-65 (FIPS 204), y Bekchi rechaza cualquier actualización que no esté firmada con su propia llave.</li>
@@ -380,10 +501,6 @@ sudo ./kalkan audit</code></pre>
 <p><b>0.23.1</b></p>
 <ul>
 <li>Se arregló un cierre inesperado de <code>bekchi update</code> en Macs que también tenían una copia de desarrollo del código.</li>
-</ul>
-<p><b>0.23.0</b></p>
-<ul>
-<li><b>Menos falsas alarmas.</b> Un eero podía salir como de alto riesgo por fallas de Python de 2014. Su servidor web menciona la versión de Python que usa, y la base de datos del NIST comparaba los números de versión como texto. Ahora Bekchi los compara como números de verdad y ya no toma un lenguaje que aparece en el encabezado del servidor como si fuera el software del aparato.</li>
 </ul>
 <p>Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revisar. Se entrega tal como está, sin garantía, y las condiciones completas están en la <a href="/bekchi/License.txt">licencia</a>. Me encantaría saber qué encuentra en tu red y en qué se equivoca. Me encuentras en <a href="https://x.com/mhmdatx">X</a> o en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>

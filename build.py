@@ -14,7 +14,8 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press
+from content import journal, talks, press, projects
+PROJ = projects.load()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://mehmet.akcin.net"
@@ -233,6 +234,18 @@ PROJECT_DATE_LABELS = {
     "pt": {"published": "Publicado", "repository_created": "Repositório criado", "updated": "Última atualização"},
 }
 
+def project_date_tags(key, l):
+    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+        record = json.load(f)[key]
+    first = "published" if "published" in record else "repository_created"
+    out = ""
+    for label in (first, "updated"):
+        d = dt.date.fromisoformat(record[label])
+        out += (f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
+                f'<time datetime="{d.isoformat()}">{fdate(d, l)}</time></small>')
+    return out, record["updated"]
+
+
 def project_dates(page, l):
     with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
         records = json.load(f)
@@ -297,9 +310,9 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
+              .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
               .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
-        s = project_dates(s, l)
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
@@ -497,17 +510,21 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <script type="application/ld+json">
 {json.dumps(extra_ld, ensure_ascii=False, indent=2)}
 </script>
-<style>{STYLE}{ARTICLE_CSS}{POST_CSS}{page_css}</style>
+<link rel="stylesheet" href="{STYLE_HREF}">
+<style>{ARTICLE_CSS}{POST_CSS}{page_css}</style>
 </head>"""
 
 def bar(l, paths, active_blog=True):
     u = UI[l]
+    skip = {"en": "Skip to content", "tr": "İçeriğe geç", "es": "Saltar al contenido", "pt": "Pular para o conteúdo"}[l]
     return f"""<body>
+<a class="skip" href="#main">{skip}</a>
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
     <nav class="nav" aria-label="{u['blog']}">
       <a href="{LANGS[l]['prefix']}">./{u['home'].lower().replace(' ', '-')}</a>
+      <a href="{LANGS[l]['prefix']}tools/">./{ {'en':'tools','tr':'araclar','es':'herramientas','pt':'ferramentas'}[l] }</a>
       <a href="{LANGS[l]['prefix']}blog/" class="{'on' if active_blog else ''}">./blog</a>
       <a href="https://mehmet.edgeuno.com">./{'book' if l=='en' else {'tr':'randevu','es':'agendar','pt':'agendar'}[l]}</a>
     </nav>
@@ -520,7 +537,7 @@ def bar(l, paths, active_blog=True):
     <div class="prog" id="prog" aria-hidden="true"></div>
   </div>
 </header>
-<main class="wrap">"""
+<main class="wrap" id="main">"""
 
 def foot(l, paths, analytics=True):
     u = UI[l]
@@ -619,8 +636,9 @@ RELATED = {
     "ai-skills": ("ai-desktop", "deha"),
     "deha": ("ai-skills", "bekchi"),
     "bekchi": ("hekim", "kalkan"),
-    "hekim": ("kalkan", "bekchi"),
+    "hekim": ("nabiz", "kalkan"),
     "kalkan": ("hekim", "nsa-post-quantum"),
+    "nabiz": ("hekim", "kalkan"),
     "derbent": ("nsa-post-quantum", "kalkan"),
     "ceremony": ("nsa-post-quantum", "latam-data-centers"),
     "latam-data-centers": ("ceremony", "ai-desktop"),
@@ -753,6 +771,40 @@ def build_talks(posts, l):
 
 
 PRESS = {l: lang["prefix"] + "press/" for l, lang in LANGS.items()}
+TOOLS = {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()}
+
+
+def build_tools(l):
+    prefix = LANGS[l]["prefix"]
+    css = talks.CSS + projects.CSS
+    title = projects.LABELS["meta_title"][projects.LANG_INDEX.index(l)]
+    intro = re.sub(r"<[^>]+>", "", PROJ["section"]["intro"][l])
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "isPartOf": {"@id": SITE + "/#website"},
+          "name": title, "url": url(TOOLS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON,
+          "hasPart": [{"@type": "SoftwareApplication", "name": t["name"], "url": url(projects.tool_path(prefix, t["slug"]))}
+                      for t in PROJ["tools"]]}
+    body = project_dates(projects.index_body(PROJ, l, prefix), l)
+    page = head(l, title, intro, TOOLS[l], TOOLS, "website", url("/og/default.png"), "Mehmet Akcin", ld, page_css=css)
+    write(TOOLS[l] + "index.html", page + bar(l, TOOLS, False) + body + foot(l, TOOLS))
+    for t in PROJ["tools"]:
+        paths = {o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}
+        dates, updated = project_date_tags(t["slug"], l)
+        desc = re.sub(r"<[^>]+>", "", t["about"][l][0])
+        if len(desc) > 160:
+            desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        repo = next((a["href"]["en"] for a in t["links"] if "github.com" in a["href"]["en"]), None)
+        app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"],
+               "description": t["tagline"][l], "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
+               "applicationCategory": "UtilitiesApplication" if t["slug"] == "deha" else "DeveloperApplication",
+               "operatingSystem": {"bekchi": "macOS", "pq": "Web", "menzil": "Web", "derbent": "Web", "piri": "Web", "deha": "Web"}.get(t["slug"], "Linux"),
+               "isAccessibleForFree": True, "dateModified": updated, "author": PERSON,
+               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+        if repo:
+            app["codeRepository"] = repo
+            app["sameAs"] = repo
+        page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc, paths[l], paths, "website",
+                    url("/og/default.png"), "Mehmet Akcin", app, page_css=css)
+        write(paths[l] + "index.html", page + bar(l, paths, False) + projects.tool_body(PROJ, t, l, prefix, dates) + foot(l, paths))
 
 
 def build_press(l):
@@ -822,6 +874,11 @@ def build_sitemap(posts):
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     out += entry(TALKS, TALKS_REVISED)
     out += entry(PRESS, PRESS_REVISED)
+    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+        pdates = json.load(f)
+    out += entry(TOOLS, max(r["updated"] for r in pdates.values()))
+    for t in PROJ["tools"]:
+        out += entry({o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}, pdates[t["slug"]]["updated"])
     out += entry({l: PRIVACY[l]["path"] for l in ORDER}, PRIVACY_UPDATED)
     if posts:
         out += entry({l: LANGS[l]["prefix"] + "blog/" for l in ORDER}, max(p["updated"] for p in posts).isoformat())
@@ -852,7 +909,7 @@ def strip_html(h):
 def build_llms(posts):
     facts = """# Mehmet Akcin
 
-> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
+> Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
 
 The site is published in four languages with the same content:
 - English: https://mehmet.akcin.net/
@@ -871,14 +928,16 @@ All free and open source, built in his own time. Each states whether it is post-
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
 - Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ (version 0.4.0; summary for LLMs at https://bgp.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause). Data: RIPE NCC RIPEstat and RIS, under the RIPEstat terms and conditions.
-- piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm, satellite and historical traffic layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 0.8.0; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak, GCAT (CC BY 4.0), ADSB.lol (ODbL) and the World Bank (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
+- piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm and satellite layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 0.14.0; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak and GCAT (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
 - Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
 - Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Post-quantum ready: feeds and email accept only TLS 1.3 with X25519 + ML-KEM-768, and SNMP traps use SNMPv3 with SHA-512 and AES-256; certificate signatures and distribution package signatures are not post-quantum yet.
 - Kalkan: a careful hardening tool for Linux and BSD servers (Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD, OpenBSD). It audits effective SSH settings and the native firewall (nftables, PF), writes a reviewable JSON plan, and applies changes only as root from an out-of-band console with explicit approval: staged sshd_config with backup and validation, one-command rollback, and an optional Linux nftables rule limiting SSH to trusted management networks. Version 0.1, experimental. https://github.com/mhmtkcn/kalkan (Apache-2.0). Does no cryptography and makes no network connections; it does not yet check SSH post-quantum key exchange.
+- Nabız: an independent health watchdog for Linux servers, standard library only, no telemetry. It watches CPU, memory, swap, disk space and inodes on chosen paths, RX/TX bandwidth against configured capacity, interface state and named systemd units; `nabiz check` takes two samples and changes nothing, `nabiz watch` reports transitions and sends alerts and recoveries to Slack or a JSON webhook. Version 0.1, experimental. https://github.com/mhmtkcn/nabiz (Apache-2.0). Post-quantum: webhook delivery uses TLS 1.3 offering hybrid ML-KEM key exchange (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024); strict mode refuses non-hybrid handshakes, the default mode falls back to classical TLS 1.3 with a warning; certificate signatures are not post-quantum yet.
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
+- Every tool has its own page in four languages, listed at https://mehmet.akcin.net/tools/ (for example https://mehmet.akcin.net/tools/pq/ and https://mehmet.akcin.net/tr/tools/pq/)
 
 ## Free app (not open source)
 
@@ -1037,19 +1096,54 @@ def write(path, text):
     with open(full, "w", encoding="utf-8") as f: f.write(text)
 
 STYLE = ""
+STYLE_HREF = ""
+
+
+def publish_shared_style(pages):
+    """Write the shared stylesheet once, under a content hash, so every page after the first loads it from cache."""
+    global STYLE, STYLE_HREF
+    import hashlib, glob
+    STYLE = extract_style(pages["en"])
+    digest = hashlib.sha256(STYLE.encode("utf-8")).hexdigest()[:10]
+    STYLE_HREF = f"/assets/site.{digest}.css"
+    for old in glob.glob(os.path.join(ROOT, "assets", "site.*.css")):
+        if not old.endswith(f"site.{digest}.css"):
+            os.remove(old)
+    write(STYLE_HREF, STYLE.strip() + "\n")
+    for l in ORDER:
+        path = os.path.join(ROOT, LANGS[l]["prefix"].lstrip("/"), "index.html")
+        with open(path, encoding="utf-8") as f:
+            html_text = f.read()
+        inline = "<style>" + STYLE + "</style>"
+        if inline not in html_text:
+            raise SystemExit(f"[{l}] shared style block not found in homepage")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(html_text.replace(inline, f'<link rel="stylesheet" href="{STYLE_HREF}">', 1))
+
+
 def main():
-    global STYLE
     posts = load_posts()
     pages = build_home(posts)
-    STYLE = extract_style(pages["en"])
+    publish_shared_style(pages)
     for l in ORDER:
         build_blog_index(posts, l)
         build_talks(posts, l)
         build_press(l)
+        build_tools(l)
         build_feed(posts, l)
         for p in posts: build_post(p, l, posts)
         build_privacy(l)
     build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
+    # Pages kept from an earlier build (privacy, without SITE_CONTACT_EMAIL) must point at the current stylesheet.
+    for l in ORDER:
+        kept = os.path.join(ROOT, PRIVACY[l]["path"].lstrip("/"), "index.html")
+        if os.path.exists(kept):
+            with open(kept, encoding="utf-8") as f:
+                old = f.read()
+            new = re.sub(r"/assets/site\.[0-9a-f]{10}\.css", STYLE_HREF, old)
+            if new != old:
+                with open(kept, "w", encoding="utf-8") as f:
+                    f.write(new)
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print(f"built {len(ORDER)} languages, {len(posts)} post(s)")
 

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sancak: Announce-only BGP speaker for anycast | Mehmet Akcin</title>
+<meta name="description" content="An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when…">
+<meta name="author" content="Mehmet Akcin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://mehmet.akcin.net/tools/sancak/">
+<link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/tools/sancak/">
+<link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/tools/sancak/">
+<link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/tools/sancak/">
+<link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/tools/sancak/">
+<link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/tools/sancak/">
+<link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/sancak/">
+<link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/sancak/">
+<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mehmet Akcin">
+<meta property="og:title" content="Sancak: Announce-only BGP speaker for anycast | Mehmet Akcin">
+<meta property="og:description" content="An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when…">
+<meta property="og:url" content="https://mehmet.akcin.net/tools/sancak/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://mehmet.akcin.net/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mehmet Akcin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mhmdatx">
+<meta name="twitter:creator" content="@mhmdatx">
+<meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
+<link rel="me" href="https://x.com/mhmdatx">
+<link rel="me" href="https://www.linkedin.com/in/mehmet">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sancak",
+  "description": "Announce-only BGP speaker for anycast",
+  "url": "https://mehmet.akcin.net/tools/sancak/",
+  "inLanguage": "en",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-12",
+  "author": {
+    "@type": "Person",
+    "@id": "https://mehmet.akcin.net/#person",
+    "name": "Mehmet Akcin",
+    "url": "https://mehmet.akcin.net/",
+    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+    "jobTitle": "Founder & CEO",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "EdgeUno",
+      "url": "https://edgeuno.com/"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/mehmet",
+      "https://x.com/mhmdatx",
+      "https://edgeuno.com/our_team/mehmet-akcin/"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "codeRepository": "https://github.com/mhmtkcn/sancak",
+  "sameAs": "https://github.com/mhmtkcn/sancak"
+}
+</script>
+<link rel="stylesheet" href="/assets/site.5e614b1968.css">
+<style>
+  .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
+  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
+  .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
+  .prose { font-size: 18px; line-height: 1.75; max-width: 72ch; }
+  .prose h2 { font-family: var(--display); font-size: 27px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
+  .prose p { margin: 0 0 18px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
+  .prose li::marker { color: var(--signal); font-weight: 600; }
+  .prose b { font-weight: 600; } .prose i { color: var(--muted); }
+  .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+  .prose > h2:first-child { margin-top: 0; }
+  .prose code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
+  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
+  .prose pre code { background: none; padding: 0; font-size: 14.5px; }
+  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
+  .toc { position: sticky; top: 84px; font-size: 14px; }
+  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
+  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
+  .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .sharebar a:hover, .sharebar button:hover { border-color: var(--signal); text-decoration: none; }
+  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .alsoin a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .alsoin a:hover { border-color: var(--signal); text-decoration: none; }
+  .srcs { margin-top: 40px; font-size: 14px; } .srcs h2 { font-size: 20px; margin: 0 0 10px; }
+  .srcs ol { padding-left: 20px; color: var(--muted); } .srcs li { margin: 0 0 6px; }
+  .cta-end { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .blog-list { display: grid; gap: 14px; margin-top: 26px; }
+  .blog-list .post-card { flex-direction: column; }
+  .blog-empty { margin-top: 26px; color: var(--muted); }
+  .rsslink { font-family: var(--mono); font-size: 12.5px; }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
+
+  body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
+  .post .crumbs { margin-top: 30px; }
+  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
+  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
+  .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
+  .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
+  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
+  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
+  .post .facts > div:first-child { border-left: 0; }
+  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
+  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
+  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
+  .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
+  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
+  .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
+  .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
+  .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
+  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
+  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
+  .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
+  .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
+  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
+  .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.archive {max-width:980px;margin:52px auto 84px}
+.archive .post-head {margin:0 0 26px}
+.archive form:not([hidden]) {display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.archive :is(input,select,button) {padding:10px 14px;border-radius:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:16px;min-height:44px;max-width:100%}
+.archive input {flex:1 1 260px;min-width:0}
+.archive button {color:var(--cyan);cursor:pointer}
+.archive .ledger {padding:0;margin:6px 0 40px;list-style:none}
+.ledger li:not([hidden]) {display:grid;grid-template-columns:120px 1fr auto;gap:8px 22px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
+.ledger time,.archive output {font:14px var(--mono);color:var(--muted)}
+.ledger small {display:block;font-size:15px;color:var(--muted);line-height:1.55}
+.ledger strong {font-size:19px;line-height:1.28;display:block;margin-bottom:4px}
+.ledger a {font-size:15px;display:inline-block;padding:8px 0}
+.ledger a + a {margin-left:12px}
+.archive #history {scroll-margin-top:82px;border-top:1px solid var(--line);padding-top:18px}
+.archive #history p {margin:12px 0}
+@media(max-width:720px){
+ .archive {margin:28px auto 56px}
+ .ledger li:not([hidden]) {grid-template-columns:1fr;gap:6px}
+ .archive select {flex:1 1 145px;min-width:0}
+ .archive form input {flex-basis:100%}
+}
+
+.tool-page, .tools-page {max-width:880px;margin:24px auto 84px}
+.tools-page {max-width:1100px}
+.tool-page h1 code {font-family:var(--mono);font-size:clamp(34px,5vw,52px);color:var(--ink);background:none;padding:0}
+.tool-page .origin {color:var(--muted);font-size:15px;margin:0 0 18px}
+.tool-page .origin span {font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.tool-page .plinks {display:flex;flex-wrap:wrap;gap:10px}
+.tool-page .tsec {margin:34px 0 0;padding:0;border:0}
+.tsec h2 {font-size:20px;margin:0 0 12px}
+.tsec.about p {font-size:17.5px;line-height:1.65;max-width:68ch}
+.pqbox {display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:68ch}
+.pqbox b {color:var(--ready);font-weight:600}
+.pqbox.na b {color:var(--muted)}
+.tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tools-page .group {margin-top:40px}
+.tools-page .group-h h2 {font-size:24px;margin:0}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">mehmet.akcin.net<span>:~$</span></a>
+    <nav class="nav" aria-label="Blog">
+      <a href="/">./home</a>
+      <a href="/tools/">./tools</a>
+      <a href="/blog/" class="">./blog</a>
+      <a href="https://mehmet.edgeuno.com">./book</a>
+    </nav>
+    <details class="lang"><summary aria-label="Choose language"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span><span class="lcode">EN</span></summary><ul><li><a href="/tools/sancak/" hreflang="en" lang="en" data-l="en" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/tools/sancak/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/tools/sancak/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/tools/sancak/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
+    <button class="theme" id="theme" type="button" aria-label="Switch between day and night mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      <span class="tlabel">Night</span>
+    </button>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap" id="main"><div class="tool-page">
+<nav class="crumbs" aria-label="breadcrumb"><a href="/">mehmet.akcin.net</a> / <a href="/tools/">tools</a> / sancak</nav>
+<header class="post-head">
+  <h1><code>Sancak</code></h1>
+  <p class="dek">Announce-only BGP speaker for anycast</p>
+  <p class="origin"><span>The name:</span> sancak: the banner raised over a province</p>
+  <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Source</a></div>
+</header>
+<section class="tsec about"><p>An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.</p></section>
+<section class="tsec"><h2>Install</h2>
+  <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Copied">Copy</button></div>
+</section>
+<section class="tsec"><h2>Post-quantum status</h2>
+  <p class="pqbox"><b>Post-quantum ready</b><span>With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.</span></p>
+  <p class="kitnote">All four are BSD-licensed and ship as .deb, .rpm and Homebrew packages. Release signatures still use ECDSA; signing with ML-DSA is planned.</p>
+</section>
+<p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-12">December 12, 2026</time></small></p>
+<section class="tsec"><h2>Related tools</h2><ul class="tlist">
+          <li class="trow" id="p-ferman"><a href="/tools/ferman/"><code>Ferman DNS</code><span>Authoritative DNS server with DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
+          <li class="trow" id="p-peyk"><a href="/tools/peyk/"><code>Peyk DNS</code><span>Recursive DNS resolver that validates DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
+          <li class="trow" id="p-zamantp"><a href="/tools/zamantp/"><code>Zamantp</code><span>NTP server with Network Time Security</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
+</ul></section>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var c = b.parentNode.querySelector('code').textContent, label = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function () {
+      b.textContent = b.dataset.done; setTimeout(function () { b.textContent = label; }, 1600);
+    }).catch(function () {});
+  });
+});
+</script></main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/privacy/">Privacy</a></span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T16:03+00:00">2026-12-13 16:03 UTC</time> · v1.142</span>
+  </div>
+</footer>
+<script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
+  function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); }); }
+  if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || ''); } catch (err) {} }
+  });
+  var cp = document.getElementById('copylink');
+  if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { cp.textContent = COPIED; }); } catch (e) {} });
+  var prog = document.getElementById('prog');
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight; if (prog) prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    var on = null; links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 140) on = a; });
+    links.forEach(function (a) { a.classList.toggle('on', a === on); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script defer src="/assets/analytics.js"></script>
+</body>
+</html>
