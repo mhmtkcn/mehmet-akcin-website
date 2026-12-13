@@ -852,7 +852,7 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 - Free, but not open source. Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
 
-Download Bekchi for Mac Version 0.24.0 · macOS 13 or later · 21 MB
+Download Bekchi for Mac Version 0.25.0 · macOS 13 or later · 21 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
@@ -900,6 +900,14 @@ Updates come to you. Every time you open Bekchi, after every scan and at login, 
 
 ## What’s new
 
+0.25.0 (December 12, 2026)
+
+- No more Terminal. Rename a device, mark it as checked, or hide a vulnerability that doesn’t apply, right from the device panel.
+
+- Settings in the app. Turn on daily scans, new-device alerts and automatic updates with a tick.
+
+- A friendlier first run. The first scan shows what it’s doing and why macOS asks about your local network. If a scan fails, you get one plain sentence and a Scan again button.
+
 0.24.0 (December 11, 2026)
 
 - Post-quantum signed updates. Every release is signed with ML-DSA-65 (FIPS 204), and Bekchi refuses any update that isn’t signed with its own key.
@@ -913,10 +921,6 @@ Updates come to you. Every time you open Bekchi, after every scan and at login, 
 0.23.1
 
 - Fixed a crash in bekchi update on Macs that also had a developer copy of the code.
-
-0.23.0
-
-- Fewer false alarms. An eero could show up as high risk because of 2014 Python bugs. Its web server mentions the Python version it runs, and NIST’s database compared version numbers as text. Bekchi now compares them as real numbers and stops treating a language listed in a server banner as the device’s own software.
 
 Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the license. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on X or LinkedIn.
 

@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/bekchi-home-network-security/",
       "image": "https://mehmet.akcin.net/og/2026-12-11-bekchi-en.png",
       "keywords": "home network security, IoT security, smart home security, CVE, CISA KEV, smart TV tracking, Mac app, post-quantum",
-      "wordCount": 1179,
+      "wordCount": 1198,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -507,7 +507,7 @@
 <li><b>Free, but not open source.</b> Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.</li>
 </ul><figure class="post-visual"><figcaption>From connected device to a fix</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Discover</summary><p>Identify devices on the home network.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Identify</summary><p>Read firmware and model when the device reports them.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Check</summary><p>Match known vulnerabilities and risky services.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Fix and recheck</summary><p>Follow the recommended fix; the next scan checks it again.</p></details></div></figure>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.24.0 · macOS 13 or later · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.25.0 · macOS 13 or later · 21 MB</span></p>
 
 <p>A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.</p>
 
@@ -542,6 +542,12 @@
 </ol>
 <p>Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows <b>Update now</b>: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run <code>bekchi config --auto-update on</code>.</p>
 <h2 id="whats-new">What’s new</h2>
+<p><b>0.25.0</b> (December 12, 2026)</p>
+<ul>
+<li><b>No more Terminal.</b> Rename a device, mark it as checked, or hide a vulnerability that doesn’t apply, right from the device panel.</li>
+<li><b>Settings in the app.</b> Turn on daily scans, new-device alerts and automatic updates with a tick.</li>
+<li><b>A friendlier first run.</b> The first scan shows what it’s doing and why macOS asks about your local network. If a scan fails, you get one plain sentence and a Scan again button.</li>
+</ul>
 <p><b>0.24.0</b> (December 11, 2026)</p>
 <ul>
 <li><b>Post-quantum signed updates.</b> Every release is signed with ML-DSA-65 (FIPS 204), and Bekchi refuses any update that isn’t signed with its own key.</li>
@@ -552,10 +558,6 @@
 <p><b>0.23.1</b></p>
 <ul>
 <li>Fixed a crash in <code>bekchi update</code> on Macs that also had a developer copy of the code.</li>
-</ul>
-<p><b>0.23.0</b></p>
-<ul>
-<li><b>Fewer false alarms.</b> An eero could show up as high risk because of 2014 Python bugs. Its web server mentions the Python version it runs, and NIST’s database compared version numbers as text. Bekchi now compares them as real numbers and stops treating a language listed in a server banner as the device’s own software.</li>
 </ul>
 <p>Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the <a href="/bekchi/License.txt">license</a>. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
         <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://mehmet.akcin.net/bekchi/Bekchi-mac.zip" rel="noopener">Download Bekchi for Mac (latest version)</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
@@ -598,7 +600,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-13T02:55+00:00">2026-12-13 02:55 UTC</time> · v1.53</span>
+    <span class="buildinfo">updated <time datetime="2026-12-13T03:07+00:00">2026-12-13 03:07 UTC</time> · v1.142</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
