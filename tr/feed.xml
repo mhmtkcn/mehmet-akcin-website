@@ -274,7 +274,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Nereye ne çıkıyor, görün.</b> Bir karaya çıkış istasyonuna tıklayın; oraya çıkan bütün kablolar parlasın.</li>
 <li><b>Bir değişim noktasının içine bakın.</b> Bir internet değişim noktasına tıkladığınızda kaç ağın bağlı olduğunu görüyor, uzandığı her veri merkezine çizilen hatları izliyorsunuz. Örneğin DE-CIX Frankfurt, 26 binaya yayılmış 1.020 ağ gösteriyor.</li>
 <li><b>Büyüklüğü bir bakışta anlayın.</b> Veri merkezleri ve değişim noktaları, barındırdıkları ağ sayısı arttıkça daha büyük çiziliyor; böylece gerçekten önemli yerler hemen göze çarpıyor.</li>
-<li><b>Dünyayı çevirin.</b> piri bir küre olarak açılıyor. İsterseniz düz haritaya, eğik perspektife, NASA’nın Blue Marble görüntüsüne ya da araziye geçin; her birini gündüz ya da gece haritasıyla kullanabilirsiniz.</li>
+<li><b>Dünyayı çevirin.</b> piri bir küre olarak açılıyor. İsterseniz düz haritaya, eğik perspektife, NASA’nın Blue Marble görüntüsüne ya da araziye geçin; her birini gündüz ya da gece haritasıyla kullanabilirsiniz. 23 şehirde iyice yakınlaşıp binaları 3D görebilirsiniz.</li>
 <li><b>Doğada neler olup bittiğini görün.</b> Yer ve uzay katmanlarını açtığınızda son depremler, fırtınalar, orman yangınları, seller ve volkanlar, etkileyebilecekleri kablo ve binaların yanında beliriyor. Harita hızlı kalsın diye bu katmanlar varsayılan olarak kapalı.</li>
 </ul>
 
@@ -294,6 +294,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Neler değişti?</h2>
 <ul>
+<li><b>0.6.3, 13 Aralık 2026.</b> 23 şehre 3D olarak uçun; veri merkezlerinin çevresindeki binalar OpenStreetMap’teki gerçek yükseklikleriyle görünüyor. piri arama motorları ve yapay zekâ asistanları için de daha okunur hale geldi: kendi verisinden çizilen bir paylaşım görseli ve bir <code>llms.txt</code> eklendi.</li>
 <li><b>0.6.2, 13 Aralık 2026.</b> Kablonun sahibi kim: Ayrıntılarda artık bildirilen sahipler, kanıtın türü ve tarihi görünüyor; açıklama kısmi ya da eskiyse bir not da ekleniyor. Şimdilik 12 kablonun sahiplik bilgisi, Google Cloud, Meta, Telxius, Seaborn Networks ve Global Cloud Xchange’in kamuya açık açıklamalarından derlendi.</li>
 <li><b>0.6.1, 13 Aralık 2026.</b> Güvenilir haftalık anlık görüntüler: Boş, bozuk ya da geçen haftaya göre çok daha az kayıtla gelen bir kaynak reddediliyor ve son sağlam kopya yerinde kalıyor. Alt bilgi her kaynağın ne kadar güncel olduğunu gösteriyor. Küre artık ilk açılışta görünüyor; Blue Marble ve arazi görünümleri çalışıyor. Her kaynak artık haritanın üzerinde de anılıyor.</li>
 <li><b>0.6, 13 Aralık 2026.</b> Önce altyapı: Yer olayları, uydular ve trafik katmanları siz açana kadar kapalı ve ancak o zaman yükleniyor. NASA görüntüleri ve arazi verisi piri’nin kendi sunucusuna kuruluyor.</li>
