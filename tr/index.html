@@ -313,10 +313,10 @@
       "item": {
         "@type": "SoftwareSourceCode",
         "name": "Nabız",
-        "description": "A health checker for Linux servers: CPU, memory, disk, load, temperature and network links, as a one-shot check with Nagios exit codes or a daemon serving /health and /metrics.",
+        "description": "A health watchdog for Linux servers: CPU, memory, swap, disks, network bandwidth and systemd services, with alerts to Slack or a webhook on problems and recovery.",
         "codeRepository": "https://github.com/mhmtkcn/nabiz",
         "programmingLanguage": "Go",
-        "license": "https://spdx.org/licenses/BSD-3-Clause.html",
+        "license": "https://spdx.org/licenses/Apache-2.0.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         }
@@ -1018,8 +1018,8 @@
         <article class="proj" id="p-nabiz">
           <div class="pname"><code>Nabız</code><small>nabız: hekimin ilk baktığı şey</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-13">13 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-13">13 Aralık 2026</time></small></div>
           <div class="pbody">
-            <p>Linux sunucular için sağlık kontrolü. İşlemci, bellek, disk, yük, sıcaklık ve ağ bağlantılarını doğrudan çekirdekten okur ve bir makinenin iyi olup olmadığını yaklaşık bir saniyede söyler. Bir kez çalıştırıp Nagios’un zaten anladığı çıkış kodlarını kullanabilir ya da arka planda bırakıp <code>/health</code> ve <code>/metrics</code> sunmasını sağlayabilirsiniz. <code>nabiz -q</code> ile deneyin: yalnızca okur ve sadece sorunları gösterir.</p>
-            <p class="pq"><b>Post-kuantuma hazır</b><span>TLS açıkken arka plan servisi yalnızca TLS 1.3 konuşur ve X25519 + ML-KEM-768’i tercih eder. Henüz değil: sertifika imzaları ve hiç şifreleme olmayan varsayılan localhost modu.</span></p>
+            <p>Linux sunucular için bir sağlık bekçisi. İşlemciyi, belleği, swap’ı, diskleri, ağ bant genişliğini ve adını verdiğiniz systemd servislerini izler; bir şey sınırı aştığında ve sonra düzeldiğinde Slack’e ya da kendi webhook’unuza haber verir. <code>nabiz check</code> ile deneyin: iki ölçüm alır, hiçbir şey göndermez ve hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir.</p>
+            <p class="pq"><b>Post-kuantuma hazır</b><span>Uyarılar hibrit ML-KEM anahtar değişimli TLS 1.3 üzerinden gider; katı modda bu yoksa hiç gönderilmez. Henüz değil: sertifika imzaları; ayrıca varsayılan mod, webhook ML-KEM desteklemiyorsa klasik TLS’e geri döner.</span></p>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/nabiz">Kaynak kodu</a></div>
         </article>
@@ -1194,7 +1194,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
     <span id="site-visits" hidden>Site ziyaretleri: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-13T02:38+00:00">2026-12-13 02:38 UTC</time> · v1.139</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-13T02:53+00:00">2026-12-13 02:53 UTC</time> · v1.52</span>
   </div>
 </footer>
 
@@ -1326,7 +1326,7 @@
     { t: 'Zamantp', k: 'ntp time nts clock', h: '#p-zamantp', s: '#zamantp' },
     { t: 'Sancak', k: 'bgp anycast router announce', h: '#p-sancak', s: '#sancak' },
     { t: 'Hekim', k: 'patch security updates cve linux motd snmp', h: '#p-hekim', s: '#hekim' },
-    { t: 'Nabız', k: 'health check monitoring cpu memory disk load temperature nagios prometheus metrics', h: '#p-nabiz', s: '#nabiz' },
+    { t: 'Nabız', k: 'health watchdog monitoring alerts cpu memory disk bandwidth systemd slack webhook', h: '#p-nabiz', s: '#nabiz' },
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: '/blog' },
