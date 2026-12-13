@@ -297,6 +297,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>O que mudou</h2>
 <ul>
+<li><b>0.7.0, 13 de dezembro de 2026.</b> A camada de satélites agora cobre todo o catálogo ativo, não só o Starlink, e a maioria dos satélites mostra a operadora e o hardware. Nos bastidores, o piri já consegue carregar o mapa em partes, como blocos vetoriais, para o navegador baixar só a área que você está vendo. Esse modo ainda não foi ligado.</li>
 <li><b>0.6.7, 13 de dezembro de 2026.</b> Mais espaço para o mapa: esconda o menu e o mapa ocupa a tela toda; no celular, o menu vira uma gaveta que sobe da parte de baixo. Os controles estão agrupados em seções que dá para recolher, a busca fica no topo, <kbd>/</kbd> leva direto a ela e o mapa desenha mais rápido.</li>
 <li><b>0.6.6, 13 de dezembro de 2026.</b> Marcadores que se distinguem de relance: quadrados azuis para data centers, losangos violeta para pontos de troca e um ícone de onda sísmica para terremotos. Uma única camada de satélites com filtros por constelação, operadora, tipo de hardware e ano de lançamento, além da densidade histórica de tráfego aéreo e marítimo.</li>
 <li><b>0.6.5, 13 de dezembro de 2026.</b> Donos para 40 cabos, contra 12 antes: mais divulgações de operadoras e uma atualização semanal do Wikidata onde não há divulgação. As estimativas de posição do Starlink agora são coletadas automaticamente, mas só aparecem quando você liga a camada. Quem volta ao site sempre vê os dados mais recentes.</li>
