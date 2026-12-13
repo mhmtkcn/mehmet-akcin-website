@@ -8,7 +8,18 @@
       "seo_title": "Derbent: Free, Open-Source BGP and RPKI Checkup, Post-Quantum Ready | Mehmet Akcin",
       "subtitle": "Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.",
       "description": "Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.",
-      "keywords": ["BGP", "RPKI", "ROA", "IRR", "RIPE RIS", "routing diagnostics", "ASN lookup", "post-quantum", "ML-KEM", "open source"],
+      "keywords": [
+        "BGP",
+        "RPKI",
+        "ROA",
+        "IRR",
+        "RIPE RIS",
+        "routing diagnostics",
+        "ASN lookup",
+        "post-quantum",
+        "ML-KEM",
+        "open source"
+      ],
       "card": "Derbent: a BGP checkup that shows its evidence."
     },
     "tr": {
@@ -17,7 +28,17 @@
       "seo_title": "Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü, Kuantum Sonrasına Hazır | Mehmet Akcin",
       "subtitle": "Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, ona hangi yollardan ulaşıldığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.",
       "description": "Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.",
-      "keywords": ["BGP", "RPKI", "ROA", "IRR", "RIPE RIS", "yönlendirme", "ASN sorgulama", "kuantum sonrası", "açık kaynak"],
+      "keywords": [
+        "BGP",
+        "RPKI",
+        "ROA",
+        "IRR",
+        "RIPE RIS",
+        "yönlendirme",
+        "ASN sorgulama",
+        "kuantum sonrası",
+        "açık kaynak"
+      ],
       "card": "Derbent: kanıtını gösteren bir BGP check-up’ı."
     },
     "es": {
@@ -26,7 +47,17 @@
       "seo_title": "Derbent: chequeo gratuito de BGP y RPKI, de código abierto y listo para la era poscuántica | Mehmet Akcin",
       "subtitle": "Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.",
       "description": "Derbent es un chequeo de BGP gratuito y de código abierto en bgp.akcin.net: visibilidad de prefijos, vecinos, caminos AS observados, consistencia IRR y validación de origen RPKI con datos de RIPE RIS, sobre TLS poscuántico.",
-      "keywords": ["BGP", "RPKI", "ROA", "IRR", "RIPE RIS", "diagnóstico de enrutamiento", "consulta ASN", "poscuántico", "código abierto"],
+      "keywords": [
+        "BGP",
+        "RPKI",
+        "ROA",
+        "IRR",
+        "RIPE RIS",
+        "diagnóstico de enrutamiento",
+        "consulta ASN",
+        "poscuántico",
+        "código abierto"
+      ],
       "card": "Derbent: un chequeo de BGP que muestra su evidencia."
     },
     "pt": {
@@ -35,16 +66,48 @@
       "seo_title": "Derbent: check-up gratuito de BGP e RPKI, open source e pronto para a era pós-quântica | Mehmet Akcin",
       "subtitle": "Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.",
       "description": "O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.",
-      "keywords": ["BGP", "RPKI", "ROA", "IRR", "RIPE RIS", "diagnóstico de roteamento", "consulta ASN", "pós-quântico", "open source"],
+      "keywords": [
+        "BGP",
+        "RPKI",
+        "ROA",
+        "IRR",
+        "RIPE RIS",
+        "diagnóstico de roteamento",
+        "consulta ASN",
+        "pós-quântico",
+        "open source"
+      ],
       "card": "Derbent: um check-up de BGP que mostra as evidências."
     }
   },
   "sources": [
-    ["Derbent, live at bgp.akcin.net", "https://bgp.akcin.net/"],
-    ["Derbent on GitHub", "https://github.com/mhmtkcn/derbent"],
-    ["RIPEstat Data API, the source of Derbent’s routing data", "https://stat.ripe.net/docs/data-api/ripestat-data-api"],
-    ["RIPE NCC Routing Information Service (RIS)", "https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/"],
-    ["RFC 6811: BGP prefix origin validation with RPKI", "https://www.rfc-editor.org/rfc/rfc6811"],
-    ["PQ Ready, a post-quantum readiness checker", "https://pq.akcin.net"]
+    [
+      "Derbent, live at bgp.akcin.net",
+      "https://bgp.akcin.net/"
+    ],
+    [
+      "Derbent on GitHub",
+      "https://github.com/mhmtkcn/derbent"
+    ],
+    [
+      "RIPEstat Data API, the source of Derbent’s routing data",
+      "https://stat.ripe.net/docs/data-api/ripestat-data-api"
+    ],
+    [
+      "RIPE NCC Routing Information Service (RIS)",
+      "https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/"
+    ],
+    [
+      "RIPEstat service terms and conditions",
+      "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/"
+    ],
+    [
+      "RFC 6811: BGP prefix origin validation with RPKI",
+      "https://www.rfc-editor.org/rfc/rfc6811"
+    ],
+    [
+      "PQ Ready, a post-quantum readiness checker",
+      "https://pq.akcin.net"
+    ]
   ]
 }

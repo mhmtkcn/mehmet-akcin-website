@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-derbent-es.png",
       "keywords": "BGP, RPKI, ROA, IRR, RIPE RIS, diagnóstico de enrutamiento, consulta ASN, poscuántico, código abierto",
-      "wordCount": 853,
+      "wordCount": 1126,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -104,6 +104,7 @@
         "https://github.com/mhmtkcn/derbent",
         "https://stat.ripe.net/docs/data-api/ripestat-data-api",
         "https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/",
+        "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/",
         "https://www.rfc-editor.org/rfc/rfc6811",
         "https://pq.akcin.net"
       ]
@@ -471,13 +472,13 @@
       <h1>Derbent: un chequeo de BGP que muestra su evidencia</h1>
       <p class="dek">Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.</p>
       <div class="byline"><img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/es/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-13">13 de diciembre de 2026</time> · 4 min de lectura</span></div>
+        <time datetime="2026-12-13">13 de diciembre de 2026</time> · 5 min de lectura</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Publicado</div><div class="v date">13 de diciembre de 2026</div></div>
-      <div><div class="k">Lectura</div><div class="v">4 <small>min</small></div></div>
-      <div><div class="k">Secciones</div><div class="v">6</div></div>
-      <div><div class="k">Fuentes</div><div class="v">6</div></div>
+      <div><div class="k">Lectura</div><div class="v">5 <small>min</small></div></div>
+      <div><div class="k">Secciones</div><div class="v">8</div></div>
+      <div><div class="k">Fuentes</div><div class="v">7</div></div>
       <div><div class="k">Idiomas</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
     <div class="ptools">
@@ -520,23 +521,35 @@
 <p>Sí, donde importa. Todo lo que va entre tu navegador y Derbent usa TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, tanto en HTTP/2 como en HTTP/3. Las versiones antiguas de TLS están desactivadas. Un cliente demasiado viejo para ML-KEM todavía puede conectarse con X25519 clásico, pero todos los navegadores actuales usan el híbrido. PQ Ready le da 96 de 100.</p>
 <p>Todavía no: dos cosas que no dependen de mí. El certificado sigue firmado con un algoritmo clásico, como el de cualquier sitio web, porque las autoridades de certificación públicas aún no pueden emitir certificados poscuánticos para navegadores. Y la conexión de Derbent a los servidores de RIPE todavía usa intercambio de claves clásico, porque ellos aún no ofrecen ML-KEM. El día que lo ofrezcan, Derbent lo usará por sí solo. De todos modos, lo que consulta allí son datos públicos de enrutamiento.</p>
 
+<h2 id="qu-ha-cambiado">Qué ha cambiado</h2>
+<ul>
+<li><b>0.3.1, 13 de diciembre de 2026.</b> Apariencia de día, de noche o la del sistema, que tu navegador recuerda. La página ahora muestra su versión, la hora de compilación y la revisión del código, también disponibles en <code>/api/v1/version</code>. Un formulario de comentarios abre un correo ya redactado en tu propia aplicación de correo; Derbent no envía ni guarda nada.</li>
+<li><b>0.3, 12 de diciembre de 2026.</b> Informes divididos en pestañas, con clic para consultar cualquier red o prefijo. Caminos AS observados para un prefijo, con el nuevo <code>/api/v1/paths</code>. Prefijos relacionados, verificaciones RPKI individuales y búsquedas recientes guardadas solo en tu navegador.</li>
+<li><b>0.2, 12 de diciembre de 2026.</b> Un tablero nuevo: cifras principales, barras de visibilidad en RIS, una barra de consistencia de registros, un grafo de vecinos observados y una tabla de prefijos con filtro.</li>
+<li><b>0.1, 12 de diciembre de 2026.</b> Primera versión pública en bgp.akcin.net: informes de redes, IP y prefijos, la verificación de origen RPKI y la API JSON, en cuatro idiomas.</li>
+</ul>
+
 <h2 id="prubalo">Pruébalo</h2>
 <p>Abre <a href="https://bgp.akcin.net/">bgp.akcin.net</a> y escribe tu propio ASN. Desde una terminal:</p>
 <pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
 curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
-curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'</code></pre>
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/version'</code></pre>
 <p>O corre tu propia copia. Es un solo programa pequeño en Go, sin base de datos:</p>
 <pre><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
 <p>Derbent es una versión temprana y no comercial, y los datos son de RIPE NCC, sujetos a sus condiciones de uso. El código está en <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a>. Si muestra algo equivocado sobre tu red, o quieres una verificación que todavía no tiene, abre un issue o escríbeme en <a href="https://x.com/mhmdatx">X</a> o <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
-        <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://bgp.akcin.net/" rel="noopener">Derbent, live at bgp.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/derbent" rel="noopener">Derbent on GitHub</a></li><li><a href="https://stat.ripe.net/docs/data-api/ripestat-data-api" rel="noopener">RIPEstat Data API, the source of Derbent’s routing data</a></li><li><a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/" rel="noopener">RIPE NCC Routing Information Service (RIS)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6811" rel="noopener">RFC 6811: BGP prefix origin validation with RPKI</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
+
+<h2 id="crditos-de-los-datos">Créditos de los datos</h2>
+<p>Todos los resultados de enrutamiento, registros y RPKI de Derbent vienen de <a href="https://stat.ripe.net/">RIPEstat</a>, operado por RIPE NCC, y los datos de los colectores de rutas que hay detrás vienen del <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> de RIPE NCC. Ese servicio existe porque cientos de redes en todo el mundo comparten con él sus sesiones BGP. Derbent usa los datos según los <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">términos y condiciones de RIPEstat</a>, con fines no comerciales, y cada informe vincula cada cifra con su fuente y su hora de consulta. Gracias a RIPE NCC y a todas las redes que comparten sus rutas con RIS.</p>
+        <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://bgp.akcin.net/" rel="noopener">Derbent, live at bgp.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/derbent" rel="noopener">Derbent on GitHub</a></li><li><a href="https://stat.ripe.net/docs/data-api/ripestat-data-api" rel="noopener">RIPEstat Data API, the source of Derbent’s routing data</a></li><li><a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/" rel="noopener">RIPE NCC Routing Information Service (RIS)</a></li><li><a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/" rel="noopener">RIPEstat service terms and conditions</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6811" rel="noopener">RFC 6811: BGP prefix origin validation with RPKI</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
         <nav aria-label="Artículos relacionados" class="srcs"><h2>Artículos relacionados</h2><ul><li><a href="/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/">La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.</a></li><li><a href="/es/blog/kalkan-endurecimiento-de-servidores/">Kalkan y la caja de herramientas que he guardado por años</a></li></ul></nav>
         <div class="alsoin"><span>También disponible en:</span><a href="/blog/derbent-bgp-checkup/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/tr/blog/derbent-bgp-kontrolu/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/pt/blog/derbent-check-up-bgp/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">agendar_reunión() →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/derbent-chequeo-bgp/&text=Derbent%3A%20un%20chequeo%20de%20BGP%20que%20muestra%20su%20evidencia" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/derbent-chequeo-bgp/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar enlace</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-resumen">En resumen</a></li><li><a href="#por-qu-ese-nombre">Por qué ese nombre</a></li><li><a href="#qu-muestra">Qué muestra</a></li><li><a href="#lo-que-no-afirma">Lo que no afirma</a></li><li><a href="#est-listo-para-las-computadoras-cunticas">¿Está listo para las computadoras cuánticas?</a></li><li><a href="#prubalo">Pruébalo</a></li></ol>
+      <aside class="toc" aria-label="En esta página"><div class="k">// en esta página</div><ol><li><a href="#en-resumen">En resumen</a></li><li><a href="#por-qu-ese-nombre">Por qué ese nombre</a></li><li><a href="#qu-muestra">Qué muestra</a></li><li><a href="#lo-que-no-afirma">Lo que no afirma</a></li><li><a href="#est-listo-para-las-computadoras-cunticas">¿Está listo para las computadoras cuánticas?</a></li><li><a href="#qu-ha-cambiado">Qué ha cambiado</a></li><li><a href="#prubalo">Pruébalo</a></li><li><a href="#crditos-de-los-datos">Créditos de los datos</a></li></ol>
         <div class="k">// compartir</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/derbent-chequeo-bgp/&text=Derbent%3A%20un%20chequeo%20de%20BGP%20que%20muestra%20su%20evidencia" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/derbent-chequeo-bgp/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
@@ -569,7 +582,7 @@ cd derbent &amp;&amp; go run .</code></pre>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:13+00:00">2026-12-13 00:13 UTC</time> · v1.123</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-13T00:20+00:00">2026-12-13 00:20 UTC</time> · v1.124</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
