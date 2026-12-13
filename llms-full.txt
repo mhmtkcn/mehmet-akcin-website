@@ -761,7 +761,7 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
-- 0.9.0, December 13, 2026. A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.
+- 0.9.0, December 13, 2026. A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself. Later that day the map got sturdier: if one layer fails to load, the rest still appear, and every cable, data center and exchange now has a permanent ID.
 
 - 0.8.1, December 13, 2026. Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.
 
