@@ -230,13 +230,13 @@ By Mehmet Akcin, December 13, 2026. URL: https://mehmet.akcin.net/blog/nabiz-lin
 
 - What it is. Nabız is a small open-source watchdog for Linux servers. One Go binary, standard library only, no central server, no telemetry.
 
-- What it watches. CPU, memory, swap, disk space and inodes, network bandwidth in each direction, interface state, and the systemd services you name.
+- What it watches. CPU, memory, swap, disk space and inodes, bandwidth, systemd services, pressure stalls, missing mounts and network errors. Optional SMART/NVMe, NVIDIA GPU, temperature and ECC checks.
 
-- How it tells you. A message on Slack or your own webhook when something goes wrong, a reminder every hour while it stays wrong, and one message when it’s fine again.
+- How it tells you. Slack, JSON webhooks, email and SNMPv3 informs in v0.3; separate queues, Teams and optional SNMPv3 traps in the v0.4 development branch. An independent HTTPS heartbeat can reveal a missing host.
 
-- Calm by design. A single spike doesn’t page anyone. It waits for three bad readings in a row, and it only says “recovered” once things are clearly better.
+- Calm by design. Utilization warnings wait for three consecutive readings by default; critical readings are immediate. Recovery requires a lower reading.
 
-- Post-quantum alerts. Alerts go out over TLS 1.3 with hybrid ML-KEM key exchange, and a strict mode refuses to send at all without it.
+- Post-quantum alerts. HTTPS and implicit-TLS email offer hybrid ML-KEM over TLS 1.3. Strict mode requires it; classical SNMPv3 is explicitly opt-in and rejected in strict mode.
 
 Every outage I remember started quietly. A disk filling up over a weekend, a log that grew a little faster than usual, a service that died at 3 a.m. and nobody noticed until customers did. The machine knew. It just had no way to tell anyone.
 
@@ -279,13 +279,13 @@ You tell it what matters on that box: which disks, which network links and how f
 
 ## The one thing it can fix, and why it’s off
 
-When a disk fills up on a Linux server, the systemd journal is a common culprit. Nabız can clean out archived journal files older than 14 days when a disk goes critical, at most once an hour. That’s the only action it knows. It never deletes other files, restarts services, kills processes or reboots.
+The long-running watchdog is unprivileged and never deletes files. A separate, optional root-only systemd timer can vacuum archived systemd journals older than 14 days, at most hourly, only when the journal filesystem is confirmed critical. It rechecks usage and reports the result. No arbitrary file deletion, service restarts or reboots.
 
-It’s off by default, and the systemd service I ship refuses to start with it turned on, because those archived logs can be audit records you’re required to keep. Turn it on only after you’ve checked your retention rules, and try it on a throwaway VM first.
+The helper is disabled by default and starts in dry-run mode. Check audit-log retention requirements and test in a disposable VM before enabling real cleanup.
 
 ## Is it ready for quantum computers?
 
-For the alerts, yes. Your alerts say which servers are struggling and why, and someone recording that traffic today could decrypt it later with a quantum computer. So every alert goes out over TLS 1.3, and Nabız offers three hybrid key exchanges that combine a classical curve with ML-KEM: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. There’s no TLS 1.2 fallback, no redirects and no skipping certificate checks.
+HTTPS and implicit-TLS SMTP are designed for post-quantum key exchange, not fully quantum-resistant authentication. Nabız offers three hybrid groups: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024. TLS 1.3 and certificate verification are required. SNMPv3 uses classical cryptography and needs explicit opt-in; strict mode rejects it.
 
 preferreddefault
 Offers hybrid ML-KEM first. If the webhook can’t do it, falls back to classical TLS 1.3 and warns you locally.
@@ -305,7 +305,11 @@ You can check your own endpoint with nabiz pq. It does a real handshake, sends n
 
 ## What’s not there yet
 
-Version 0.1 is experimental. Disk health (SMART and NVMe), temperatures, GPUs, packet errors, forecasting when a disk will fill, HTTP checks, Prometheus output, email and SNMP are on the list, not in the code. It also can’t tell you when the whole machine goes dark: a server without power can’t send a message. Keep an external heartbeat for that.
+The v0.3 development code on main now includes disk and inode exhaustion forecasts, Linux pressure metrics, NIC errors and drops, hardware checks, bounded directory growth diagnostics, Prometheus textfile output, SMTP and SNMPv3 informs. An external HTTPS heartbeat receiver must alert on missed pings. Hardware checks depend on the operating system, permissions and optional tools.
+
+The v0.4 notification upgrade has passed CI and is available in pull request #2: independent persistent queues, severity routing, Teams Adaptive Cards, optional SNMPv3 traps, a configurable MIB and nabiz notify test / nabiz notify status. A failed Slack delivery should not hold up an SNMP alert to the NOC.
+
+Both versions remain experimental. Real hardware, live notification endpoints, rendered MIB interoperability and destructive remediation need production-like testing. HTTP service checks are still planned. Keep independent monitoring for host failures.
 
 ## Try it
 
@@ -365,7 +369,7 @@ For Qwen, the table links to an IQ3_M file, not the version tested below. The sa
 
 ## Where we have speed data
 
-I found a head-to-head test for two of the five: OpenAI’s GPT-OSS 120B and Alibaba’s Qwen 3.8 Flash Next. I don’t have comparable figures for Gemma, Devstral or Llama on this pair of machines.
+I found a head-to-head test for two of the five: GPT-OSS 120B and Alibaba’s Qwen 3.8 Flash Next. I don’t have comparable figures for Gemma, Devstral or Llama on this pair of machines.
 
 Apple's M4 Max with a 40-core GPU has 546 GB/s of memory bandwidth; Spark has 273 GB/s. Think of that as how much data the chip can move each second. The Mac has twice the bandwidth, but that doesn't mean it is twice as fast at everything.
 
@@ -430,7 +434,6 @@ Longer bars mean more bandwidth or more output per second; for waiting time, sho
 - NVIDIA – DGX Spark hardware specifications: https://docs.nvidia.com/dgx/dgx-spark/hardware.html
 - Apple – Mac Studio (2025) technical specifications: https://support.apple.com/en-us/122211
 - Apple – current Mac Studio technical specifications: https://www.apple.com/mac-studio/specs/
-- OpenAI – GPT-OSS 120B: https://huggingface.co/openai/gpt-oss-120b
 - Ollama – Qwen3.8-Flash-Next: https://ollama.com/library/qwen3.8-flash-next
 - GPT-OSS 120B: https://ollama.com/library/gpt-oss:120b
 - Gemma 3 27B: https://ollama.com/library/gemma3:27b
@@ -1157,15 +1160,15 @@ Login notice, email and SNMP trap.
 
 ---
 
-# The 5 Claude Skills I Use Every Week
+# The 5 AI Skills I Use Every Week
 
 An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.
 
-By Mehmet Akcin, December 8, 2026. URL: https://mehmet.akcin.net/blog/claude-skills-i-use/
+By Mehmet Akcin, December 8, 2026. URL: https://mehmet.akcin.net/blog/ai-skills-i-use/
 
 ## The short version
 
-- What a skill is. A folder of instructions that teaches Claude how to do one kind of job the way I want it done. Claude loads it only when the job comes up.
+- What a skill is. A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. the AI assistant loads it only when the job comes up.
 
 - Why it matters. Without skills, I explained the same preferences in every conversation. With them, the way I work is written down once and used every time.
 
@@ -1173,9 +1176,9 @@ By Mehmet Akcin, December 8, 2026. URL: https://mehmet.akcin.net/blog/claude-ski
 
 - The rule I keep. AI argues, I decide. None of these skills makes a call for me.
 
-People keep asking me the same question after I mention I use Claude every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.
+People keep asking me the same question after I mention I use the AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.
 
-A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, Claude reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.
+A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the AI assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.
 
 Here are the five I use most, in the order I'd install them if I started again.
 
@@ -1187,7 +1190,7 @@ There is no vote. The board closes with the sharpest disagreement and the one qu
 
 ## 2. First principles
 
-When I write "first principles:" Claude lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.
+When I write "first principles:" the AI assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.
 
 Most bad decisions I've made started with an assumption I never wrote down. This skill makes me write them down.
 
@@ -1195,9 +1198,9 @@ Most bad decisions I've made started with an assumption I never wrote down. This
 
 AI writing has tells: "it's not just X, it's Y", sentences that announce a point instead of making it, everything in threes, dashes everywhere. This skill is built on Wikipedia's guide to spotting AI writing and rewrites text so it reads like a person wrote it, without changing what it says. Anything that goes out under my name goes through it. I ran it over this website, too.
 
-## 4. Claude in Chrome
+## 4. Browser assistant
 
-This lets Claude work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.
+This lets the AI assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.
 
 The limits are the reason I trust it. It never types my passwords or verification codes; I do. It asks before it sends, buys or deletes anything. Treat it like a capable assistant sitting at your desk, not like a script.
 
@@ -1235,8 +1238,6 @@ Turn repeated work into reusable instructions.
 
 ## Sources
 
-- Claude Help Center, What are skills?: https://support.claude.com/en/articles/12512176-what-are-skills
-- Anthropic, Introducing Agent Skills: https://www.anthropic.com/news/skills
 - Wikipedia, Signs of AI writing: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
 
 
@@ -1272,11 +1273,11 @@ That is exactly what this advisory is about. It is a short document, and most of
 
 - August. The IETF published RFC 10024, the standard for hybrid post-quantum key agreement in TLS 1.3.
 
-- November 30. Anthropic released four research papers on lattice cryptography, the math under ML-KEM and ML-DSA. The main result is a new quantum algorithm for certain lattice problems. The company and outside cryptographers said it has no practical effect on systems today. One expert estimated the attack would need a computer the size of a galaxy. Both algorithms are still the recommendation.
+- November 30. An AI research team released four research papers on lattice cryptography, the math under ML-KEM and ML-DSA. The main result is a new quantum algorithm for certain lattice problems. The company and outside cryptographers said it has no practical effect on systems today. One expert estimated the attack would need a computer the size of a galaxy. Both algorithms are still the recommendation.
 
 - December 2. The NSA told owners of national security systems to speed up, citing recent discoveries by frontier AI companies that affect some cryptographic systems in use. It did not publish the details. The joint government statement said recent advances "do not present an immediate and widespread threat," and warned that this could change as AI advances.
 
-- Also December 2. Amazon, Anthropic, Apple, Google, Microsoft, OpenAI and Oracle publicly backed the guidance.
+- Also December 2. Amazon, Apple, Google, Microsoft and Oracle publicly backed the guidance.
 
 So there is no new algorithm, no new deadline, and no public evidence of a practical break. What changed is the tone. The message moved from "plan" to "do." Nobody outside those briefings knows exactly what was disclosed. Cryptography engineer Filippo Valsorda reads the advisory as a hint that common 256-bit elliptic curves (P-256, X25519, Ed25519) may be much weaker than assumed, possibly even without a quantum computer. The NSA has not confirmed that, and other cryptographers push back: the NSA has required P-384 for its own systems for about a decade, so leaving 256-bit curves off its list is not new. I am not going to guess. You do not need to know to act.
 
@@ -1359,8 +1360,6 @@ Agree on dates and vendor requirements.
 
 - NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956): https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
 - ONCD, NSA, CISA joint statement, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
-- Joint industry statement (Anthropic): https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
-- Joint industry statement (OpenAI): https://openai.com/index/joint-statement-post-quantum-cryptography/
 - NSA press release, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
 - ICANN, DNSSEC deployment in the root zone begins, January 27, 2010: https://www.icann.org/en/announcements/details/dnssec-deployment-in-root-zone-of-dns-begins-at-icann-27-1-2010-en
 - VentureBeat, December 3, 2026 (Valsorda reading of the advisory): https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers
