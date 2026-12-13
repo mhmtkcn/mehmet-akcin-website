@@ -84,7 +84,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 <h2>Qwen neden son sırada?</h2>
 <p>Nedeni bellek. Bir ekran görüntüsünü okumak için yaklaşık 98 GB’lık Qwen dosyasını yüklemeden önce 17 GB’lık Gemma’yı denerdim. Dosya boyutu toplam bellek tüketimini göstermez. İşletim sistemi, görüntü işleme ve sohbet geçmişi de yer kaplar. İki bilgisayarda da tek modelle ve 4.096 tokenlık bir bağlam penceresiyle başlardım.</p><p>Tablodaki Qwen bağlantısı, aşağıdaki testte kullanılandan farklı olan IQ3_M sürümüne gidiyor. Aynı yayıncının Q4_K_M dosyası tek başına yaklaşık 131 GB. İndirmeden önce biçimi kontrol edin. Görüntüleri işlemek için uyumlu bir görsel izdüşüm dosyası da gerekiyor.</p>
 <h2>Hangi modellerin hızını karşılaştırabiliyoruz?</h2>
-<p>Beş modelden ikisinin her iki bilgisayarda da denendiği bir test buldum: OpenAI’ın GPT-OSS 120B ve Alibaba’nın Qwen 3.8 Flash Next modelleri. Gemma, Devstral ve Llama için aynı koşullarda ölçülmüş sonuçlar elimde yok.</p>
+<p>Beş modelden ikisinin her iki bilgisayarda da denendiği bir test buldum: GPT-OSS 120B ve Alibaba’nın Qwen 3.8 Flash Next modelleri. Gemma, Devstral ve Llama için aynı koşullarda ölçülmüş sonuçlar elimde yok.</p>
 <p>40 çekirdekli GPU'lu M4 Max'in bellek bant genişliği 546 GB/s, Spark'ınki 273 GB/s. Mac iki kat veri taşıyabilir; her işte iki kat hızlı olduğu anlamına gelmez.</p><p><a href="https://aimultiple.com/dgx-spark-alternatives">AIMultiple'ın bağımsız testi</a> iki modeli de llama.cpp ile, Mac'te Metal ve Spark'ta CUDA kullanarak çalıştırdı. Girdi 8.192, çıktı 1.024 token. Grafikler benim ölçümlerim değil, yayımlanan sonuçlar. GPT-OSS MXFP4, Qwen ise karma 4,27 bit ağırlıklarla, birer birer çalıştırıldı.</p>
 <!--benchmark-->
 <h2>İşe göre değişen hız</h2><p>Mac, GPT-OSS raporunu saniyede 48,29 token (Spark: 41,20), Qwen raporunu 26,56 token (Spark: 23,36) hızla tamamladı. Spark ise özellikle uzun girdilerde ilk token'ı daha erken üretti. Farklı modellerin token hızları zekâ ölçüsü değildir; sonuçlar iş yüküne göre değişir. Linux ve CUDA ile veri merkezi yazılımı geliştirmek için Spark avantajlı.</p>
@@ -505,23 +505,23 @@ sudo hekim -dry-run run</code></pre>
 <p>Son satır, hiçbir şeyi değiştirmeden yapacağı her şeyi gösteriyor. BSD lisanslı ve <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a> adresinde. Ubuntu’da baştan sona test ettim. RHEL, SUSE, Alpine ya da Arch’ta çalıştırırsanız nasıl gittiğini gerçekten duymak isterim. Bir issue açın ya da bana <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Her Hafta Kullandığım 5 Claude Skill’i</title>
-    <link>https://mehmet.akcin.net/tr/blog/kullandigim-claude-skilleri/</link>
-    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/kullandigim-claude-skilleri/</guid>
+    <title>Her Hafta Kullandığım 5 Yapay Zekâ Skill’i</title>
+    <link>https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>En sık kullandığım beş Claude skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Chrome’da Claude ve skill oluşturucu. Her birini nasıl kullanıyorum.</description>
+    <description>En sık kullandığım beş yapay zekâ skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Tarayıcı asistanı ve skill oluşturucu. Her birini nasıl kullanıyorum.</description>
     <content:encoded><![CDATA[<p><i>Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.</i></p><h2>Kısaca</h2>
 <ul>
-<li><b>Skill nedir?</b> Claude’a bir işi tam istediğim gibi yapmayı öğreten talimatların bulunduğu bir klasör. Claude onu sadece o iş gündeme geldiğinde yükler.</li>
+<li><b>Skill nedir?</b> yapay zekâ asistanına bir işi tam istediğim gibi yapmayı öğreten talimatların bulunduğu bir klasör. yapay zekâ asistanı onu sadece o iş gündeme geldiğinde yükler.</li>
 <li><b>Neden önemli?</b> Skill’ler olmadan her konuşmada aynı tercihleri baştan anlatıyordum. Şimdi çalışma şeklim bir kez yazılıyor, her seferinde kullanılıyor.</li>
 <li><b>En çok kullandığım beş skill.</b> İkisini kendim yazdım (bir danışma kurulu ve bir ilk prensipler rutini). Biri yapay zekâ metnini insan yazmış gibi yapıyor, biri tarayıcımda çalışıyor, biri de yeni skill’ler yazıyor.</li>
 <li><b>Vazgeçmediğim kural.</b> Yapay zekâ tartışır, kararı ben veririm. Bu skill’lerin hiçbiri benim yerime karar vermiyor.</li>
 </ul>
 
-<p>Claude’u her gün kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.</p>
+<p>yapay zekâ asistanını her gün kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.</p>
 
-<p>Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda Claude onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.</p>
+<p>Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda yapay zekâ asistanı onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.</p>
 
 <p>En çok kullandığım beş skill aşağıda. Sıfırdan başlasam onları bu sırayla kurardım.</p>
 
@@ -530,14 +530,14 @@ sudo hekim -dry-run run</code></pre>
 <p>Oylama yok. Kurul, en keskin görüş ayrılığıyla ve karar vermeden önce cevaplamam gereken tek soruyla kapanıyor. Her karar kayda geçiyor; 90 gün sonra olanları kurulun öngördükleriyle karşılaştırıyorum. Sadece bir adımı tutabilseydim bunu tutardım. Hangi konularda muhakememe güvenebileceğimi, hangilerinde güvenemeyeceğimi bana bu gösteriyor.</p>
 
 <h2>2. İlk prensipler</h2>
-<p>"first principles:" yazdığımda Claude, sorunu nasıl çerçevelediğimdeki her varsayımı listeliyor, her birini gerçek ya da çıkarım olarak işaretliyor ve gerçekleri e-postalarım ve dosyalarımla karşılaştırıyor. Doğrulayamadığı her şeye "bende görünmüyor" yazıyor, asla "olmadı" demiyor. Sonra cevabı geriye kalanlardan yeniden kuruyor: En fazla iki seçenek; her birinin maliyeti, ana riski ve güven seviyesi.</p>
+<p>"first principles:" yazdığımda yapay zekâ asistanı, sorunu nasıl çerçevelediğimdeki her varsayımı listeliyor, her birini gerçek ya da çıkarım olarak işaretliyor ve gerçekleri e-postalarım ve dosyalarımla karşılaştırıyor. Doğrulayamadığı her şeye "bende görünmüyor" yazıyor, asla "olmadı" demiyor. Sonra cevabı geriye kalanlardan yeniden kuruyor: En fazla iki seçenek; her birinin maliyeti, ana riski ve güven seviyesi.</p>
 <p>Verdiğim kötü kararların çoğu, hiç yazıya dökmediğim bir varsayımla başladı. Bu skill bana onları yazdırıyor.</p>
 
 <h2>3. Humanizer</h2>
 <p>Yapay zekâ metninin ele veren işaretleri var: "Sadece X değil, aynı zamanda Y", bir şeyi söylemek yerine söyleyeceğini duyuran cümleler, her şeyin üçlü gelmesi, her yerde tire. Bu skill, Wikipedia’nın yapay zekâ yazısını tanıma rehberini temel alıyor ve metni, söylediğini değiştirmeden, bir insan yazmış gibi yeniden yazıyor. Adımla çıkan her şey bundan geçiyor. Bu web sitesini de bundan geçirdim.</p>
 
-<h2>4. Chrome’da Claude</h2>
-<p>Bu skill sayesinde Claude benim gerçek tarayıcımda çalışabiliyor: tıklıyor, form dolduruyor, sayfa okuyor. Son birkaç günde LinkedIn başlığımı güncelledi, bu siteyi Google Search Console ve Bing’de doğruladı ve projelerimden biri için bir DNS kaydı ekledi.</p>
+<h2>4. Tarayıcı asistanı</h2>
+<p>Bu skill sayesinde yapay zekâ asistanı benim gerçek tarayıcımda çalışabiliyor: tıklıyor, form dolduruyor, sayfa okuyor. Son birkaç günde LinkedIn başlığımı güncelledi, bu siteyi Google Search Console ve Bing’de doğruladı ve projelerimden biri için bir DNS kaydı ekledi.</p>
 <p>Ona güvenmemin sebebi sınırları. Şifrelerimi ya da doğrulama kodlarımı asla kendisi yazmıyor; onları ben giriyorum. Bir şey göndermeden, satın almadan ya da silmeden önce soruyor. Onu bir betik gibi değil, masanızda oturan becerikli bir asistan gibi düşünün.</p>
 
 <h2>5. Skill oluşturucu</h2>
@@ -574,9 +574,9 @@ sudo hekim -dry-run run</code></pre>
 <ul>
 <li><b>22 Haziran.</b> 14412 sayılı Başkanlık Kararnamesi, ABD federal sistemleri için tarihler belirledi: en hassas sistemlerde kuantum sonrası anahtar oluşturma 2030 sonuna, kuantum sonrası dijital imzalar 2031 sonuna kadar.</li>
 <li><b>Ağustos.</b> IETF, TLS 1.3’te hibrit kuantum sonrası anahtar uzlaşması standardı olan RFC 10024’ü yayımladı.</li>
-<li><b>30 Kasım.</b> Anthropic, ML-KEM ve ML-DSA’nın altında yatan matematik olan kafes (lattice) kriptografisi üzerine dört araştırma makalesi yayımladı. Ana sonuç, belirli kafes problemleri için yeni bir kuantum algoritması. Şirket ve bağımsız kriptografi uzmanları, bunun bugünkü sistemler üzerinde pratik bir etkisi olmadığını söyledi. Bir uzman, saldırının galaksi büyüklüğünde bir bilgisayar gerektireceğini hesapladı. Her iki algoritma da önerilmeye devam ediyor.</li>
+<li><b>30 Kasım.</b> Bir yapay zekâ araştırma ekibi, ML-KEM ve ML-DSA’nın altında yatan matematik olan kafes (lattice) kriptografisi üzerine dört araştırma makalesi yayımladı. Ana sonuç, belirli kafes problemleri için yeni bir kuantum algoritması. Şirket ve bağımsız kriptografi uzmanları, bunun bugünkü sistemler üzerinde pratik bir etkisi olmadığını söyledi. Bir uzman, saldırının galaksi büyüklüğünde bir bilgisayar gerektireceğini hesapladı. Her iki algoritma da önerilmeye devam ediyor.</li>
 <li><b>2 Aralık.</b> NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan geçişi hızlandırmalarını istedi ve öncü yapay zekâ şirketlerinin, kullanımdaki bazı kriptografik sistemleri etkileyen son keşiflerine atıfta bulundu. Ayrıntıları yayımlamadı. Hükümetin ortak açıklaması, son gelişmelerin "acil ve yaygın bir tehdit oluşturmadığını" söyledi ve yapay zekâ ilerledikçe bunun değişebileceği uyarısında bulundu.</li>
-<li><b>Yine 2 Aralık.</b> Amazon, Anthropic, Apple, Google, Microsoft, OpenAI ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.</li>
+<li><b>Yine 2 Aralık.</b> Amazon, Apple, Google, Microsoft ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.</li>
 </ul>
 <p>Yani yeni bir algoritma yok, yeni bir son tarih yok ve pratik bir kırılmaya dair kamuya açık bir kanıt yok. Değişen şey ton. Mesaj "planlayın"dan "yapın"a döndü. O brifinglerin dışında kimse tam olarak neyin açıklandığını bilmiyor. Kriptografi mühendisi Filippo Valsorda’ya göre uyarı, yaygın 256 bit eliptik eğrilerin (P-256, X25519, Ed25519) sanıldığından çok daha zayıf olabileceğine, belki de bunun için kuantum bilgisayar bile gerekmediğine işaret ediyor. NSA bunu doğrulamadı ve başka kriptografi uzmanları buna karşı çıkıyor: NSA kendi sistemleri için yaklaşık on yıldır P-384 şartı arıyor, dolayısıyla 256 bit eğrilerin listede olmaması yeni bir şey değil. Tahmin yürütmeyeceğim. Harekete geçmek için bunu bilmenize gerek yok.</p>
 <h2>Neden şimdi harekete geçmeli</h2>

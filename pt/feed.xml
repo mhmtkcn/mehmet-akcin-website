@@ -84,7 +84,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 <h2>Por que o Qwen ficou em quinto</h2>
 <p>É uma questão de espaço. Para ler uma captura de tela, eu testaria o Gemma de 17 GB antes de carregar quase 98 GB do Qwen. O tamanho do arquivo não é o consumo total de memória. O sistema, as imagens e o histórico da conversa também precisam de espaço. Em qualquer uma das máquinas, começaria com um modelo e uma janela de 4.096 tokens.</p><p>O link do Qwen aponta para a versão IQ3_M, diferente da usada no teste abaixo. Só o arquivo Q4_K_M do mesmo fornecedor tem cerca de 131 GB. Confira o formato e use um projetor visual compatível para processar imagens.</p>
 <h2>Onde dá para comparar a velocidade</h2>
-<p>Encontrei um teste nas duas máquinas com dois dos cinco modelos: GPT-OSS 120B, da OpenAI, e Qwen 3.8 Flash Next, da Alibaba. Não tenho números equivalentes para Gemma, Devstral ou Llama.</p>
+<p>Encontrei um teste nas duas máquinas com dois dos cinco modelos: GPT-OSS 120B e Qwen 3.8 Flash Next, da Alibaba. Não tenho números equivalentes para Gemma, Devstral ou Llama.</p>
 <p>O M4 Max com GPU de 40 núcleos tem 546 GB/s de largura de banda de memória; o Spark tem 273 GB/s. O Mac pode transportar o dobro dos dados, mas isso não significa o dobro da velocidade em tudo.</p><p>Um <a href="https://aimultiple.com/dgx-spark-alternatives">teste independente da AIMultiple</a> rodou os dois modelos com llama.cpp, Metal no Mac e CUDA no Spark: 8.192 tokens de entrada e 1.024 de saída. Os gráficos usam resultados publicados, não medições minhas. GPT-OSS usou MXFP4 e Qwen quantização mista de 4,27 bits, um modelo por vez.</p>
 <!--benchmark-->
 <h2>Depende do trabalho</h2><p>O Mac terminou o relatório do GPT-OSS a 48,29 tokens/s (Spark: 41,20) e o do Qwen a 26,56 tokens/s (Spark: 23,36). O Spark começou a gerar antes, especialmente com entradas longas. Velocidade entre modelos diferentes não mede inteligência, e cada carga de trabalho muda o resultado. Para desenvolver software Linux e CUDA para data centers, o Spark tem vantagem.</p>
@@ -505,23 +505,23 @@ sudo hekim -dry-run run</code></pre>
 <p>A última linha mostra tudo que ele faria, sem mudar nada. Tem licença BSD e fica em <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a>. Testei de ponta a ponta no Ubuntu. Se você rodar no RHEL, SUSE, Alpine ou Arch, quero muito saber como foi. Abra uma issue ou me chame no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>
   <item>
-    <title>As 5 skills do Claude que eu uso toda semana</title>
-    <link>https://mehmet.akcin.net/pt/blog/skills-do-claude-que-uso/</link>
-    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/skills-do-claude-que-uso/</guid>
+    <title>As 5 skills de IA que eu uso toda semana</title>
+    <link>https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>As cinco skills do Claude que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, Claude no Chrome e o criador de skills.</description>
+    <description>As cinco skills de IA que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, assistente no navegador e o criador de skills.</description>
     <content:encoded><![CDATA[<p><i>Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.</i></p><h2>Resumo</h2>
 <ul>
-<li><b>O que é uma skill.</b> Uma pasta com instruções que ensina o Claude a fazer um tipo de trabalho do jeito que eu quero. O Claude só carrega essa pasta quando aquele trabalho aparece.</li>
+<li><b>O que é uma skill.</b> Uma pasta com instruções que ensina o assistente de IA a fazer um tipo de trabalho do jeito que eu quero. O assistente de IA só carrega essa pasta quando aquele trabalho aparece.</li>
 <li><b>Por que isso importa.</b> Sem skills, eu repetia as mesmas preferências em toda conversa. Com elas, meu jeito de trabalhar fica escrito uma vez e é usado sempre.</li>
 <li><b>As cinco que eu mais uso.</b> Duas eu mesmo escrevi (um conselho consultivo e uma rotina de primeiros princípios), uma deixa o texto da IA com cara de humano, uma trabalha no meu navegador e outra escreve novas skills.</li>
 <li><b>A regra que eu não abro mão.</b> A IA argumenta, eu decido. Nenhuma dessas skills toma decisão por mim.</li>
 </ul>
 
-<p>Quando conto que uso o Claude todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
+<p>Quando conto que uso o assistente de IA todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
 
-<p>Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o Claude lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.</p>
+<p>Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o assistente de IA lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.</p>
 
 <p>Estas são as cinco que eu mais uso, na ordem em que eu instalaria se começasse do zero.</p>
 
@@ -530,14 +530,14 @@ sudo hekim -dry-run run</code></pre>
 <p>Não tem votação. O conselho fecha com a divergência mais forte e com a única pergunta que eu preciso responder antes de decidir. Toda decisão fica registrada e, 90 dias depois, eu comparo o que aconteceu com o que o conselho previu. Se eu só pudesse manter um passo, seria esse. É ele que me mostra em quais assuntos meu julgamento é confiável e em quais não é.</p>
 
 <h2>2. Primeiros princípios</h2>
-<p>Quando escrevo "first principles:", o Claude lista cada premissa do jeito que eu formulei o problema, marca cada uma como fato ou inferência e confere os fatos com meus e-mails e arquivos. O que ele não consegue confirmar vira "não consigo ver", nunca "não aconteceu". Depois ele reconstrói a resposta com o que sobrou: no máximo duas opções, cada uma com custo, risco principal e nível de confiança.</p>
+<p>Quando escrevo "first principles:", o assistente de IA lista cada premissa do jeito que eu formulei o problema, marca cada uma como fato ou inferência e confere os fatos com meus e-mails e arquivos. O que ele não consegue confirmar vira "não consigo ver", nunca "não aconteceu". Depois ele reconstrói a resposta com o que sobrou: no máximo duas opções, cada uma com custo, risco principal e nível de confiança.</p>
 <p>A maioria das decisões ruins que eu já tomei começou com uma premissa que eu nunca coloquei no papel. Essa skill me obriga a colocar.</p>
 
 <h2>3. Humanizer</h2>
 <p>Texto de IA tem sinais que entregam: "não é só X, é Y", frases que anunciam uma ideia em vez de dizer a ideia, tudo em grupos de três, travessão para todo lado. Essa skill se baseia no guia da Wikipedia para identificar texto escrito por IA e reescreve o texto para soar como se uma pessoa tivesse escrito, sem mudar o que ele diz. Tudo que sai com o meu nome passa por ela. Usei neste site também.</p>
 
-<h2>4. Claude no Chrome</h2>
-<p>Com essa skill o Claude trabalha no meu navegador de verdade: clica, preenche formulários, lê páginas. Nos últimos dias ele atualizou meu título no LinkedIn, verificou este site no Google Search Console e no Bing e adicionou um registro DNS para um dos meus projetos.</p>
+<h2>4. assistente no navegador</h2>
+<p>Com essa skill o assistente de IA trabalha no meu navegador de verdade: clica, preenche formulários, lê páginas. Nos últimos dias ele atualizou meu título no LinkedIn, verificou este site no Google Search Console e no Bing e adicionou um registro DNS para um dos meus projetos.</p>
 <p>Eu confio nele justamente por causa dos limites. Ele nunca digita minhas senhas nem meus códigos de verificação; isso fica comigo. Ele pergunta antes de enviar, comprar ou apagar qualquer coisa. Pense nele como um assistente competente sentado na sua mesa, não como um script.</p>
 
 <h2>5. Criador de skills</h2>
@@ -574,9 +574,9 @@ sudo hekim -dry-run run</code></pre>
 <ul>
 <li><b>22 de junho.</b> A Ordem Executiva 14412 definiu prazos para os sistemas federais dos Estados Unidos: estabelecimento de chaves pós-quântico nos sistemas mais sensíveis até o fim de 2030 e assinaturas digitais pós-quânticas até o fim de 2031.</li>
 <li><b>Agosto.</b> O IETF publicou a RFC 10024, o padrão para acordo de chaves híbrido pós-quântico no TLS 1.3.</li>
-<li><b>30 de novembro.</b> A Anthropic publicou quatro artigos de pesquisa sobre criptografia de reticulados, a matemática por trás do ML-KEM e do ML-DSA. O resultado principal é um novo algoritmo quântico para certos problemas de reticulados. A empresa e criptógrafos externos disseram que ele não tem efeito prático nos sistemas de hoje. Um especialista estimou que o ataque exigiria um computador do tamanho de uma galáxia. Os dois algoritmos continuam sendo a recomendação.</li>
+<li><b>30 de novembro.</b> Uma equipe de pesquisa em IA publicou quatro artigos de pesquisa sobre criptografia de reticulados, a matemática por trás do ML-KEM e do ML-DSA. O resultado principal é um novo algoritmo quântico para certos problemas de reticulados. A empresa e criptógrafos externos disseram que ele não tem efeito prático nos sistemas de hoje. Um especialista estimou que o ataque exigiria um computador do tamanho de uma galáxia. Os dois algoritmos continuam sendo a recomendação.</li>
 <li><b>2 de dezembro.</b> A NSA pediu aos responsáveis por sistemas de segurança nacional que acelerem, citando descobertas recentes de empresas de IA de fronteira que afetam alguns sistemas criptográficos em uso. Não publicou os detalhes. A declaração conjunta do governo disse que os avanços recentes não representam uma ameaça imediata e generalizada, e alertou que isso pode mudar à medida que a IA avança.</li>
-<li><b>Também em 2 de dezembro.</b> Amazon, Anthropic, Apple, Google, Microsoft, OpenAI e Oracle apoiaram publicamente a orientação.</li>
+<li><b>Também em 2 de dezembro.</b> Amazon, Apple, Google, Microsoft e Oracle apoiaram publicamente a orientação.</li>
 </ul>
 <p>Ou seja: não há algoritmo novo, não há prazo novo e não há evidência pública de uma quebra prática. O que mudou foi o tom. A mensagem passou de "planejem" para "façam". Ninguém fora dessas reuniões sabe exatamente o que foi informado. O engenheiro de criptografia Filippo Valsorda lê o alerta como um sinal de que as curvas elípticas comuns de 256 bits (P-256, X25519, Ed25519) podem ser muito mais fracas do que se pensava, possivelmente até sem um computador quântico. A NSA não confirmou isso, e outros criptógrafos discordam: a NSA exige P-384 em seus próprios sistemas há cerca de uma década, então deixar de fora as curvas de 256 bits não é novidade. Eu não vou adivinhar. Não é preciso saber para agir.</p>
 <h2>Por que agir agora</h2>
