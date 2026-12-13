@@ -443,7 +443,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Ücretsiz ama açık kaynak değil.</b> Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.24.0 · macOS 13 ve sonrası · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Bekchi’yi Mac için indir</a> <span class="meta">Sürüm 0.25.0 · macOS 13 ve sonrası · 21 MB</span></p>
 
 <p>Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.</p>
 
@@ -478,6 +478,12 @@ sudo ./kalkan audit</code></pre>
 </ol>
 <p>Güncellemeler size gelir. Bekchi’yi her açtığınızda, her taramadan sonra ve oturum açtığınızda bu sitede yeni sürüm olup olmadığına bakar. Varsa kontrol panelinde <b>Update now</b> düğmesi çıkar: tek tıkla indirir, özetini doğrular, eskisinin yerine koyar ve uygulamayı yeniden açar. Siteye gitmek ya da dosya silmek yok. Güncellemeleri kendisinin kurmasını isterseniz <code>bekchi config --auto-update on</code> yazın.</p>
 <h2>Yenilikler</h2>
+<p><b>0.25.0</b> (12 Aralık 2026)</p>
+<ul>
+<li><b>Terminal’e gerek yok.</b> Bir cihazın adını değiştirmek, onu kontrol edildi olarak işaretlemek ya da size uymayan bir açığı gizlemek artık cihaz panelinden tek tıkla yapılıyor.</li>
+<li><b>Ayarlar uygulamanın içinde.</b> Günlük tarama, yeni cihaz uyarıları ve otomatik güncellemeyi bir işaretle açabiliyorsunuz.</li>
+<li><b>Daha rahat bir ilk açılış.</b> İlk tarama ne yaptığını ve macOS’un yerel ağ iznini neden sorduğunu gösteriyor. Bir tarama yarıda kalırsa, açık bir cümle ve Yeniden tara düğmesi çıkıyor.</li>
+</ul>
 <p><b>0.24.0</b> (11 Aralık 2026)</p>
 <ul>
 <li><b>Kuantum sonrası imzalı güncellemeler.</b> Her sürüm ML-DSA-65 (FIPS 204) ile imzalanıyor; Bekchi kendi anahtarıyla imzalanmamış hiçbir güncellemeyi kurmuyor.</li>
@@ -488,10 +494,6 @@ sudo ./kalkan audit</code></pre>
 <p><b>0.23.1</b></p>
 <ul>
 <li>Kodun geliştirici kopyası da bulunan Mac’lerde <code>bekchi update</code> komutunun çökmesi düzeltildi.</li>
-</ul>
-<p><b>0.23.0</b></p>
-<ul>
-<li><b>Daha az yanlış alarm.</b> Bir eero, 2014’ten kalma Python açıkları yüzünden yüksek riskli görünebiliyordu. Web sunucusu çalıştığı Python sürümünü yazıyor, NIST’in veritabanı da sürüm numaralarını metin gibi karşılaştırıyordu. Bekchi artık bunları gerçek sayı olarak karşılaştırıyor ve sunucu başlığında geçen bir programlama dilini cihazın kendi yazılımı saymıyor.</li>
 </ul>
 <p>Bekchi, sahibi olduğunuz ya da test etmeye yetkili olduğunuz ağlarda ücretsiz kullanılabilir. Olduğu gibi, herhangi bir garanti olmadan sunuluyor; tüm koşullar <a href="/bekchi/License.txt">lisansta</a>. Ağınızda ne bulduğunu ve neyi yanlış yaptığını duymayı çok isterim. Bana <a href="https://x.com/mhmdatx">X</a> ya da <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşabilirsiniz.</p>]]></content:encoded>
   </item>

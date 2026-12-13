@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/",
       "image": "https://mehmet.akcin.net/og/2026-12-11-bekchi-es.png",
       "keywords": "seguridad de la red de casa, seguridad IoT, casa inteligente, CVE, CISA KEV, rastreo de televisores inteligentes, app para Mac",
-      "wordCount": 1315,
+      "wordCount": 1335,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -499,7 +499,7 @@
 <li><b>Gratis, pero no de código abierto.</b> A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.</li>
 </ul><figure class="post-visual"><figcaption>Del dispositivo a la solución</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Detectar</summary><p>Identifica equipos de la red doméstica.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Identificar</summary><p>Lee modelo y firmware cuando el equipo los informa.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Comprobar</summary><p>Busca vulnerabilidades conocidas y servicios de riesgo.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Corregir y revisar</summary><p>Sigue la recomendación; el siguiente escaneo vuelve a comprobar.</p></details></div></figure>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.24.0 · macOS 13 o posterior · 21 MB</span></p>
+<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar Bekchi para Mac</a> <span class="meta">Versión 0.25.0 · macOS 13 o posterior · 21 MB</span></p>
 
 <p>Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.</p>
 
@@ -534,6 +534,12 @@
 </ol>
 <p>Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra <b>Update now</b>: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe <code>bekchi config --auto-update on</code>.</p>
 <h2 id="qu-hay-de-nuevo">Qué hay de nuevo</h2>
+<p><b>0.25.0</b> (12 de diciembre de 2026)</p>
+<ul>
+<li><b>Adiós a la Terminal.</b> Cambia el nombre de un aparato, márcalo como revisado u oculta una vulnerabilidad que no aplica, todo desde el panel del aparato.</li>
+<li><b>Ajustes dentro de la app.</b> Activa los escaneos diarios, los avisos de aparatos nuevos y las actualizaciones automáticas con un clic.</li>
+<li><b>Un primer uso más amable.</b> El primer escaneo muestra qué está haciendo y por qué macOS pide acceso a tu red local. Si un escaneo falla, ves una frase clara y un botón para escanear de nuevo.</li>
+</ul>
 <p><b>0.24.0</b> (11 de diciembre de 2026)</p>
 <ul>
 <li><b>Actualizaciones con firma poscuántica.</b> Cada versión va firmada con ML-DSA-65 (FIPS 204), y Bekchi rechaza cualquier actualización que no esté firmada con su propia llave.</li>
@@ -544,10 +550,6 @@
 <p><b>0.23.1</b></p>
 <ul>
 <li>Se arregló un cierre inesperado de <code>bekchi update</code> en Macs que también tenían una copia de desarrollo del código.</li>
-</ul>
-<p><b>0.23.0</b></p>
-<ul>
-<li><b>Menos falsas alarmas.</b> Un eero podía salir como de alto riesgo por fallas de Python de 2014. Su servidor web menciona la versión de Python que usa, y la base de datos del NIST comparaba los números de versión como texto. Ahora Bekchi los compara como números de verdad y ya no toma un lenguaje que aparece en el encabezado del servidor como si fuera el software del aparato.</li>
 </ul>
 <p>Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revisar. Se entrega tal como está, sin garantía, y las condiciones completas están en la <a href="/bekchi/License.txt">licencia</a>. Me encantaría saber qué encuentra en tu red y en qué se equivoca. Me encuentras en <a href="https://x.com/mhmdatx">X</a> o en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
         <section class="srcs"><h2 id="sources">Fuentes</h2><ol><li><a href="https://mehmet.akcin.net/bekchi/Bekchi-mac.zip" rel="noopener">Download Bekchi for Mac (latest version)</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
@@ -590,7 +592,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-13T02:55+00:00">2026-12-13 02:55 UTC</time> · v1.53</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-13T03:07+00:00">2026-12-13 03:07 UTC</time> · v1.142</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
