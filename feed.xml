@@ -409,7 +409,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
-<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.</li>
+<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself. Later that day the map got sturdier: if one layer fails to load, the rest still appear, and every cable, data center and exchange now has a permanent ID.</li>
 <li><b>0.8.1, December 13, 2026.</b> Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.</li>
 <li><b>0.8.0, December 13, 2026.</b> Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.</li>
 <li><b>0.7.1, December 13, 2026.</b> On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.</li>
