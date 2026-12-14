@@ -406,6 +406,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>O que mudou</h2>
 <ul>
+<li><b>1.0.1, 14 de dezembro de 2026.</b> Tudo o que você encontrar agora tem seu próprio link para compartilhar: um cabo, um data center, a presença de uma rede ou um país inteiro. Os cartões de detalhes ligam o mapa: um cabo lista suas estações de ancoragem por país, e uma estação de ancoragem mostra os data centers e pontos de troca próximos. Com o mundo inteiro na tela, o mapa fica mais limpo e os cabos se destacam.</li>
 <li><b>1.0.0, 13 de dezembro de 2026.</b> A primeira versão estável. Cabos submarinos, estações de ancoragem, data centers, pontos de troca de tráfego e fibra africana num só mapa, com busca por rede, empresa ou país, posições de satélites com seus detalhes e verificações automáticas de que o site no ar funciona como deve.</li>
 <li><b>0.15.0, 13 de dezembro de 2026.</b> Os países agora são associados com cuidado: cada local traz um código de país padrão tirado da sua fonte, e os países de um cabo vêm das estações de ancoragem a que ele realmente se conecta. Cabos que cruzam a linha internacional de data no Pacífico agora mostram o Pacífico ao aproximar, e não o mundo inteiro.</li>
 <li><b>0.14.0, 13 de dezembro de 2026.</b> As visualizações do mapa (globo, plano, perspectiva, imagens da Terra, relevo e cidades em 3D) agora aparecem abertas no topo do menu. Se a atualização dos satélites falhar, o mapa mantém as últimas posições boas em vez de perdê-las.</li>

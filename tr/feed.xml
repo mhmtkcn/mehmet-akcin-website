@@ -406,6 +406,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Neler değişti?</h2>
 <ul>
+<li><b>1.0.1, 14 Aralık 2026.</b> Bulduğunuz her şeyin artık paylaşılabilir bir bağlantısı var: bir kablo, bir veri merkezi, bir ağın izi ya da koca bir ülke. Ayrıntı kartları haritayı birbirine bağlıyor: bir kablo iniş istasyonlarını ülkelere göre sıralıyor, bir iniş istasyonu da yakınındaki veri merkezlerini ve değişim noktalarını gösteriyor. Dünya ölçeğinde harita daha sade, böylece kablolar öne çıkıyor.</li>
 <li><b>1.0.0, 13 Aralık 2026.</b> İlk kararlı sürüm. Denizaltı kabloları, iniş istasyonları, veri merkezleri, internet değişim noktaları ve Afrika’daki fiber tek haritada; ağa, şirkete ya da ülkeye göre aranabiliyor. Uydu konumları ve ayrıntıları da var, canlı sitenin düzgün çalıştığını denetleyen otomatik kontroller de.</li>
 <li><b>0.15.0, 13 Aralık 2026.</b> Ülkeler artık özenle eşleşiyor: her nokta, kaynağından alınan standart bir ülke kodu taşıyor; bir kablonun ülkeleri de gerçekten bağlandığı iniş istasyonlarından geliyor. Pasifik’te tarih çizgisini geçen kablolar artık bütün dünyayı değil, Pasifik’i gösterecek şekilde yakınlaşıyor.</li>
 <li><b>0.14.0, 13 Aralık 2026.</b> Harita görünümleri (küre, düz, perspektif, uydu görüntüsü, arazi ve 3B şehirler) artık menünün en üstünde, açık olarak geliyor. Uydu verisi yenilenemezse harita son sağlam konumları kaybetmeden göstermeye devam ediyor.</li>

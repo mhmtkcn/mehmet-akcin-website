@@ -406,6 +406,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>1.0.1, 14 de diciembre de 2026.</b> Todo lo que encuentres tiene ahora su propio enlace para compartir: un cable, un centro de datos, la huella de una red o un país entero. Las fichas de detalle conectan el mapa: un cable muestra sus estaciones de amarre agrupadas por país y una estación de amarre, los centros de datos y puntos de intercambio cercanos. Con el mapa del mundo entero a la vista, todo se ve más despejado y los cables destacan.</li>
 <li><b>1.0.0, 13 de diciembre de 2026.</b> La primera versión estable. Cables submarinos, estaciones de amarre, centros de datos, puntos de intercambio de internet y fibra africana en un solo mapa, con búsqueda por red, empresa o país, posiciones de satélites con sus detalles y comprobaciones automáticas de que el sitio en vivo funciona como debe.</li>
 <li><b>0.15.0, 13 de diciembre de 2026.</b> Los países se asignan ahora con cuidado: cada sitio lleva un código de país estándar tomado de su fuente, y los países de un cable salen de las estaciones de amarre a las que de verdad se conecta. Los cables que cruzan la línea de cambio de fecha en el Pacífico ya no muestran el mundo entero al acercarse, sino el Pacífico.</li>
 <li><b>0.14.0, 13 de diciembre de 2026.</b> Las vistas del mapa (globo, plano, perspectiva, imágenes de la Tierra, relieve y ciudades en 3D) aparecen ahora abiertas arriba del todo en el menú. Si falla la actualización de los satélites, el mapa conserva las últimas posiciones buenas en lugar de perderlas.</li>
