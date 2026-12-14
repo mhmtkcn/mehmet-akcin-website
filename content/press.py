@@ -63,7 +63,7 @@ SCRIPT = r"""
 
 CSS = """
 .ledger .tag {display:inline;font:13px var(--mono);color:var(--muted)}
-.ledger .tag.partner {color:var(--amber, var(--muted))}
+.ledger .tag.partner {color:var(--cyan)}
 .archive .media {border-top:1px solid var(--line);padding-top:18px}
 """
 

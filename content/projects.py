@@ -60,9 +60,16 @@ def led(t, lang):
     return f'<b class="led {cls}" title="{label}"><span class="vh">{label}</span></b>'
 
 
+def _named(label, name):
+    """Give generic link text ("Read more") the tool's name for screen readers and search engines."""
+    if name.lower() in label.lower():
+        return esc(label)
+    return f'{esc(label)}<span class="vh"> ({esc(name)})</span>'
+
+
 def links_html(t, lang):
     return "".join(
-        f'<a class="btn{" primary" if a["primary"] else ""}" href="{esc(a["href"][lang])}">{esc(a["label"][lang])}</a>'
+        f'<a class="btn{" primary" if a["primary"] else ""}" href="{esc(a["href"][lang])}">{_named(a["label"][lang], t["name"])}</a>'
         for a in t["links"])
 
 
@@ -92,12 +99,12 @@ def row(t, lang, prefix):
 
 def feature(t, lang, prefix):
     primary = next((a for a in t["links"] if a["primary"]), None)
-    first = (f'<a class="btn primary" href="{esc(primary["href"][lang])}">{esc(primary["label"][lang])}</a>'
+    first = (f'<a class="btn primary" href="{esc(primary["href"][lang])}">{_named(primary["label"][lang], t["name"])}</a>'
              if primary else "")
     return f"""        <article class="feat card" id="p-{t['slug']}">
           <div class="fhead"><code>{esc(t['name'])}</code>{led(t, lang)}</div>
           <p>{esc(t['tagline'][lang])}</p>
-          <div class="plinks">{first}<a class="btn" href="{tool_path(prefix, t['slug'])}">{_t('details', lang)}</a></div>
+          <div class="plinks">{first}<a class="btn" href="{tool_path(prefix, t['slug'])}">{_named(_t('details', lang), t['name'])}</a></div>
         </article>"""
 
 

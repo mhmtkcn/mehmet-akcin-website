@@ -943,7 +943,7 @@ function scoreboard(){
  $('players').replaceChildren()
  names.forEach((name,n)=>{let b=btn('players','',()=>award(n),!done&&winner===n?'winner':'',!canScore)
  b.innerHTML=name+' <span>'+totals[n]+'</span>'+(canScore?'<em>+1</em>':'')
- b.setAttribute('aria-label',name+' '+totals[n]+(canScore?', add one point':''))})
+ b.setAttribute('aria-label',name+' '+totals[n]+(canScore?' +1 (add one point)':''))})
  $('note').textContent=done?'Round complete':winner>=0?names[winner]+' scored +1':canScore?'Tap a name to score +1':'Reveal to score'
  $('undo').disabled=!previous
  save()
