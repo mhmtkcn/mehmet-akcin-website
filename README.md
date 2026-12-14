@@ -50,8 +50,9 @@ metadata. The build deliberately does not call external APIs.
 ## Audience measurement
 
 The homepage and blog load `assets/analytics.js` on mehmet.akcin.net only.
-It uses the public GoatCounter collection endpoint without cookies, ignores
-Do Not Track and Global Privacy Control, and does not collect game visits.
+It uses the public GoatCounter collection endpoint without cookies, does not
+run at all when the browser sends Do Not Track or Global Privacy Control, and
+does not collect game visits.
 The homepage footer requests the site's total from GoatCounter's public
 counter endpoint; it stays hidden on errors or when public counts are
 disabled. Enable "Allow adding visitor counts on your website" in the

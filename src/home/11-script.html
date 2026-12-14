@@ -197,7 +197,7 @@
     var a = document.createElement('a'); a.className = 'hlink'; a.href = '#' + h.closest('section').id;
     a.textContent = '#'; a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; h.prepend(a);
   });
-  try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.getElementById('palbtn').textContent = 'Ctrl K'; } catch (e) {}
+  try { if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) document.querySelector('#palbtn .kk').textContent = 'Ctrl K'; } catch (e) {}
 })();
 </script>
 </body>
