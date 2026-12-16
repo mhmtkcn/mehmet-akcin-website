@@ -1,9 +1,21 @@
     <section id="contributions">
       <div class="sh">
         <span class="num">03</span><h2>Open source contributions</h2>
-        <p>Here are my fixes that the maintainers of BGPKIT and LibreNMS have merged.</p>
+        <p>Here are my fixes that the maintainers of Smokestack, BGPKIT and LibreNMS have merged.</p>
       </div>
       <div class="job">
+        <article class="card">
+          <h3>Smokestack</h3>
+          <p class="meta">Latency monitoring</p>
+          <ul class="lines">
+            <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Reported purge errors for each target without changing how long data is kept.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152"><b>#152</b></a> Counted every timeout when scheduling probes that run one after another.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151"><b>#151</b></a> Rolled back invalid category edits and bulk resets before the probes are notified.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150"><b>#150</b></a> Made graphs and availability windows use the configured retention period.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149"><b>#149</b></a> Saved changes to a target’s HTTP path and scheme when it is edited.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148"><b>#148</b></a> Counted each ICMP echo once and gave each one its own timeout.</li>
+          </ul>
+        </article>
         <article class="card">
           <h3>BGPKIT Parser</h3>
           <p class="meta">BGP routing data</p>
@@ -22,5 +34,6 @@
           </ul>
         </article>
       </div>
+      <p class="inreview">More fixes are in review at FRRouting, GoBGP, hyperglass, Apache Traffic Server, Prometheus and RIPE Atlas. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">See the open pull requests</a></p>
       <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">View merged contributions on GitHub →</a>
     </section>
