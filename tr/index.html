@@ -510,6 +510,7 @@
     <a class="mobile-contact" href="#contact">İletişim</a>
     <nav id="section-links" class="nav" aria-label="Bölümler">
       <a href="#projects">Araçlar</a>
+      <a href="#contributions">Katkılar</a>
       <a href="/tr/blog/">Blog</a>
       <a href="/tr/press/">Basın</a>
       <a href="#about">Hakkımda</a>
@@ -694,8 +695,34 @@
       </div>
     </section>
 
+    <section id="contributions">
+      <div class="sh">
+        <span class="num">03</span><h2>Açık kaynak projelerine katkılarım</h2>
+        <p>Başka ağ mühendislerinin geliştirdiği araçlara da katkıda bulunuyorum. Proje ekiplerinin koda dahil ettiği değişikliklerim bunlar.</p>
+      </div>
+      <div class="job">
+        <article class="card">
+          <h3>BGPKIT Parser</h3>
+          <p class="meta">BGP yönlendirme verileri</p>
+          <ul class="lines">
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Uzun BGP özniteliklerinin ve sonraki atlama adresi IPv4 olan IPv6 rotalarının kodlanmasını düzelttim.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Ayrıştırılan kayıtlardan BGP güncellemeleri oluşturulurken ATOMIC_AGGREGATE özniteliğinin kaybolmasını önledim.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393"><b>#393</b></a> MP_REACH içinde sonraki atlama adresi olmadığında IPv4 ve IPv6 öneklerinin bozulmasını önledim.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>LibreNMS</h3>
+          <p class="meta">Ağ izleme</p>
+          <ul class="lines">
+            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Faturalama API’sinde müşteri numarası veya referans değeri sıfır olduğunda filtrelerin çalışmasını sağladım.</li>
+            <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Huawei YunShan cihazlarında bellek kullanımının otomatik olarak algılanmasını sağladım.</li>
+          </ul>
+        </article>
+      </div>
+      <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">GitHub’da kabul edilen katkılarımı gör →</a>
+    </section>
     <section id="work">
-      <div class="sh"><span class="num">03</span><h2>EdgeUno, asıl işim</h2></div>
+      <div class="sh"><span class="num">04</span><h2>EdgeUno, asıl işim</h2></div>
       <div class="job">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -744,7 +771,7 @@
     </section>
 
     <section id="path">
-      <div class="sh"><span class="num">04</span><h2>Kariyer</h2></div>
+      <div class="sh"><span class="num">05</span><h2>Kariyer</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Kurucu · Porto Riko</span><p>Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu.</p></li>
         <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>L-root’u anycast’e geçiren ekipte ve kök DNSSEC sisteminin ilk tasarım ekibinde yer aldım. 16 Haziran 2010’da DNS kök bölgesinde kullanılacak ilk KSK’yı ürettiğimiz töreni yönettim. <a href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/">O gün ve tören kayıtları →</a></p></li>
@@ -756,7 +783,7 @@
     </section>
 
     <section id="about">
-      <div class="sh"><span class="num">05</span><h2>Hakkımda</h2></div>
+      <div class="sh"><span class="num">06</span><h2>Hakkımda</h2></div>
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Kısa biyografi; tanıtımlar ve etkinlik programları için kopyalayabilirsiniz</div>
@@ -793,7 +820,7 @@
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="num">06</span><h2>İletişim</h2></div>
+      <div class="sh"><span class="num">07</span><h2>İletişim</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Proje geri bildirimi</h3><p>Bir hata mı buldunuz, bir özellik mi istiyorsunuz? Projenin GitHub sayfasında bir issue açın.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Altyapı talepleri</h3><p>Amerika kıtasında veri merkezi alanı, fiber, denizaltı kablo kapasitesi ya da dalga boyu. Satın alma tarafında da olsanız satış tarafında da, doğru kişileri bulmanıza, doğru soruları sormanıza ve adil bir anlaşmayı tanımanıza yardımcı olabilirim.</p><strong>Birlikte konuşalım ↗</strong></a>
@@ -952,6 +979,7 @@
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patentler', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/tr/blog/', s: '/blog' },
+    { t: 'Açık kaynak projelerine katkılarım', k: 'github bgpkit librenms open source pull requests', h: '#contributions', s: '#contributions' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
     { t: 'Kariyer', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
     { t: 'Kısa biyografi', k: 'about who is press intro speaker copy education', h: '#bio', s: '#bio' },

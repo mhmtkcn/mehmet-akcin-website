@@ -510,6 +510,7 @@
     <a class="mobile-contact" href="#contact">Contato</a>
     <nav id="section-links" class="nav" aria-label="Seções">
       <a href="#projects">Ferramentas</a>
+      <a href="#contributions">Contribuições</a>
       <a href="/pt/blog/">Blog</a>
       <a href="/pt/press/">Imprensa</a>
       <a href="#about">Sobre mim</a>
@@ -694,8 +695,34 @@
       </div>
     </section>
 
+    <section id="contributions">
+      <div class="sh">
+        <span class="num">03</span><h2>Contribuições para projetos de código aberto</h2>
+        <p>Também colaboro com ferramentas desenvolvidas por outros engenheiros de redes. Estas são as mudanças que as equipes dos projetos incorporaram ao código.</p>
+      </div>
+      <div class="job">
+        <article class="card">
+          <h3>BGPKIT Parser</h3>
+          <p class="meta">Dados de roteamento BGP</p>
+          <ul class="lines">
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Corrigi a codificação de atributos BGP longos e de rotas IPv6 com próximo salto IPv4.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Preservei o atributo ATOMIC_AGGREGATE ao reconstruir atualizações BGP a partir dos registros processados.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393"><b>#393</b></a> Evitei alterações nos prefixos IPv4 e IPv6 quando o MP_REACH não informa o próximo salto.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>LibreNMS</h3>
+          <p class="meta">Monitoramento de redes</p>
+          <ul class="lines">
+            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Corrigi os filtros da API de faturamento que ignoravam o valor zero no ID do cliente ou na referência.</li>
+            <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Adicionei a detecção automática do uso de memória em equipamentos Huawei YunShan.</li>
+          </ul>
+        </article>
+      </div>
+      <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Ver contribuições incorporadas no GitHub →</a>
+    </section>
     <section id="work">
-      <div class="sh"><span class="num">03</span><h2>EdgeUno, meu trabalho de dia</h2></div>
+      <div class="sh"><span class="num">04</span><h2>EdgeUno, meu trabalho de dia</h2></div>
       <div class="job">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -744,7 +771,7 @@
     </section>
 
     <section id="path">
-      <div class="sh"><span class="num">04</span><h2>Carreira</h2></div>
+      <div class="sh"><span class="num">05</span><h2>Carreira</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Fundador · Porto Rico</span><p>Fundou o IX.PR, o primeiro ponto de troca de tráfego (PTT) do Caribe.</p></li>
         <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Ajudei a implantar anycast no L-root e fiz parte da equipe original de projeto do DNSSEC para a raiz. Em 16 de junho de 2010, conduzi a cerimônia em que geramos a primeira KSK de produção da raiz do DNS. <a href="/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/">Meu relato e os vídeos →</a></p></li>
@@ -756,7 +783,7 @@
     </section>
 
     <section id="about">
-      <div class="sh"><span class="num">05</span><h2>Sobre mim</h2></div>
+      <div class="sh"><span class="num">06</span><h2>Sobre mim</h2></div>
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Bio curta, pode copiar para apresentações e programas de eventos</div>
@@ -793,7 +820,7 @@
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="num">06</span><h2>Contato</h2></div>
+      <div class="sh"><span class="num">07</span><h2>Contato</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Feedback sobre projetos</h3><p>Achou um bug ou quer um recurso? Abra uma issue na página do projeto no GitHub.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Consultas sobre infraestrutura</h3><p>Espaço em data center, fibra, capacidade submarina ou comprimentos de onda nas Américas. Seja do lado de compras ou do lado de vendas, eu ajudo você a achar as pessoas certas, fazer as perguntas certas e reconhecer um acordo justo.</p><strong>Vamos conversar ↗</strong></a>
@@ -952,6 +979,7 @@
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patentes', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/pt/blog/', s: '/blog' },
+    { t: 'Contribuições para projetos de código aberto', k: 'github bgpkit librenms open source pull requests', h: '#contributions', s: '#contributions' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
     { t: 'Carreira', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
     { t: 'Biografia curta', k: 'about who is press intro speaker copy education', h: '#bio', s: '#bio' },

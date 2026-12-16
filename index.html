@@ -510,6 +510,7 @@
     <a class="mobile-contact" href="#contact">Contact</a>
     <nav id="section-links" class="nav" aria-label="Sections">
       <a href="#projects">Tools</a>
+      <a href="#contributions">Contributions</a>
       <a href="/blog/">Blog</a>
       <a href="/press/">Press &amp; talks</a>
       <a href="#about">About</a>
@@ -694,8 +695,34 @@
       </div>
     </section>
 
+    <section id="contributions">
+      <div class="sh">
+        <span class="num">03</span><h2>Open source contributions</h2>
+        <p>Here are my fixes that the maintainers of BGPKIT and LibreNMS have merged.</p>
+      </div>
+      <div class="job">
+        <article class="card">
+          <h3>BGPKIT Parser</h3>
+          <p class="meta">BGP routing data</p>
+          <ul class="lines">
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Fixed how the encoder handles long BGP attributes and IPv6 routes with an IPv4 next hop.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Preserved ATOMIC_AGGREGATE when rebuilding BGP updates from parsed records.</li>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393"><b>#393</b></a> Kept IPv4 and IPv6 prefixes intact when MP_REACH has no next hop.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>LibreNMS</h3>
+          <p class="meta">Network monitoring</p>
+          <ul class="lines">
+            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Fixed billing API filters that ignored a customer ID or reference of zero.</li>
+            <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Added automatic discovery of memory usage on Huawei YunShan devices.</li>
+          </ul>
+        </article>
+      </div>
+      <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">View merged contributions on GitHub →</a>
+    </section>
     <section id="work">
-      <div class="sh"><span class="num">03</span><h2>EdgeUno, my day job</h2></div>
+      <div class="sh"><span class="num">04</span><h2>EdgeUno, my day job</h2></div>
       <div class="job">
         <div class="card">
           <h3>EdgeUno</h3>
@@ -744,7 +771,7 @@
     </section>
 
     <section id="path">
-      <div class="sh"><span class="num">04</span><h2>Career</h2></div>
+      <div class="sh"><span class="num">05</span><h2>Career</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3>IX.PR</h3><span class="when">Founder · Puerto Rico</span><p>Founded IX.PR, the first internet exchange point in the Caribbean.</p></li>
         <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>I helped bring anycast to L-root and served on the original Root DNSSEC Design Team. On June 16, 2010, I ran the ceremony that generated the DNS root’s first production Key Signing Key (KSK). <a href="/blog/the-day-we-generated-the-dns-root-key/">My account and the recordings →</a></p></li>
@@ -756,7 +783,7 @@
     </section>
 
     <section id="about">
-      <div class="sh"><span class="num">05</span><h2>About</h2></div>
+      <div class="sh"><span class="num">06</span><h2>About</h2></div>
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Short bio, free to copy for intros and event programs</div>
@@ -793,7 +820,7 @@
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="num">06</span><h2>Contact me</h2></div>
+      <div class="sh"><span class="num">07</span><h2>Contact me</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Project feedback</h3><p>Found a bug or want a feature? Open an issue on the project’s GitHub page.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Infrastructure inquiries</h3><p>Data center space, fiber, subsea capacity or wavelengths in the Americas. Whether you’re on the procurement side or the sales side, I can help you find the right people, ask the right questions and spot a fair deal.</p><strong>Talk it through with me ↗</strong></a>
@@ -952,6 +979,7 @@
     { t: 'Kalkan', k: 'harden hardening ssh sshd firewall nftables pf linux bsd audit', h: '#p-kalkan', s: '#kalkan' },
     { t: 'Patents', k: 'patents inventor dns ddos nxdomain', h: '#patents', s: '#patents' },
     { t: 'Blog', k: 'blog posts articles writing', h: '/blog/', s: '/blog' },
+    { t: 'Open source contributions', k: 'github bgpkit librenms open source pull requests', h: '#contributions', s: '#contributions' },
     { t: 'EdgeUno', k: 'edgeuno day job company connectivity edge compute security aib story keratoconus colombia', h: '#work', s: '#work' },
     { t: 'Career', k: 'career path icann microsoft yahoo ix.pr advisory', h: '#path', s: '#path' },
     { t: 'Short bio', k: 'about who is press intro speaker copy education', h: '#bio', s: '#bio' },

@@ -51,4 +51,8 @@ T = [
  '<a class="skip" href="#top">İçeriğe geç</a>',
  '<a class="skip" href="#top">Saltar al contenido</a>',
  '<a class="skip" href="#top">Pular para o conteúdo</a>'),
+("<a href=\"#contributions\">Contributions</a>",
+ "<a href=\"#contributions\">Katkılar</a>",
+ "<a href=\"#contributions\">Aportes</a>",
+ "<a href=\"#contributions\">Contribuições</a>"),
 ]
