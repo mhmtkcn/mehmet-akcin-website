@@ -411,6 +411,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>1.0.11, December 16, 2026.</b> The “On the map now” counts are now right as soon as the map opens. Sometimes they were made just before the flat map turned into a globe, and stayed wrong until you moved it.</li>
 <li><b>1.0.10, December 16, 2026.</b> A round of bug fixes. The “On the map now” list missed many cables on the globe (in one view of Africa it showed 58 of 351) and now counts them properly. Anything you pick from search is drawn even if its layer is off, cable filters also apply to a country’s highlighted cables, open cards no longer close when you change an unrelated filter, and satellite and earthquake pop-ups close when you switch their dots off.</li>
 <li><b>1.0.9, December 16, 2026.</b> Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.</li>
 <li><b>1.0.8, December 16, 2026.</b> Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.</li>
