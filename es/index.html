@@ -395,6 +395,8 @@
 
   /* day job */
   .job { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  #contributions .job { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .inreview { margin: 18px 0 8px; color: var(--muted); font-size: 15.5px; max-width: 72ch; }
   .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
   .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
   .job .lines b { font-weight: 600; }
@@ -702,6 +704,18 @@
       </div>
       <div class="job">
         <article class="card">
+          <h3>Smokestack</h3>
+          <p class="meta">Monitoreo de latencia</p>
+          <ul class="lines">
+            <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Hice que los errores de purga se informen por cada destino, sin cambiar cuánto tiempo se guardan los datos.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152"><b>#152</b></a> Hice que se cuenten todos los tiempos de espera al programar sondeos que corren uno tras otro.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151"><b>#151</b></a> Hice que las ediciones de categoría inválidas y los reinicios masivos se reviertan antes de avisar a las sondas.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150"><b>#150</b></a> Hice que las gráficas y las ventanas de disponibilidad usen el periodo de retención configurado.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149"><b>#149</b></a> Hice que se guarden los cambios de ruta y esquema HTTP al editar un destino.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148"><b>#148</b></a> Hice que cada eco ICMP se cuente una sola vez y tenga su propio tiempo de espera.</li>
+          </ul>
+        </article>
+        <article class="card">
           <h3>BGPKIT Parser</h3>
           <p class="meta">Datos de enrutamiento BGP</p>
           <ul class="lines">
@@ -719,6 +733,7 @@
           </ul>
         </article>
       </div>
+      <p class="inreview">Tengo más correcciones en revisión en FRRouting, GoBGP, hyperglass, Apache Traffic Server, Prometheus y RIPE Atlas. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Ver los pull requests abiertos</a></p>
       <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Ver los aportes integrados en GitHub →</a>
     </section>
     <section id="work">
@@ -843,7 +858,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
     <span id="site-visits" hidden>Visitas al sitio: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-16T13:21+00:00">2026-12-16 13:21 UTC</time> · v1.176</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-16T16:58+00:00">2026-12-16 16:58 UTC</time> · v1.177</span>
   </div>
 </footer>
 

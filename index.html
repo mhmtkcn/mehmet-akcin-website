@@ -395,6 +395,8 @@
 
   /* day job */
   .job { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  #contributions .job { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .inreview { margin: 18px 0 8px; color: var(--muted); font-size: 15.5px; max-width: 72ch; }
   .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
   .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
   .job .lines b { font-weight: 600; }
@@ -698,9 +700,21 @@
     <section id="contributions">
       <div class="sh">
         <span class="num">03</span><h2>Open source contributions</h2>
-        <p>Here are my fixes that the maintainers of BGPKIT and LibreNMS have merged.</p>
+        <p>Here are my fixes that the maintainers of Smokestack, BGPKIT and LibreNMS have merged.</p>
       </div>
       <div class="job">
+        <article class="card">
+          <h3>Smokestack</h3>
+          <p class="meta">Latency monitoring</p>
+          <ul class="lines">
+            <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Reported purge errors for each target without changing how long data is kept.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152"><b>#152</b></a> Counted every timeout when scheduling probes that run one after another.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151"><b>#151</b></a> Rolled back invalid category edits and bulk resets before the probes are notified.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150"><b>#150</b></a> Made graphs and availability windows use the configured retention period.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149"><b>#149</b></a> Saved changes to a target’s HTTP path and scheme when it is edited.</li>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148"><b>#148</b></a> Counted each ICMP echo once and gave each one its own timeout.</li>
+          </ul>
+        </article>
         <article class="card">
           <h3>BGPKIT Parser</h3>
           <p class="meta">BGP routing data</p>
@@ -719,6 +733,7 @@
           </ul>
         </article>
       </div>
+      <p class="inreview">More fixes are in review at FRRouting, GoBGP, hyperglass, Apache Traffic Server, Prometheus and RIPE Atlas. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">See the open pull requests</a></p>
       <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">View merged contributions on GitHub →</a>
     </section>
     <section id="work">
@@ -843,7 +858,7 @@
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
     <span id="site-visits" hidden>Site visits: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">updated <time datetime="2026-12-16T13:21+00:00">2026-12-16 13:21 UTC</time> · v1.176</span>
+    <span class="buildinfo">updated <time datetime="2026-12-16T16:58+00:00">2026-12-16 16:58 UTC</time> · v1.177</span>
   </div>
 </footer>
 
