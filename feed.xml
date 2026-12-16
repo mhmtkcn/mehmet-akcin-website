@@ -411,6 +411,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>1.0.9, December 16, 2026.</b> Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.</li>
 <li><b>1.0.8, December 16, 2026.</b> Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.</li>
 <li><b>1.0.7, December 14, 2026.</b> The menu footer now links to the full changelog on GitHub.</li>
 <li><b>1.0.6, December 14, 2026.</b> The Day map is clearer: cables get a thin dark outline so pale colours stand out over land and sea, and a selected cable is drawn in dark ink instead of white. The menu’s symbols are now small drawn icons that look the same on every device, a detail card shows the name first, and text grows with your browser’s font size.</li>

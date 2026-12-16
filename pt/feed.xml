@@ -406,6 +406,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>O que mudou</h2>
 <ul>
+<li><b>1.0.9, 16 de dezembro de 2026.</b> Terremotos e eventos naturais mais atualizados. Agora o próprio servidor do piri busca os dados no USGS e na NASA a cada 30 minutos, em vez de esperar por uma tarefa agendada no GitHub que muitas vezes só rodava uma ou duas vezes por dia.</li>
 <li><b>1.0.8, 16 de dezembro de 2026.</b> Os satélites voltaram. Eles ficavam ocultos sempre que o arquivo de posições tinha mais de três horas, e isso acontecia na maior parte do dia. Agora o arquivo traz a órbita de cada satélite e o seu navegador calcula onde ele está, atualizando mais ou menos a cada minuto. Galileo e GLONASS ganharam entradas próprias no filtro, a busca não depende mais de acentos (“dusseldorf” encontra Düsseldorf), desligar os cabos submarinos também esconde os que a visão de um país tinha destacado, e ao trocar uma cidade em 3D pelo globo o mapa volta a se afastar.</li>
 <li><b>1.0.7, 14 de dezembro de 2026.</b> O rodapé do menu agora tem um link para o histórico completo de mudanças no GitHub.</li>
 <li><b>1.0.6, 14 de dezembro de 2026.</b> O mapa diurno ficou mais nítido: os cabos ganharam um contorno escuro fino para que as cores claras se destaquem sobre terra e mar, e o cabo selecionado é desenhado em tinta escura em vez de branco. Os símbolos do menu agora são pequenos ícones desenhados que ficam iguais em qualquer aparelho, o cartão de detalhes mostra primeiro o nome e o texto acompanha o tamanho de fonte do seu navegador.</li>
