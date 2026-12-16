@@ -11,6 +11,7 @@ Spanish and Portuguese pages from the matching `.py` translation files.
 | 03-header | top bar, navigation, language switcher |
 | 04-hero | name, headline, the two try-it forms, route strip |
 | 05-projects | PQ Ready, Menzil, Derbent, DEHA, the anycast kit, patents, Infrapedia |
+| 05-upstream | Merged contributions to other projects, linked to the original pull requests |
 | 06-work | EdgeUno, AIB, how I lead |
 | 07-path | career |
 | 08-about | bio, education, life |
@@ -39,3 +40,7 @@ install command and links, each in all four languages), with its dates in
 `content/project-dates.json`. One entry produces the homepage row, the card on
 `/tools/` and the tool's own page at `/tools/<slug>/` in every language. List a
 slug under `featured` to show it as one of the three cards at the top.
+
+## Community contributions
+
+Review [merged pull requests outside my account](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests). Confirm each merge in the public upstream repository before adding it to the relevant project in `05-upstream.html`. Translate the summary in `05-upstream.py` and rebuild. The homepage list is curated and makes no live GitHub requests.

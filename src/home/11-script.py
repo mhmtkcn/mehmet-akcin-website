@@ -59,4 +59,8 @@ T = [
  "{ t: 'Veri merkezi ve fiber anlaşmaları',",
  "{ t: 'Negocios de data centers y fibra',",
  "{ t: 'Negócios de data center e fibra',"),
+("{ t: 'Open source contributions',",
+ "{ t: 'Açık kaynak projelerine katkılarım',",
+ "{ t: 'Aportes al software libre',",
+ "{ t: 'Contribuições para projetos de código aberto',"),
 ]
