@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-en.png",
       "keywords": "internet infrastructure map, subsea cables, terrestrial fibre, submarine cable map, data centers, internet exchange points, PeeringDB, Infrapedia, open data, post-quantum",
-      "wordCount": 3027,
+      "wordCount": 3108,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -356,6 +356,7 @@
 
 <h2 id="whats-changed">What’s changed</h2>
 <ul>
+<li><b>1.0.10, December 16, 2026.</b> A round of bug fixes. The “On the map now” list missed many cables on the globe (in one view of Africa it showed 58 of 351) and now counts them properly. Anything you pick from search is drawn even if its layer is off, cable filters also apply to a country’s highlighted cables, open cards no longer close when you change an unrelated filter, and satellite and earthquake pop-ups close when you switch their dots off.</li>
 <li><b>1.0.9, December 16, 2026.</b> Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.</li>
 <li><b>1.0.8, December 16, 2026.</b> Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.</li>
 <li><b>1.0.7, December 14, 2026.</b> The menu footer now links to the full changelog on GitHub.</li>
@@ -434,7 +435,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-16T12:48+00:00">2026-12-16 12:48 UTC</time> · v1.174</span>
+    <span class="buildinfo">updated <time datetime="2026-12-16T12:53+00:00">2026-12-16 12:53 UTC</time> · v1.175</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
