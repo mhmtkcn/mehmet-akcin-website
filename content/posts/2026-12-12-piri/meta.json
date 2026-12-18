@@ -6,7 +6,7 @@
       "slug": "piri-internet-infrastructure-map",
       "title": "piri: Infrapedia Is Back, Built the Other Way Round",
       "seo_title": "piri: A Free Open Map of Subsea Cables, Data Centers and Internet Exchanges | Mehmet Akcin",
-      "subtitle": "Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.",
+      "subtitle": "Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.",
       "description": "piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.",
       "keywords": [
         "internet infrastructure map",
@@ -45,7 +45,7 @@
       "slug": "piri-mapa-infraestructura-internet",
       "title": "piri: Infrapedia vuelve, construida al revés",
       "seo_title": "piri: mapa abierto y gratuito de cables submarinos, centros de datos e IXP | Mehmet Akcin",
-      "subtitle": "Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni cuentas, armada por completo con datos abiertos que se actualizan solos cada semana.",
+      "subtitle": "Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.",
       "description": "piri es un mapa abierto, gratuito y listo para la era poscuántica con 715 cables submarinos, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, hecho con datos de PeeringDB, TeleGeography y AfTerFibre.",
       "keywords": [
         "mapa de infraestructura de internet",
@@ -65,7 +65,7 @@
       "slug": "piri-mapa-infraestrutura-internet",
       "title": "piri: a Infrapedia está de volta, construída ao contrário",
       "seo_title": "piri: mapa aberto e gratuito de cabos submarinos, data centers e IXPs | Mehmet Akcin",
-      "subtitle": "Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem contas, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.",
+      "subtitle": "Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem exigir conta, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.",
       "description": "O piri é um mapa aberto, gratuito e pronto para a era pós-quântica com 715 cabos submarinos, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, feito com dados do PeeringDB, da TeleGeography e do AfTerFibre.",
       "keywords": [
         "mapa da infraestrutura da internet",

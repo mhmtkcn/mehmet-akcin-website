@@ -344,11 +344,11 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>piri es un mapa abierto, gratuito y listo para la era poscuántica con 715 cables submarinos, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, hecho con datos de PeeringDB, TeleGeography y AfTerFibre.</description>
-    <content:encoded><![CDATA[<p><i>Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni cuentas, armada por completo con datos abiertos que se actualizan solos cada semana.</i></p><h2>En pocas palabras</h2>
+    <content:encoded><![CDATA[<p><i>Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.</i></p><h2>En pocas palabras</h2>
 <ul>
 <li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
 <li><b>Por qué existe.</b> Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.</li>
-<li><b>Qué cambia.</b> Sin base de datos, sin cuentas, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
+<li><b>Qué cambia.</b> Sin base de datos, sin necesidad de cuenta, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
 <li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y el mapa incorpora los nuevos sismos y tormentas dos veces al día, siempre revisados antes de publicarse. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
 <li><b>Lista para la era poscuántica.</b> Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.</li>
 </ul>
