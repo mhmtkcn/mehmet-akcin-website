@@ -680,7 +680,7 @@ Back up and validate configuration; keep a rollback path.
 
 # piri: Infrapedia Is Back, Built the Other Way Round
 
-Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.
+Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.
 
 By Mehmet Akcin, December 12, 2026. URL: https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/
 
@@ -690,7 +690,7 @@ By Mehmet Akcin, December 12, 2026. URL: https://mehmet.akcin.net/blog/piri-inte
 
 - Why it exists. Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.
 
-- What’s different. No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.
+- What’s different. No database, no account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.
 
 - How it stays current. Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.
 
@@ -855,7 +855,7 @@ Merge cable segments, place each exchange at its most central building, and drop
 Write plain map files and commit them; a weekly GitHub job repeats this on its own.
 
 04. Explore
-The map loads those files over post-quantum TLS. No server code, no database, no accounts.
+The map loads those files over post-quantum TLS. No database, and no account needed.
 
 ## Sources
 

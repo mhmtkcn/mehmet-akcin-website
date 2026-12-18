@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-en.png",
       "keywords": "internet infrastructure map, subsea cables, terrestrial fibre, submarine cable map, data centers, internet exchange points, PeeringDB, Infrapedia, open data, post-quantum",
-      "wordCount": 3290,
+      "wordCount": 3291,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -274,7 +274,7 @@
     <header class="post-head">
       <span class="eyebrow"><i></i>Blog · internet infrastructure map</span>
       <h1>piri: Infrapedia Is Back, Built the Other Way Round</h1>
-      <p class="dek">Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no accounts, built entirely from open data that refreshes itself every week.</p>
+      <p class="dek">Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
         <time datetime="2026-12-12">December 12, 2026</time> · Updated <time datetime="2026-12-13">December 13, 2026</time> · 15 min read</span></div>
     </header>
@@ -298,10 +298,10 @@
 <ul>
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
 <li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
-<li><b>What’s different.</b> No database, no accounts, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
+<li><b>What’s different.</b> No database, no account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
 <li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
 <li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
-</ul><figure class="post-visual"><figcaption>How piri builds itself every week</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Collect</summary><p>Download data centers and exchanges from PeeringDB, cables and landing stations from TeleGeography, and African fibre from AfTerFibre.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Clean</summary><p>Merge cable segments, place each exchange at its most central building, and drop records with no location.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Publish</summary><p>Write plain map files and commit them; a weekly GitHub job repeats this on its own.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Explore</summary><p>The map loads those files over post-quantum TLS. No server code, no database, no accounts.</p></details></div></figure>
+</ul><figure class="post-visual"><figcaption>How piri builds itself every week</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Collect</summary><p>Download data centers and exchanges from PeeringDB, cables and landing stations from TeleGeography, and African fibre from AfTerFibre.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Clean</summary><p>Merge cable segments, place each exchange at its most central building, and drop records with no location.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Publish</summary><p>Write plain map files and commit them; a weekly GitHub job repeats this on its own.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Explore</summary><p>The map loads those files over post-quantum TLS. No database, and no account needed.</p></details></div></figure>
 
 <p class="cta"><a class="btn primary" href="https://piri.akcin.net">Open piri</a> <span class="meta">Free · no sign-up · <a href="https://github.com/mhmtkcn/piri">source on GitHub</a></span></p>
 
@@ -438,7 +438,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-18T20:51+00:00">2026-12-18 20:51 UTC</time> · v1.180</span>
+    <span class="buildinfo">updated <time datetime="2026-12-18T22:04+00:00">2026-12-18 22:04 UTC</time> · v1.181</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

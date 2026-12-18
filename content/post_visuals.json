@@ -1295,7 +1295,7 @@
         ],
         [
           "Explore",
-          "The map loads those files over post-quantum TLS. No server code, no database, no accounts."
+          "The map loads those files over post-quantum TLS. No database, and no account needed."
         ]
       ]
     },
@@ -1318,7 +1318,7 @@
         ],
         [
           "Keşfet",
-          "Harita bu dosyaları kuantum sonrası TLS üzerinden yükler. Sunucu kodu yok, veritabanı yok, hesap yok."
+          "Harita bu dosyaları kuantum sonrası TLS üzerinden yükler. Veritabanı yok, hesap da gerekmiyor."
         ]
       ]
     },
@@ -1341,7 +1341,7 @@
         ],
         [
           "Explorar",
-          "El mapa carga esos archivos por TLS poscuántico. Sin código de servidor, sin base de datos, sin cuentas."
+          "El mapa carga esos archivos por TLS poscuántico. Sin base de datos y sin necesidad de cuenta."
         ]
       ]
     },
@@ -1364,7 +1364,7 @@
         ],
         [
           "Explorar",
-          "O mapa carrega esses arquivos por TLS pós-quântico. Sem código de servidor, sem banco de dados, sem contas."
+          "O mapa carrega esses arquivos por TLS pós-quântico. Sem banco de dados e sem precisar de conta."
         ]
       ]
     }
