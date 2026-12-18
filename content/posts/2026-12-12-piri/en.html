@@ -60,6 +60,8 @@
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>1.0.15, December 18, 2026.</b> Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.</li>
+<li><b>1.0.14, December 18, 2026.</b> The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.</li>
 <li><b>1.0.13, December 18, 2026.</b> Two additions. A new “Population density” option in “Map views” shades the land by people per km², using the European Commission’s GHSL estimate for 2025. It sits under the cables and data centers, so you can see where the infrastructure is against where people live. piri also has optional sign-in now, for features that will need an account later. Nothing on the map needs one today. Accounts are by invite or approval, and piri keeps only a username and a password hash, with no email address.</li>
 <li><b>1.0.12, December 17, 2026.</b> A security update. The map library, MapLibre GL JS, went from 5.6.0 to 5.24.2 to close a published flaw in how it cleans map credits. The risk on piri was low, because the site’s content security policy already blocked the attack. A weekly check now audits the bundled libraries.</li>
 <li><b>1.0.11, December 16, 2026.</b> The “On the map now” counts are now right as soon as the map opens. Sometimes they were made just before the flat map turned into a globe, and stayed wrong until you moved it.</li>
