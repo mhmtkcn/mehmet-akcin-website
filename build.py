@@ -234,41 +234,35 @@ PROJECT_DATE_LABELS = {
     "pt": {"published": "Publicado", "repository_created": "Repositório criado", "updated": "Última atualização"},
 }
 
+with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
+    PROJECT_DATES = json.load(f)
+
+
 def project_date_tags(key, l):
-    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
-        record = json.load(f)[key]
+    record = PROJECT_DATES[key]
     first = "published" if "published" in record else "repository_created"
-    out = ""
-    for label in (first, "updated"):
-        d = dt.date.fromisoformat(record[label])
-        out += (f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
-                f'<time datetime="{d.isoformat()}">{fdate(d, l)}</time></small>')
+    start, updated = (dt.date.fromisoformat(record[k]) for k in (first, "updated"))
+    if updated < start:
+        raise ValueError(f"Project update predates publication: {key}")
+    out = "".join(
+        f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
+        f'<time datetime="{d.isoformat()}">{fdate(d, l)}</time></small>'
+        for label, d in ((first, start), ("updated", updated)))
     return out, record["updated"]
 
 
 def project_dates(page, l):
-    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
-        records = json.load(f)
     seen = set()
     def render(m):
         key = m.group(2)
-        if key in seen or key not in records:
+        if key in seen or key not in PROJECT_DATES:
             raise ValueError(f"Missing or duplicate project date: {key}")
         seen.add(key)
-        record = records[key]
-        first = "published" if "published" in record else "repository_created"
-        start = dt.date.fromisoformat(record[first])
-        updated = dt.date.fromisoformat(record["updated"])
-        if updated < start:
-            raise ValueError(f"Project update predates publication: {key}")
-        def time_tag(label, date):
-            return (f'<small class="project-date">{PROJECT_DATE_LABELS[l][label]}: '
-                    f'<time datetime="{date.isoformat()}">{fdate(date, l)}</time></small>')
-        return m.group(1) + time_tag(first, start) + time_tag("updated", updated) + m.group(3)
+        return m.group(1) + project_date_tags(key, l)[0] + m.group(3)
     page = re.sub(r'(<article class="proj" id="p-([a-z0-9-]+)">\s*<div class="pname">.*?)(</div>)',
                   render, page, flags=re.S)
-    if seen != set(records):
-        raise ValueError(f"Unused project date records: {set(records) - seen}")
+    if seen != set(PROJECT_DATES):
+        raise ValueError(f"Unused project date records: {set(PROJECT_DATES) - seen}")
     return page
 
 # ---------------------------------------------------------------- homepage
@@ -880,8 +874,7 @@ def build_sitemap(posts):
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     out += entry(TALKS, TALKS_REVISED)
     out += entry(PRESS, PRESS_REVISED)
-    with open(os.path.join(ROOT, "content", "project-dates.json"), encoding="utf-8") as f:
-        pdates = json.load(f)
+    pdates = PROJECT_DATES
     out += entry(TOOLS, max(r["updated"] for r in pdates.values()))
     for t in PROJ["tools"]:
         out += entry({o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}, pdates[t["slug"]]["updated"])
