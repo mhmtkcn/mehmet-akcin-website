@@ -89,7 +89,7 @@
       "url": "https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-piri-es.png",
       "keywords": "mapa de infraestructura de internet, cables submarinos, fibra terrestre, centros de datos, puntos de intercambio de internet, IXP, PeeringDB, Infrapedia, datos abiertos, poscuántico",
-      "wordCount": 3897,
+      "wordCount": 4018,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -348,6 +348,8 @@
 
 <h2 id="qu-ha-cambiado">Qué ha cambiado</h2>
 <ul>
+<li><b>1.0.15, 18 de diciembre de 2026.</b> La búsqueda, los contadores y los filtros están listos antes. Hasta ahora esperaban a que terminara de cargar el mapa de fondo, aunque sus datos ya hubieran llegado. Con una conexión lenta eso ahorra unos segundos.</li>
+<li><b>1.0.14, 18 de diciembre de 2026.</b> El mapa aparece mucho más rápido. Los cables, los centros de datos y los puntos de intercambio solo se dibujaban cuando el mapa de fondo había terminado de cargar. Ahora se dibujan primero, en cuanto la página está lista: en una prueba con una conexión de 10 Mbps aparecieron en unos 1,5 segundos en lugar de 6. El archivo que alimenta la búsqueda y los filtros también pesa cerca de un 40% menos.</li>
 <li><b>1.0.13, 18 de diciembre de 2026.</b> Dos novedades. La nueva opción “Population density”, en “Map views”, colorea la tierra según los habitantes por km², con la estimación para 2025 del GHSL de la Comisión Europea. Queda por debajo de los cables y los centros de datos, así que se ve dónde está la infraestructura respecto a dónde vive la gente. Además, piri ya tiene inicio de sesión opcional, pensado para funciones que más adelante necesitarán una cuenta. Hoy nada en el mapa la pide. Las cuentas se crean con un código de invitación o con aprobación, y piri solo guarda el nombre de usuario y un hash de la contraseña, sin correo electrónico.</li>
 <li><b>1.0.12, 17 de diciembre de 2026.</b> Una actualización de seguridad. La biblioteca del mapa, MapLibre GL JS, pasó de la versión 5.6.0 a la 5.24.2 para cerrar un fallo publicado en la forma en que limpia los créditos del mapa. En piri el riesgo era bajo, porque la política de seguridad de contenido del sitio ya bloqueaba el ataque. Ahora una revisión semanal audita las bibliotecas incluidas.</li>
 <li><b>1.0.11, 16 de diciembre de 2026.</b> Los números de “On the map now” son correctos desde que se abre el mapa. A veces se calculaban justo antes de que el mapa plano se convirtiera en globo y seguían mal hasta que lo movías.</li>
@@ -430,7 +432,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-18T22:04+00:00">2026-12-18 22:04 UTC</time> · v1.181</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-18T22:06+00:00">2026-12-18 22:06 UTC</time> · v1.182</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
