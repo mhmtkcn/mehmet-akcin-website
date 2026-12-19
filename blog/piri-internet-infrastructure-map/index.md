@@ -93,6 +93,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+- **1.1.0, December 19, 2026.** Opening a network or country now replaces the site you had picked before, and Clear leaves a clean link. The map opens as a globe straight away and stays one when you switch between Day and Night. A network's panel now says how many of its reported sites are on the map, for example 274 of 287. Population shading fades as you zoom into a city, the scale bar is no longer cut off, and South American Crossing lists Cirion Technologies as its owner.
+
 - **1.0.16, December 19, 2026.** The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.
 
 - **1.0.15, December 18, 2026.** Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.
