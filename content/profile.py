@@ -186,3 +186,22 @@ SEARCH_DESCRIPTIONS = {
                 'Explora diez patentes estadounidenses de Mehmet Akcin sobre seguridad DNS, gestión de caché, mitigación de ataques y distribución de contenido.',
                 'Conheça dez patentes dos EUA de Mehmet Akcin sobre segurança do DNS, cache, mitigação de ataques e distribuição de conteúdo.'),
 }
+
+
+def home_highlights(page, prefix, lang):
+    """Show one merged change per project and link to the complete localized records."""
+    start = page.index('<section id="contributions">')
+    end = page.index('</section>', start)
+    section = page[start:end]
+    cards = section[:section.index('<p class="inreview">')].rstrip()
+
+    def first_change(match):
+        return '<ul class="lines">' + match[1].split('</li>', 1)[0] + '</li></ul>'
+
+    cards = re.sub(r'<ul class="lines">(.*?)</ul>', first_change, cards, flags=re.S)
+    label = local(lang, ('View all contributions', 'Tüm katkıları gör', 'Ver todos los aportes', 'Ver todas as contribuições'))
+    page = page[:start] + cards + f'<p><a href="{prefix}impact/">{label} →</a></p>' + page[end:]
+    start = page.index('<details>', page.index('id="patents"'))
+    end = page.index('</details>', start) + len('</details>')
+    label = page[start:end].split('<summary>')[1].split('</summary>')[0]
+    return page[:start] + f'<p><a href="{prefix}patents/">{label} →</a></p>' + page[end:]

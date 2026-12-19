@@ -9,10 +9,13 @@ Spanish and Portuguese pages from the matching `.py` translation files.
 | 01-head | `<head>`: meta tags, structured data |
 | 02-style | page CSS (no translations) |
 | 03-header | top bar, navigation, language switcher |
-| 04-hero | name, headline, the two try-it forms, route strip |
-| 05-projects | PQ Ready, Menzil, Derbent, DEHA, the anycast kit, patents, Infrapedia |
+| 04-hero | name, headline and key facts |
+| 04-story | Why I built EdgeUno and how I lead |
+| 04-tools | Live tools, packet guide and latest writing |
+| 04-visit | Speaking and teaching invitations |
+| 05-projects | Patent records and homepage summary |
 | 05-upstream | Merged contributions to other projects, linked to the original pull requests |
-| 06-work | EdgeUno, AIB, how I lead |
+| 06-work | AIB advisory work |
 | 07-path | career |
 | 08-about | bio, education, life |
 | 09-contact | contact cards and links |
@@ -37,9 +40,8 @@ The build stops if a row's English text is not in its section.
 The tools section is generated. Every tool lives in `content/projects.json`
 (name, tagline, the meaning of its name, description, post-quantum status,
 install command and links, each in all four languages), with its dates in
-`content/project-dates.json`. One entry produces the homepage row, the card on
-`/tools/` and the tool's own page at `/tools/<slug>/` in every language. List a
-slug under `featured` to show it as one of the three cards at the top.
+`content/project-dates.json`. One entry produces the card on
+`/tools/` and the tool's own page at `/tools/<slug>/` in every language. The three interactive features are in `04-tools.html`. Other tools appear in the expandable guide.
 
 ## Community contributions
 
