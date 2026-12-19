@@ -45,6 +45,8 @@ class SiteBuildTest(unittest.TestCase):
             shutil.copy2(ROOT / name, cls.site / name)
         shutil.copytree(ROOT / "src" / "home", cls.site / "src" / "home")
         shutil.copytree(ROOT / "content", cls.site / "content")
+        (cls.site / "assets").mkdir()
+        shutil.copy2(ROOT / "assets" / "analytics.js", cls.site / "assets" / "analytics.js")
         cls.env = dict(os.environ, SOURCE_DATE_EPOCH="1797033600",
                        SITE_CONTACT_EMAIL="owner@example.test")
         cls.posts = load_posts()
@@ -107,17 +109,17 @@ class SiteBuildTest(unittest.TestCase):
     def test_analytics_markup(self):
         for l, lang in LANGS.items():
             home = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(home.count('src="/assets/analytics.js"'), 1)
+            self.assertEqual(home.count('src="/assets/analytics.js?v='), 1)
             self.assertNotIn('site-visits', home)
             self.assertNotIn('tradingview', home)
             blog = (self.site / lang["prefix"].lstrip("/") / "blog" / "index.html").read_text(encoding="utf-8")
-            self.assertEqual(blog.count('src="/assets/analytics.js"'), 1)
+            self.assertEqual(blog.count('src="/assets/analytics.js?v='), 1)
             for post in self.posts:
                 article = (self.site / post["langs"][l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
-                self.assertEqual(article.count('src="/assets/analytics.js"'), 1)
+                self.assertEqual(article.count('src="/assets/analytics.js?v='), 1)
             privacy = (self.site / PRIVACY[l]["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
             self.assertIn("goatcounter.com/help/privacy", privacy)
-            self.assertNotIn('src="/assets/analytics.js"', privacy)
+            self.assertNotIn('src="/assets/analytics.js', privacy)
 
     def test_feeds_and_sitemap(self):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
