@@ -50,7 +50,7 @@ def render(l, prefix, home, posts, root):
         return local(l, values)
 
     def take(pattern):
-        return re.search(pattern, home, re.S)[1]
+        return re.search(pattern, home, re.S)[1].strip()
 
     def row(title, text):
         return f'<div class="entry"><h2>{title}</h2><p>{text}</p></div>'
