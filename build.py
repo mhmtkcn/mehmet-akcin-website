@@ -278,7 +278,7 @@ def visit_counter(l):
     return f'<span id="site-visits" hidden>{VISIT_LABEL[l]}: <span id="site-visit-count"></span></span>'
 
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-12T17:20:48-05:00"
+PROFILE_MODIFIED = "2026-12-18T19:37:22-05:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-12"
 PRESS_REVISED = "2026-12-12"
@@ -887,7 +887,7 @@ def build_sitemap(posts):
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{out}</urlset>\n')
 
 def build_robots():
-    bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "PerplexityBot", "Perplexity-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
+    bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
     txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt\n\n"
     txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
     write("/robots.txt", txt)
@@ -978,6 +978,15 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 """
+    # Extract the accepted upstream fixes from the maintained homepage section.
+    # Keep pending proposals separate so the summary never calls them merged.
+    with open(os.path.join(HOME_DIR, "05-upstream.html"), encoding="utf-8") as f:
+        contributions = f.read()
+    facts += "\n## Verified upstream open-source contributions\n\n"
+    facts += "Only pull requests already merged by upstream maintainers are listed here. See https://mehmet.akcin.net/#contributions for context.\n\n"
+    for link, label, desc in re.findall(r'<li><a href="(https://github\.com/[^"]+/pull/\d+)" aria-label="([^"]+)"><b>[^<]+</b></a>\s*(.*?)</li>', contributions, re.S):
+        facts += f"- [{html.unescape(label)}]({link}): {strip_html(desc)}\n"
+    facts += "\nOpen proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests\n"
     facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [Forbes Technology Council](https://councils.forbes.com/profile/Mehmet-Akcin-CEO-Owner-EdgeUno/ce6c9a1f-f139-4eea-abe0-91ede2804bc4)\n"
     facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [In the press](https://mehmet.akcin.net/press/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     facts += "\n## In the press\n\nHeadlines as published. Type in brackets; sponsored pieces are marked.\n\n" + "".join(
