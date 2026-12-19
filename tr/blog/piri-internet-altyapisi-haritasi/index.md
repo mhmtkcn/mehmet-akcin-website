@@ -93,6 +93,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 ## Neler değişti?
 
+- **1.1.0, 19 Aralık 2026.** Bir ağ ya da ülke açtığınızda daha önce seçtiğiniz yer artık kalkıyor, Temizle de bağlantıyı tertemiz bırakıyor. Harita doğrudan küre olarak açılıyor ve Gündüz ile Gece arasında geçince de küre kalıyor. Bir ağın panelinde, bildirdiği yerlerden kaçının haritada olduğu yazıyor; örneğin 287 yerden 274'ü. Nüfus katmanı bir şehre yaklaştıkça soluklaşıyor, ölçek çubuğu artık kesilmiyor ve South American Crossing'in sahibi olarak Cirion Technologies görünüyor.
+
 - **1.0.16, 19 Aralık 2026.** Geri düğmesi yeniden çalışıyor: bir ağ, ülke ya da kablo açtığınızda tarayıcı geçmişine bir adım ekleniyor, böylece Geri sizi az önce baktığınız yere götürüyor. Ağ araması da artık eski sonuçlarla karışmıyor, başında sıfır olan AS numaralarını buluyor ve aksanlı harfleri ana aramayla aynı şekilde eşleştiriyor.
 
 - **1.0.15, 18 Aralık 2026.** Arama, sayılar ve filtreler artık daha erken hazır. Eskiden verileri gelmiş olsa bile arka plan haritasının yüklenmesini bekliyorlardı. Yavaş bir bağlantıda bu birkaç saniye kazandırıyor.

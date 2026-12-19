@@ -93,6 +93,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 ## O que mudou
 
+- **1.1.0, 19 de dezembro de 2026.** Abrir uma rede ou um país agora tira o local que você tinha escolhido, e Limpar deixa o link limpo. O mapa já abre como globo e continua assim ao trocar entre Dia e Noite. O painel de uma rede mostra quantos dos locais informados estão no mapa, por exemplo 274 de 287. A camada de população vai sumindo conforme você se aproxima de uma cidade, a barra de escala não aparece mais cortada e o South American Crossing passa a ter a Cirion Technologies como dona.
+
 - **1.0.16, 19 de dezembro de 2026.** O botão Voltar funciona de novo: abrir uma rede, um país ou um cabo adiciona um passo ao histórico do navegador, então Voltar leva você ao que estava vendo antes. A busca de redes não fica mais presa a resultados antigos, encontra números AS digitados com zeros à esquerda e trata os acentos do mesmo jeito que a busca principal.
 
 - **1.0.15, 18 de dezembro de 2026.** A busca, os contadores e os filtros ficam prontos mais cedo. Antes eles esperavam o mapa de fundo terminar de carregar, mesmo quando os dados já tinham chegado. Em uma conexão lenta, isso economiza alguns segundos.
