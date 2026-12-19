@@ -96,7 +96,11 @@ Only pull requests already merged by upstream maintainers are listed here. See h
 - [LibreNMS #21728](https://github.com/librenms/librenms/pull/21728): Fixed billing API filters that ignored a customer ID or reference of zero.
 - [LibreNMS #21725](https://github.com/librenms/librenms/pull/21725): Added automatic discovery of memory usage on Huawei YunShan devices.
 
-Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
+Public GitHub snapshot (2026-12-19): 12 merged contributions across 3 upstream projects. Each record links to the original pull request.
+
+As of 2026-12-19: 27 open pull requests across 19 upstream repositories, including drafts. These are proposals, not merged contributions.
+
+Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
 
 ## Public profiles
 
