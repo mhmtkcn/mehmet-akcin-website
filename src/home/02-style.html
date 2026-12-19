@@ -102,9 +102,7 @@
   .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
   .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
   @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
-  .langhint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 14px;
     background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,22,54,.18); font-size: 14px; max-width: calc(100% - 32px); }
-  .langhint a { font-weight: 600; } .langhint button { background: none; border: 0; color: var(--dim); font-size: 18px; cursor: pointer; line-height: 1; padding: 0 2px; }
   .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
 
   /* ---------- shared pieces ---------- */
@@ -131,7 +129,8 @@
   .post-card h3 { font-size: 21px; line-height: 1.25; margin: 0; }
   .post-card p { color: var(--muted); font-size: 15.5px; margin: 0; }
   .post-card .more { font-size: 14px; font-weight: 600; color: var(--signal); margin-top: auto; }
-  .allposts { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; }
+  .allposts-row { margin-top: 16px; font-size: 15px; }
+  .allposts { display: inline-block; font-weight: 500; }
   #writing-latest .sh .cmd { display: none; }
 
   footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
@@ -369,11 +368,9 @@
   .facts > a { padding: 2px 0; }
   .why p { font-size: 17px; }
   .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
-  .advisor { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .advisor { margin-top: 16px; }
   .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
   .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
-  .quote-box { min-height: 96px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel-2); }
-  .quote-note { font-size: 12.5px; color: var(--dim); margin-top: 8px; }
   .lead { margin-top: 16px; }
   .lead summary { cursor: pointer; font-weight: 600; font-size: 17px; }
   .lead ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }

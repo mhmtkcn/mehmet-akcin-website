@@ -41,21 +41,4 @@
     const form = event.target;
     if (form.closest(".try")) send("try/" + new URL(form.action).host);
   }, true);
-
-  const counter = document.getElementById("site-visits");
-  const value = document.getElementById("site-visit-count");
-  if (!counter || !value) return;
-  fetch(base + "/counter/TOTAL.json", {
-    credentials: "omit",
-    referrerPolicy: "no-referrer"
-  }).then(response => {
-    if (!response.ok) throw new Error("Counter unavailable");
-    return response.json();
-  }).then(data => {
-    if (typeof data.count !== "string" || !/^[0-9][0-9,.\s]*$/.test(data.count)) return;
-    value.textContent = data.count;
-    counter.hidden = false;
-  }).catch(() => {
-    // Disabled public counters, offline requests and blockers leave no fake count.
-  });
 })();
