@@ -49,7 +49,7 @@ metadata. The build deliberately does not call external APIs.
 
 ## Public upstream contributions
 
-`content/upstream.json` is a public-only snapshot of open and merged pull requests in repositories outside `mhmtkcn`. The site is built offline from this data. The scheduled refresh runs at 13:15 UTC daily, fetches the complete public search results, rebuilds and tests only when the snapshot changes, then commits the generated pages. For a manual refresh, run `python scripts/refresh_upstream.py` and `python build.py`. Reviewed descriptions stay localized; newly merged changes use their actual public PR titles until a translated description is added. Open proposals, including drafts, are never counted as accepted fixes.
+`content/upstream.json` is a public-only snapshot of open and merged pull requests in repositories outside `mhmtkcn`. The site is built offline from this data. The scheduled refresh runs at 13:15 UTC daily, fetches the complete public search results, rebuilds and tests only when the snapshot changes, then commits the generated pages and requests a GitHub Pages build. A manually dispatched run requests a build even if the contribution data has not changed. For a manual refresh, run `python scripts/refresh_upstream.py` and `python build.py`. Reviewed descriptions stay localized; newly merged changes use their actual public PR titles until a translated description is added. Open proposals, including drafts, are never counted as accepted fixes.
 
 ## Audience measurement
 
