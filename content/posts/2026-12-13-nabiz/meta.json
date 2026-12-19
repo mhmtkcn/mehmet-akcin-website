@@ -5,7 +5,7 @@
     "en": {
       "slug": "nabiz-linux-health-watchdog",
       "title": "Nabız: Taking a Server’s Pulse",
-      "seo_title": "Nabız: an Open-Source Linux Health Watchdog with Post-Quantum Alerts | Mehmet Akcin",
+      "seo_title": "Nabız: Open-Source Linux Health Watchdog | Mehmet Akcin",
       "subtitle": "Hekim keeps my servers patched. Nabız is the nurse who checks the pulse: a small watchdog that watches CPU, memory, disks, bandwidth and services, and tells you on Slack when something is wrong, and when it’s fine again.",
       "description": "Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.",
       "keywords": [
@@ -42,7 +42,7 @@
     "es": {
       "slug": "nabiz-vigilante-de-salud-linux",
       "title": "Nabız: tomarle el pulso a un servidor",
-      "seo_title": "Nabız: vigilante de salud para Linux, de código abierto y con alertas post-cuánticas | Mehmet Akcin",
+      "seo_title": "Nabız: vigilante de salud para Linux, de código abierto | Mehmet Akcin",
       "subtitle": "Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.",
       "description": "Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.",
       "keywords": [
@@ -60,7 +60,7 @@
     "pt": {
       "slug": "nabiz-vigia-de-saude-linux",
       "title": "Nabız: medindo o pulso de um servidor",
-      "seo_title": "Nabız: vigia de saúde para Linux, open source e com alertas pós-quânticos | Mehmet Akcin",
+      "seo_title": "Nabız: vigia de saúde para Linux, open source | Mehmet Akcin",
       "subtitle": "O Hekim mantém meus servidores atualizados. O Nabız é a mão que mede o pulso: um vigia pequeno que acompanha CPU, memória, discos, banda e serviços, e avisa no Slack quando algo dá errado, e quando volta ao normal.",
       "description": "O Nabız é um vigia de saúde pequeno e open source para servidores Linux: CPU, memória, swap, discos, banda e serviços do systemd, com alertas no Slack ou em webhook enviados por TLS pós-quântico.",
       "keywords": [

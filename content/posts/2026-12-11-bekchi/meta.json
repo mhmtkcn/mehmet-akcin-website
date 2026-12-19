@@ -5,7 +5,7 @@
     "en": {
       "slug": "bekchi-home-network-security",
       "title": "Bekchi: A Night Watchman for Every Device in Your Home",
-      "seo_title": "Bekchi: Free Mac App to Check Home and IoT Devices for Security Risks | Mehmet Akcin",
+      "seo_title": "Bekchi: Free Mac App That Checks Home and IoT Device Security | Mehmet Akcin",
       "subtitle": "A free Mac app that checks every device on your home network, matches each one's exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.",
       "description": "Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.",
       "keywords": [
@@ -23,7 +23,7 @@
     "tr": {
       "slug": "bekchi-ev-agi-guvenligi",
       "title": "Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi",
-      "seo_title": "Bekchi: Ev ve Akıllı Cihazların Güvenliğini Kontrol Eden Ücretsiz Mac Uygulaması | Mehmet Akcin",
+      "seo_title": "Bekchi: Ev ve Akıllı Cihaz Güvenliği İçin Ücretsiz Mac Uygulaması | Mehmet Akcin",
       "subtitle": "Ev ağınızdaki her cihazı kontrol eden, her birinin tam yazılım sürümünü şu anda istismar edilen açıklarla karşılaştıran ve neyi düzeltmeniz gerektiğini sade bir dille söyleyen ücretsiz bir Mac uygulaması. Varsayılan olarak kuantum sonrası.",
       "description": "Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.",
       "keywords": [
@@ -40,7 +40,7 @@
     "es": {
       "slug": "bekchi-seguridad-red-de-casa",
       "title": "Bekchi: un sereno para cada aparato de tu casa",
-      "seo_title": "Bekchi: app gratis para Mac que revisa la seguridad de los aparatos de tu casa | Mehmet Akcin",
+      "seo_title": "Bekchi: app gratis para Mac que revisa la seguridad en casa | Mehmet Akcin",
       "subtitle": "Una app gratuita para Mac que revisa cada aparato de la red de tu casa, compara el firmware exacto de cada uno con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Poscuántica por defecto.",
       "description": "Bekchi revisa televisores, cámaras, enchufes inteligentes y todos los aparatos de tu red en busca de fallas explotadas, puertos abiertos, contraseñas de fábrica y rastreo del televisor. Gratis para Mac.",
       "keywords": [
@@ -57,7 +57,7 @@
     "pt": {
       "slug": "bekchi-seguranca-rede-de-casa",
       "title": "Bekchi: um vigia noturno para cada aparelho da sua casa",
-      "seo_title": "Bekchi: app grátis para Mac que confere a segurança dos aparelhos da sua casa | Mehmet Akcin",
+      "seo_title": "Bekchi: app grátis para Mac que confere a segurança da casa | Mehmet Akcin",
       "subtitle": "Um app gratuito para Mac que confere cada aparelho da rede da sua casa, compara o firmware exato de cada um com as falhas exploradas agora e explica em palavras simples o que resolver. Pós-quântico por padrão.",
       "description": "O Bekchi confere TVs, câmeras, tomadas inteligentes e todos os aparelhos da sua rede atrás de falhas exploradas, portas abertas, senhas de fábrica e rastreamento da TV. Grátis para Mac.",
       "keywords": [

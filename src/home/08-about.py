@@ -91,4 +91,8 @@ T = [
  '<a href="/tr/press/">Basında →</a>',
  '<a href="/es/press/">En la prensa →</a>',
  '<a href="/pt/press/">Na imprensa →</a>'),
+('>Patents</a>',
+ '>Patentler</a>',
+ '>Patentes</a>',
+ '>Patentes</a>'),
 ]

@@ -39,6 +39,24 @@ def check_quality(page, base, path, width):
     assert not problems, (path, width, problems)
 
 
+def check_csp(context, base):
+    """Every built page runs under its Content-Security-Policy with no violations."""
+    page = context.new_page()
+    page.add_init_script("""window.__csp = [];
+        document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));""")
+    pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
+                   if not p.relative_to(ROOT).as_posix().startswith(("games/", "src/", "node_modules/", "pq/", "bekchi/")))
+    for rel in pages:
+        page.goto(base + rel[:-len("index.html")])
+        assert "Content-Security-Policy" in page.content(), ("no CSP", rel)
+        page.mouse.wheel(0, 20000)
+        page.wait_for_timeout(50)
+        violations = page.evaluate("window.__csp")
+        assert not violations, (rel, violations)
+    page.close()
+    return len(pages)
+
+
 def check_home(page, directory, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto((ROOT / directory / "index.html").as_uri())
@@ -68,11 +86,13 @@ def check_home(page, directory, width):
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=os.environ.get("CHROME_CHANNEL", "chrome") or None)
-        page = browser.new_page()
+        server, base = serve()
+        print("CSP clean on", check_csp(browser.new_context(), base), "pages")
+        # The accessibility checker is injected as an inline script, which the pages' own policy correctly blocks.
+        page = browser.new_context(bypass_csp=True).new_page()
         for language in (".", "tr", "es", "pt"):
             for viewport in (390, 1363):
                 check_home(page, language, viewport)
-        server, base = serve()
         for scheme in ("light", "dark"):
             page.emulate_media(color_scheme=scheme)
             for path in QUALITY_PAGES:

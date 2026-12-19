@@ -1,23 +1,32 @@
-/* Privacy-conscious audience measurement for the production website only. */
+/* Privacy-conscious audience measurement for the production website only.
+   First-party code, no third-party script: page views and a few anonymous action
+   totals go to GoatCounter's documented /count endpoint as an image request. */
 (() => {
   "use strict";
   if (location.hostname !== "mehmet.akcin.net" ||
       navigator.globalPrivacyControl === true ||
-      navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+      navigator.doNotTrack === "1" || window.doNotTrack === "1" ||
+      navigator.webdriver) return;
   const base = "https://mhmtkcn.goatcounter.com";
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://gc.zgo.at/count.js";
-  script.dataset.goatcounter = base + "/count";
-  script.dataset.goatcounterSettings = JSON.stringify({no_events: true});
-  document.head.appendChild(script);
+
+  const hit = (path, title, event) => {
+    const q = new URLSearchParams({p: path, t: title || "", rnd: Math.random().toString(36).slice(2)});
+    if (event) q.set("e", "true");
+    else if (document.referrer) {
+      try {
+        const ref = new URL(document.referrer);
+        if (ref.host !== location.host) q.set("r", ref.origin + ref.pathname);
+      } catch (e) { /* ignore malformed referrers */ }
+    }
+    const img = new Image();
+    img.referrerPolicy = "no-referrer";
+    img.src = base + "/count?" + q.toString();
+  };
+
+  hit(location.pathname, document.title, false);
 
   // A few anonymous action totals (no identifiers): which tools get installed and how people get in touch.
-  const send = name => {
-    if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({path: "event/" + name, title: name, event: true});
-    }
-  };
+  const send = name => hit("event/" + name, name, true);
   document.addEventListener("click", event => {
     const el = event.target.closest("a, button");
     if (!el) return;
