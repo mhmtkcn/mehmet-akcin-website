@@ -1,17 +1,32 @@
 ---
-title: "Bekchi: A Night Watchman for Every Device in Your Home"
+title: "From Bekchi to DeviceHawk"
 author: Mehmet Akcin
 language: en
 published: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-19
 canonical: https://mehmet.akcin.net/blog/bekchi-home-network-security/
 ---
 
-# Bekchi: A Night Watchman for Every Device in Your Home
+# From Bekchi to DeviceHawk
 
-A free Mac app that checks every device on your home network, matches each one's exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.
+Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
+
+Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.
+
+## See how it works
+
+- **Choose a device**. Open a device in the dashboard and compare its model with the one in your TV’s settings.
+- **Give it a name**. When you’re sure it’s yours, choose Identify device. Save a name like “Living room TV.”
+- **Save its version**. Find the exact software version in the TV settings. Type it into DeviceHawk and save the manufacturer’s HTTPS page if you use one.
+- **Check again**. Choose Scan Now to create a new report. If a notice may apply, compare it with the model and version before updating.
+
+Your saved list and scan history stay on your Mac. The app downloads public advisories separately, without sending your device list. It doesn’t require an account.
+
+DeviceHawk compares available details with recent and modified records from the National Vulnerability Database and known exploited vulnerabilities from CISA. Some devices don’t share enough information. An empty report doesn’t guarantee everything is safe.
+
+Archived notes on Bekchi 0.25.0 (retired)
 
 ## The short version
 
@@ -24,8 +39,6 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 - **Results stay on your Mac.** No account, no cloud, nothing to sign up for.
 
 - **Free, but not open source.** Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.
-
-[Download Bekchi for Mac](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip) Version 0.25.0 · macOS 13 or later · 21 MB
 
 A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.
 
@@ -99,10 +112,9 @@ Bekchi is free to use on networks you own or are allowed to test. It’s provide
 
 ## Sources
 
-1. [Download Bekchi for Mac (latest version)](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip)
-2. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-3. [NIST, National Vulnerability Database](https://nvd.nist.gov)
-4. [CVE Program, official CVE records](https://www.cve.org)
-5. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
-6. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
-7. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)
+1. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+2. [NIST, National Vulnerability Database](https://nvd.nist.gov)
+3. [CVE Program, official CVE records](https://www.cve.org)
+4. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
+5. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
+6. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)
