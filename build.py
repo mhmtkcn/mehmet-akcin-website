@@ -14,7 +14,8 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import base64, hashlib, html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press, projects, profile, navigation
+from content import journal, talks, press, projects, profile, navigation, upstream
+UPSTREAM = upstream.load()
 PROJ = projects.load()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -273,7 +274,7 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-19T03:25:00+00:00"
+PROFILE_MODIFIED = "2026-12-19T13:18:06+00:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
@@ -327,6 +328,7 @@ def build_home(posts):
             n[0] += 1
             return f'<span class="num">{n[0]:02d}</span>'
         s = re.sub(r'<span class="num">\d\d</span>', nx, s)
+        s = upstream.apply(s, UPSTREAM, l)
         assert "%%" not in s, f"unfilled placeholder in {l}"
         pages[l] = s
         # Keep complete records for the impact and patents pages.
@@ -1085,7 +1087,13 @@ He is not the actor or cinematographer with a similar name listed on film databa
     facts += "Only pull requests already merged by upstream maintainers are listed here. See https://mehmet.akcin.net/#contributions for context.\n\n"
     for link, label, desc in re.findall(r'<li><a href="(https://github\.com/[^"]+/pull/\d+)" aria-label="([^"]+)"><b>[^<]+</b></a>\s*(.*?)</li>', contributions, re.S):
         facts += f"- [{html.unescape(label)}]({link}): {strip_html(desc)}\n"
-    facts += "\nOpen proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests\n"
+    for record in upstream.extra_records(UPSTREAM, contributions):
+        label = upstream.repo(record["url"]) + " #" + record["url"].rsplit("/", 1)[1]
+        title = record["title"].replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]").replace("\n", " ")
+        facts += f"- [{label}]({record['url']}): {title}\n"
+    summary, pending = upstream.summaries(UPSTREAM, "en")
+    facts += f"\n{summary}\n\n{pending}\n"
+    facts += "\nOpen proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests\n"
     facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [GitHub](https://github.com/mhmtkcn)\n- [LinkedIn](https://www.linkedin.com/in/mehmet)\n- [X](https://x.com/mhmdatx)\n- [Granted patents](https://patents.justia.com/inventor/mehmet-akcin)\n"
     facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [In the press](https://mehmet.akcin.net/press/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     facts += "\n## In the press\n\nHeadlines as published. Type in brackets; sponsored pieces are marked.\n\n" + "".join(
