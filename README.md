@@ -54,10 +54,7 @@ It sends page views to GoatCounter's public `/count` endpoint as an image
 request from first-party code (no third-party script, no cookies), does not run
 at all when the browser sends Do Not Track or Global Privacy Control, and does
 not collect game visits.
-The homepage footer requests the site's total from GoatCounter's public
-counter endpoint; it stays hidden on errors or when public counts are
-disabled. Enable "Allow adding visitor counts on your website" in the
-GoatCounter dashboard to display it. No credentials belong in this repo.
+No credentials belong in this repo.
 
 ## Security and machine-readable copies
 

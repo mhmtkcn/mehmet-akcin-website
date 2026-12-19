@@ -42,21 +42,6 @@
     var a = e.target.closest && e.target.closest('a[hreflang]');
     if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || a.getAttribute('hreflang')); } catch (err) {} }
   });
-  /* gentle language hint on the English page */
-  (function () {
-    if (document.documentElement.lang !== 'en') return;
-    try { if (localStorage.getItem('langpref')) return; } catch (e) { return; }
-    var H = { tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe oku', '/tr/'], es: ['Esta página también está en español.', 'Leer en español', '/es/'], pt: ['Esta página também está em português.', 'Ler em português', '/pt/'] };
-    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').slice(0, 2).toLowerCase(); });
-    var pick = null; for (var i = 0; i < langs.length; i++) { if (langs[i] === 'en') return; if (H[langs[i]]) { pick = langs[i]; break; } }
-    if (!pick) return;
-    var flag = document.querySelector('.lang a[data-l="' + pick + '"] .fl');
-    var d = document.createElement('div'); d.className = 'langhint'; d.setAttribute('role', 'status');
-    d.innerHTML = (flag ? flag.outerHTML : '') + '<span>' + H[pick][0] + '</span> <a href="' + H[pick][2] + '" hreflang="' + pick + '" data-l="' + pick + '">' + H[pick][1] + ' →</a><button type="button" aria-label="Close">×</button>';
-    d.querySelector('button').addEventListener('click', function () { d.remove(); try { localStorage.setItem('langpref', 'en'); } catch (e) {} });
-    document.body.appendChild(d);
-  })();
-
   /* try-it forms: accept a pasted URL and keep just the host */
   document.querySelectorAll('.try form').forEach(function (f) {
     f.addEventListener('submit', function () {
@@ -73,23 +58,6 @@
       try { navigator.clipboard.writeText(t).then(function () { b.textContent = '✓'; setTimeout(function () { b.textContent = label; }, 1500); }, function () {}); } catch (e) {}
     });
   });
-
-  /* live AIB quote (TradingView), loaded when the card scrolls into view, re-themed on day/night switch */
-  (function () {
-    var box = document.getElementById('aibquote'); if (!box) return;
-    var loaded = false;
-    function render() {
-      box.innerHTML = '';
-      var w = document.createElement('div'); w.className = 'tradingview-widget-container';
-      var inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; w.appendChild(inner);
-      var sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js'; sc.async = true;
-      sc.text = JSON.stringify({ symbol: 'AMEX:AIB', width: '100%', isTransparent: true, colorTheme: curTheme() === 'dark' ? 'dark' : 'light', locale: (document.documentElement.lang || 'en').slice(0, 2) });
-      w.appendChild(sc); box.appendChild(w);
-    }
-    function go() { if (!loaded) { loaded = true; render(); } }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '200px' }).observe(box); } else { go(); }
-    themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
-  })();
 
   /* nav highlight + reading progress */
   var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) === '#') links[h.slice(1)] = a; });

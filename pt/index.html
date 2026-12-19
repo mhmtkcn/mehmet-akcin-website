@@ -2,7 +2,7 @@
 <html lang="pt-BR" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EKtzGUT7KXSa5htcOOb2Q4gGvCKno9DrDXkEG9yJ+TA=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' https://s3.tradingview.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self' https://mhmtkcn.goatcounter.com; frame-src https://www.tradingview-widget.com; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+vyG1kkEo6/IpakfypIguvBfEsD1g/1tZ2itlWaEPqk=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -391,7 +391,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.3ad96ecd03.css">
+<link rel="stylesheet" href="/assets/site.c89967940d.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -493,11 +493,9 @@
   .facts > a { padding: 2px 0; }
   .why p { font-size: 17px; }
   .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
-  .advisor { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .advisor { margin-top: 16px; }
   .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
   .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
-  .quote-box { min-height: 96px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--panel-2); }
-  .quote-note { font-size: 12.5px; color: var(--dim); margin-top: 8px; }
   .lead { margin-top: 16px; }
   .lead summary { cursor: pointer; font-weight: 600; font-size: 17px; }
   .lead ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
@@ -731,7 +729,7 @@
           <span class="more">Ler →</span>
         </a>
       </div>
-      <a class="allposts" href="/pt/blog/">Todos os textos →</a>
+      <p class="allposts-row"><a class="allposts" href="/pt/blog/">Todos os textos →</a> · <a class="allposts" href="/pt/press/">Imprensa</a></p>
     </section>
 
     <section id="projects">
@@ -813,11 +811,6 @@
             </ul>
           </details>
         </div>
-        <div class="card">
-          <h3>Infrapedia</h3>
-          <p>Criou a Infrapedia, um mapa da infraestrutura da internet no mundo.</p>
-          <p class="meta">Não tenho mais vínculo.</p>
-        </div>
       </div>
     </section>
 
@@ -894,10 +887,6 @@
           <p>A AIB Data Centers constrói capacidade de data center para IA e tem ações negociadas na NYSE American.</p>
           <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
         </div>
-        <div>
-          <div class="quote-box" id="aibquote" role="region" aria-label="Cotação da ação da AIB"></div>
-          <div class="quote-note">Cotação do TradingView, pode ter atraso. Não é recomendação de investimento.</div>
-        </div>
       </div>
       <details class="card lead">
         <summary>Meu jeito de liderar</summary>
@@ -941,14 +930,6 @@
               <li>Inter American University of Puerto Rico<p class="meta">Bacharelado em Ciência da Computação · San Juan · concluído em 2026</p></li>
             </ul>
           </div>
-          <div class="card" id="writing">
-            <h3>Textos e palestras</h3>
-            <p>Escrevo sobre infraestrutura da internet, inclusive artigos assinados na Forbes, e dou palestras em eventos de peering, redes e segurança. Também dou aulas como convidado com prazer.</p>
-            <p class="meta">Membro da YPO, Miami.</p>
-            <p class="meta"><a rel="me" href="https://edgeuno.com/our_team/mehmet-akcin/">EdgeUno</a> · <a rel="me" href="https://github.com/mhmtkcn">GitHub</a> · <a href="https://patents.justia.com/inventor/mehmet-akcin">Patentes</a></p>
-            <p><a href="/pt/talks/">Ver palestras e painéis →</a></p>
-            <p><a href="/pt/press/">Na imprensa →</a></p>
-          </div>
         </div>
       </div>
       <div class="life" id="life">
@@ -963,9 +944,7 @@
       <div class="sh"><span class="num">07</span><h2>Contato</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Feedback sobre projetos</h3><p>Achou um bug ou quer um recurso? Abra uma issue na página do projeto no GitHub.</p><strong>github.com/mhmtkcn ↗</strong></a>
-        <a class="card" href="https://mehmet.edgeuno.com"><h3>Consultas sobre infraestrutura</h3><p>Espaço em data center, fibra, capacidade submarina ou comprimentos de onda nas Américas. Seja do lado de compras ou do lado de vendas, eu ajudo você a achar as pessoas certas, fazer as perguntas certas e reconhecer um acordo justo.</p><strong>Vamos conversar ↗</strong></a>
-        <a class="card" href="https://mehmet.edgeuno.com"><h3>Convites para palestras</h3><p>Uma universidade, um congresso ou uma aula sobre como a internet funciona.</p><strong>Convide-me para uma palestra ↗</strong></a>
-        <a class="card" href="https://mehmet.edgeuno.com"><h3>Fundadores e criadores</h3><p>Você está empreendendo em infraestrutura e quer uma conversa franca.</p><strong>Agende uma conversa ↗</strong></a>
+        <a class="card" href="https://mehmet.edgeuno.com"><h3>Agende um horário comigo</h3><p>Dúvidas sobre infraestrutura nas Américas, uma palestra na sua universidade ou conferência, ou uma conversa franca se você está construindo em infraestrutura.</p><strong>mehmet.edgeuno.com ↗</strong></a>
       </div>
       <div class="elsewhere">
         <a class="btn" rel="me" href="https://www.linkedin.com/in/mehmet">LinkedIn ↗</a>
@@ -982,8 +961,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span id="site-visits" hidden>Visitas ao site: <span id="site-visit-count"></span></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T00:53+00:00">2026-12-19 00:53 UTC</time> · v1.69</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-19T01:07+00:00">2026-12-19 01:07 UTC</time> · v1.68</span>
   </div>
 </footer>
 
@@ -1039,21 +1017,6 @@
     var a = e.target.closest && e.target.closest('a[hreflang]');
     if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || a.getAttribute('hreflang')); } catch (err) {} }
   });
-  /* gentle language hint on the English page */
-  (function () {
-    if (document.documentElement.lang !== 'en') return;
-    try { if (localStorage.getItem('langpref')) return; } catch (e) { return; }
-    var H = { tr: ['Bu sayfa Türkçe olarak da var.', 'Türkçe oku', '/tr/'], es: ['Esta página también está en español.', 'Leer en español', '/es/'], pt: ['Esta página também está em português.', 'Ler em português', '/pt/'] };
-    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return (l || '').slice(0, 2).toLowerCase(); });
-    var pick = null; for (var i = 0; i < langs.length; i++) { if (langs[i] === 'en') return; if (H[langs[i]]) { pick = langs[i]; break; } }
-    if (!pick) return;
-    var flag = document.querySelector('.lang a[data-l="' + pick + '"] .fl');
-    var d = document.createElement('div'); d.className = 'langhint'; d.setAttribute('role', 'status');
-    d.innerHTML = (flag ? flag.outerHTML : '') + '<span>' + H[pick][0] + '</span> <a href="' + H[pick][2] + '" hreflang="' + pick + '" data-l="' + pick + '">' + H[pick][1] + ' →</a><button type="button" aria-label="Close">×</button>';
-    d.querySelector('button').addEventListener('click', function () { d.remove(); try { localStorage.setItem('langpref', 'en'); } catch (e) {} });
-    document.body.appendChild(d);
-  })();
-
   /* try-it forms: accept a pasted URL and keep just the host */
   document.querySelectorAll('.try form').forEach(function (f) {
     f.addEventListener('submit', function () {
@@ -1070,23 +1033,6 @@
       try { navigator.clipboard.writeText(t).then(function () { b.textContent = '✓'; setTimeout(function () { b.textContent = label; }, 1500); }, function () {}); } catch (e) {}
     });
   });
-
-  /* live AIB quote (TradingView), loaded when the card scrolls into view, re-themed on day/night switch */
-  (function () {
-    var box = document.getElementById('aibquote'); if (!box) return;
-    var loaded = false;
-    function render() {
-      box.innerHTML = '';
-      var w = document.createElement('div'); w.className = 'tradingview-widget-container';
-      var inner = document.createElement('div'); inner.className = 'tradingview-widget-container__widget'; w.appendChild(inner);
-      var sc = document.createElement('script'); sc.src = 'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js'; sc.async = true;
-      sc.text = JSON.stringify({ symbol: 'AMEX:AIB', width: '100%', isTransparent: true, colorTheme: curTheme() === 'dark' ? 'dark' : 'light', locale: (document.documentElement.lang || 'en').slice(0, 2) });
-      w.appendChild(sc); box.appendChild(w);
-    }
-    function go() { if (!loaded) { loaded = true; render(); } }
-    if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { rootMargin: '200px' }).observe(box); } else { go(); }
-    themeBtn.addEventListener('click', function () { if (loaded) setTimeout(render, 50); });
-  })();
 
   /* nav highlight + reading progress */
   var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href'); if (h.charAt(0) === '#') links[h.slice(1)] = a; });

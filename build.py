@@ -221,7 +221,7 @@ def writing_block(l, posts):
       <div class="posts">
 {chr(10).join(cards)}
       </div>
-      <a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a>
+      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> · <a class="allposts" href="{PRESS[l]}">{u['press']}</a></p>
     </section>
 
 '''
@@ -267,16 +267,6 @@ def project_dates(page, l):
 
 # ---------------------------------------------------------------- homepage
 ANALYTICS_SCRIPT = '<script defer src="/assets/analytics.js"></script>'
-VISIT_LABEL = {
-    "en": "Site visits",
-    "tr": "Site ziyaretleri",
-    "es": "Visitas al sitio",
-    "pt": "Visitas ao site"
-}
-
-def visit_counter(l):
-    return f'<span id="site-visits" hidden>{VISIT_LABEL[l]}: <span id="site-visit-count"></span></span>'
-
 # Editorial dates, not the day a build happens to run.
 PROFILE_MODIFIED = "2026-12-18T19:37:22-05:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
@@ -305,7 +295,7 @@ def build_home(posts):
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
               .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
-              .replace("%%FOOTLANGS%%", visit_counter(l) + '\n    ' + build_info(l))
+              .replace("%%FOOTLANGS%%", build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
@@ -1194,14 +1184,14 @@ def csp_for(page):
             continue
         digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
         hashes.append(f"'sha256-{digest}'")
-    scripts = " ".join(["'self'"] + sorted(set(hashes)) + ["https://s3.tradingview.com"])
+    scripts = " ".join(["'self'"] + sorted(set(hashes)))
     return ("default-src 'self'; "
             f"script-src {scripts}; "
             "style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data: https://mhmtkcn.goatcounter.com; "
             "font-src 'self'; "
-            "connect-src 'self' https://mhmtkcn.goatcounter.com; "
-            "frame-src https://www.tradingview-widget.com; "
+            "connect-src 'self'; "
+            "frame-src 'none'; "
             "form-action 'self' https://pq.akcin.net https://miami.akcin.net; "
             "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 

@@ -108,7 +108,8 @@ class SiteBuildTest(unittest.TestCase):
         for l, lang in LANGS.items():
             home = (self.site / lang["prefix"].lstrip("/") / "index.html").read_text(encoding="utf-8")
             self.assertEqual(home.count('src="/assets/analytics.js"'), 1)
-            self.assertIn('id="site-visits" hidden', home)
+            self.assertNotIn('site-visits', home)
+            self.assertNotIn('tradingview', home)
             blog = (self.site / lang["prefix"].lstrip("/") / "blog" / "index.html").read_text(encoding="utf-8")
             self.assertEqual(blog.count('src="/assets/analytics.js"'), 1)
             for post in self.posts:
