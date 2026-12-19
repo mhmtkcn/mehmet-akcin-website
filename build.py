@@ -575,7 +575,8 @@ def foot(l, paths, analytics=True):
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Mehmet Akcin", "url": SITE + "/", "image": SITE + "/mehmet-akcin.jpg",
           "jobTitle": "Founder & CEO", "worksFor": {"@type": "Organization", "name": "EdgeUno", "url": "https://edgeuno.com/"},
           "sameAs": ["https://edgeuno.com/our_team/mehmet-akcin/", "https://www.linkedin.com/in/mehmet", "https://x.com/mhmdatx",
-                     "https://github.com/mhmtkcn", "https://patents.justia.com/inventor/mehmet-akcin", "https://icannwiki.org/Mehmet_Akcin"]}
+                     "https://github.com/mhmtkcn", "https://patents.justia.com/inventor/mehmet-akcin", "https://icannwiki.org/Mehmet_Akcin",
+                     "https://www.wikidata.org/wiki/Q142825919"]}
 
 def add_ids(body, l):
     """Give each h2 an id for the table of contents. Returns (body, [(id, text)])."""
