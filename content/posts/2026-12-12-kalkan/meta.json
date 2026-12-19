@@ -24,7 +24,7 @@
     "tr": {
       "slug": "kalkan-sunucu-sertlestirme",
       "title": "Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu",
-      "seo_title": "Kalkan: Linux ve BSD Sunucular için Temkinli, Açık Kaynak Sıkılaştırma | Mehmet Akcin",
+      "seo_title": "Kalkan: Linux ve BSD Sunucular İçin Açık Kaynak Sıkılaştırma | Mehmet Akcin",
       "subtitle": "Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.",
       "description": "Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.",
       "keywords": [
@@ -41,7 +41,7 @@
     "es": {
       "slug": "kalkan-endurecimiento-de-servidores",
       "title": "Kalkan y la caja de herramientas que he guardado por años",
-      "seo_title": "Kalkan: endurecimiento cuidadoso de servidores Linux y BSD, código abierto | Mehmet Akcin",
+      "seo_title": "Kalkan: endurecimiento de servidores Linux y BSD, open source | Mehmet Akcin",
       "subtitle": "Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.",
       "description": "Kalkan es una herramienta de código abierto para endurecer servidores Linux y BSD: auditoría de SSH y firewall, un plan revisable y cambios solo desde la consola, con respaldo y reversión.",
       "keywords": [
@@ -58,7 +58,7 @@
     "pt": {
       "slug": "kalkan-hardening-de-servidores",
       "title": "Kalkan e a caixa de ferramentas que guardo há anos",
-      "seo_title": "Kalkan: hardening cuidadoso de servidores Linux e BSD, open source | Mehmet Akcin",
+      "seo_title": "Kalkan: hardening de servidores Linux e BSD, open source | Mehmet Akcin",
       "subtitle": "Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus próprios servidores. A mais nova é o Kalkan, uma ferramenta cuidadosa que verifica o SSH e o firewall, monta um plano e não muda nada até você aprovar pelo console.",
       "description": "O Kalkan é uma ferramenta open source de hardening para servidores Linux e BSD: auditoria de SSH e firewall, plano revisável e mudanças só pelo console, com backup e rollback.",
       "keywords": [

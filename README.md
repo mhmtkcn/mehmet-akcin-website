@@ -50,13 +50,26 @@ metadata. The build deliberately does not call external APIs.
 ## Audience measurement
 
 The homepage and blog load `assets/analytics.js` on mehmet.akcin.net only.
-It uses the public GoatCounter collection endpoint without cookies, does not
-run at all when the browser sends Do Not Track or Global Privacy Control, and
-does not collect game visits.
+It sends page views to GoatCounter's public `/count` endpoint as an image
+request from first-party code (no third-party script, no cookies), does not run
+at all when the browser sends Do Not Track or Global Privacy Control, and does
+not collect game visits.
 The homepage footer requests the site's total from GoatCounter's public
 counter endpoint; it stays hidden on errors or when public counts are
 disabled. Enable "Allow adding visitor counts on your website" in the
 GoatCounter dashboard to display it. No credentials belong in this repo.
+
+## Security and machine-readable copies
+
+GitHub Pages cannot send response headers, so `build.py` writes a per-page
+Content-Security-Policy `<meta>` tag at the end of every build. Inline scripts
+are allowed only by their exact SHA-256 hash, so a page that changes gets a new
+policy automatically. To add a new third-party host, add it to `csp_for()`.
+The Chrome check in CI loads every page and fails on any policy violation.
+
+Every blog post is also published as Markdown at `<post URL>index.md` and linked
+from the page with `rel="alternate" type="text/markdown"`, for AI assistants and
+readers who prefer plain text.
 
 ## Verification
 

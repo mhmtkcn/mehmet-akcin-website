@@ -5,7 +5,7 @@
     "en": {
       "slug": "derbent-bgp-checkup",
       "title": "Derbent: A BGP Checkup That Shows Its Evidence",
-      "seo_title": "Derbent: Free, Open-Source BGP and RPKI Checkup, Post-Quantum Ready | Mehmet Akcin",
+      "seo_title": "Derbent: Free, Open-Source BGP and RPKI Checkup | Mehmet Akcin",
       "subtitle": "Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.",
       "description": "Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.",
       "keywords": [
@@ -25,7 +25,7 @@
     "tr": {
       "slug": "derbent-bgp-kontrolu",
       "title": "Derbent: Kanıtını Gösteren Bir BGP Check-up’ı",
-      "seo_title": "Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü, Kuantum Sonrasına Hazır | Mehmet Akcin",
+      "seo_title": "Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü | Mehmet Akcin",
       "subtitle": "Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, ona hangi yollardan ulaşıldığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.",
       "description": "Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.",
       "keywords": [
@@ -44,7 +44,7 @@
     "es": {
       "slug": "derbent-chequeo-bgp",
       "title": "Derbent: un chequeo de BGP que muestra su evidencia",
-      "seo_title": "Derbent: chequeo gratuito de BGP y RPKI, de código abierto y listo para la era poscuántica | Mehmet Akcin",
+      "seo_title": "Derbent: chequeo gratuito de BGP y RPKI, de código abierto | Mehmet Akcin",
       "subtitle": "Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.",
       "description": "Derbent es un chequeo de BGP gratuito y de código abierto en bgp.akcin.net: visibilidad de prefijos, vecinos, caminos AS observados, consistencia IRR y validación de origen RPKI con datos de RIPE RIS, sobre TLS poscuántico.",
       "keywords": [
@@ -63,7 +63,7 @@
     "pt": {
       "slug": "derbent-check-up-bgp",
       "title": "Derbent: um check-up de BGP que mostra as evidências",
-      "seo_title": "Derbent: check-up gratuito de BGP e RPKI, open source e pronto para a era pós-quântica | Mehmet Akcin",
+      "seo_title": "Derbent: check-up gratuito de BGP e RPKI, open source | Mehmet Akcin",
       "subtitle": "Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.",
       "description": "O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.",
       "keywords": [

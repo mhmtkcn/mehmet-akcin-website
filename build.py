@@ -12,7 +12,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
   /<lang>/blog/<slug>/                  posts
   feed.xml per language, sitemap.xml, robots.txt, llms.txt, llms-full.txt, 404.html, og images
 """
-import html, json, os, re, shutil, sys, datetime as dt
+import base64, hashlib, html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
 from content import journal, talks, press, projects
 PROJ = projects.load()
@@ -468,6 +468,23 @@ PAGE_JS = """
 })();
 """
 
+TITLE_MAX = 65
+DESC_MAX = 160
+SUFFIX = " | Mehmet Akcin"
+
+def search_title(title):
+    """Search results cut long titles; drop the name suffix before the subject gets cut. og:title keeps the full text."""
+    if len(title) > TITLE_MAX and title.endswith(SUFFIX):
+        return title[:-len(SUFFIX)]
+    return title
+
+def search_desc(desc):
+    """Keep the meta description inside what search results show; cut at a word, never mid-word."""
+    if len(desc) <= DESC_MAX:
+        return desc
+    cut = desc[:DESC_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:—–-")
+    return cut + "…"
+
 def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra_ld, extra_meta="", noindex=False, page_css=""):
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     return f"""<!doctype html>
@@ -475,8 +492,8 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)}</title>
-<meta name="description" content="{esc(desc)}">
+<title>{esc(search_title(title))}</title>
+<meta name="description" content="{esc(search_desc(desc))}">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{url(canonical_path)}">
@@ -557,7 +574,8 @@ def foot(l, paths, analytics=True):
 
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": "Mehmet Akcin", "url": SITE + "/", "image": SITE + "/mehmet-akcin.jpg",
           "jobTitle": "Founder & CEO", "worksFor": {"@type": "Organization", "name": "EdgeUno", "url": "https://edgeuno.com/"},
-          "sameAs": ["https://www.linkedin.com/in/mehmet", "https://x.com/mhmdatx", "https://edgeuno.com/our_team/mehmet-akcin/"]}
+          "sameAs": ["https://edgeuno.com/our_team/mehmet-akcin/", "https://www.linkedin.com/in/mehmet", "https://x.com/mhmdatx",
+                     "https://github.com/mhmtkcn", "https://patents.justia.com/inventor/mehmet-akcin", "https://icannwiki.org/Mehmet_Akcin"]}
 
 def add_ids(body, l):
     """Give each h2 an id for the table of contents. Returns (body, [(id, text)])."""
@@ -681,7 +699,8 @@ def build_post(p, l, posts):
     meta_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n'
                   f'<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n'
                   f'<meta property="article:author" content="{SITE}/">\n'
-                  + "".join(f'<meta property="article:tag" content="{esc(k)}">\n' for k in P["keywords"][:6]))
+                  + "".join(f'<meta property="article:tag" content="{esc(k)}">\n' for k in P["keywords"][:6])
+                  + f'<link rel="alternate" type="text/markdown" title="Markdown" href="{url(P["path"] + "index.md")}">\n')
     title = P["seo_title"] if P["seo_title"].endswith("| Mehmet Akcin") else f'{P["seo_title"]} | Mehmet Akcin'
     share_u = url(P["path"])
     from urllib.parse import quote
@@ -905,6 +924,40 @@ def strip_html(h):
     h = re.sub(r"<[^>]+>", "", h)
     return html.unescape(re.sub(r"\n{3,}", "\n\n", h)).strip()
 
+def to_markdown(h):
+    """Article HTML to plain Markdown that keeps headings, lists, links, emphasis, code and tables."""
+    h = re.sub(r"<(style|script|svg|button)\b[^>]*>.*?</\1\s*>", "", h, flags=re.I | re.S)
+    h = re.sub(r"<pre[^>]*>\s*(?:<code[^>]*>)?(.*?)(?:</code>)?\s*</pre>", lambda m: "\n```\n" + re.sub(r"<[^>]+>", "", m.group(1)).strip() + "\n```\n", h, flags=re.S)
+    h = re.sub(r"<code[^>]*>(.*?)</code>", lambda m: "`" + re.sub(r"<[^>]+>", "", m.group(1)) + "`", h, flags=re.S)
+    def link(m):
+        href, text = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if href.startswith("/"): href = SITE + href
+        return f"[{text}]({href})" if text else ""
+    h = re.sub(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', link, h, flags=re.S)
+    h = re.sub(r"<(b|strong)\b[^>]*>(.*?)</\1>", r"**\2**", h, flags=re.S)
+    h = re.sub(r"<(i|em)\b[^>]*>(.*?)</\1>", r"*\2*", h, flags=re.S)
+    for n in (2, 3, 4):
+        h = re.sub(rf"<h{n}\b[^>]*>(.*?)</h{n}>", lambda m, n=n: "\n\n" + "#" * n + " " + re.sub(r"<[^>]+>", "", m.group(1)).strip() + "\n\n", h, flags=re.S)
+    h = re.sub(r"<blockquote\b[^>]*>(.*?)</blockquote>", lambda m: "\n> " + re.sub(r"<[^>]+>", "", m.group(1)).strip() + "\n", h, flags=re.S)
+    h = re.sub(r"<li\b[^>]*>", "\n- ", h)
+    h = h.replace("</tr>", " |\n").replace("</td>", " | ").replace("</th>", " | ")
+    h = re.sub(r"<tr\b[^>]*>", "| ", h)
+    h = re.sub(r"</(p|ul|ol|div|figure|figcaption|summary|details|table)>", "\n\n", h)
+    h = re.sub(r"<br\s*/?>", "\n", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h)
+    h = re.sub(r"[ \t]+\n", "\n", h)
+    return re.sub(r"\n{3,}", "\n\n", h).strip()
+
+def build_post_markdown(p, l):
+    P = p["langs"][l]
+    srcs = "".join(f"{i}. [{s[0]}]({s[1]})\n" for i, s in enumerate(p["sources"], 1))
+    text = (f"---\ntitle: {json.dumps(P['title'], ensure_ascii=False)}\nauthor: Mehmet Akcin\nlanguage: {LANGS[l]['html']}\n"
+            f"published: {p['date'].isoformat()}\nupdated: {p['updated'].isoformat()}\ncanonical: {url(P['path'])}\n---\n\n"
+            f"# {P['title']}\n\n{P['subtitle']}\n\nBy [Mehmet Akcin]({SITE}/), {p['date'].isoformat()}\n\n"
+            f"{to_markdown(P['body'])}\n\n## {UI[l]['sources']}\n\n{srcs}")
+    write(P["path"] + "index.md", text)
+
 def build_llms(posts):
     facts = """# Mehmet Akcin
 
@@ -987,14 +1040,14 @@ He is not the actor or cinematographer with a similar name listed on film databa
     for link, label, desc in re.findall(r'<li><a href="(https://github\.com/[^"]+/pull/\d+)" aria-label="([^"]+)"><b>[^<]+</b></a>\s*(.*?)</li>', contributions, re.S):
         facts += f"- [{html.unescape(label)}]({link}): {strip_html(desc)}\n"
     facts += "\nOpen proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests\n"
-    facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [Forbes Technology Council](https://councils.forbes.com/profile/Mehmet-Akcin-CEO-Owner-EdgeUno/ce6c9a1f-f139-4eea-abe0-91ede2804bc4)\n"
+    facts += "\n## Public profiles\n\n- [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)\n- [GitHub](https://github.com/mhmtkcn)\n- [LinkedIn](https://www.linkedin.com/in/mehmet)\n- [X](https://x.com/mhmdatx)\n- [Granted patents](https://patents.justia.com/inventor/mehmet-akcin)\n"
     facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [In the press](https://mehmet.akcin.net/press/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     facts += "\n## In the press\n\nHeadlines as published. Type in brackets; sponsored pieces are marked.\n\n" + "".join(
         f"- {e['date']} · {e['outlet']} [{press.LABELS[e['type']][0]}]: [{e['title']}]({e['url']})\n" for e in press.items())
-    blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt\n\n"
+    blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt . Every post also has a Markdown copy at the same address plus index.md, in every language.\n\n"
     for p in posts:
         P = p["langs"]["en"]
-        blog += f"- [{P['title']}]({url(P['path'])}) ({p['date'].isoformat()}): {P['description']}\n"
+        blog += f"- [{P['title']}]({url(P['path'])}) ({p['date'].isoformat()}; Markdown: {url(P['path'] + 'index.md')}): {P['description']}\n"
         blog += "  Translations: " + ", ".join(f"{LANGS[o]['name']} {url(p['langs'][o]['path'])}" for o in ORDER if o != "en") + "\n"
     write("/llms.txt", facts + (blog if posts else ""))
     full = facts
@@ -1129,6 +1182,50 @@ def publish_shared_style(pages):
             f.write(html_text.replace(inline, f'<link rel="stylesheet" href="{STYLE_HREF}">', 1))
 
 
+CSP_MARK = "<!--csp-->"
+SECURITY_SKIP = ("games/", "src/", "content/", "node_modules/", "google")
+
+def csp_for(page):
+    """A strict per-page policy. Inline scripts are allowed only by their exact SHA-256 hash."""
+    hashes = []
+    for attrs, body in re.findall(r"<script\b([^>]*)>(.*?)</script>", page, flags=re.S):
+        if "src=" in attrs or "application/ld+json" in attrs:
+            continue
+        digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
+        hashes.append(f"'sha256-{digest}'")
+    scripts = " ".join(["'self'"] + sorted(set(hashes)) + ["https://s3.tradingview.com"])
+    return ("default-src 'self'; "
+            f"script-src {scripts}; "
+            "style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data: https://mhmtkcn.goatcounter.com; "
+            "font-src 'self'; "
+            "connect-src 'self' https://mhmtkcn.goatcounter.com; "
+            "frame-src https://www.tradingview-widget.com; "
+            "form-action 'self' https://pq.akcin.net https://miami.akcin.net; "
+            "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+
+def secure_pages():
+    for folder, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            full = os.path.join(folder, name)
+            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+            if rel.startswith(SECURITY_SKIP):
+                continue
+            with open(full, encoding="utf-8") as f:
+                page = f.read()
+            clean = re.sub(re.escape(CSP_MARK) + r".*?" + re.escape(CSP_MARK) + "\n", "", page, flags=re.S)
+            if 'http-equiv="Content-Security-Policy"' in clean or '<meta charset="utf-8">' not in clean:
+                continue
+            block = (f'{CSP_MARK}<meta http-equiv="Content-Security-Policy" content="{csp_for(clean)}">\n'
+                     f'<meta name="referrer" content="strict-origin-when-cross-origin">{CSP_MARK}\n')
+            new = clean.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + block, 1)
+            if new != page:
+                with open(full, "w", encoding="utf-8") as f:
+                    f.write(new)
+
 def main():
     posts = load_posts()
     pages = build_home(posts)
@@ -1139,7 +1236,9 @@ def main():
         build_press(l)
         build_tools(l)
         build_feed(posts, l)
-        for p in posts: build_post(p, l, posts)
+        for p in posts:
+            build_post(p, l, posts)
+            build_post_markdown(p, l)
         build_privacy(l)
     build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
     # Pages kept from an earlier build (privacy, without SITE_CONTACT_EMAIL) must point at the current stylesheet.
@@ -1152,6 +1251,7 @@ def main():
             if new != old:
                 with open(kept, "w", encoding="utf-8") as f:
                     f.write(new)
+    secure_pages()
     open(os.path.join(ROOT, ".nojekyll"), "w").close()
     print(f"built {len(ORDER)} languages, {len(posts)} post(s)")
 
