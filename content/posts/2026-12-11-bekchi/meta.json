@@ -1,82 +1,65 @@
 {
   "date": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-19",
   "langs": {
     "en": {
       "slug": "bekchi-home-network-security",
-      "title": "Bekchi: A Night Watchman for Every Device in Your Home",
-      "seo_title": "Bekchi: Free Mac App That Checks Home and IoT Device Security | Mehmet Akcin",
-      "subtitle": "A free Mac app that checks every device on your home network, matches each one's exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.",
-      "description": "Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.",
+      "title": "From Bekchi to DeviceHawk",
+      "seo_title": "From Bekchi to DeviceHawk | Mehmet Akcin",
+      "subtitle": "Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.",
+      "description": "Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.",
       "keywords": [
-        "home network security",
-        "IoT security",
-        "smart home security",
-        "CVE",
-        "CISA KEV",
-        "smart TV tracking",
-        "Mac app",
-        "post-quantum"
+        "DeviceHawk",
+        "Bekchi",
+        "macOS",
+        "Wi-Fi"
       ],
-      "card": "Bekchi: a night watchman for every device in your home."
+      "card": "From Bekchi to DeviceHawk"
     },
     "tr": {
       "slug": "bekchi-ev-agi-guvenligi",
-      "title": "Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi",
-      "seo_title": "Bekchi: Ev ve Akıllı Cihaz Güvenliği İçin Ücretsiz Mac Uygulaması | Mehmet Akcin",
-      "subtitle": "Ev ağınızdaki her cihazı kontrol eden, her birinin tam yazılım sürümünü şu anda istismar edilen açıklarla karşılaştıran ve neyi düzeltmeniz gerektiğini sade bir dille söyleyen ücretsiz bir Mac uygulaması. Varsayılan olarak kuantum sonrası.",
-      "description": "Bekchi, ev ağınızdaki televizyon, kamera, akıllı priz ve diğer tüm cihazlarda istismar edilen açıkları, açık portları, fabrika şifrelerini ve TV takibini kontrol eder. Mac için ücretsiz.",
+      "title": "Bekchi’den DeviceHawk’a",
+      "seo_title": "Bekchi’den DeviceHawk’a | Mehmet Akcin",
+      "subtitle": "Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.",
+      "description": "Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.",
       "keywords": [
-        "ev ağı güvenliği",
-        "IoT güvenliği",
-        "akıllı ev güvenliği",
-        "CVE",
-        "CISA KEV",
-        "akıllı TV takibi",
-        "Mac uygulaması"
+        "DeviceHawk",
+        "Bekchi",
+        "macOS",
+        "Wi-Fi"
       ],
-      "card": "Bekchi: evinizdeki her cihaz için bir gece bekçisi."
+      "card": "Bekchi’den DeviceHawk’a"
     },
     "es": {
       "slug": "bekchi-seguridad-red-de-casa",
-      "title": "Bekchi: un sereno para cada aparato de tu casa",
-      "seo_title": "Bekchi: app gratis para Mac que revisa la seguridad en casa | Mehmet Akcin",
-      "subtitle": "Una app gratuita para Mac que revisa cada aparato de la red de tu casa, compara el firmware exacto de cada uno con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Poscuántica por defecto.",
-      "description": "Bekchi revisa televisores, cámaras, enchufes inteligentes y todos los aparatos de tu red en busca de fallas explotadas, puertos abiertos, contraseñas de fábrica y rastreo del televisor. Gratis para Mac.",
+      "title": "De Bekchi a DeviceHawk",
+      "seo_title": "De Bekchi a DeviceHawk | Mehmet Akcin",
+      "subtitle": "Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.",
+      "description": "Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.",
       "keywords": [
-        "seguridad de la red de casa",
-        "seguridad IoT",
-        "casa inteligente",
-        "CVE",
-        "CISA KEV",
-        "rastreo de televisores inteligentes",
-        "app para Mac"
+        "DeviceHawk",
+        "Bekchi",
+        "macOS",
+        "Wi-Fi"
       ],
-      "card": "Bekchi: un sereno para cada aparato de tu casa."
+      "card": "De Bekchi a DeviceHawk"
     },
     "pt": {
       "slug": "bekchi-seguranca-rede-de-casa",
-      "title": "Bekchi: um vigia noturno para cada aparelho da sua casa",
-      "seo_title": "Bekchi: app grátis para Mac que confere a segurança da casa | Mehmet Akcin",
-      "subtitle": "Um app gratuito para Mac que confere cada aparelho da rede da sua casa, compara o firmware exato de cada um com as falhas exploradas agora e explica em palavras simples o que resolver. Pós-quântico por padrão.",
-      "description": "O Bekchi confere TVs, câmeras, tomadas inteligentes e todos os aparelhos da sua rede atrás de falhas exploradas, portas abertas, senhas de fábrica e rastreamento da TV. Grátis para Mac.",
+      "title": "Do Bekchi ao DeviceHawk",
+      "seo_title": "Do Bekchi ao DeviceHawk | Mehmet Akcin",
+      "subtitle": "Antes se chamava Bekchi. A versão original para Mac foi descontinuada. O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior.",
+      "description": "Antes se chamava Bekchi. A versão original para Mac foi descontinuada. O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior.",
       "keywords": [
-        "segurança da rede de casa",
-        "segurança IoT",
-        "casa inteligente",
-        "CVE",
-        "CISA KEV",
-        "rastreamento de smart TV",
-        "app para Mac"
+        "DeviceHawk",
+        "Bekchi",
+        "macOS",
+        "Wi-Fi"
       ],
-      "card": "Bekchi: um vigia noturno para cada aparelho da sua casa."
+      "card": "Do Bekchi ao DeviceHawk"
     }
   },
   "sources": [
-    [
-      "Download Bekchi for Mac (latest version)",
-      "https://mehmet.akcin.net/bekchi/Bekchi-mac.zip"
-    ],
     [
       "CISA, Known Exploited Vulnerabilities Catalog",
       "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"

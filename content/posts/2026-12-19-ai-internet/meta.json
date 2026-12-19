@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-19",
+  "updated": "2026-12-19",
+  "langs": {
+    "en": {
+      "slug": "ai-10x-internet",
+      "title": "If AI Accelerates 10x, What Happens to the Internet?",
+      "seo_title": "If AI Accelerates 10x, What Happens to the Internet? | Mehmet Akcin",
+      "subtitle": "What changes for networks and data centers when the next customer is an AI agent? Ten reflections from more than two decades of building Internet infrastructure.",
+      "description": "Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.",
+      "keywords": [
+        "AI infrastructure",
+        "Internet connectivity",
+        "data centers",
+        "inference",
+        "peering",
+        "AI agents",
+        "Elad Gil"
+      ],
+      "card": "If AI Accelerates 10x, What Happens to the Internet?"
+    },
+    "tr": {
+      "slug": "yapay-zeka-10-kat-hizlanirsa-internet",
+      "title": "Yapay zekâ 10 kat hızlanırsa internete ne olur?",
+      "seo_title": "Yapay zekâ 10 kat hızlanırsa internete ne olur? | Mehmet Akcin",
+      "subtitle": "Bir sonraki müşteri bir yapay zekâ ajanı olursa ağlar ve veri merkezleri nasıl değişir? İnternet altyapısıyla geçen yirmi yılı aşkın sürenin ardından aklımdaki on soru.",
+      "description": "Elad Gil’in 2027 öngörüleri beni fiber güzergâhları, enerji, çıkarımın nerede yapılacağı ve sitenize hiç uğramayacak müşteriler üzerine düşündürdü.",
+      "keywords": [
+        "Yapay zekâ altyapısı",
+        "bağlantı",
+        "veri merkezleri",
+        "çıkarım",
+        "peering",
+        "yapay zekâ ajanları",
+        "Elad Gil"
+      ],
+      "card": "Yapay zekâ 10 kat hızlanırsa internete ne olur?"
+    },
+    "es": {
+      "slug": "ia-10x-internet",
+      "title": "Si la IA avanza diez veces más rápido, ¿qué pasa con internet?",
+      "seo_title": "Si la IA avanza diez veces más rápido, ¿qué pasa con internet? | Mehmet Akcin",
+      "subtitle": "¿Qué cambia para las redes y los centros de datos cuando el próximo cliente es un agente de IA? Diez reflexiones tras más de dos décadas construyendo internet.",
+      "description": "Las predicciones de Elad Gil para 2027 me hicieron pensar en la fibra, la energía, dónde ejecutar la inferencia y el cliente que quizá nunca visite tu sitio web.",
+      "keywords": [
+        "Infraestructura de IA",
+        "conectividad",
+        "centros de datos",
+        "inferencia",
+        "peering",
+        "agentes de IA",
+        "Elad Gil"
+      ],
+      "card": "Si la IA avanza diez veces más rápido, ¿qué pasa con internet?"
+    },
+    "pt": {
+      "slug": "ia-10x-internet",
+      "title": "Se a IA avançar dez vezes mais rápido, o que acontece com a internet?",
+      "seo_title": "Se a IA avançar dez vezes mais rápido, o que acontece com a internet? | Mehmet Akcin",
+      "subtitle": "O que muda para as redes e os data centers quando o próximo cliente é um agente de IA? Dez reflexões de quem trabalha há mais de duas décadas com a infraestrutura da internet.",
+      "description": "As previsões de Elad Gil para 2027 me fizeram pensar em fibra, energia, onde executar a inferência e no cliente que talvez nunca visite seu site.",
+      "keywords": [
+        "Infraestrutura de IA",
+        "conectividade",
+        "data centers",
+        "inferência",
+        "peering",
+        "agentes de IA",
+        "Elad Gil"
+      ],
+      "card": "Se a IA avançar dez vezes mais rápido, o que acontece com a internet?"
+    }
+  },
+  "sources": [
+    [
+      "Elad Gil, “AI 10X acceleration in 2027”",
+      "https://x.com/eladgil/status/2133665154470683001"
+    ]
+  ]
+}

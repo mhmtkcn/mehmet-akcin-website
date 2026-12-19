@@ -6,10 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
-<title>Mehmet Akcin | Fundador e CEO da EdgeUno</title>
+<title>Mehmet Akcin | Engenheiro de redes e fundador</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin cria ferramentas de internet de código aberto como PQ Ready, Derbent, piri e Ferman DNS. Fundador e CEO da EdgeUno, inventor de 10 patentes nos EUA.">
+<meta name="description" content="Mehmet Akcin, fundador e CEO da EdgeUno, compartilha ferramentas, artigos e palestras sobre DNS, redes, data centers e infraestrutura de IA.">
 <link rel="canonical" href="https://mehmet.akcin.net/pt/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
-<meta property="og:title" content="Mehmet Akcin | Fundador e CEO da EdgeUno">
-<meta property="og:description" content="Mehmet Akcin cria ferramentas de internet de código aberto como PQ Ready, Derbent, piri e Ferman DNS. Fundador e CEO da EdgeUno, inventor de 10 patentes nos EUA.">
+<meta property="og:title" content="Mehmet Akcin | Engenheiro de redes e fundador">
+<meta property="og:description" content="Mehmet Akcin, fundador e CEO da EdgeUno, compartilha ferramentas, artigos e palestras sobre DNS, redes, data centers e infraestrutura de IA.">
 <meta property="og:url" content="https://mehmet.akcin.net/pt/">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -56,10 +56,10 @@
   "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://mehmet.akcin.net/mehmet-akcin.jpg", "width": 600, "height": 600, "caption": "Mehmet Akcin"},
   "@id": "https://mehmet.akcin.net/pt/#page",
   "url": "https://mehmet.akcin.net/pt/",
-  "name": "Mehmet Akcin | Fundador e CEO da EdgeUno",
+  "name": "Mehmet Akcin | Engenheiro de redes e fundador",
   "inLanguage": "pt-BR",
   "dateCreated": "2026-12-03T15:14:54-05:00",
-  "dateModified": "2026-12-19T13:18:06+00:00",
+  "dateModified": "2026-12-19T21:36:00+00:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -725,11 +725,11 @@
         <img src="/mehmet-akcin.jpg" alt="Retrato de Mehmet Akcin" width="600" height="600" fetchpriority="high">
       </figure>
       <div class="intro">
-        <p class="headline">Eu crio ferramentas pequenas para as partes da internet que ninguém vê.</p>
-        <p class="lede">Para onde foi meu pacote? Crio ferramentas para responder a perguntas como essa. Da primeira cerimônia da chave raiz do DNS na ICANN à liderança de engenharia na Microsoft e no Yahoo, há duas décadas construo infraestrutura da internet. Hoje lidero a EdgeUno e continuo programando.</p>
+        <p class="headline">Construo redes e ferramentas que mostram como a internet funciona.</p>
+        <p class="lede">Por que um pacote atravessa o oceano para chegar a um servidor na mesma cidade? Perguntas assim me acompanham há mais de 20 anos, da primeira cerimônia da chave raiz do DNS na ICANN à liderança de equipes de engenharia na Microsoft e no Yahoo. Continuo programando e compartilho aqui o que aprendo.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">Explore minhas ferramentas</a>
-          <a class="btn" href="#work">Meu trabalho na EdgeUno</a>
+          <a class="btn" href="/pt/blog/ia-10x-internet/">Leia meu artigo mais recente</a>
           <a class="btn" href="#speaking">Palestras e aulas →</a>
         </div>
       </div>
@@ -737,7 +737,7 @@
     <ul class="proof">
       <li><a href="#path"><strong>20+</strong><span>Anos em infraestrutura da internet</span></a></li>
       <li><a href="/pt/patents/"><strong>10</strong><span>Patentes concedidas nos EUA</span></a></li>
-      <li><a href="#projects"><strong>13</strong><span>Ferramentas gratuitas</span></a></li>
+      <li><a href="#projects"><strong>13</strong><span>Ferramentas e projetos</span></a></li>
       <li><a href="/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/"><strong>2010</strong><span>Primeira cerimônia da chave raiz do DNS em produção</span></a></li>
     </ul>
   </div>
@@ -803,7 +803,7 @@
     <div class="jwrap">
     <ol class="journey" aria-label="Onde cada ferramenta fica no caminho de uma requisição">
       <li class="jz" style="--n:1"><span class="jzl">em casa</span><ol>
-        <li style="--i:0"><a href="#p-bekchi"><code>bekchi</code><span>vigia os aparelhos</span></a></li></ol></li>
+        <li style="--i:0"><a href="#p-bekchi"><code>DeviceHawk</code><span>identifica aparelhos</span></a></li></ol></li>
       <li class="jz" style="--n:2"><span class="jzl">achar o servidor</span><ol>
         <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>faz a pergunta</span></a></li>
         <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>dá a resposta</span></a></li></ol></li>
@@ -832,12 +832,18 @@
           <li class="trow" id="p-kalkan"><a href="/pt/tools/kalkan/"><code>Kalkan</code><span>Hardening cuidadoso para servidores Linux e BSD</span></a><b class="led na" title="Sem criptografia própria"><span class="vh">Sem criptografia própria</span></b></li>
           <li class="trow" id="p-hekim"><a href="/pt/tools/hekim/"><code>Hekim</code><span>Mantém servidores Linux atualizados contra CVEs críticos</span></a><b class="led ready" title="Pronto para o pós-quântico"><span class="vh">Pronto para o pós-quântico</span></b></li>
           <li class="trow" id="p-nabiz"><a href="/pt/tools/nabiz/"><code>Nabız</code><span>Vigia de saúde para servidores Linux</span></a><b class="led ready" title="Pronto para o pós-quântico"><span class="vh">Pronto para o pós-quântico</span></b></li>
-          <li class="trow" id="p-bekchi"><a href="/pt/tools/bekchi/"><code>Bekchi</code><span>Verifica cada aparelho da rede de casa (Mac)</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li></ul>
+          <li class="trow" id="p-bekchi"><a href="/pt/tools/bekchi/"><code>DeviceHawk</code><span>Identifique os aparelhos do seu Wi-Fi · Teste fechado para Mac</span></a><b class="led na" title="Teste fechado"><span class="vh">Teste fechado</span></b></li></ul>
     </details>
     </section>
         <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">02</span><h2>Textos recentes</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/pt/blog/ia-10x-internet/">
+          <time datetime="2026-12-19">19 de dezembro de 2026 · 5 min de leitura</time>
+          <h3>Se a IA avançar dez vezes mais rápido, o que acontece com a internet?</h3>
+          <p>As previsões de Elad Gil para 2027 me fizeram pensar em fibra, energia, onde executar a inferência e no cliente que talvez nunca visite seu site.</p>
+          <span class="more">Ler →</span>
+        </a>
         <a class="card post-card" href="/pt/blog/derbent-check-up-bgp/">
           <time datetime="2026-12-13">13 de dezembro de 2026 · 6 min de leitura</time>
           <h3>Derbent: um check-up de BGP que mostra as evidências</h3>
@@ -848,12 +854,6 @@
           <time datetime="2026-12-13">13 de dezembro de 2026 · 7 min de leitura</time>
           <h3>Nabız: medindo o pulso de um servidor</h3>
           <p>O Nabız é um vigia de saúde pequeno e open source para servidores Linux: CPU, memória, swap, discos, banda e serviços do systemd, com alertas no Slack ou em webhook enviados por TLS pós-quântico.</p>
-          <span class="more">Ler →</span>
-        </a>
-        <a class="card post-card" href="/pt/blog/ia-local-dgx-spark-vs-mac-studio/">
-          <time datetime="2026-12-12">12 de dezembro de 2026 · 3 min de leitura</time>
-          <h3>IA em casa: NVIDIA DGX Spark ou Mac Studio?</h3>
-          <p>Cinco modelos locais em duas máquinas de 128 GB. Qual eu instalaria em casa e qual usaria para programar?</p>
           <span class="more">Ler →</span>
         </a>
       </div>
@@ -908,6 +908,7 @@
           <ul class="lines">
             <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Corrigi os filtros da API de faturamento que ignoravam o valor zero no ID do cliente ou na referência.</li></ul>
         </article>
+        
       </div><p><a href="/pt/impact/">Ver todas as contribuições →</a></p></section>
       <div class="card advisor" id="aib">
         <div>
@@ -980,7 +981,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T13:18+00:00">2026-12-19 13:18 UTC</time> · v1.197</span>
+    <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span><span class="buildinfo">atualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
   </div>
 </footer>
 

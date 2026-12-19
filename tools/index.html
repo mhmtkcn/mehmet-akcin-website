@@ -5,8 +5,8 @@
 <!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8iSks3ZS+g8CBwzhZBUJDv16weBMOOlKLl9eX2WiIms=' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free internet tools by Mehmet Akcin</title>
-<meta name="description" content="Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.">
+<title>Internet tools by Mehmet Akcin</title>
+<meta name="description" content="Trace a route, find a cable landing or check your DNS. Start with the browser tools, then explore the software I run on my own servers.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/tools/">
@@ -21,8 +21,8 @@
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akcin">
-<meta property="og:title" content="Free internet tools by Mehmet Akcin">
-<meta property="og:description" content="Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.">
+<meta property="og:title" content="Internet tools by Mehmet Akcin">
+<meta property="og:description" content="Trace a route, find a cable landing or check your DNS. Start with the browser tools, then explore the software I run on my own servers.">
 <meta property="og:url" content="https://mehmet.akcin.net/tools/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -51,7 +51,7 @@
   "isPartOf": {
     "@id": "https://mehmet.akcin.net/#website"
   },
-  "name": "Free internet tools by Mehmet Akcin",
+  "name": "Internet tools by Mehmet Akcin",
   "url": "https://mehmet.akcin.net/tools/",
   "inLanguage": "en",
   "about": {
@@ -139,7 +139,7 @@
     },
     {
       "@type": "SoftwareApplication",
-      "name": "Bekchi",
+      "name": "DeviceHawk",
       "url": "https://mehmet.akcin.net/tools/bekchi/"
     }
   ]
@@ -331,7 +331,7 @@
 <main class="wrap" id="main"><div class="tools-page" id="projects">
 <header class="post-head">
   <h1>Tools</h1>
-  <p class="dek">Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.</p>
+  <p class="dek">Trace a route, find a cable landing or check your DNS. Start with the browser tools, then explore the software I run on my own servers.</p>
 </header>
       <div class="group">
         <div class="group-h"><h2>On the web</h2><p>Use them in your browser. Nothing to install.</p></div>
@@ -456,13 +456,13 @@
           <div class="plinks"><a class="btn primary" href="/blog/nabiz-linux-health-watchdog/">Read more<span class="vh"> (Nabız)</span></a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Source<span class="vh"> (Nabız)</span></a></div>
         </article>
         <article class="proj" id="p-bekchi">
-          <div class="pname"><code>Bekchi</code><small>bekçi: the night watchman who walks the streets so everyone can sleep</small><small class="project-date">Published: <time datetime="2026-12-11">December 11, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-12">December 12, 2026</time></small></div>
+          <div class="pname"><code>DeviceHawk</code><small>Formerly Bekchi. The original Mac build is retired.</small><small class="project-date">Published: <time datetime="2026-12-11">December 11, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-19">December 19, 2026</time></small></div>
           <div class="pbody">
-            <p>A free Mac app that checks every device on your home network, from the TV and cameras to smart plugs and the fridge. It reads each device’s exact firmware where it can, matches it against the bugs being exploited right now, and tells you in plain words what to fix. Free to use, but not open source.</p>
-            <p class="pq"><b>Post-quantum ready</b><span>Lookups about your devices accept only TLS 1.3 with X25519 + ML-KEM-768, and it shows which of your devices still use classical encryption. Updates are signed with ML-DSA-65. Not yet: Apple code signing.</span></p>
+            <p>Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.</p><p>Your saved list and scan history stay on your Mac. The app downloads public advisories separately, without sending your device list. It doesn’t require an account.</p><p>DeviceHawk compares available details with recent and modified records from the National Vulnerability Database and known exploited vulnerabilities from CISA. Some devices don’t share enough information. An empty report doesn’t guarantee everything is safe.</p>
+            <p class="pq"><b class="na">Private preview</b><span>DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.</span></p>
             
           </div>
-          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download for Mac<span class="vh"> (Bekchi)</span></a><a class="btn" href="/blog/bekchi-home-network-security/">Read more<span class="vh"> (Bekchi)</span></a></div>
+          <div class="plinks"><a class="btn" href="/blog/bekchi-home-network-security/">Read the project history<span class="vh"> (DeviceHawk)</span></a></div>
         </article>
         </div>
       </div>
@@ -470,8 +470,9 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T03:20+00:00">2026-12-19 03:20 UTC</time> · v1.195</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

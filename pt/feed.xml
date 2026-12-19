@@ -6,7 +6,64 @@
   <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
   <language>pt-br</language>
-  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Se a IA avançar dez vezes mais rápido, o que acontece com a internet?</title>
+    <link>https://mehmet.akcin.net/pt/blog/ia-10x-internet/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/ia-10x-internet/</guid>
+    <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>As previsões de Elad Gil para 2027 me fizeram pensar em fibra, energia, onde executar a inferência e no cliente que talvez nunca visite seu site.</description>
+    <content:encoded><![CDATA[<p><i>O que muda para as redes e os data centers quando o próximo cliente é um agente de IA? Dez reflexões de quem trabalha há mais de duas décadas com a infraestrutura da internet.</i></p><p>Mostre a planta de um futuro data center e me diga que ele tem dois fornecedores de fibra. Minha primeira pergunta costuma ser “Os dois passam pela mesma ponte?”.</p>
+<p>Pensei nessa ponte ao ler <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a>, de Elad Gil. Um modelo pode melhorar em poucas semanas. Abrir uma segunda rota de fibra pode levar anos. Se Elad estiver perto de acertar o ritmo de avanço da IA, com que frequência vamos esbarrar nessa diferença de prazos?</p>
+<p>Trabalho há mais de duas décadas com DNS, anycast, distribuição de conteúdo e redes globais. São dez as questões em que venho pensando para 2027.</p>
+<h2>1. O que acontece com o horário de pico quando os clientes nunca dormem?</h2>
+<p>Durante boa parte da minha carreira, dava para aprender muito sobre uma cidade olhando o gráfico de tráfego. As pessoas chegavam em casa, assistiam a uma partida, jogavam um pouco e iam dormir.</p>
+<p>Agora imagine milhões de agentes pesquisando, programando, chamando APIs e conferindo o trabalho uns dos outros de madrugada. Algumas tarefas poderiam aproveitar as horas mais baratas. Outras talvez começassem todas juntas porque alguém deixou meia-noite como horário padrão.</p>
+<p>Quero saber o que acontece com o horário de pico. É para ele que precisamos dimensionar a rede.</p>
+<h2>2. Onde executar a inferência?</h2>
+<p>Podemos treinar um modelo a milhares de quilômetros de quem vai usá-lo. Mas experimente conversar com um assistente de voz que demora um pouco além da conta após cada frase. De repente, faz muita diferença onde o processamento acontece.</p>
+<p>Na distribuição de conteúdo, resolvemos um problema parecido aproximando o conteúdo popular dos usuários. Um vídeo em cache pode ficar no disco até alguém pedir. Já uma solicitação de inferência precisa de capacidade computacional na hora em que chega.</p>
+<p>Espero ver grandes instalações ao lado de estruturas regionais menores. Antes de aproximar uma GPU do usuário, eu mediria quanto da espera vem da rede, quanto vem da fila e quanto vem do próprio modelo.</p>
+<h2>3. Duas operadoras podem ter um único ponto de falha</h2>
+<p>Voltando à ponte. Duas operadoras podem vender circuitos diferentes que passam pelo mesmo duto. Um único rompimento derruba os dois. Até prédios a centenas de quilômetros um do outro podem depender do mesmo trecho de fibra.</p>
+<p>Antes de comprar o terreno, quero ver as rotas reais, os pontos de chegada dos cabos submarinos, os pontos de troca de tráfego, as redes com as quais posso fazer peering e a capacidade disponível se uma rota cair.</p>
+<!--benchmark-->
+<h2>4. Os próximos mercados de data centers podem nos surpreender</h2>
+<p>A disponibilidade de energia, a refrigeração, o terreno e o prazo para energizar a instalação mudam a escolha do local. Vejo oportunidades na América Latina, no Oriente Médio, na África e na Ásia Central.</p>
+<p>Energia barata chama minha atenção. Depois pergunto quando a concessionária pode entregá-la, quem pode operar a instalação, qual é a previsibilidade das regras e quais redes chegam até lá.</p>
+<p>Cada país precisa pensar em qual parte da economia global da IA tem condições de atender especialmente bem.</p>
+<h2>5. Seu próximo cliente talvez nunca visite seu site</h2>
+<p>Imagine um desenvolvedor fazendo o seguinte pedido a um agente.</p>
+<blockquote><p>Coloque meu aplicativo no ar em cinco países. Mantenha a latência baixa, garanta a continuidade se uma unidade cair e gaste menos de US$ 10 mil por mês.</p></blockquote>
+<p>O agente consegue consultar o estoque, comparar a latência, calcular os custos de banda e ativar um servidor dentro do orçamento aprovado? Consegue desativá-lo e verificar se a cobrança parou?</p>
+<p>Passamos décadas facilitando a navegação para as pessoas e a indexação para os buscadores. Hoje eu entregaria a documentação a um agente e observaria onde ele trava.</p>
+<h2>6. Eu começaria pelos primeiros minutos de uma interrupção</h2>
+<p>Um rompimento de fibra pode gerar centenas de alarmes, mudanças de rota e chamados. Um assistente útil poderia ordenar os eventos por horário, comparar as rotas afetadas com incidentes anteriores e mostrar ao engenheiro as evidências que sustentam sua hipótese.</p>
+<p>Eu testaria o assistente com incidentes já resolvidos. Esconderia o relatório final e daria a ele apenas o que o engenheiro sabia nos primeiros minutos. Com que frequência ele acerta a causa? E, principalmente, até que ponto ele convence quando está errado?</p>
+<p>Gostaria de ter essas respostas antes de permitir mudanças em uma rede em produção.</p>
+<h2>7. Quem deu permissão ao agente?</h2>
+<p>Está cada vez mais fácil produzir software em um ritmo maior do que conseguimos revisar e manter. Os agentes trazem novas perguntas para quem atende o telefone às três da manhã.</p>
+<p>Se uma rota mudou, quero saber qual identidade fez a mudança, quem autorizou, quais informações embasaram a decisão e como revogar o acesso. Também preciso de registros que me permitam reconstituir o incidente.</p>
+<h2>8. A experiência muda as perguntas</h2>
+<p>Tenho passado mais tempo programando, testando modelos e contribuindo com projetos de código aberto. Tinha me esquecido do quanto gosto de engenharia.</p>
+<p>A IA consegue gerar muito código em uma tarde. Um engenheiro que já passou por um incidente de roteamento sabe qual falha simular. Quem opera um data center sabe qual data questionar em um estudo de viabilidade. Um empreendedor sabe que um produto tecnicamente impressionante pode ser um péssimo negócio.</p>
+<p>Alguns dos fundadores de empresas de IA mais interessantes da próxima década talvez já tenham 20 ou 30 anos de experiência em outro setor.</p>
+<h2>9. Estou me acostumando a ser iniciante de novo</h2>
+<p>Uma observação do Elad ficou comigo. Quem usa IA todo dia pode ter uma ideia muito diferente do que é possível em relação a quem só experimenta de vez em quando.</p>
+<p>Quando um modelo falha numa tarefa, quero guardar o teste para repeti-lo alguns meses depois.</p>
+<p>Meu plano para 2027 é simples. Criar algo toda semana, testar com usuários reais, contribuir com código aberto, dedicar mais tempo a entender o problema e encerrar mais cedo as experiências que não estão dando resultado.</p>
+<h2>10. Software e construção seguem ritmos diferentes</h2>
+<p>Uma equipe pode lançar um modelo novo enquanto o responsável por um data center ainda espera um transformador. Instalar um cabo submarino, construir uma linha de transmissão ou energizar um grande campus pode levar anos.</p>
+<p>Acho que dessa diferença de prazos virão alguns dos desafios de engenharia mais interessantes. Quais cargas podemos mover? Onde temos capacidade ociosa hoje? Qual limitação física vale a pena resolver primeiro?</p>
+<h2>O que ainda desperta minha curiosidade</h2>
+<p>Da expansão do sistema raiz do DNS com anycast à distribuição de conteúdo e à computação em nuvem, vi cada geração criar demanda por uma infraestrutura que poucos anos antes seria difícil justificar.</p>
+<p>Parte do que construirmos para a IA ficará ociosa. Alguns dos lugares que hoje passam despercebidos serão justamente aqueles em que mais precisávamos de capacidade.</p>
+<p>Depois de mais de duas décadas no setor, acordo cedo para escrever código e testar coisas que não conseguia fazer há poucos meses. Só isso já me diz que algo importante está acontecendo.</p>
+<p><strong>A internet tornou a informação acessível no mundo inteiro. A IA tem o potencial de fazer o mesmo pela inteligência.</strong></p>
+<p>E em algum lugar alguém ainda precisa encontrar uma segunda maneira de atravessar o rio.</p>
+<p><em>Obrigado a Elad Gil por escrever <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> e inspirar estas reflexões.</em></p>]]></content:encoded>
+  </item>
   <item>
     <title>Derbent: um check-up de BGP que mostra as evidências</title>
     <link>https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/</link>
@@ -456,13 +513,19 @@ sudo ./kalkan audit</code></pre>
 <p>Se você vir algo errado no mapa, o melhor quase sempre é corrigir na fonte. Atualize o registro no PeeringDB e o piri pega a mudança na semana seguinte.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Bekchi: um vigia noturno para cada aparelho da sua casa</title>
+    <title>Do Bekchi ao DeviceHawk</title>
     <link>https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/</guid>
     <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O Bekchi confere TVs, câmeras, tomadas inteligentes e todos os aparelhos da sua rede atrás de falhas exploradas, portas abertas, senhas de fábrica e rastreamento da TV. Grátis para Mac.</description>
-    <content:encoded><![CDATA[<p><i>Um app gratuito para Mac que confere cada aparelho da rede da sua casa, compara o firmware exato de cada um com as falhas exploradas agora e explica em palavras simples o que resolver. Pós-quântico por padrão.</i></p><h2>Resumindo</h2>
+    <description>Antes se chamava Bekchi. A versão original para Mac foi descontinuada. O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior.</description>
+    <content:encoded><![CDATA[<p><i>Antes se chamava Bekchi. A versão original para Mac foi descontinuada. O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior.</i></p><p>Será que aquele aparelho que você não reconhece é a TV, a impressora ou um celular? O DeviceHawk mostra quais aparelhos responderam na rede de casa. Dê um nome fácil de lembrar e salve o modelo e a versão do software no Mac.</p>
+<h2>Veja como funciona</h2>
+<ol><li><b>Escolha um aparelho</b>. Abra o aparelho no painel e compare o modelo com o que aparece nas configurações da TV.</li><li><b>Dê um nome</b>. Quando tiver certeza de que é a sua TV, escolha Identify device e salve um nome como “TV da sala”.</li><li><b>Salve a versão</b>. Digite a versão exata do software que aparece na TV. Você também pode salvar o link HTTPS do fabricante.</li><li><b>Confira de novo</b>. Escolha Scan Now para gerar outro relatório. Se houver um aviso, confira o modelo e a versão antes de atualizar.</li></ol>
+<p>A lista de aparelhos e o histórico ficam no Mac. O aplicativo baixa os avisos públicos sem enviar sua lista. Você não precisa criar uma conta.</p>
+<p>O DeviceHawk compara os dados disponíveis com os registros novos e alterados do NVD e com o catálogo da CISA de vulnerabilidades que já foram exploradas. Alguns aparelhos não informam todos os detalhes. Um relatório sem avisos não garante que tudo esteja seguro.</p>
+<details><summary>Arquivo do Bekchi 0.25.0 (descontinuado)</summary>
+<h2>Resumindo</h2>
 <ul>
 <li><b>O que é.</b> O Bekchi é um app gratuito para Mac que confere cada aparelho ligado à rede da sua casa, da TV e das câmeras às tomadas inteligentes, caixas de som e geladeira, e explica em palavras simples o que está inseguro e como resolver.</li>
 <li><b>O que ele procura.</b> Falhas que atacantes estão usando agora, portas perigosas abertas como Telnet ou a depuração do Android, senhas de fábrica se você pedir, atualizações de firmware esperando e TVs que contam o que você assiste.</li>
@@ -471,7 +534,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Gratuito, mas não open source.</b> Diferente das minhas outras ferramentas, este por enquanto é de código fechado, enquanto trabalho numa versão para a App Store.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Baixar o Bekchi para Mac</a> <span class="meta">Versão 0.25.0 · macOS 13 ou mais recente · 21 MB</span></p>
+
 
 <p>Uma casa comum hoje tem dezenas de coisas ligadas ao Wi-Fi. A maioria foi configurada uma vez e nunca mais atualizada. A câmera da garagem ainda usa a senha que veio de fábrica, a TV manda em silêncio para uma empresa de publicidade o que você assiste, e o roteador talvez tenha uma falha que já está sendo usada em ataques. Tudo isso está na mesma rede do seu notebook e dos iPads das crianças. E você não vê nada disso.</p>
 
@@ -523,7 +586,8 @@ sudo ./kalkan audit</code></pre>
 <ul>
 <li>Corrigido um travamento do <code>bekchi update</code> em Macs que também tinham uma cópia de desenvolvimento do código.</li>
 </ul>
-<p>O Bekchi é gratuito para usar em redes que são suas ou que você tem autorização para testar. Ele é oferecido como está, sem garantia, e os termos completos estão na <a href="/bekchi/License.txt">licença</a>. Eu adoraria saber o que ele encontra na sua rede e onde ele erra. Me encontre no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+<p>O Bekchi é gratuito para usar em redes que são suas ou que você tem autorização para testar. Ele é oferecido como está, sem garantia, e os termos completos estão na <a href="/bekchi/License.txt">licença</a>. Eu adoraria saber o que ele encontra na sua rede e onde ele erra. Me encontre no <a href="https://x.com/mhmdatx">X</a> ou no <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
+</details>]]></content:encoded>
   </item>
   <item>
     <title>A internet da América Latina chega por poucas praias. Isso basta para o que vem aí?</title>

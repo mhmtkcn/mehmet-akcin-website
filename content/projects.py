@@ -9,8 +9,8 @@ LANG_INDEX = ("en", "tr", "es", "pt")
 LABELS = {
     "all": ("See all {n} tools", "{n} aracın hepsini gör", "Ver las {n} herramientas", "Ver as {n} ferramentas"),
     "index_title": ("Tools", "Araçlar", "Herramientas", "Ferramentas"),
-    "meta_title": ("Free internet tools by Mehmet Akcin", "Mehmet Akcin’in ücretsiz internet araçları",
-                   "Herramientas gratuitas de internet de Mehmet Akcin", "Ferramentas gratuitas de internet de Mehmet Akcin"),
+    "meta_title": ("Internet tools by Mehmet Akcin", "Mehmet Akcin’in internet araçları",
+                   "Herramientas de internet de Mehmet Akcin", "Ferramentas de internet de Mehmet Akcin"),
     "details": ("Details", "Ayrıntılar", "Detalles", "Detalhes"),
     "install": ("Install", "Kurulum", "Instalación", "Instalação"),
     "copy": ("Copy", "Kopyala", "Copiar", "Copiar"),
@@ -129,6 +129,7 @@ def index_body(data, lang, prefix):
 
 
 def tool_body(data, t, lang, prefix, dates_html):
+    status_heading = t["name"] if t["slug"] == "bekchi" else _t("pq", lang)
     g = next(x for x in data["groups"] if x["id"] == t["group"])
     paras = "".join(f"<p>{p}</p>" for p in t["about"][lang])
     install = ""
@@ -151,7 +152,7 @@ def tool_body(data, t, lang, prefix, dates_html):
 </header>
 <section class="tsec about">{paras}</section>
 {install}
-<section class="tsec"><h2>{_t('pq', lang)}</h2>
+<section class="tsec"><h2>{status_heading}</h2>
   <p class="pqbox{na}"><b>{esc(t['pq']['label'][lang])}</b><span>{t['pq']['detail'][lang]}</span></p>
   {note}
 </section>
