@@ -10,7 +10,7 @@ import unittest
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 
-from build import LANGS, PRIVACY, SITE, load_posts, PROJ
+from build import LANGS, PRIVACY, SITE, load_posts, PROJ, PROFILE_PATHS
 
 TOOL_SLUGS = [t["slug"] for t in PROJ["tools"]]
 
@@ -57,7 +57,7 @@ class SiteBuildTest(unittest.TestCase):
             {l: lang["prefix"] + "press/" for l, lang in LANGS.items()},
             {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()},
             {l: PRIVACY[l]["path"] for l in LANGS},
-        ] + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts] + [
+        ] + list(PROFILE_PATHS.values()) + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts] + [
             {l: lang["prefix"] + "tools/" + slug + "/" for l, lang in LANGS.items()} for slug in TOOL_SLUGS]
         cls.build_site()
 
@@ -65,6 +65,23 @@ class SiteBuildTest(unittest.TestCase):
     def build_site(cls):
         subprocess.run([sys.executable, "build.py"], cwd=cls.site,
                        env=cls.env, check=True, capture_output=True, text=True)
+
+    def test_profile_resources(self):
+        from zipfile import ZipFile
+        for key, lang in LANGS.items():
+            root = self.site / lang["prefix"].lstrip("/")
+            for paths in PROFILE_PATHS.values():
+                path = self.site / paths[key].lstrip("/")
+                body = (path / "index.html").read_text()
+                self.assertEqual(body.count('<main '), 1)
+                self.assertNotIn("%%", body)
+            with ZipFile(root / "speaker/mehmet-akcin.zip") as kit:
+                self.assertIsNone(kit.testzip())
+                self.assertIn(b"Mehmet Akcin", kit.read("bio.txt"))
+                self.assertIn(b"https://mehmet.edgeuno.com", kit.read("topics.txt"))
+                self.assertEqual(kit.read("portrait.jpg"), (self.site / "mehmet-akcin.jpg").read_bytes())
+            self.assertEqual((root / "patents/index.html").read_text().count("patents.google.com/"), 10)
+            self.assertIn("github.com/", (root / "impact/index.html").read_text())
 
     def test_profile_timestamps(self):
         import re
