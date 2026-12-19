@@ -14,7 +14,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import base64, hashlib, html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press, projects, profile
+from content import journal, talks, press, projects, profile, navigation
 PROJ = projects.load()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -304,6 +304,10 @@ def build_home(posts):
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
         prefix = paths[l]
         s = s.replace("%%TALKS%%", TALKS[l]).replace("%%PATENTS%%", prefix + "patents/")
+        s = s.replace("%%SHARED_MENU%%", navigation.menu(l, prefix, UI[l], prefix))
+        commands = [dict(t=profile.local(l, labels), k=slug, h=prefix + slug + "/", s="/" + slug)
+                    for slug, labels in profile.LABELS.items() if slug != "patents"]
+        s = s.replace("%%PROFILE_COMMANDS%%", ", ".join(json.dumps(item, ensure_ascii=False) for item in commands) + ",")
         links = " · ".join(profile.link(prefix, l, slug) for slug in profile.LABELS)
         s = s.replace("%%PROFILELINKS%%", f'<nav aria-label="Mehmet Akcin" class="card">{links}</nav>')
         s = s.replace("%%TEACH%%", f'<a class="btn" href="{prefix}teaching/">{profile.local(l, profile.LABELS["teaching"])} →</a>')
@@ -538,13 +542,7 @@ def bar(l, paths, active="blog"):
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
-    <nav class="nav" aria-label="{u['nav_aria']}">
-      <a class="navhome" href="{LANGS[l]['prefix']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span class="vh">{u['home']}</span></a>
-      <a href="{LANGS[l]['prefix']}tools/" class="{'on' if active == 'tools' else ''}">{u['tools']}</a>
-      <a href="{LANGS[l]['prefix']}blog/" class="{'on' if active == 'blog' else ''}">{u['blog']}</a>
-      <a href="{PRESS[l]}" class="navpress{' on' if active == 'press' else ''}">{u['press']}</a>
-      <a class="navcta" href="https://mehmet.edgeuno.com">{u['booknav']}</a>
-    </nav>
+    {navigation.menu(l, LANGS[l]['prefix'], u, paths[l] if active is not False else None)}
     {lang_switch(l, paths)}
     <button class="theme" id="theme" type="button" title="{u['theme_aria']}">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -807,7 +805,13 @@ def build_profile(l, home, posts):
         title = profile.local(l, profile.LABELS[slug])
         ld = {"@context": "https://schema.org", "@type": "WebPage", "about": PERSON,
               "url": url(paths[l]), "name": title, "inLanguage": LANGS[l]["html"]}
-        start = head(l, title + " | Mehmet Akcin", description, paths[l], paths, "website",
+        search_name = profile.local(l, profile.SEARCH_TITLES[slug])
+        summary = profile.local(l, profile.SEARCH_DESCRIPTIONS[slug]) if slug in profile.SEARCH_DESCRIPTIONS else description
+        ld["description"] = summary
+        ld["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": UI[l]["home"], "item": url(prefix)},
+            {"@type": "ListItem", "position": 2, "name": title, "item": url(paths[l])}]}
+        start = head(l, search_name + SUFFIX, summary, paths[l], paths, "website",
                      url("/og/default.png"), "Mehmet Akcin", ld, page_css=profile.CSS)
         related = "".join(profile.link(prefix, l, other) for other in profile.LABELS if other != slug)
         content = f"""<div class="profile">
@@ -1285,6 +1289,11 @@ def main():
             with open(kept, encoding="utf-8") as f:
                 old = f.read()
             new = re.sub(r"/assets/site\.[0-9a-f]{10}\.css", STYLE_HREF, old)
+            # Keep the contact address and policy text verbatim while refreshing the shared header.
+            paths = {o: PRIVACY[o]["path"] for o in ORDER}
+            header = bar(l, paths, "").split('<header class="bar">')[1].split('</header>')[0]
+            new = re.sub(r'(<header class="bar">).*?(</header>)',
+                         lambda match: match[1] + header + match[2], new, count=1, flags=re.S)
             if new != old:
                 with open(kept, "w", encoding="utf-8") as f:
                     f.write(new)
