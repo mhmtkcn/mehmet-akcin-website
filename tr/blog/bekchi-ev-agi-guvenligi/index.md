@@ -1,17 +1,32 @@
 ---
-title: "Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi"
+title: "Bekchi’den DeviceHawk’a"
 author: Mehmet Akcin
 language: tr
 published: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-19
 canonical: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/
 ---
 
-# Bekchi: Evinizdeki Her Cihaz İçin Bir Gece Bekçisi
+# Bekchi’den DeviceHawk’a
 
-Ev ağınızdaki her cihazı kontrol eden, her birinin tam yazılım sürümünü şu anda istismar edilen açıklarla karşılaştıran ve neyi düzeltmeniz gerektiğini sade bir dille söyleyen ücretsiz bir Mac uygulaması. Varsayılan olarak kuantum sonrası.
+Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
+
+Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.
+
+## Nasıl çalışır?
+
+- **Cihazı seçin**. Listeden bir cihaz seçip modelini televizyonun ayarlarında yazan modelle karşılaştırın.
+- **Ad verin**. Emin olduğunuzda Identify device düğmesine basın. “Salondaki televizyon” gibi bir ad seçin.
+- **Sürümü kaydedin**. Televizyonun ayarlarında yazan sürümü olduğu gibi girin. İsterseniz üreticinin HTTPS bağlantısını da kaydedin.
+- **Yeniden kontrol edin**. Scan Now ile yeni bir rapor oluşturun. Bir uyarı varsa güncellemeden önce model ve sürüm bilgilerini karşılaştırın.
+
+Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.
+
+DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez.
+
+Bekchi 0.25.0 arşivi (kullanımdan kaldırıldı)
 
 ## Kısaca
 
@@ -24,8 +39,6 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 - **Sonuçlar Mac’inizde kalır.** Hesap yok, bulut yok, üyelik yok.
 
 - **Ücretsiz ama açık kaynak değil.** Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.
-
-[Bekchi’yi Mac için indir](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip) Sürüm 0.25.0 · macOS 13 ve sonrası · 21 MB
 
 Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.
 
@@ -99,10 +112,9 @@ Bekchi, sahibi olduğunuz ya da test etmeye yetkili olduğunuz ağlarda ücretsi
 
 ## Kaynaklar
 
-1. [Download Bekchi for Mac (latest version)](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip)
-2. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-3. [NIST, National Vulnerability Database](https://nvd.nist.gov)
-4. [CVE Program, official CVE records](https://www.cve.org)
-5. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
-6. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
-7. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)
+1. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+2. [NIST, National Vulnerability Database](https://nvd.nist.gov)
+3. [CVE Program, official CVE records](https://www.cve.org)
+4. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
+5. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
+6. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)

@@ -30,9 +30,9 @@ All free and open source, built in his own time. Each states whether it is post-
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
 - Every tool has its own page in four languages, listed at https://mehmet.akcin.net/tools/ (for example https://mehmet.akcin.net/tools/pq/ and https://mehmet.akcin.net/tr/tools/pq/)
 
-## Free app (not open source)
+## Home network software for Mac
 
-- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); updates are signed with ML-DSA-65 (FIPS 204). Not yet Apple code-signed.
+- DeviceHawk (formerly Bekchi) is in private testing for Mac. It helps people identify devices and check software versions. The old Bekchi build is retired. https://mehmet.akcin.net/tools/bekchi/
 
 ## Key facts
 
@@ -147,6 +147,8 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt . Every post also has a Markdown copy at the same address plus index.md, in every language.
 
+- [If AI Accelerates 10x, What Happens to the Internet?](https://mehmet.akcin.net/blog/ai-10x-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/blog/ai-10x-internet/index.md): Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/, Español https://mehmet.akcin.net/es/blog/ia-10x-internet/, Português https://mehmet.akcin.net/pt/blog/ia-10x-internet/
 - [Derbent: A BGP Checkup That Shows Its Evidence](https://mehmet.akcin.net/blog/derbent-bgp-checkup/) (2026-12-13; Markdown: https://mehmet.akcin.net/blog/derbent-bgp-checkup/index.md): Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/, Español https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/, Português https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
 - [Nabız: Taking a Server’s Pulse](https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/) (2026-12-13; Markdown: https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/index.md): Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.
@@ -161,7 +163,7 @@ Each post is published in English, Turkish, Spanish and Portuguese. Full English
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/, Español https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/, Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
 - [piri: Infrapedia Is Back, Built the Other Way Round](https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/) (2026-12-12; Markdown: https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/index.md): piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/, Español https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/, Português https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
-- [Bekchi: A Night Watchman for Every Device in Your Home](https://mehmet.akcin.net/blog/bekchi-home-network-security/) (2026-12-11; Markdown: https://mehmet.akcin.net/blog/bekchi-home-network-security/index.md): Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.
+- [From Bekchi to DeviceHawk](https://mehmet.akcin.net/blog/bekchi-home-network-security/) (2026-12-11; Markdown: https://mehmet.akcin.net/blog/bekchi-home-network-security/index.md): Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/, Español https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/, Português https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
 - [Latin America's Internet Lands on a Few Beaches. Is That Enough for What Comes Next?](https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/) (2026-12-11; Markdown: https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/index.md): A map of Latin America's subsea cables and 665 data centers: São Paulo, Fortaleza, the Pacific coast, the Caribbean, and a capacity outlook to 2031.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/, Español https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/, Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/

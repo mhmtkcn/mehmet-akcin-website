@@ -3,10 +3,10 @@ from html import escape as esc
 
 FEATURE = "2026-12-12-ceremony"
 LABELS = {
-    "en": ("Writing", "Notes from an engineer on DNS, networks and the things I build.", "Featured", "More writing", "Talks"),
-    "tr": ("Yazılar", "DNS, ağlar ve geliştirdiğim araçlar üzerine bir mühendisin notları.", "Öne çıkan", "Diğer yazılar", "Konuşmalar"),
-    "es": ("Artículos", "Notas de un ingeniero sobre DNS, redes y las herramientas que construyo.", "Destacado", "Más artículos", "Charlas"),
-    "pt": ("Artigos", "Notas de um engenheiro sobre DNS, redes e as ferramentas que desenvolvo.", "Em destaque", "Mais artigos", "Palestras"),
+    "en": ("Writing", "How packets travel, where data centers belong and what I learn building tools for both.", "Featured", "More writing", "Talks"),
+    "tr": ("Yazılar", "Paketlerin yolculuğu, veri merkezlerinin yer seçimi ve bu konularda araç geliştirirken öğrendiklerim.", "Öne çıkan", "Diğer yazılar", "Konuşmalar"),
+    "es": ("Artículos", "Cómo viajan los paquetes, dónde ubicar centros de datos y qué aprendo al crear herramientas para entenderlos.", "Destacado", "Más artículos", "Charlas"),
+    "pt": ("Artigos", "Como os pacotes viajam, onde instalar data centers e o que aprendo criando ferramentas para entender os dois.", "Em destaque", "Mais artigos", "Palestras"),
 }
 
 CSS = """
@@ -82,6 +82,7 @@ def key_art():
 
 
 ICONS = {
+    "ai-internet": "M2 18h20M4 18V6m16 12V6M2 7q10 12 20 0M8 12v6m8-6v6",
     "deha": "M2 3h20v18H2z M6 8l4 4-4 4 M13 16h5",
     "kalkan": "M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6",
     "bekchi": "M2 11L12 3l10 8 M5 10v11h14V10 M8 13q4-4 8 0 M10 16q2-2 4 0 M12 19h.01",

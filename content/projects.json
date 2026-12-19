@@ -8,10 +8,10 @@
    "pt": "Ferramentas"
   },
   "intro": {
-   "en": "Everything here is free, and all of it except Bekchi and DEHA is open source. The names come from Ottoman history, where each word did roughly the same job.",
-   "tr": "Buradaki her şey ücretsiz; Bekchi ve DEHA dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.",
-   "es": "Todo aquí es gratis, y todo menos Bekchi y DEHA es de código abierto. Los nombres vienen de la historia otomana, donde cada palabra cumplía más o menos la misma función.",
-   "pt": "Tudo aqui é gratuito, e tudo menos o Bekchi e o DEHA é open source. Os nomes vêm da história otomana, em que cada palavra fazia mais ou menos o mesmo trabalho."
+   "en": "Trace a route, find a cable landing or check your DNS. Start with the browser tools, then explore the software I run on my own servers.",
+   "tr": "Bir rotayı izleyin, denizaltı kablolarının karaya çıktığı yerleri bulun veya DNS ayarlarınızı kontrol edin. Tarayıcı araçlarından sonra kendi sunucularımda kullandığım yazılımları keşfedin.",
+   "es": "Sigue una ruta, ubica un cable submarino o revisa tu DNS. Empieza en el navegador y explora el software que uso en mis servidores.",
+   "pt": "Siga uma rota, localize a chegada de um cabo submarino ou confira seu DNS. Comece pelo navegador e conheça os programas que uso nos meus servidores."
   }
  },
  "featured": [
@@ -986,64 +986,57 @@
   {
    "slug": "bekchi",
    "group": "servers",
-   "name": "Bekchi",
+   "name": "DeviceHawk",
    "tagline": {
-    "en": "Checks every device on your home network (Mac)",
-    "tr": "Ev ağınızdaki her cihazı kontrol eder (Mac)",
-    "es": "Revisa cada aparato de la red de la casa (Mac)",
-    "pt": "Verifica cada aparelho da rede de casa (Mac)"
+    "en": "Identify devices on your Wi-Fi · Private Mac preview",
+    "tr": "Wi-Fi ağınızdaki cihazları tanıyın · Mac için kapalı test",
+    "es": "Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac",
+    "pt": "Identifique os aparelhos do seu Wi-Fi · Teste fechado para Mac"
    },
    "origin": {
-    "en": "bekçi: the night watchman who walks the streets so everyone can sleep",
-    "tr": "bekçi: herkes uyusun diye gece sokakları dolaşan bekçi",
-    "es": "bekçi: el sereno que recorre las calles de noche para que todos puedan dormir",
-    "pt": "bekçi: o vigia que anda pelas ruas de madrugada para todo mundo poder dormir"
+    "en": "Formerly Bekchi. The original Mac build is retired.",
+    "tr": "Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı.",
+    "es": "Antes se llamaba Bekchi. La versión original para Mac se retiró.",
+    "pt": "Antes se chamava Bekchi. A versão original para Mac foi descontinuada."
    },
    "about": {
     "en": [
-     "A free Mac app that checks every device on your home network, from the TV and cameras to smart plugs and the fridge. It reads each device’s exact firmware where it can, matches it against the bugs being exploited right now, and tells you in plain words what to fix. Free to use, but not open source."
+     "Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.",
+     "Your saved list and scan history stay on your Mac. The app downloads public advisories separately, without sending your device list. It doesn’t require an account.",
+     "DeviceHawk compares available details with recent and modified records from the National Vulnerability Database and known exploited vulnerabilities from CISA. Some devices don’t share enough information. An empty report doesn’t guarantee everything is safe."
     ],
     "tr": [
-     "Ev ağınızdaki her cihazı, televizyondan kameralara, akıllı prizlerden buzdolabına kadar kontrol eden ücretsiz bir Mac uygulaması. Mümkün olduğunda her cihazın tam yazılım sürümünü okuyor, şu anda istismar edilen açıklarla karşılaştırıyor ve neyi düzeltmeniz gerektiğini sade bir dille söylüyor. Kullanımı ücretsiz, ama açık kaynak değil."
+     "Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.",
+     "Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.",
+     "DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez."
     ],
     "es": [
-     "Una app gratuita para Mac que revisa cada aparato de la red de tu casa, del televisor y las cámaras a los enchufes inteligentes y la nevera. Cuando puede, lee el firmware exacto de cada uno, lo compara con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Es gratis, pero no de código abierto."
+     "¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.",
+     "Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.",
+     "DeviceHawk compara los datos disponibles con los registros recientes y modificados de NVD y el catálogo de vulnerabilidades explotadas de CISA. Algunos equipos no comparten suficiente información. Un informe sin avisos no garantiza que todo esté seguro."
     ],
     "pt": [
-     "Um app gratuito para Mac que confere cada aparelho da rede da sua casa, da TV e das câmeras às tomadas inteligentes e à geladeira. Quando dá, ele lê o firmware exato de cada um, compara com as falhas exploradas agora e explica em palavras simples o que resolver. É grátis, mas não é open source."
+     "Será que aquele aparelho que você não reconhece é a TV, a impressora ou um celular? O DeviceHawk mostra quais aparelhos responderam na rede de casa. Dê um nome fácil de lembrar e salve o modelo e a versão do software no Mac.",
+     "A lista de aparelhos e o histórico ficam no Mac. O aplicativo baixa os avisos públicos sem enviar sua lista. Você não precisa criar uma conta.",
+     "O DeviceHawk compara os dados disponíveis com os registros novos e alterados do NVD e com o catálogo da CISA de vulnerabilidades que já foram exploradas. Alguns aparelhos não informam todos os detalhes. Um relatório sem avisos não garante que tudo esteja seguro."
     ]
    },
    "pq": {
-    "state": "ready",
+    "state": "none",
     "label": {
-     "en": "Post-quantum ready",
-     "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "en": "Private preview",
+     "tr": "Kapalı test",
+     "es": "Prueba privada",
+     "pt": "Teste fechado"
     },
     "detail": {
-     "en": "Lookups about your devices accept only TLS 1.3 with X25519 + ML-KEM-768, and it shows which of your devices still use classical encryption. Updates are signed with ML-DSA-65. Not yet: Apple code signing.",
-     "tr": "Cihazlarınızla ilgili sorgular sadece X25519 + ML-KEM-768 ile TLS 1.3 kabul ediyor; hangi cihazlarınızın hâlâ klasik şifreleme kullandığını da gösteriyor. Güncellemeler ML-DSA-65 ile imzalı. Henüz değil: Apple kod imzası.",
-     "es": "Las consultas sobre tus aparatos solo aceptan TLS 1.3 con X25519 + ML-KEM-768, y te muestra cuáles de tus aparatos siguen con cifrado clásico. Las actualizaciones van firmadas con ML-DSA-65. Todavía no: la firma de código de Apple.",
-     "pt": "As consultas sobre os seus aparelhos só aceitam TLS 1.3 com X25519 + ML-KEM-768, e ele mostra quais aparelhos ainda usam criptografia clássica. As atualizações são assinadas com ML-DSA-65. Ainda não: assinatura de código da Apple."
+     "en": "DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.",
+     "tr": "DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.",
+     "es": "DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.",
+     "pt": "O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior."
     }
    },
    "links": [
-    {
-     "primary": true,
-     "href": {
-      "en": "/bekchi/Bekchi-mac.zip",
-      "tr": "/bekchi/Bekchi-mac.zip",
-      "es": "/bekchi/Bekchi-mac.zip",
-      "pt": "/bekchi/Bekchi-mac.zip"
-     },
-     "label": {
-      "en": "Download for Mac",
-      "tr": "Mac için indir",
-      "es": "Descargar para Mac",
-      "pt": "Baixar para Mac"
-     }
-    },
     {
      "primary": false,
      "href": {
@@ -1053,10 +1046,10 @@
       "pt": "/pt/blog/bekchi-seguranca-rede-de-casa/"
      },
      "label": {
-      "en": "Read more",
-      "tr": "Devamını oku",
-      "es": "Leer más",
-      "pt": "Ler mais"
+      "en": "Read the project history",
+      "tr": "Projenin geçmişi",
+      "es": "Historia del proyecto",
+      "pt": "História do projeto"
      }
     }
    ]

@@ -300,93 +300,77 @@
   "2026-12-11-bekchi": {
     "en": {
       "type": "steps",
-      "title": "From connected device to a fix",
-      "sequence": true,
+      "sequence": false,
+      "title": "Know what’s on your Wi-Fi.",
       "items": [
         [
-          "Discover",
-          "Identify devices on the home network."
+          "Device",
+          "Living room TV"
         ],
         [
-          "Identify",
-          "Read firmware and model when the device reports them."
+          "Model",
+          "Compare the label on the TV."
         ],
         [
-          "Check",
-          "Match known vulnerabilities and risky services."
-        ],
-        [
-          "Fix and recheck",
-          "Follow the recommended fix; the next scan checks it again."
+          "Version",
+          "Check the settings menu."
         ]
       ]
     },
     "tr": {
       "type": "steps",
-      "title": "Cihazdan çözüme",
-      "sequence": true,
+      "sequence": false,
+      "title": "Wi-Fi ağınızdaki cihazları tanıyın.",
       "items": [
         [
-          "Keşfet",
-          "Ev ağındaki cihazları belirle."
+          "Cihaz",
+          "Salondaki televizyon"
         ],
         [
-          "Tanımla",
-          "Cihaz bildirirse model ve yazılım sürümünü oku."
+          "Model",
+          "TV’nin etiketini kontrol edin."
         ],
         [
-          "Kontrol et",
-          "Bilinen açıkları ve riskli hizmetleri eşleştir."
-        ],
-        [
-          "Düzelt ve kontrol et",
-          "Önerilen düzeltmeyi uygula; sonraki tarama tekrar kontrol eder."
+          "Sürüm",
+          "Ayarlar menüsüne bakın."
         ]
       ]
     },
     "es": {
       "type": "steps",
-      "title": "Del dispositivo a la solución",
-      "sequence": true,
+      "sequence": false,
+      "title": "Conoce los dispositivos de tu Wi-Fi.",
       "items": [
         [
-          "Detectar",
-          "Identifica equipos de la red doméstica."
+          "Dispositivo",
+          "Televisor de la sala"
         ],
         [
-          "Identificar",
-          "Lee modelo y firmware cuando el equipo los informa."
+          "Modelo",
+          "Compara la etiqueta del televisor."
         ],
         [
-          "Comprobar",
-          "Busca vulnerabilidades conocidas y servicios de riesgo."
-        ],
-        [
-          "Corregir y revisar",
-          "Sigue la recomendación; el siguiente escaneo vuelve a comprobar."
+          "Versión",
+          "Revisa el menú de configuración."
         ]
       ]
     },
     "pt": {
       "type": "steps",
-      "title": "Do dispositivo à solução",
-      "sequence": true,
+      "sequence": false,
+      "title": "Conheça os aparelhos do seu Wi-Fi.",
       "items": [
         [
-          "Descobrir",
-          "Identifica dispositivos da rede doméstica."
+          "Aparelho",
+          "TV da sala"
         ],
         [
-          "Identificar",
-          "Lê modelo e firmware quando o dispositivo informa."
+          "Modelo",
+          "Confira a etiqueta da TV."
         ],
         [
-          "Verificar",
-          "Busca vulnerabilidades conhecidas e serviços de risco."
-        ],
-        [
-          "Corrigir e rever",
-          "Siga a recomendação; a próxima varredura verifica de novo."
+          "Versão",
+          "Consulte o menu de configurações."
         ]
       ]
     }
@@ -564,30 +548,114 @@
     }
   },
   "2026-12-13-derbent": {
-    "en": {"type": "steps", "title": "What Derbent checks", "sequence": false, "items": [
-      ["Visibility", "How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6."],
-      ["Neighbors", "A sample of observed adjacent networks. Adjacency is not a commercial relationship."],
-      ["Paths", "A sample of observed AS paths to a prefix, grouped and sorted by how often they appear."],
-      ["Registries", "Whether BGP announcements match the routes registered in the IRR."],
-      ["RPKI", "Whether each origin network is authorized by a ROA: valid, invalid or not covered."]]},
-    "tr": {"type": "steps", "title": "Derbent neleri kontrol eder", "sequence": false, "items": [
-      ["Görünürlük", "RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı."],
-      ["Komşular", "Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez."],
-      ["Yollar", "Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış."],
-      ["Kayıtlar", "BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı."],
-      ["RPKI", "Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı."]]},
-    "es": {"type": "steps", "title": "Qué revisa Derbent", "sequence": false, "items": [
-      ["Visibilidad", "Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6."],
-      ["Vecinos", "Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial."],
-      ["Rutas", "Una muestra de los caminos AS observados hacia un prefijo, agrupados y ordenados según su frecuencia."],
-      ["Registros", "Si los anuncios BGP coinciden con las rutas registradas en el IRR."],
-      ["RPKI", "Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura."]]},
-    "pt": {"type": "steps", "title": "O que o Derbent verifica", "sequence": false, "items": [
-      ["Visibilidade", "Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6."],
-      ["Vizinhos", "Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial."],
-      ["Caminhos", "Uma amostra dos caminhos AS observados até um prefixo, agrupados e ordenados pela frequência."],
-      ["Registros", "Se os anúncios BGP batem com as rotas registradas no IRR."],
-      ["RPKI", "Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura."]]}
+    "en": {
+      "type": "steps",
+      "title": "What Derbent checks",
+      "sequence": false,
+      "items": [
+        [
+          "Visibility",
+          "How many of RIPE’s route collectors see the network or prefix, for IPv4 and IPv6."
+        ],
+        [
+          "Neighbors",
+          "A sample of observed adjacent networks. Adjacency is not a commercial relationship."
+        ],
+        [
+          "Paths",
+          "A sample of observed AS paths to a prefix, grouped and sorted by how often they appear."
+        ],
+        [
+          "Registries",
+          "Whether BGP announcements match the routes registered in the IRR."
+        ],
+        [
+          "RPKI",
+          "Whether each origin network is authorized by a ROA: valid, invalid or not covered."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Derbent neleri kontrol eder",
+      "sequence": false,
+      "items": [
+        [
+          "Görünürlük",
+          "RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı."
+        ],
+        [
+          "Komşular",
+          "Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez."
+        ],
+        [
+          "Yollar",
+          "Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış."
+        ],
+        [
+          "Kayıtlar",
+          "BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı."
+        ],
+        [
+          "RPKI",
+          "Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Qué revisa Derbent",
+      "sequence": false,
+      "items": [
+        [
+          "Visibilidad",
+          "Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6."
+        ],
+        [
+          "Vecinos",
+          "Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial."
+        ],
+        [
+          "Rutas",
+          "Una muestra de los caminos AS observados hacia un prefijo, agrupados y ordenados según su frecuencia."
+        ],
+        [
+          "Registros",
+          "Si los anuncios BGP coinciden con las rutas registradas en el IRR."
+        ],
+        [
+          "RPKI",
+          "Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "O que o Derbent verifica",
+      "sequence": false,
+      "items": [
+        [
+          "Visibilidade",
+          "Quantos coletores de rotas do RIPE enxergam a rede ou o prefixo, em IPv4 e IPv6."
+        ],
+        [
+          "Vizinhos",
+          "Uma amostra das redes adjacentes observadas. Ser vizinha não indica relação comercial."
+        ],
+        [
+          "Caminhos",
+          "Uma amostra dos caminhos AS observados até um prefixo, agrupados e ordenados pela frequência."
+        ],
+        [
+          "Registros",
+          "Se os anúncios BGP batem com as rotas registradas no IRR."
+        ],
+        [
+          "RPKI",
+          "Se cada rede de origem está autorizada por um ROA: válida, inválida ou sem cobertura."
+        ]
+      ]
+    }
   },
   "2026-12-12-kalkan": {
     "en": {
@@ -1459,6 +1527,84 @@
         [
           "Recuperar",
           "Um único “tudo certo” quando a leitura volta para baixo de 75%."
+        ]
+      ]
+    }
+  },
+  "2026-12-19-ai-internet": {
+    "en": {
+      "type": "steps",
+      "title": "Three questions I would ask before choosing a site",
+      "sequence": false,
+      "items": [
+        [
+          "Power",
+          "When can the first racks actually draw power?"
+        ],
+        [
+          "Fiber",
+          "Which stretches of the route do the two providers share?"
+        ],
+        [
+          "Latency",
+          "How long do users on the networks you care about wait for a response?"
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Yer seçmeden önce soracağım üç soru",
+      "sequence": false,
+      "items": [
+        [
+          "Enerji",
+          "İlk kabinetlere fiilen ne zaman elektrik verilebilir?"
+        ],
+        [
+          "Fiber",
+          "İki operatör hangi noktalarda aynı güzergâhı kullanıyor?"
+        ],
+        [
+          "Gecikme",
+          "Hedeflediğiniz ağlardaki kullanıcılar yanıt için ne kadar bekliyor?"
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Tres preguntas que haría antes de elegir un terreno",
+      "sequence": false,
+      "items": [
+        [
+          "Energía",
+          "¿Cuándo se podrán conectar a la red eléctrica los primeros racks?"
+        ],
+        [
+          "Fibra",
+          "¿Qué tramos comparten los dos operadores?"
+        ],
+        [
+          "Latencia",
+          "¿Cuánto esperan por una respuesta los usuarios de las redes que te interesan?"
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Três perguntas que eu faria antes de escolher um terreno",
+      "sequence": false,
+      "items": [
+        [
+          "Energia",
+          "Quando será possível ligar os primeiros racks à rede elétrica?"
+        ],
+        [
+          "Fibra",
+          "Quais trechos da rota as duas operadoras compartilham?"
+        ],
+        [
+          "Latência",
+          "Quanto tempo os usuários das redes que interessam a você esperam por uma resposta?"
         ]
       ]
     }

@@ -274,7 +274,7 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-19T13:18:06+00:00"
+PROFILE_MODIFIED = "2026-12-19T21:36:00+00:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
@@ -300,8 +300,9 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
+              .replace("%%LATEST_POST%%", posts[0]["langs"][l]["path"] if posts else paths[l] + "blog/")
               .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
-              .replace("%%FOOTLANGS%%", build_info(l))
+              .replace("%%FOOTLANGS%%", reader_links(l) + build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
         prefix = paths[l]
         s = s.replace("%%TALKS%%", TALKS[l]).replace("%%PATENTS%%", prefix + "patents/")
@@ -562,12 +563,22 @@ def bar(l, paths, active="blog"):
 </header>
 <main class="wrap" id="main">"""
 
+def reader_links(l):
+    prefix = LANGS[l]["prefix"]
+    names = profile.local(l, ("Invite me to speak", "Konuşmaya davet edin", "Invítame a hablar", "Convide-me para uma palestra"))
+    return (f'<span><a href="{prefix}blog/">{UI[l]["blog"]}</a> · '
+            f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> · '
+            f'<a href="{prefix}speaker/">{names}</a> · '
+            f'<a href="{prefix}feed.xml">RSS</a></span>')
+
+
 def foot(l, paths, analytics=True):
     u = UI[l]
     return f"""</main>
 <footer>
   <div class="wrap">
     <span>© {BUILD_DATE.year} Mehmet Akcin</span>
+    {reader_links(l)}
     <span><a href="{PRIVACY[l]['path']}">{PRIVACY[l]['link']}</a></span>
     {build_info(l)}
   </div>
@@ -657,6 +668,7 @@ def visual_panel(p, l):
     return "".join(out)
 
 RELATED = {
+    "ai-internet": ("latam-data-centers", "ai-desktop"),
     "ai-desktop": ("ai-skills", "latam-data-centers"),
     "ai-skills": ("ai-desktop", "deha"),
     "deha": ("ai-skills", "bekchi"),
@@ -682,7 +694,10 @@ def build_post(p, l, posts):
     P, u = p["langs"][l], UI[l]
     paths = {o: p["langs"][o]["path"] for o in ORDER}
     img = url(f"/og/{p['id']}-{l}.png")
-    body, toc = add_ids(P["body"], l)
+    visible, sep, archive = P["body"].partition("<details><summary>")
+    body, toc = add_ids(visible, l)
+    if sep:
+        body += sep + archive
     visual = visual_panel(p, l)
     if visual and "<!--benchmark-->" in body:
         body = body.replace("<!--benchmark-->", visual, 1)
@@ -717,6 +732,7 @@ def build_post(p, l, posts):
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
+    follow = profile.local(l, ("More articles", "Diğer yazılar", "Más artículos", "Mais artigos"))
     css = VISUAL_CSS
     if 'class="picks"' in body:
         css += """
@@ -757,7 +773,7 @@ def build_post(p, l, posts):
         <section class="srcs"><h2 id="sources">{u['sources']}</h2><ol>{srcs}</ol></section>
         {related_links(p, l, posts)}
         <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
-        <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">{u['book']}</a>
+        <div class="cta-end"><a class="btn primary" href="{LANGS[l]['prefix']}blog/">{follow} →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">{u['copy']}</button></div>
         </div>
       </div>
@@ -855,6 +871,11 @@ def build_tools(l):
                "operatingSystem": {"bekchi": "macOS", "pq": "Web", "menzil": "Web", "derbent": "Web", "piri": "Web", "deha": "Web"}.get(t["slug"], "Linux"),
                "isAccessibleForFree": True, "dateModified": updated, "author": PERSON,
                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}
+        if t["slug"] == "bekchi":
+            app.pop("offers")
+            app.pop("isAccessibleForFree")
+            app["alternateName"] = "Bekchi"
+            app["applicationCategory"] = "SecurityApplication"
         if repo:
             app["codeRepository"] = repo
             app["sameAs"] = repo
@@ -1030,9 +1051,9 @@ All free and open source, built in his own time. Each states whether it is post-
 - Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
 - Every tool has its own page in four languages, listed at https://mehmet.akcin.net/tools/ (for example https://mehmet.akcin.net/tools/pq/ and https://mehmet.akcin.net/tr/tools/pq/)
 
-## Free app (not open source)
+## Home network software for Mac
 
-- Bekchi: a free Mac app that checks every device on a home network (TVs, cameras, smart plugs, speakers, appliances) for bugs being exploited right now, risky open services, factory passwords, waiting firmware updates and smart-TV tracking. It reads exact firmware versions from devices that report them and matches CVEs at that version using NVD, CVE.org, ENISA EUVD, CISA KEV and FIRST EPSS. Download: https://mehmet.akcin.net/bekchi/Bekchi-mac.zip . Closed source, free to use. Post-quantum ready for its own lookups (TLS 1.3 with X25519 + ML-KEM-768); updates are signed with ML-DSA-65 (FIPS 204). Not yet Apple code-signed.
+- DeviceHawk (formerly Bekchi) is in private testing for Mac. It helps people identify devices and check software versions. The old Bekchi build is retired. https://mehmet.akcin.net/tools/bekchi/
 
 ## Key facts
 
