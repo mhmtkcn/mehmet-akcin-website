@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8iSks3ZS+g8CBwzhZBUJDv16weBMOOlKLl9eX2WiIms=' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8iSks3ZS+g8CBwzhZBUJDv16weBMOOlKLl9eX2WiIms=' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>404 | Mehmet Akcin</title>
@@ -51,7 +51,7 @@
   "name": "404"
 }
 </script>
-<link rel="stylesheet" href="/assets/site.c89967940d.css">
+<link rel="stylesheet" href="/assets/site.3acca1692d.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
@@ -132,13 +132,60 @@
 <header class="bar">
   <div class="wrap">
     <a class="brand" href="/">mehmet.akcin.net<span>:~$</span></a>
-    <nav class="nav" aria-label="Main">
-      <a class="navhome" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"/></svg><span class="vh">Home</span></a>
-      <a href="/tools/" class="">Tools</a>
-      <a href="/blog/" class="">Blog</a>
-      <a href="/press/" class="navpress">Press &amp; talks</a>
+    <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="section-links" class="nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/tools/">Tools</a>
+      <a href="/research/">Research</a>
+      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a></div></details>
+      <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
+      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a><a href="/#contact">Contact</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
     </nav>
+    <script>
+(function () {
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('section-links');
+  const mobile = matchMedia('(max-width: 1120px)');
+  function close(except) {
+    nav.querySelectorAll('details[open]').forEach(d => { if (d !== except) d.open = false; });
+    if (!except) btn.setAttribute('aria-expanded', 'false');
+  }
+  function layout() {
+    close();
+    btn.hidden = !mobile.matches;
+    nav.classList.toggle('compact', mobile.matches);
+  }
+  layout();
+  mobile.addEventListener('change', layout);
+  btn.addEventListener('click', () => {
+    if (btn.getAttribute('aria-expanded') === 'true') close();
+    else btn.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', e => {
+    if (btn.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) close();
+    else if (e.target.closest('summary')) close(e.target.closest('details'));
+  });
+  document.addEventListener('focusin', e => {
+    if (!nav.contains(e.target) && e.target !== btn) close();
+    else if (nav.contains(e.target)) {
+      nav.querySelectorAll('details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = nav.querySelector('details[open]');
+    if (open) {
+      open.open = false;
+      open.querySelector('summary').focus();
+    } else if (btn.getAttribute('aria-expanded') === 'true') {
+      close();
+      btn.focus();
+    }
+  });
+})();
+</script>
     <details class="lang"><summary><span class="vh">Choose language: </span><span class="fl" aria-hidden="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span><span class="lcode">EN</span></summary><ul><li><a href="/" hreflang="en" lang="en" data-l="en" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
     <button class="theme" id="theme" type="button" title="Switch between day and night mode">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
@@ -156,7 +203,7 @@
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T01:23+00:00">2026-12-19 01:23 UTC</time> · v1.191</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T03:12+00:00">2026-12-19 03:12 UTC</time> · v1.193</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

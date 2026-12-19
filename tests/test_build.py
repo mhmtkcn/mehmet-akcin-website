@@ -66,6 +66,31 @@ class SiteBuildTest(unittest.TestCase):
         subprocess.run([sys.executable, "build.py"], cwd=cls.site,
                        env=cls.env, check=True, capture_output=True, text=True)
 
+    def test_navigation_and_search(self):
+        import re
+        titles, descriptions = set(), set()
+        for paths in self.pages:
+            for lang, path in paths.items():
+                page = (self.site / path.lstrip("/") / "index.html").read_text()
+                with self.subTest(path=path):
+                    menu = re.findall(r'<nav id="section-links".*?</nav>', page, re.S)
+                    self.assertEqual(len(menu), 1)
+                    for destinations in PROFILE_PATHS.values():
+                        self.assertIn('href="' + destinations[lang] + '"', menu[0])
+                    for target in re.findall(r'href="(/[^"]*)"', menu[0]):
+                        url, _, fragment = target.partition("#")
+                        self.assertTrue(url.startswith(LANGS[lang]["prefix"]))
+                        dest = self.site / url.lstrip("/") / "index.html"
+                        self.assertTrue(dest.exists(), target)
+                        if fragment:
+                            self.assertIn('id="' + fragment + '"', dest.read_text())
+                    for pattern, seen in [(r"<title>(.*?)</title>", titles),
+                                          (r'<meta name="description" content="([^"]+)">', descriptions)]:
+                        values = re.findall(pattern, page)
+                        self.assertEqual(len(values), 1)
+                        self.assertNotIn(values[0], seen)
+                        seen.add(values[0])
+
     def test_profile_resources(self):
         from zipfile import ZipFile
         for key, lang in LANGS.items():
