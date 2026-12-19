@@ -102,7 +102,7 @@ def render(l, prefix, home, posts, root):
           "Dou aulas como convidado em universidades sem cobrar cachê. Escolham uma pergunta e vamos resolvê-la juntos."),
         "".join(row(*x) for x in topics) + f"<p>{instructions}</p>",
         button(t("Invite me to teach", "Derse davet et", "Invítame a clase", "Convide-me para uma aula")))
-    bio = take(r'<p id="biotext">(.*?)</p>')
+    bio = take(r'<div id="biotext">(.*?)</div>')
     short = t("Mehmet Akcin is the founder and CEO of EdgeUno. He helped deploy anycast for L-root at ICANN, worked on DNS at Microsoft and still builds open-source tools to help people understand the internet.",
               "EdgeUno’nun kurucusu ve CEO’su Mehmet Akcin, ICANN’de L-root için anycast kurulumunda görev aldı ve Microsoft’ta DNS üzerine çalıştı. Bugün internetin nasıl işlediğini anlatan açık kaynak araçlar geliştiriyor.",
               "Mehmet Akcin es fundador y CEO de EdgeUno. Ayudó a implementar anycast para L-root en ICANN, trabajó en DNS en Microsoft y desarrolla herramientas de código abierto para entender internet.",
@@ -120,7 +120,7 @@ def render(l, prefix, home, posts, root):
         t("For conference organizers, podcast hosts and university faculty.", "Etkinlik düzenleyenler, podcast sunucuları ve öğretim üyeleri için.",
           "Para organizadores de eventos, presentadores de podcasts y docentes.", "Para organizadores de eventos, apresentadores de podcasts e professores."),
         '<img src="/mehmet-akcin.jpg" alt="Mehmet Akcin">' + row("Mehmet Akcin", short) +
-        f'<details><summary>{t("Full bio","Biyografi","Biografía","Biografia")}</summary><p>{bio}</p></details>' +
+        f'<details><summary>{t("Full bio","Biyografi","Biografía","Biografia")}</summary>{bio}</details>' +
         ''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in topics) +
         f'<p><a href="{prefix}talks/">{t("Past talks","Geçmiş konuşmalar","Charlas anteriores","Palestras anteriores")} →</a></p><p>{instructions}</p>',
         button(t("Bio, photo and topics","Biyografi, fotoğraf ve konular","Biografía, foto y temas","Biografia, foto e temas") + " (.zip)", kit) + button(invite))
@@ -199,6 +199,11 @@ def home_highlights(page, prefix, lang):
         return '<ul class="lines">' + match[1].split('</li>', 1)[0] + '</li></ul>'
 
     cards = re.sub(r'<ul class="lines">(.*?)</ul>', first_change, cards, flags=re.S)
+    seen = [0]
+    def limit_card(match):
+        seen[0] += 1
+        return match[0] if seen[0] <= 3 else ""
+    cards = re.sub(r'<article class="card">.*?</article>', limit_card, cards, flags=re.S)
     label = local(lang, ('View all contributions', 'Tüm katkıları gör', 'Ver todos los aportes', 'Ver todas as contribuições'))
     page = page[:start] + cards + f'<p><a href="{prefix}impact/">{label} →</a></p>' + page[end:]
     start = page.index('<details>', page.index('id="patents"'))
