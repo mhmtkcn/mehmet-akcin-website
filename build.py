@@ -266,7 +266,12 @@ def project_dates(page, l):
     return page
 
 # ---------------------------------------------------------------- homepage
-ANALYTICS_SCRIPT = '<script defer src="/assets/analytics.js"></script>'
+def _asset_version(path):
+    """Short content hash, so browsers fetch a changed script instead of a cached old copy."""
+    with open(os.path.join(ROOT, path.lstrip("/")), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+
+ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
 PROFILE_MODIFIED = "2026-12-18T19:37:22-05:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
