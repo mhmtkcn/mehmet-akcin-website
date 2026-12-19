@@ -1,17 +1,32 @@
 ---
-title: "Bekchi: un sereno para cada aparato de tu casa"
+title: "De Bekchi a DeviceHawk"
 author: Mehmet Akcin
 language: es-CO
 published: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-19
 canonical: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/
 ---
 
-# Bekchi: un sereno para cada aparato de tu casa
+# De Bekchi a DeviceHawk
 
-Una app gratuita para Mac que revisa cada aparato de la red de tu casa, compara el firmware exacto de cada uno con las fallas que se están explotando ahora y te dice en palabras sencillas qué arreglar. Poscuántica por defecto.
+Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
+
+¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.
+
+## Ver cómo funciona
+
+- **Elige un dispositivo**. Ábrelo en el panel y compara el modelo con el que aparece en la configuración del televisor.
+- **Ponle un nombre**. Cuando sepas cuál es, elige Identify device y guárdalo como “Televisor de la sala”.
+- **Guarda la versión**. Copia la versión exacta del software que aparece en el televisor. También puedes guardar el enlace HTTPS del fabricante.
+- **Vuelve a revisar**. Elige Scan Now para crear otro informe. Si ves un aviso, compara el modelo y la versión antes de actualizar.
+
+Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.
+
+DeviceHawk compara los datos disponibles con los registros recientes y modificados de NVD y el catálogo de vulnerabilidades explotadas de CISA. Algunos equipos no comparten suficiente información. Un informe sin avisos no garantiza que todo esté seguro.
+
+Archivo de Bekchi 0.25.0 (retirado)
 
 ## En pocas palabras
 
@@ -24,8 +39,6 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 - **Los resultados se quedan en tu Mac.** Sin cuenta, sin nube, sin registrarte en nada.
 
 - **Gratis, pero no de código abierto.** A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.
-
-[Descargar Bekchi para Mac](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip) Versión 0.25.0 · macOS 13 o posterior · 21 MB
 
 Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.
 
@@ -99,10 +112,9 @@ Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revis
 
 ## Fuentes
 
-1. [Download Bekchi for Mac (latest version)](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip)
-2. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-3. [NIST, National Vulnerability Database](https://nvd.nist.gov)
-4. [CVE Program, official CVE records](https://www.cve.org)
-5. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
-6. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
-7. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)
+1. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+2. [NIST, National Vulnerability Database](https://nvd.nist.gov)
+3. [CVE Program, official CVE records](https://www.cve.org)
+4. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
+5. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
+6. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)

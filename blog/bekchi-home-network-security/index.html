@@ -5,8 +5,8 @@
 <!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8iSks3ZS+g8CBwzhZBUJDv16weBMOOlKLl9eX2WiIms=' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk=' 'sha256-ubtjsKJyYON/BS9uTAE4H0HHkbG1H4xPCBr3SmYUQ2s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bekchi: Free Mac App That Checks Home and IoT Device Security</title>
-<meta name="description" content="Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free…">
+<title>From Bekchi to DeviceHawk | Mehmet Akcin</title>
+<meta name="description" content="Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/blog/bekchi-home-network-security/">
@@ -21,8 +21,8 @@
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
-<meta property="og:title" content="Bekchi: Free Mac App That Checks Home and IoT Device Security | Mehmet Akcin">
-<meta property="og:description" content="Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.">
+<meta property="og:title" content="From Bekchi to DeviceHawk | Mehmet Akcin">
+<meta property="og:description" content="Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.">
 <meta property="og:url" content="https://mehmet.akcin.net/blog/bekchi-home-network-security/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -31,20 +31,18 @@
 <meta property="og:image" content="https://mehmet.akcin.net/og/2026-12-11-bekchi-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bekchi: A Night Watchman for Every Device in Your Home">
+<meta property="og:image:alt" content="From Bekchi to DeviceHawk">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@mhmdatx">
 <meta name="twitter:creator" content="@mhmdatx">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/2026-12-11-bekchi-en.png">
 <meta property="article:published_time" content="2026-12-11">
-<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-19">
 <meta property="article:author" content="https://mehmet.akcin.net/">
-<meta property="article:tag" content="home network security">
-<meta property="article:tag" content="IoT security">
-<meta property="article:tag" content="smart home security">
-<meta property="article:tag" content="CVE">
-<meta property="article:tag" content="CISA KEV">
-<meta property="article:tag" content="smart TV tracking">
+<meta property="article:tag" content="DeviceHawk">
+<meta property="article:tag" content="Bekchi">
+<meta property="article:tag" content="macOS">
+<meta property="article:tag" content="Wi-Fi">
 <link rel="alternate" type="text/markdown" title="Markdown" href="https://mehmet.akcin.net/blog/bekchi-home-network-security/index.md">
 <link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
@@ -61,12 +59,12 @@
     {
       "@type": "BlogPosting",
       "@id": "https://mehmet.akcin.net/blog/bekchi-home-network-security/#post",
-      "headline": "Bekchi: A Night Watchman for Every Device in Your Home",
-      "alternativeHeadline": "Bekchi: Free Mac App That Checks Home and IoT Device Security | Mehmet Akcin",
-      "description": "Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.",
+      "headline": "From Bekchi to DeviceHawk",
+      "alternativeHeadline": "From Bekchi to DeviceHawk | Mehmet Akcin",
+      "description": "Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.",
       "inLanguage": "en",
       "datePublished": "2026-12-11",
-      "dateModified": "2026-12-12",
+      "dateModified": "2026-12-19",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -95,8 +93,8 @@
       "mainEntityOfPage": "https://mehmet.akcin.net/blog/bekchi-home-network-security/",
       "url": "https://mehmet.akcin.net/blog/bekchi-home-network-security/",
       "image": "https://mehmet.akcin.net/og/2026-12-11-bekchi-en.png",
-      "keywords": "home network security, IoT security, smart home security, CVE, CISA KEV, smart TV tracking, Mac app, post-quantum",
-      "wordCount": 1198,
+      "keywords": "DeviceHawk, Bekchi, macOS, Wi-Fi",
+      "wordCount": 1384,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -115,7 +113,6 @@
         }
       ],
       "citation": [
-        "https://mehmet.akcin.net/bekchi/Bekchi-mac.zip",
         "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
         "https://nvd.nist.gov",
         "https://www.cve.org",
@@ -142,7 +139,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Bekchi: A Night Watchman for Every Device in Your Home",
+          "name": "From Bekchi to DeviceHawk",
           "item": "https://mehmet.akcin.net/blog/bekchi-home-network-security/"
         }
       ]
@@ -318,47 +315,53 @@
   <article class="post">
     <div class="crumbs"><a href="/">mehmet.akcin.net</a> / <a href="/blog/">blog</a></div>
     <header class="post-head">
-      <span class="eyebrow"><i></i>Blog · home network security</span>
-      <h1>Bekchi: A Night Watchman for Every Device in Your Home</h1>
-      <p class="dek">A free Mac app that checks every device on your home network, matches each one&#x27;s exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.</p>
+      <span class="eyebrow"><i></i>Blog · DeviceHawk</span>
+      <h1>From Bekchi to DeviceHawk</h1>
+      <p class="dek">Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-11">December 11, 2026</time> · Updated <time datetime="2026-12-12">December 12, 2026</time> · 5 min read</span></div>
+        <time datetime="2026-12-11">December 11, 2026</time> · Updated <time datetime="2026-12-19">December 19, 2026</time> · 6 min read</span></div>
     </header>
     <div class="facts">
       <div><div class="k">Published</div><div class="v date">December 11, 2026</div></div>
-      <div><div class="k">Reading time</div><div class="v">5 <small>min</small></div></div>
-      <div><div class="k">Sections</div><div class="v">7</div></div>
-      <div><div class="k">Sources</div><div class="v">7</div></div>
+      <div><div class="k">Reading time</div><div class="v">6 <small>min</small></div></div>
+      <div><div class="k">Sections</div><div class="v">1</div></div>
+      <div><div class="k">Sources</div><div class="v">6</div></div>
       <div><div class="k">Languages</div><div class="v">4 <small>EN · TR · ES · PT</small></div></div>
     </div>
     <div class="ptools">
       <span class="label">Share:</span>
       <button class="pbtn primary" type="button" data-pact="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copy link</button>
       <button class="pbtn" type="button" data-pact="summary"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy summary</button>
-      <a class="pbtn" href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=Bekchi%3A%20A%20Night%20Watchman%20for%20Every%20Device%20in%20Your%20Home" rel="noopener">X ↗</a>
+      <a class="pbtn" href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=From%20Bekchi%20to%20DeviceHawk" rel="noopener">X ↗</a>
       <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/" rel="noopener">LinkedIn ↗</a>
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="the-short-version">The short version</h2>
+<p>Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.</p><figure class="post-visual"><figcaption>Know what’s on your Wi-Fi.</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Device</summary><p>Living room TV</p></details><details class="visual-step" open><summary>Model</summary><p>Compare the label on the TV.</p></details><details class="visual-step" open><summary>Version</summary><p>Check the settings menu.</p></details></div></figure>
+<h2 id="see-how-it-works">See how it works</h2>
+<ol><li><b>Choose a device</b>. Open a device in the dashboard and compare its model with the one in your TV’s settings.</li><li><b>Give it a name</b>. When you’re sure it’s yours, choose Identify device. Save a name like “Living room TV.”</li><li><b>Save its version</b>. Find the exact software version in the TV settings. Type it into DeviceHawk and save the manufacturer’s HTTPS page if you use one.</li><li><b>Check again</b>. Choose Scan Now to create a new report. If a notice may apply, compare it with the model and version before updating.</li></ol>
+<p>Your saved list and scan history stay on your Mac. The app downloads public advisories separately, without sending your device list. It doesn’t require an account.</p>
+<p>DeviceHawk compares available details with recent and modified records from the National Vulnerability Database and known exploited vulnerabilities from CISA. Some devices don’t share enough information. An empty report doesn’t guarantee everything is safe.</p>
+<details><summary>Archived notes on Bekchi 0.25.0 (retired)</summary>
+<h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> Bekchi is a free Mac app that checks every device on your home network, from TVs and cameras to smart plugs, speakers and the fridge, and tells you in plain words what’s unsafe and how to fix it.</li>
 <li><b>What it looks for.</b> Bugs attackers are using right now, risky open doors like Telnet or Android debugging, factory passwords if you ask it to, firmware updates that are waiting, and TVs that report what you watch.</li>
 <li><b>How it knows.</b> Where a device will say, it reads the exact model and firmware version, then checks the official vulnerability records at that version. That keeps the false alarms down.</li>
 <li><b>Results stay on your Mac.</b> No account, no cloud, nothing to sign up for.</li>
 <li><b>Free, but not open source.</b> Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.</li>
-</ul><figure class="post-visual"><figcaption>From connected device to a fix</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Discover</summary><p>Identify devices on the home network.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Identify</summary><p>Read firmware and model when the device reports them.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Check</summary><p>Match known vulnerabilities and risky services.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Fix and recheck</summary><p>Follow the recommended fix; the next scan checks it again.</p></details></div></figure>
+</ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.25.0 · macOS 13 or later · 21 MB</span></p>
+
 
 <p>A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.</p>
 
 <p>I wanted something that looks every day and tells me, the way I’d want a security engineer to tell me: which device, what’s wrong, how bad, and the exact setting to change. I looked first. Fing is good at listing devices, and a few newer apps add a security score. None of the ones I looked at say they check a device’s actual firmware against the bugs being exploited this week, and none mention post-quantum readiness. So I built Bekchi.</p>
 
-<h2 id="why-the-name">Why the name</h2>
+<h2>Why the name</h2>
 <p><i>Bekçi</i> is Turkish for the night watchman. In Ottoman towns, and in Turkish neighbourhoods to this day, the <i>bekçi</i> walks the streets after dark so everyone else can sleep. He doesn’t fix your door. He tells you it’s open. That’s the job.</p>
 
-<h2 id="what-it-checks">What it checks</h2>
+<h2>What it checks</h2>
 <ol>
 <li><b>Who’s on your network.</b> It sweeps the network and listens for the names devices announce about themselves, then looks up each maker.</li>
 <li><b>Exactly what each device is.</b> Many devices will tell you their model and firmware if you ask politely: Roku, Chromecast, Sonos, Philips Hue, Samsung and Sony TVs, Apple TV, Shelly and Kasa plugs, network printers, and every eero node among them. Bekchi only reads. It never logs in or changes anything.</li>
@@ -368,14 +371,14 @@
 </ol>
 <p>The dashboard opens in your browser, ranks what needs attention, and shows the fix for each item. Tick things off in the fix-it checklist as you go, and the next scan confirms each one really is fixed. One click gives you a home security report you can print or save as a PDF. It also checks your Wi-Fi settings and your Matter and Thread smart-home devices.</p>
 
-<h2 id="what-it-cant-do">What it can’t do</h2>
+<h2>What it can’t do</h2>
 <p>A network scan only sees what a device shows the network. Plenty of appliances publish no vulnerability data at all, so a clean result means nothing known, not nothing wrong. Firmware updates are still the best defence. This is also an early version. I’ve tested it on my own home network, and I expect to fix things as more homes run it.</p>
 
-<h2 id="is-it-ready-for-quantum-computers">Is it ready for quantum computers?</h2>
+<h2>Is it ready for quantum computers?</h2>
 <p>For the connections Bekchi makes itself, yes, and it’s on by default. When it looks up your device models, it only accepts TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange, so what it sends can’t be recorded today and decrypted later. If a database can’t do that, Bekchi says so and you decide. It also checks every device on your network and tells you which ones still use classical encryption.</p>
 <p>Updates are signed with ML-DSA-65, the post-quantum signature standard (FIPS 204). The app only installs a release signed with Bekchi’s own key, so a tampered download on this site would be refused. One thing isn’t there yet: the app isn’t signed by Apple until I set up the developer account.</p>
 
-<h2 id="install-it">Install it</h2>
+<h2>Install it</h2>
 <p>There’s nothing else to install: Bekchi carries its own Python.</p>
 <ol>
 <li>Unzip the download and drag <b>Bekchi</b> into Applications.</li>
@@ -383,7 +386,7 @@
 <li>Click <b>Allow</b> when macOS asks about devices on your local network, then <b>Scan now</b>.</li>
 </ol>
 <p>Updates come to you. Every time you open Bekchi, after every scan and at login, it checks this site for a new version. When there is one, the dashboard shows <b>Update now</b>: one click downloads it, checks its checksum, swaps it in place and reopens the app. No trip to the website, no files to delete. If you’d rather it install updates by itself, run <code>bekchi config --auto-update on</code>.</p>
-<h2 id="whats-new">What’s new</h2>
+<h2>What’s new</h2>
 <p><b>0.25.0</b> (December 12, 2026)</p>
 <ul>
 <li><b>No more Terminal.</b> Rename a device, mark it as checked, or hide a vulnerability that doesn’t apply, right from the device panel.</li>
@@ -402,15 +405,16 @@
 <li>Fixed a crash in <code>bekchi update</code> on Macs that also had a developer copy of the code.</li>
 </ul>
 <p>Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the <a href="/bekchi/License.txt">license</a>. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
-        <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://mehmet.akcin.net/bekchi/Bekchi-mac.zip" rel="noopener">Download Bekchi for Mac (latest version)</a></li><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
+</details>
+        <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">CISA, Known Exploited Vulnerabilities Catalog</a></li><li><a href="https://nvd.nist.gov" rel="noopener">NIST, National Vulnerability Database</a></li><li><a href="https://www.cve.org" rel="noopener">CVE Program, official CVE records</a></li><li><a href="https://euvd.enisa.europa.eu" rel="noopener">ENISA, European Vulnerability Database</a></li><li><a href="https://www.first.org/epss/" rel="noopener">FIRST, Exploit Prediction Scoring System (EPSS)</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
         <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/hekim-linux-security-patching/">Hekim: A Daily House Call for Every Linux Server</a></li><li><a href="/blog/kalkan-server-hardening/">Kalkan, and the Toolbox I’ve Kept for Years</a></li></ul></nav>
         <div class="alsoin"><span>Also available in:</span><a href="/tr/blog/bekchi-ev-agi-guvenligi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/bekchi-seguridad-red-de-casa/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/bekchi-seguranca-rede-de-casa/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
-        <div class="cta-end"><a class="btn primary" href="https://mehmet.edgeuno.com">book_time() →</a>
-          <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=Bekchi%3A%20A%20Night%20Watchman%20for%20Every%20Device%20in%20Your%20Home" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
+        <div class="cta-end"><a class="btn primary" href="/blog/">More articles →</a>
+          <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=From%20Bekchi%20to%20DeviceHawk" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="On this page"><div class="k">// on this page</div><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#what-it-checks">What it checks</a></li><li><a href="#what-it-cant-do">What it can’t do</a></li><li><a href="#is-it-ready-for-quantum-computers">Is it ready for quantum computers?</a></li><li><a href="#install-it">Install it</a></li><li><a href="#whats-new">What’s new</a></li></ol>
-        <div class="k">// share</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=Bekchi%3A%20A%20Night%20Watchman%20for%20Every%20Device%20in%20Your%20Home" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/" rel="noopener">LinkedIn</a></div></aside>
+      <aside class="toc" aria-label="On this page"><div class="k">// on this page</div><ol><li><a href="#see-how-it-works">See how it works</a></li></ol>
+        <div class="k">// share</div><div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/&text=From%20Bekchi%20to%20DeviceHawk" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/bekchi-home-network-security/" rel="noopener">LinkedIn</a></div></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -441,8 +445,9 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T03:20+00:00">2026-12-19 03:20 UTC</time> · v1.195</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

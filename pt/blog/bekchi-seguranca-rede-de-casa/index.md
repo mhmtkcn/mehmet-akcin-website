@@ -1,17 +1,32 @@
 ---
-title: "Bekchi: um vigia noturno para cada aparelho da sua casa"
+title: "Do Bekchi ao DeviceHawk"
 author: Mehmet Akcin
 language: pt-BR
 published: 2026-12-11
-updated: 2026-12-12
+updated: 2026-12-19
 canonical: https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
 ---
 
-# Bekchi: um vigia noturno para cada aparelho da sua casa
+# Do Bekchi ao DeviceHawk
 
-Um app gratuito para Mac que confere cada aparelho da rede da sua casa, compara o firmware exato de cada um com as falhas exploradas agora e explica em palavras simples o que resolver. Pós-quântico por padrão.
+Antes se chamava Bekchi. A versão original para Mac foi descontinuada. O DeviceHawk está em teste fechado para Macs com chip da Apple e macOS 13 ou posterior.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
+
+Será que aquele aparelho que você não reconhece é a TV, a impressora ou um celular? O DeviceHawk mostra quais aparelhos responderam na rede de casa. Dê um nome fácil de lembrar e salve o modelo e a versão do software no Mac.
+
+## Veja como funciona
+
+- **Escolha um aparelho**. Abra o aparelho no painel e compare o modelo com o que aparece nas configurações da TV.
+- **Dê um nome**. Quando tiver certeza de que é a sua TV, escolha Identify device e salve um nome como “TV da sala”.
+- **Salve a versão**. Digite a versão exata do software que aparece na TV. Você também pode salvar o link HTTPS do fabricante.
+- **Confira de novo**. Escolha Scan Now para gerar outro relatório. Se houver um aviso, confira o modelo e a versão antes de atualizar.
+
+A lista de aparelhos e o histórico ficam no Mac. O aplicativo baixa os avisos públicos sem enviar sua lista. Você não precisa criar uma conta.
+
+O DeviceHawk compara os dados disponíveis com os registros novos e alterados do NVD e com o catálogo da CISA de vulnerabilidades que já foram exploradas. Alguns aparelhos não informam todos os detalhes. Um relatório sem avisos não garante que tudo esteja seguro.
+
+Arquivo do Bekchi 0.25.0 (descontinuado)
 
 ## Resumindo
 
@@ -24,8 +39,6 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 - **Os resultados ficam no seu Mac.** Sem conta, sem nuvem, sem cadastro.
 
 - **Gratuito, mas não open source.** Diferente das minhas outras ferramentas, este por enquanto é de código fechado, enquanto trabalho numa versão para a App Store.
-
-[Baixar o Bekchi para Mac](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip) Versão 0.25.0 · macOS 13 ou mais recente · 21 MB
 
 Uma casa comum hoje tem dezenas de coisas ligadas ao Wi-Fi. A maioria foi configurada uma vez e nunca mais atualizada. A câmera da garagem ainda usa a senha que veio de fábrica, a TV manda em silêncio para uma empresa de publicidade o que você assiste, e o roteador talvez tenha uma falha que já está sendo usada em ataques. Tudo isso está na mesma rede do seu notebook e dos iPads das crianças. E você não vê nada disso.
 
@@ -99,10 +112,9 @@ O Bekchi é gratuito para usar em redes que são suas ou que você tem autoriza�
 
 ## Fontes
 
-1. [Download Bekchi for Mac (latest version)](https://mehmet.akcin.net/bekchi/Bekchi-mac.zip)
-2. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
-3. [NIST, National Vulnerability Database](https://nvd.nist.gov)
-4. [CVE Program, official CVE records](https://www.cve.org)
-5. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
-6. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
-7. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)
+1. [CISA, Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)
+2. [NIST, National Vulnerability Database](https://nvd.nist.gov)
+3. [CVE Program, official CVE records](https://www.cve.org)
+4. [ENISA, European Vulnerability Database](https://euvd.enisa.europa.eu)
+5. [FIRST, Exploit Prediction Scoring System (EPSS)](https://www.first.org/epss/)
+6. [PQ Ready, a post-quantum readiness checker](https://pq.akcin.net)

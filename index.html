@@ -6,10 +6,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
-<title>Mehmet Akcin | Founder and CEO of EdgeUno</title>
+<title>Mehmet Akcin | Internet Infrastructure Engineer and Founder</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="Mehmet Akcin builds open-source internet tools like PQ Ready, Derbent, piri and Ferman DNS, and is founder and CEO of EdgeUno. Inventor on 10 US patents.">
+<meta name="description" content="Mehmet Akcin, founder and CEO of EdgeUno, shares tools, field notes and talks on DNS, global networks, data centers and AI infrastructure.">
 <link rel="canonical" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
-<meta property="og:title" content="Mehmet Akcin | Founder and CEO of EdgeUno">
-<meta property="og:description" content="Mehmet Akcin builds open-source internet tools like PQ Ready, Derbent, piri and Ferman DNS, and is founder and CEO of EdgeUno. Inventor on 10 US patents.">
+<meta property="og:title" content="Mehmet Akcin | Internet Infrastructure Engineer and Founder">
+<meta property="og:description" content="Mehmet Akcin, founder and CEO of EdgeUno, shares tools, field notes and talks on DNS, global networks, data centers and AI infrastructure.">
 <meta property="og:url" content="https://mehmet.akcin.net/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -56,10 +56,10 @@
   "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": "https://mehmet.akcin.net/mehmet-akcin.jpg", "width": 600, "height": 600, "caption": "Mehmet Akcin"},
   "@id": "https://mehmet.akcin.net/#page",
   "url": "https://mehmet.akcin.net/",
-  "name": "Mehmet Akcin | Founder and CEO of EdgeUno",
+  "name": "Mehmet Akcin | Internet Infrastructure Engineer and Founder",
   "inLanguage": "en",
   "dateCreated": "2026-12-03T15:14:54-05:00",
-  "dateModified": "2026-12-19T13:18:06+00:00",
+  "dateModified": "2026-12-19T21:36:00+00:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -725,11 +725,11 @@
         <img src="/mehmet-akcin.jpg" alt="Portrait of Mehmet Akcin" width="600" height="600" fetchpriority="high">
       </figure>
       <div class="intro">
-        <p class="headline">I build small tools for the parts of the internet nobody sees.</p>
-        <p class="lede">Where did my packet go? I build tools to answer questions like that. From the first DNS root key ceremony at ICANN to engineering leadership at Microsoft and Yahoo, I have spent two decades building internet infrastructure. Today I lead EdgeUno and still write code.</p>
+        <p class="headline">I build networks and tools that show how the Internet works.</p>
+        <p class="lede">Why does a packet cross an ocean to reach a server across town? Questions like that have kept me curious for over 20 years, from the first DNS root key ceremony at ICANN to leading engineering teams at Microsoft and Yahoo. I still write code and share what I learn here.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">Explore my tools</a>
-          <a class="btn" href="#work">My work at EdgeUno</a>
+          <a class="btn" href="/blog/ai-10x-internet/">Read my latest article</a>
           <a class="btn" href="#speaking">Speaking &amp; teaching →</a>
         </div>
       </div>
@@ -737,7 +737,7 @@
     <ul class="proof">
       <li><a href="#path"><strong>20+</strong><span>Years in internet infrastructure</span></a></li>
       <li><a href="/patents/"><strong>10</strong><span>Granted U.S. patents</span></a></li>
-      <li><a href="#projects"><strong>13</strong><span>Free tools</span></a></li>
+      <li><a href="#projects"><strong>13</strong><span>Tools and projects</span></a></li>
       <li><a href="/blog/the-day-we-generated-the-dns-root-key/"><strong>2010</strong><span>First production DNS root key ceremony</span></a></li>
     </ul>
   </div>
@@ -803,7 +803,7 @@
     <div class="jwrap">
     <ol class="journey" aria-label="Where each tool sits on the path a request takes">
       <li class="jz" style="--n:1"><span class="jzl">at home</span><ol>
-        <li style="--i:0"><a href="#p-bekchi"><code>bekchi</code><span>watches the devices</span></a></li></ol></li>
+        <li style="--i:0"><a href="#p-bekchi"><code>DeviceHawk</code><span>identifies devices</span></a></li></ol></li>
       <li class="jz" style="--n:2"><span class="jzl">finding the server</span><ol>
         <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
         <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li></ol></li>
@@ -832,12 +832,18 @@
           <li class="trow" id="p-kalkan"><a href="/tools/kalkan/"><code>Kalkan</code><span>Careful hardening for Linux and BSD servers</span></a><b class="led na" title="No crypto of its own"><span class="vh">No crypto of its own</span></b></li>
           <li class="trow" id="p-hekim"><a href="/tools/hekim/"><code>Hekim</code><span>Keeps Linux servers patched against critical CVEs</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-nabiz"><a href="/tools/nabiz/"><code>Nabız</code><span>Health watchdog for Linux servers</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
-          <li class="trow" id="p-bekchi"><a href="/tools/bekchi/"><code>Bekchi</code><span>Checks every device on your home network (Mac)</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li></ul>
+          <li class="trow" id="p-bekchi"><a href="/tools/bekchi/"><code>DeviceHawk</code><span>Identify devices on your Wi-Fi · Private Mac preview</span></a><b class="led na" title="Private preview"><span class="vh">Private preview</span></b></li></ul>
     </details>
     </section>
         <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">02</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
+        <a class="card post-card" href="/blog/ai-10x-internet/">
+          <time datetime="2026-12-19">December 19, 2026 · 5 min read</time>
+          <h3>If AI Accelerates 10x, What Happens to the Internet?</h3>
+          <p>Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.</p>
+          <span class="more">Read →</span>
+        </a>
         <a class="card post-card" href="/blog/derbent-bgp-checkup/">
           <time datetime="2026-12-13">December 13, 2026 · 6 min read</time>
           <h3>Derbent: A BGP Checkup That Shows Its Evidence</h3>
@@ -848,12 +854,6 @@
           <time datetime="2026-12-13">December 13, 2026 · 6 min read</time>
           <h3>Nabız: Taking a Server’s Pulse</h3>
           <p>Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.</p>
-          <span class="more">Read →</span>
-        </a>
-        <a class="card post-card" href="/blog/local-ai-dgx-spark-vs-mac-studio/">
-          <time datetime="2026-12-12">December 12, 2026 · 3 min read</time>
-          <h3>Running AI at Home: NVIDIA DGX Spark vs. Mac Studio</h3>
-          <p>Five local LLMs on two 128 GB machines. What I’d install first at home and what I’d use to build software.</p>
           <span class="more">Read →</span>
         </a>
       </div>
@@ -908,6 +908,7 @@
           <ul class="lines">
             <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Fixed billing API filters that ignored a customer ID or reference of zero.</li></ul>
         </article>
+        
       </div><p><a href="/impact/">View all contributions →</a></p></section>
       <div class="card advisor" id="aib">
         <div>
@@ -980,7 +981,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T13:18+00:00">2026-12-19 13:18 UTC</time> · v1.197</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
   </div>
 </footer>
 

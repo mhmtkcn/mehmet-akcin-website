@@ -6,7 +6,64 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>If AI Accelerates 10x, What Happens to the Internet?</title>
+    <link>https://mehmet.akcin.net/blog/ai-10x-internet/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/ai-10x-internet/</guid>
+    <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.</description>
+    <content:encoded><![CDATA[<p><i>What changes for networks and data centers when the next customer is an AI agent? Ten reflections from more than two decades of building Internet infrastructure.</i></p><p>Give me a map of a proposed data center and tell me it has two fiber providers. My first question is usually, “Do they cross the same bridge?”</p>
+<p>I thought about that bridge while reading Elad Gil’s <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a>. A model can improve in a matter of weeks. A second fiber route can take years. If Elad is even close to right about the pace of AI, I wonder how often the two will get out of sync.</p>
+<p>I’ve spent more than two decades working on DNS, anycast, content delivery and global networks. Here are ten things I’m thinking about going into 2027.</p>
+<h2>1. What happens to rush hour when your customers never sleep?</h2>
+<p>For much of my career, you could learn a lot about a city from its traffic graph. People got home, watched a match, played a game and went to bed.</p>
+<p>Now imagine millions of agents researching, writing software, calling APIs and checking each other’s work overnight. Some jobs could run when capacity is cheap. Others might all start at the same time because somebody picked midnight as the default.</p>
+<p>I’d like to know what happens to the peak hour. That’s the hour we have to engineer for.</p>
+<h2>2. Where should inference run?</h2>
+<p>A model can train thousands of kilometers from the people who will eventually use it. Try having a conversation with a voice assistant that pauses a little too long after every sentence. Suddenly you care a great deal about where the computation happens.</p>
+<p>We faced a version of this problem in content delivery. We moved popular content closer to users. A cached video can sit on a disk until someone asks for it. An inference request needs compute available when it arrives.</p>
+<p>I expect a mix of large facilities and smaller regional deployments. Before putting a GPU closer to a user, I’d measure how much of the wait comes from the network, how much from the queue and how much from the model itself.</p>
+<h2>3. Two providers can share a single point of failure</h2>
+<p>Back to that bridge. Two carriers can sell you separate circuits and still use the same conduit. A single cut can take out both. Even buildings hundreds of kilometers apart can share a critical stretch of fiber.</p>
+<p>I want to see the actual routes, the cable landing stations, the exchanges, the networks I can peer with and the capacity available if one path disappears. I’d ask those questions before signing for the land.</p>
+<!--benchmark-->
+<h2>4. The next data center markets may surprise us</h2>
+<p>Power, cooling, land and the time it takes to energize a site can change where it makes sense to build. I see opportunities in Latin America, the Middle East, Africa and Central Asia.</p>
+<p>Cheap electricity gets my attention. What matters next is when the utility can deliver it, who can operate the facility, how predictable the rules are and which networks can reach it.</p>
+<p>Every country has a choice to make. Which part of the AI economy can it supply particularly well?</p>
+<h2>5. Your next customer may never visit your website</h2>
+<p>Imagine a developer asking an agent to do this.</p>
+<blockquote><p>Deploy my application in five countries. Keep latency low, survive the loss of one location and stay under $10,000 a month.</p></blockquote>
+<p>Can the agent find your inventory, compare latency, calculate bandwidth charges and provision a server within an approved budget? Can it remove the server and verify that billing stopped?</p>
+<p>We’ve spent decades making websites easy for people to browse and search engines to index. I’d now give an agent the documentation and watch where it gets stuck.</p>
+<h2>6. I’d start with the first minutes of an outage</h2>
+<p>A single fiber cut can produce hundreds of alarms, route changes and customer reports. A useful assistant could line up the timestamps, compare the affected paths with previous incidents and show the engineer the evidence for its best explanation.</p>
+<p>I’d test it on incidents we’ve already solved. Hide the final report. Give it only what the engineer knew in the first few minutes. How often does it get the cause right? More importantly, when it gets it wrong, how convincing does it sound?</p>
+<p>I’d want answers before letting it change a live network.</p>
+<h2>7. Who gave the agent permission?</h2>
+<p>It’s becoming easier to produce software faster than we can review and maintain it. Agents add another question for whoever gets the call at 3 a.m.</p>
+<p>If a route changed, I want to know which identity made the change, who authorized it, what information it used and how to revoke access. I also want a record I can reconstruct after the incident.</p>
+<h2>8. Experience changes the questions you ask</h2>
+<p>I’ve been spending more time writing code, testing models and contributing to open source. I’d forgotten how much I enjoy it.</p>
+<p>AI can produce a lot of code in an afternoon. An engineer who has lived through a routing incident knows which failure to simulate. A data center operator knows which date in a feasibility study to challenge. An entrepreneur knows that a technically impressive product can still be a terrible business.</p>
+<p>Some of the most interesting AI founders of the next decade may already have 20 or 30 years of experience in another industry.</p>
+<h2>9. I’m getting comfortable being a beginner again</h2>
+<p>One observation in Elad’s essay stuck with me. People who use AI every day can develop a very different sense of what’s possible from people who try it occasionally.</p>
+<p>When a model fails at a task, I want to keep a copy of the test. A few months later, I can try it again.</p>
+<p>My plan for 2027 is simple. Build something every week. Test it with real users. Contribute to open source. Spend more time understanding the problem and stop experiments sooner when the evidence says they aren’t working.</p>
+<h2>10. Software and construction run on different clocks</h2>
+<p>A team can ship a new model while a data center developer is still waiting for a transformer. Laying a submarine cable, building a transmission line or bringing a large campus online can take years.</p>
+<p>That timing gap is where I expect some of the most interesting engineering work to happen. Which workloads can move? Where is there spare capacity today? Which physical constraint is worth fixing first?</p>
+<h2>What keeps me curious</h2>
+<p>From the expansion of the DNS root system through anycast to content delivery and cloud computing, I’ve seen each generation create demand for infrastructure that was hard to justify a few years earlier.</p>
+<p>Some of what we build for AI will sit idle. Some of the places we overlook today will turn out to be exactly where we needed capacity.</p>
+<p>After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago. That alone tells me something important is happening.</p>
+<p><strong>The Internet made information globally accessible. AI has the potential to do the same for intelligence.</strong></p>
+<p>And somewhere, someone still has to find a second way across the river.</p>
+<p><em>Thank you to Elad Gil for writing <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> and inspiring these reflections.</em></p>]]></content:encoded>
+  </item>
   <item>
     <title>Derbent: A BGP Checkup That Shows Its Evidence</title>
     <link>https://mehmet.akcin.net/blog/derbent-bgp-checkup/</link>
@@ -461,13 +518,19 @@ sudo ./kalkan audit</code></pre>
 <p>If something on the map is wrong, the best fix is usually at the source. Update the PeeringDB record and piri picks up the change the following week.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Bekchi: A Night Watchman for Every Device in Your Home</title>
+    <title>From Bekchi to DeviceHawk</title>
     <link>https://mehmet.akcin.net/blog/bekchi-home-network-security/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/bekchi-home-network-security/</guid>
     <pubDate>Fri, 11 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Bekchi checks TVs, cameras, smart plugs and every other device on your home network for exploited CVEs, open ports, factory passwords and TV tracking. Free download for Mac.</description>
-    <content:encoded><![CDATA[<p><i>A free Mac app that checks every device on your home network, matches each one&#x27;s exact firmware against the bugs being exploited right now, and tells you in plain words what to fix. Post-quantum by default.</i></p><h2>The short version</h2>
+    <description>Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.</description>
+    <content:encoded><![CDATA[<p><i>Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.</i></p><p>Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.</p>
+<h2>See how it works</h2>
+<ol><li><b>Choose a device</b>. Open a device in the dashboard and compare its model with the one in your TV’s settings.</li><li><b>Give it a name</b>. When you’re sure it’s yours, choose Identify device. Save a name like “Living room TV.”</li><li><b>Save its version</b>. Find the exact software version in the TV settings. Type it into DeviceHawk and save the manufacturer’s HTTPS page if you use one.</li><li><b>Check again</b>. Choose Scan Now to create a new report. If a notice may apply, compare it with the model and version before updating.</li></ol>
+<p>Your saved list and scan history stay on your Mac. The app downloads public advisories separately, without sending your device list. It doesn’t require an account.</p>
+<p>DeviceHawk compares available details with recent and modified records from the National Vulnerability Database and known exploited vulnerabilities from CISA. Some devices don’t share enough information. An empty report doesn’t guarantee everything is safe.</p>
+<details><summary>Archived notes on Bekchi 0.25.0 (retired)</summary>
+<h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> Bekchi is a free Mac app that checks every device on your home network, from TVs and cameras to smart plugs, speakers and the fridge, and tells you in plain words what’s unsafe and how to fix it.</li>
 <li><b>What it looks for.</b> Bugs attackers are using right now, risky open doors like Telnet or Android debugging, factory passwords if you ask it to, firmware updates that are waiting, and TVs that report what you watch.</li>
@@ -476,7 +539,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>Free, but not open source.</b> Unlike my other tools, this one is closed source for now, while I work toward a proper App Store release.</li>
 </ul>
 
-<p class="cta"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Download Bekchi for Mac</a> <span class="meta">Version 0.25.0 · macOS 13 or later · 21 MB</span></p>
+
 
 <p>A typical home now has dozens of things connected to Wi-Fi. Most of them got set up once and never updated again. The camera over the garage still has the password it shipped with, the TV is quietly sending what you watch to an advertising company, and the router may have a bug that’s already being used in attacks. All of it sits on the same network as your laptop and your kids’ iPads. You can’t see any of it.</p>
 
@@ -528,7 +591,8 @@ sudo ./kalkan audit</code></pre>
 <ul>
 <li>Fixed a crash in <code>bekchi update</code> on Macs that also had a developer copy of the code.</li>
 </ul>
-<p>Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the <a href="/bekchi/License.txt">license</a>. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+<p>Bekchi is free to use on networks you own or are allowed to test. It’s provided as is, without warranty, and the full terms are in the <a href="/bekchi/License.txt">license</a>. I’d really like to hear what it finds on your network, and what it gets wrong. Find me on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>
+</details>]]></content:encoded>
   </item>
   <item>
     <title>Latin America&#x27;s Internet Lands on a Few Beaches. Is That Enough for What Comes Next?</title>
