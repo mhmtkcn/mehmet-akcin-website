@@ -7,7 +7,7 @@
 <title>Mehmet Akcin | EdgeUno Kurucusu ve CEO’su</title>
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="description" content="EdgeUno’nun kurucusu ve CEO’su, eski ICANN başmühendisi Mehmet Akcin’in DNS, Latin Amerika internet altyapısı ve açık kaynak araçlar üzerine çalışmaları.">
+<meta name="description" content="Mehmet Akcin: EdgeUno’nun kurucusu ve CEO’su, eski ICANN başmühendisi ve 10 ABD patentinin mucidi. DNSSEC, internet altyapısı ve açık kaynak yazılım.">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/">
 <link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/">
 <link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/">
@@ -22,7 +22,7 @@
 <meta property="profile:first_name" content="Mehmet">
 <meta property="profile:last_name" content="Akcin">
 <meta property="og:title" content="Mehmet Akcin | EdgeUno Kurucusu ve CEO’su">
-<meta property="og:description" content="EdgeUno’nun kurucusu ve CEO’su, eski ICANN başmühendisi Mehmet Akcin’in DNS, Latin Amerika internet altyapısı ve açık kaynak araçlar üzerine çalışmaları.">
+<meta property="og:description" content="Mehmet Akcin: EdgeUno’nun kurucusu ve CEO’su, eski ICANN başmühendisi ve 10 ABD patentinin mucidi. DNSSEC, internet altyapısı ve açık kaynak yazılım.">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -37,6 +37,7 @@
 <meta name="twitter:creator" content="@mhmdatx">
 <link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
+<link rel="me" href="https://github.com/mhmtkcn">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
@@ -56,7 +57,7 @@
   "name": "Mehmet Akcin | EdgeUno Kurucusu ve CEO’su",
   "inLanguage": "tr",
   "dateCreated": "2026-12-03T15:14:54-05:00",
-  "dateModified": "2026-12-12T17:20:48-05:00",
+  "dateModified": "2026-12-18T19:37:22-05:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -66,7 +67,7 @@
     "url": "https://mehmet.akcin.net/",
     "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
     "jobTitle": "Kurucu ve CEO",
-    "description": "Mehmet Akcin, Amerika kıtasında sekiz ülkede bağlantı, edge bilişim ve güvenlik çözümleri sunan teknoloji şirketi EdgeUno’nun kurucusu ve CEO’sudur. Mühendistir ve tescilli 10 ABD patentinin mucididir. Boş zamanlarında PQ Ready, Menzil, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan ve Nabız gibi açık kaynak internet araçları geliştirir.",
+    "description": "Mehmet Akcin, Amerika kıtasında internet altyapısı sağlayan EdgeUno’nun kurucusu ve CEO’sudur. Eski ICANN başmühendisi olarak ilk Kök DNSSEC Tasarım Ekibi’nde görev aldı ve tescilli 10 ABD patentinin mucitleri arasındadır. Kendi zamanında açık kaynak ağ araçları geliştirir ve bağımsız projelere düzeltmeler gönderir.",
     "worksFor": {
       "@type": "Organization",
       "@id": "https://edgeuno.com/#org",
@@ -166,7 +167,12 @@
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         },
-        "url": "https://pq.akcin.net/"
+        "url": "https://pq.akcin.net/",
+        "@id": "https://mehmet.akcin.net/tools/pq/#source",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/pq/"
+        }
       }
     },
     {
@@ -182,7 +188,12 @@
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         },
-        "url": "https://miami.akcin.net/mtr/"
+        "url": "https://miami.akcin.net/mtr/",
+        "@id": "https://mehmet.akcin.net/tools/menzil/#source",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/menzil/"
+        }
       }
     },
     {
@@ -197,6 +208,12 @@
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/ferman/#source",
+        "url": "https://mehmet.akcin.net/tools/ferman/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/ferman/"
         }
       }
     },
@@ -208,10 +225,16 @@
         "name": "Peyk DNS",
         "description": "A small recursive-only DNS resolver for Linux with DNSSEC validation and post-quantum DNS over TLS and HTTPS.",
         "codeRepository": "https://github.com/mhmtkcn/peyk-dns",
-        "programmingLanguage": "Go",
+        "programmingLanguage": "Rust",
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/peyk/#source",
+        "url": "https://mehmet.akcin.net/tools/peyk/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/peyk/"
         }
       }
     },
@@ -227,6 +250,12 @@
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/zamantp/#source",
+        "url": "https://mehmet.akcin.net/tools/zamantp/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/zamantp/"
         }
       }
     },
@@ -242,6 +271,12 @@
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/sancak/#source",
+        "url": "https://mehmet.akcin.net/tools/sancak/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/sancak/"
         }
       }
     },
@@ -257,6 +292,12 @@
         "license": "https://spdx.org/licenses/BSD-3-Clause.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/hekim/#source",
+        "url": "https://mehmet.akcin.net/tools/hekim/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/hekim/"
         }
       }
     },
@@ -272,6 +313,12 @@
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/kalkan/#source",
+        "url": "https://mehmet.akcin.net/tools/kalkan/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/kalkan/"
         }
       }
     },
@@ -288,7 +335,12 @@
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         },
-        "url": "https://bgp.akcin.net/"
+        "url": "https://bgp.akcin.net/",
+        "@id": "https://mehmet.akcin.net/tools/derbent/#source",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/derbent/"
+        }
       }
     },
     {
@@ -304,7 +356,12 @@
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
         },
-        "url": "https://piri.akcin.net/"
+        "url": "https://piri.akcin.net/",
+        "@id": "https://mehmet.akcin.net/tools/piri/#source",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/piri/"
+        }
       }
     },
     {
@@ -319,6 +376,12 @@
         "license": "https://spdx.org/licenses/Apache-2.0.html",
         "author": {
           "@id": "https://mehmet.akcin.net/#person"
+        },
+        "@id": "https://mehmet.akcin.net/tools/nabiz/#source",
+        "url": "https://mehmet.akcin.net/tools/nabiz/",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://mehmet.akcin.net/tools/nabiz/"
         }
       }
     }
@@ -329,23 +392,40 @@
 <link rel="stylesheet" href="/assets/site.3ad96ecd03.css">
 <style>
   /* ---------- homepage ---------- */
-  .hero { padding-top: 64px; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 56px; align-items: end; }
-  .hello { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; color: var(--muted); font-size: 15px; }
-  .hello img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
-  .hello .name { display: block; margin: 0; color: var(--ink); font-weight: 600; font-size: 17px; letter-spacing: 0; line-height: 1.4; }
-  .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(40px, 5.2vw, 68px); line-height: 1; letter-spacing: -.035em; margin: 0 0 22px; max-width: 15ch; text-wrap: balance; }
-  .lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); margin: 0 0 10px; max-width: 54ch; }
-  .dayjob { font-size: 16px; color: var(--muted); margin: 0; }
-  .dayjob a { font-weight: 500; }
+  .hero { padding-top: 56px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.9fr); grid-template-areas: "identity portrait" "intro portrait"; column-gap: clamp(36px, 6vw, 88px); row-gap: 18px; align-items: center; }
+  .hello { grid-area: identity; align-self: end; }
+  .hello .name { margin: 0 0 8px; color: var(--ink); font-weight: 700; font-size: clamp(28px, 3vw, 39px); letter-spacing: -.035em; line-height: 1.08; }
+  .role { color: var(--muted); margin: 0 0 6px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+  .role a { font-weight: 600; }
+  .location { font: 13px/1.5 var(--mono); color: var(--dim); margin: 0; }
+  .portrait { grid-area: portrait; margin: 0; align-self: center; position: relative; max-width: 370px; justify-self: end; width: 100%; }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .intro { grid-area: intro; align-self: start; min-width: 0; }
+  .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(39px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -.045em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
+  .lede { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+  .intro .cta .btn { min-height: 44px; padding: 10px 16px; }
+  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 44px 0 0; padding: 0; border-block: 1px solid var(--line); }
+  .proof li { min-width: 0; }
+  .proof li + li { border-left: 1px solid var(--line); }
+  .proof a { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px 22px; min-height: 100%; color: var(--ink); text-decoration: none; }
+  .proof a:hover, .proof a:focus-visible { background: var(--signal-soft); }
+  .proof strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; color: var(--ink); }
+  .proof span { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+  .quick-tools { margin-top: 36px; }
+  .quick-tools h2 { font-size: 20px; letter-spacing: -.35px; margin: 0 0 12px; }
+  .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
+  .quick-tools .try .row { margin-top: auto; }
+  .quick-tools .try input, .quick-tools .try button { min-height: 44px; }
 
   /* the full picture: five places a request passes, one tool per job, a clock under all of it */
-  .routebox { margin-top: 72px; --stop: calc(100% / 16); }
+  .routebox { margin-top: 34px; --stop: 5%; padding: 24px 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
   .jwrap { position: relative; }
   .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
   .jcap b { color: var(--ink); font-weight: 600; }
   .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 2fr; }
+  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 3fr; }
   .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
   .jz { position: relative; padding: 0 3px; }
   .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
@@ -354,7 +434,7 @@
   .journey a, .clock { color: var(--ink); text-decoration: none; border-radius: 10px; }
   .journey a { display: block; padding-top: 30px; }
   .journey a::before { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
-    background: var(--bg); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
+    background: var(--panel); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
   .journey a:hover code, .journey a:focus-visible code, .clock:hover code, .clock:focus-visible code { color: var(--signal); }
   .journey a:hover::before { border-color: var(--signal); }
   .journey code { display: block; font-size: clamp(15px, 1.5vw, 18px); color: var(--ink); transition: color .2s; }
@@ -395,8 +475,14 @@
 
   /* day job */
   .job { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  #contributions .job { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  .inreview { margin: 18px 0 8px; color: var(--muted); font-size: 15.5px; max-width: 72ch; }
+  #contributions .job { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #contributions .card { display: grid; grid-template-columns: minmax(155px, .32fr) minmax(0, 1fr); gap: 20px 24px; align-items: start; padding: 22px; }
+  #contributions .project-info h3 { margin-bottom: 2px; }
+  #contributions .project-info .meta { margin-bottom: 0; }
+  #contributions .lines { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 22px; margin: 0; }
+  #contributions .lines li { font-size: 15.5px; line-height: 1.5; min-width: 0; padding-left: 10px; border-left-color: var(--route); }
+  #contributions .lines a { display: inline-block; font-family: var(--mono); font-size: 13.5px; text-decoration: underline; text-underline-offset: 2px; }
+  .inreview { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; max-width: none; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
   .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
   .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
   .job .lines b { font-weight: 600; }
@@ -451,7 +537,7 @@
 
   .mobile-menu, .mobile-contact { display: none; }
   @media (max-width: 980px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .hero-grid { grid-template-columns: minmax(0, 1.5fr) minmax(180px, .8fr); column-gap: 28px; }
     .try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .proj { grid-template-columns: minmax(0, 1fr); }
     .plinks { flex-direction: row; flex-wrap: wrap; min-width: 0; }
@@ -462,7 +548,17 @@
   }
   @media (max-width: 760px) {
     .earlier, .hello-links, .lead ul { grid-template-columns: 1fr; }
-    .routebox { margin-top: 40px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(96px, 156px); grid-template-areas: "identity portrait" "intro intro"; gap: 20px 16px; }
+    .hello { align-self: center; }
+    .headline { max-width: 22ch; }
+    .portrait img { border-radius: 14px; }
+    .proof { margin-top: 30px; }
+    .proof a { padding: 14px 12px; }
+    .quick-tools { margin-top: 30px; }
+    .quick-tools .try { grid-template-columns: minmax(0, 1fr); }
+    #contributions .card, #contributions .lines { grid-template-columns: minmax(0,1fr); }
+    #contributions .card { gap: 12px; padding: 18px; }
+    .routebox { margin-top: 24px; padding: 18px; }
     .journey { grid-template-columns: 1fr; }
     .journey::before { left: 15px; right: auto; top: 24px; bottom: 16px; width: 2px; height: auto; }
     .jz { padding: 0; }
@@ -478,11 +574,21 @@
     .clock::before { left: 0; right: 0; }
     .clock span { flex-basis: 100%; }
     .routebox .pkt { display: none; }
-    .hero { padding-top: 36px; }
+    .hero { padding-top: 30px; }
     .try { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
     .life { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) 100px; }
+    .role { font-size: 14px; }
+    .headline { font-size: clamp(34px, 9vw, 42px); }
+    .lede { margin-bottom: 18px; }
+    .proof { grid-template-columns: minmax(0,1fr); }
+    .proof li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .proof a { display: grid; grid-template-columns: minmax(94px,.7fr) minmax(0,1fr); align-items: center; gap: 8px 12px; padding: 12px 4px; }
+    .proof strong { font-size: 21px; }
+    .proof span { font-size: 14px; }
+    .quick-tools .try form { padding: 18px; }
     .js .mobile-menu, .js .mobile-contact { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer; }
     .js .mobile-contact { margin-right: auto; color: var(--cyan); }
     .js #section-links { display: none; }
@@ -492,6 +598,7 @@
     .pq { flex-direction: column; gap: 6px; }
     .pat li { grid-template-columns: 1fr auto; } .pat li span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   }
+  @media print { .quick-tools { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .js .journey a::before { animation: none; border-color: var(--signal); background: var(--signal); }
     .js .routebox .pkt { animation: none; opacity: 0; }
@@ -533,15 +640,30 @@
 <main id="top">
   <div class="wrap hero">
     <div class="hero-grid">
-      <div class="intro">
       <div class="hello">
-        <img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="52" height="52">
-        <div><h1 class="name">Mehmet Akcin</h1>Miami’de yaşayan bir mühendis. İstanbul doğumlu.</div>
+        <h1 class="name">Mehmet Akcin</h1>
+        <p class="role"><a href="#work">EdgeUno</a>’nun kurucusu ve CEO’su · İnternet altyapı mühendisi</p>
+        <p class="location">Miami · İstanbul</p>
       </div>
-      <p class="headline">İnternetin kimsenin görmediği kısımları için küçük araçlar yapıyorum.</p>
-      <p class="lede">Paket nereye gitti? DNS neden yanıt vermedi? Akşamları ve hafta sonları bu tür soruları yanıtlayan araçlar geliştiriyorum. Çoğu açık kaynaklı.</p>
-      <p class="dayjob"><a href="#work">EdgeUno</a>’nun kurucusu ve CEO’suyum. Daha önce ICANN, Microsoft ve Yahoo’da internet altyapısı üzerine çalıştım.</p>
+      <figure class="portrait">
+        <img src="/mehmet-akcin.jpg" alt="Mehmet Akcin’in portresi" width="600" height="600" fetchpriority="high">
+      </figure>
+      <div class="intro">
+        <p class="headline">Dünyayı birbirine bağlayan altyapıyı kuruyorum.</p>
+        <p class="lede">ICANN’de DNS kökünden Microsoft ve Yahoo’daki mühendislik çalışmalarına, internetin temel altyapısı üzerinde çalıştım. Bugün Latin Amerika’da EdgeUno’yu yönetiyor, kendi zamanımda açık kaynak araçlar geliştiriyorum.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">Araçlarımı keşfedin</a>
+          <a class="btn" href="#work">EdgeUno’daki çalışmalarım</a>
+        </div>
       </div>
+    </div>
+    <ul class="proof">
+      <li><a href="#path"><strong>2010</strong><span>İlk üretim DNS kök anahtar töreni</span></a></li>
+      <li><a href="#patents"><strong>10</strong><span>Tescilli ABD patenti</span></a></li>
+      <li><a href="#contributions"><strong>Açık kaynak</strong><span>Ana koda dahil edilen katkılar</span></a></li>
+    </ul>
+    <div class="quick-tools">
+      <h2>Araçlarımı deneyin</h2>
     <div class="try">
       <form action="https://pq.akcin.net/" method="get">
         <label for="try-pq">Alan adınız kuantum bilgisayarlara hazır mı?</label>
@@ -704,8 +826,8 @@
       </div>
       <div class="job">
         <article class="card">
-          <h3>Smokestack</h3>
-          <p class="meta">Gecikme izleme</p>
+          <div class="project-info"><h3>Smokestack</h3>
+          <p class="meta">Gecikme izleme</p></div>
           <ul class="lines">
             <li><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155"><b>#155</b></a> Kategori saklama ayarları geçmiş verileri silmeden önce etkilenecek ölçümlerin önizlenmesini ve açık onay verilmesini zorunlu kıldım.</li>
             <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Saklama süresini değiştirmeden, temizleme hatalarının her hedef için ayrı raporlanmasını sağladım.</li>
@@ -717,8 +839,8 @@
           </ul>
         </article>
         <article class="card">
-          <h3>BGPKIT Parser</h3>
-          <p class="meta">BGP yönlendirme verileri</p>
+          <div class="project-info"><h3>BGPKIT Parser</h3>
+          <p class="meta">BGP yönlendirme verileri</p></div>
           <ul class="lines">
             <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Uzun BGP özniteliklerinin ve sonraki atlama adresi IPv4 olan IPv6 rotalarının kodlanmasını düzelttim.</li>
             <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Ayrıştırılan kayıtlardan BGP güncellemeleri oluşturulurken ATOMIC_AGGREGATE özniteliğinin kaybolmasını önledim.</li>
@@ -726,15 +848,15 @@
           </ul>
         </article>
         <article class="card">
-          <h3>LibreNMS</h3>
-          <p class="meta">Ağ izleme</p>
+          <div class="project-info"><h3>LibreNMS</h3>
+          <p class="meta">Ağ izleme</p></div>
           <ul class="lines">
             <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Faturalama API’sinde müşteri numarası veya referans değeri sıfır olduğunda filtrelerin çalışmasını sağladım.</li>
             <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Huawei YunShan cihazlarında bellek kullanımının otomatik olarak algılanmasını sağladım.</li>
           </ul>
         </article>
       </div>
-      <p class="inreview">Henüz açık (18 Aralık): Go, Cloudflare’in quiche ve Pingora projeleri, FRRouting, GoBGP, Apache Traffic Server, hyperglass, Prometheus ve RIPE Atlas dahil 16 bağımsız depoda 23 pull request. Bunlar önerilen değişiklikler; henüz ana koda dahil edilmedi. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">İncelemedeki pull request’leri gör</a></p>
+      <p class="inreview">Henüz açık (18 Aralık): Anthropic’in Go SDK’sı, Go, Cloudflare’in quiche ve Pingora projeleri, FRRouting, GoBGP, Apache Traffic Server, hyperglass, Prometheus ve RIPE Atlas dahil 17 bağımsız depoda 24 pull request. Bunlar önerilen değişiklikler; henüz ana koda dahil edilmedi. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">İncelemedeki pull request’leri gör</a></p>
       <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">GitHub’da kabul edilen katkılarımı gör →</a>
     </section>
     <section id="work">
