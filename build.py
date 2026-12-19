@@ -14,7 +14,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import base64, hashlib, html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press, projects
+from content import journal, talks, press, projects, profile
 PROJ = projects.load()
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -273,9 +273,9 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-18T19:37:22-05:00"
+PROFILE_MODIFIED = "2026-12-18T21:50:00-05:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
-TALKS_REVISED = "2026-12-12"
+TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
 
 def build_home(posts):
@@ -302,6 +302,11 @@ def build_home(posts):
               .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
               .replace("%%FOOTLANGS%%", build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
+        prefix = paths[l]
+        s = s.replace("%%TALKS%%", TALKS[l]).replace("%%PATENTS%%", prefix + "patents/")
+        links = " · ".join(profile.link(prefix, l, slug) for slug in profile.LABELS)
+        s = s.replace("%%PROFILELINKS%%", f'<nav aria-label="Mehmet Akcin" class="card">{links}</nav>')
+        s = s.replace("%%TEACH%%", f'<a class="btn" href="{prefix}teaching/">{profile.local(l, profile.LABELS["teaching"])} →</a>')
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
@@ -782,11 +787,35 @@ def build_talks(posts, l):
           "name": title, "url": url(TALKS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON}
     page = head(l, {"en":"Mehmet Akcin: Talks on Internet Infrastructure and DNS","tr":"Mehmet Akcin: İnternet Altyapısı ve DNS Konuşmaları","es":"Mehmet Akcin: charlas sobre infraestructura de internet y DNS","pt":"Mehmet Akcin: palestras sobre infraestrutura da internet e DNS"}[l], intro, TALKS[l], TALKS, "website",
                 url("/og/default.png"), "Mehmet Akcin", ld, page_css=talks.CSS)
+    kit = profile.link(LANGS[l]["prefix"], l, "speaker")
+    body = body.replace('<a href="#history">', kit + ' · <a href="#history">', 1)
     write(TALKS[l] + "index.html", page + bar(l, TALKS, "press") + body + foot(l, TALKS))
 
 
 PRESS = {l: lang["prefix"] + "press/" for l, lang in LANGS.items()}
 TOOLS = {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()}
+
+
+PROFILE_PATHS = {slug: {l: LANGS[l]["prefix"] + slug + "/" for l in ORDER}
+                 for slug in profile.LABELS}
+
+
+def build_profile(l, home, posts):
+    prefix = LANGS[l]["prefix"]
+    for slug, (description, body, actions) in profile.render(l, prefix, home, posts, ROOT).items():
+        paths = PROFILE_PATHS[slug]
+        title = profile.local(l, profile.LABELS[slug])
+        ld = {"@context": "https://schema.org", "@type": "WebPage", "about": PERSON,
+              "url": url(paths[l]), "name": title, "inLanguage": LANGS[l]["html"]}
+        start = head(l, title + " | Mehmet Akcin", description, paths[l], paths, "website",
+                     url("/og/default.png"), "Mehmet Akcin", ld, page_css=profile.CSS)
+        related = "".join(profile.link(prefix, l, other) for other in profile.LABELS if other != slug)
+        content = f"""<div class="profile">
+        <div class="eyebrow">Mehmet Akcin / {slug}</div>
+        <h1>{title}</h1><p class="deck">{description}</p>{body}
+        <div class="cta">{actions}</div>
+        <nav aria-label="Mehmet Akcin">{related}</nav></div>"""
+        write(paths[l] + "index.html", start + bar(l, paths, "") + content + foot(l, paths))
 
 
 def build_tools(l):
@@ -887,6 +916,8 @@ def build_sitemap(posts):
 """ for l in ORDER)
     today = max([PROFILE_REVISED] + [p["updated"].isoformat() for p in posts[:3]])
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
+    for paths in PROFILE_PATHS.values():
+        out += entry(paths, PROFILE_REVISED)
     out += entry(TALKS, TALKS_REVISED)
     out += entry(PRESS, PRESS_REVISED)
     pdates = PROJECT_DATES
@@ -1014,6 +1045,15 @@ He has keratoconus and travelled to Colombia looking for treatment. While there 
 ## Giving back
 
 Since 2023 EdgeUno has partnered with SEE International and sponsored eye surgeries for more than 200 people in South America. He has volunteered at the largest homeless shelter in Silicon Valley and with Special Olympics.
+
+## Teaching, talks and technical work
+
+- [Guest lectures](https://mehmet.akcin.net/teaching/)
+- [Speaker kit](https://mehmet.akcin.net/speaker/)
+- [Public impact records](https://mehmet.akcin.net/impact/)
+- [Research notes](https://mehmet.akcin.net/research/)
+- [Patents](https://mehmet.akcin.net/patents/)
+- [Behind the Internet](https://mehmet.akcin.net/behind-the-internet/)
 
 ## Contact
 
@@ -1227,6 +1267,7 @@ def main():
     pages = build_home(posts)
     publish_shared_style(pages)
     for l in ORDER:
+        build_profile(l, pages[l], posts)
         build_blog_index(posts, l)
         build_talks(posts, l)
         build_press(l)

@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 AXE = Path(os.environ.get("AXE_JS", ROOT / "node_modules" / "axe-core" / "axe.min.js"))
-QUALITY_PAGES = ["", "tr/", "es/", "pt/", "press/", "talks/", "blog/", "tools/", "tools/pq/", "tr/tools/ferman/"]
+QUALITY_PAGES = ["teaching/", "tr/speaker/", "es/impact/", "pt/patents/", "research/", "behind-the-internet/", "", "tr/", "es/", "pt/", "press/", "talks/", "blog/", "tools/", "tools/pq/", "tr/tools/ferman/"]
 
 
 def serve():
