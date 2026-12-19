@@ -70,6 +70,25 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 
+## Verified upstream open-source contributions
+
+Only pull requests already merged by upstream maintainers are listed here. See https://mehmet.akcin.net/#contributions for context.
+
+- [Smokestack #155](https://github.com/nkglfr/smokestack/pull/155): Required a preview of affected measurements and explicit approval before category retention can delete history.
+- [Smokestack #153](https://github.com/nkglfr/smokestack/pull/153): Reported purge errors for each target without changing how long data is kept.
+- [Smokestack #152](https://github.com/nkglfr/smokestack/pull/152): Counted every timeout when scheduling probes that run one after another.
+- [Smokestack #151](https://github.com/nkglfr/smokestack/pull/151): Rolled back invalid category edits and bulk resets before the probes are notified.
+- [Smokestack #150](https://github.com/nkglfr/smokestack/pull/150): Made graphs and availability windows use the configured retention period.
+- [Smokestack #149](https://github.com/nkglfr/smokestack/pull/149): Saved changes to a target’s HTTP path and scheme when it is edited.
+- [Smokestack #148](https://github.com/nkglfr/smokestack/pull/148): Counted each ICMP echo once and gave each one its own timeout.
+- [BGPKIT Parser #395](https://github.com/bgpkit/bgpkit-parser/pull/395): Fixed how the encoder handles long BGP attributes and IPv6 routes with an IPv4 next hop.
+- [BGPKIT Parser #394](https://github.com/bgpkit/bgpkit-parser/pull/394): Preserved ATOMIC_AGGREGATE when rebuilding BGP updates from parsed records.
+- [BGPKIT Parser #393](https://github.com/bgpkit/bgpkit-parser/pull/393): Kept IPv4 and IPv6 prefixes intact when MP_REACH has no next hop.
+- [LibreNMS #21728](https://github.com/librenms/librenms/pull/21728): Fixed billing API filters that ignored a customer ID or reference of zero.
+- [LibreNMS #21725](https://github.com/librenms/librenms/pull/21725): Added automatic discovery of memory usage on Huawei YunShan devices.
+
+Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
+
 ## Public profiles
 
 - [EdgeUno](https://edgeuno.com/our_team/mehmet-akcin/)
