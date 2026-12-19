@@ -59,7 +59,7 @@
   "name": "Mehmet Akcin | Fundador y CEO de EdgeUno",
   "inLanguage": "es-CO",
   "dateCreated": "2026-12-03T15:14:54-05:00",
-  "dateModified": "2026-12-18T21:50:00-05:00",
+  "dateModified": "2026-12-19T03:25:00+00:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -415,7 +415,6 @@
   .proof strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; color: var(--ink); }
   .proof span { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
   .quick-tools { margin-top: 36px; }
-  .quick-tools h2 { font-size: 20px; letter-spacing: -.35px; margin: 0 0 12px; }
   .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
   .quick-tools .try .row { margin-top: auto; }
@@ -599,6 +598,45 @@
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
+  /* Homepage reading order and featured projects */
+  .proof { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .proof a { justify-content:flex-start }
+  #work { padding-top:56px }
+  .founder { align-items:stretch }
+  .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
+  .founder .why p:first-child { margin-top:0 }
+  .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
+  .quick-tools { margin-top:0 }
+  .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
+  .quick-tools .map-tool h3 { font-size:18px; margin:0 0 4px }
+  .map-tool .btn { margin-top:auto }
+  .tool-guide { border-block:1px solid var(--line); margin-top:20px }
+  .tool-guide summary { cursor:pointer; font-weight:600; padding:16px 0 }
+  .tool-guide .routebox { margin:0 0 20px }
+  .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius:18px }
+  .invitation h3 { font-size:clamp(22px,2.4vw,30px); line-height:1.18; margin:0 }
+  .invitation p { color:var(--muted); margin:14px 0 0 }
+  .invite-links { display:grid; justify-items:start; gap:12px; border-left:1px solid var(--line); padding-left:32px }
+  .invite-links a { overflow-wrap:anywhere }
+  .invite-links a:not(.btn) { text-decoration:underline; text-underline-offset:4px }
+  .earlier { grid-template-columns:1fr; margin-top:32px }
+  .earlier .card { display:flex; align-items:baseline; gap:8px 24px; flex-wrap:wrap }
+  .earlier .card > * { margin:0 }
+  #contributions { padding-top:44px }
+  #contributions .lines { grid-template-columns:1fr }
+  #contributions .card { padding:16px 20px }
+  @media(max-width:920px) {
+    .quick-tools .try { grid-template-columns:1fr }
+    .proof { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .proof li:nth-child(odd) { border-left:0 }
+    .proof li:nth-child(n+3) { border-top:1px solid var(--line) }
+    .proof li a { display:flex; padding:14px; align-items:flex-start }
+    .proof li:nth-child(2) { border-top:0 }
+    .founder .why { padding:0 }
+    .invitation { grid-template-columns:1fr; gap:22px }
+    .invite-links { padding:0; border:0 }
+  }
 </style>
 
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
@@ -692,31 +730,74 @@
         <div class="cta">
           <a class="btn primary" href="#projects">Explorar mis herramientas</a>
           <a class="btn" href="#work">Mi trabajo en EdgeUno</a>
-          <a class="btn" href="/es/teaching/">Clases →</a>
+          <a class="btn" href="#speaking">Charlas y clases →</a>
         </div>
       </div>
     </div>
     <ul class="proof">
-      <li><a href="#path"><strong>2010</strong><span>Primera ceremonia de la clave raíz del DNS en producción</span></a></li>
-      <li><a href="#patents"><strong>10</strong><span>Patentes otorgadas en EE. UU.</span></a></li>
-      <li><a href="#contributions"><strong>Código abierto</strong><span>Aportes integrados en proyectos externos</span></a></li>
+      <li><a href="#path"><strong>20+</strong><span>Años en infraestructura de internet</span></a></li>
+      <li><a href="/es/patents/"><strong>10</strong><span>Patentes otorgadas en EE. UU.</span></a></li>
+      <li><a href="#projects"><strong>13</strong><span>Herramientas gratuitas</span></a></li>
+      <li><a href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/"><strong>2010</strong><span>Primera ceremonia de la clave raíz del DNS en producción</span></a></li>
     </ul>
-    <div class="quick-tools">
-      <h2>Pruebe mis herramientas</h2>
+  </div>
+  <div class="wrap">
+    <section id="work">
+      <div class="sh"><span class="num">01</span><h2>Por qué fundé EdgeUno</h2></div>
+      <div class="job founder">
+        <div class="card why">
+          <p>Tengo queratocono, una condición de los ojos que adelgaza y deforma la córnea. Hace años fui a Colombia buscando una cura. Mientras buscaba respuestas, me encontraba una y otra vez con otra cosa: internet era lentísimo.</p>
+          <p>Soy ingeniero, así que empecé a preguntarme por qué. La respuesta era sencilla y frustrante: las empresas en Latinoamérica pagaban más por un internet peor que el de sus pares en el resto del mundo, y casi nadie estaba construyendo pensando primero en ellas.</p>
+          <p class="quote">Todo el mundo en Latinoamérica merece un internet tan rápido y seguro como el de cualquier otro lugar del mundo.</p>
+        </div>
+        <div class="card">
+          <h3>EdgeUno</h3>
+          <p class="meta">Fundador y CEO · 2018 → hoy · Miami</p>
+          <ul class="lines">
+            <li><b>Conectividad.</b> Enlaces rápidos y confiables entre las Américas y el resto del mundo.</li>
+            <li><b>Edge computing.</b> Edge computing, bare metal, nube y GPU, cerca de quienes los usan.</li>
+            <li><b>Seguridad.</b> Protección DDoS y seguridad integradas en la red desde el principio.</li>
+          </ul>
+          <div class="facts">
+            <span><b>8</b> países</span>
+            <span><b>AS7195</b> <a href="https://asrank.caida.org/asns/7195">CAIDA AS Rank ↗</a></span>
+            <span><b>4</b> adquisiciones</span>
+            <a href="https://edgeuno.com/">edgeuno.com ↗</a>
+          </div>
+        </div>
+      </div>
+      <details class="card lead">
+        <summary>Mi forma de liderar</summary>
+        <ul>
+          <li><b>Primero la confianza, después la velocidad.</b> La velocidad solo funciona cuando la gente confía en el plan y en los demás. Primero resuelvo la confianza y luego avanzamos lo más rápido posible.</li>
+          <li><b>Exigencia alta, apoyo visible.</b> Le exijo mucho a mi equipo, y ellos deben ver que yo les respondo igual: con tiempo, herramientas y respaldo.</li>
+          <li><b>Hacerse cargo vale más que pedir permiso.</b> Quien está más cerca de un problema debe hacerse cargo. Mi trabajo es que pueda hacerlo, que quiera hacerlo y que sepa que tiene permiso.</li>
+          <li><b>Equivocarse por primera vez es parte de aprender.</b> Un error nuevo nos enseña. Repetir el mismo error es un problema de proceso, y arreglarlo le corresponde al liderazgo.</li>
+        </ul>
+      </details>
+    </section>
+    <section id="projects" class="quick-tools">
+      <div class="sh"><h2>Pruebe mis herramientas</h2></div>
     <div class="try">
-      <form action="https://pq.akcin.net/" method="get">
+      <form id="p-pq" action="https://pq.akcin.net/" method="get">
         <label for="try-pq">¿Su dominio está listo para los computadores cuánticos?</label>
         <p class="hint">PQ Ready revisa su sitio web, cada servidor detrás de él, el correo y el DNS, y le dice qué corregir.</p>
         <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required><button type="submit">Revisar</button></div>
       </form>
-      <form action="https://miami.akcin.net/mtr/" method="get">
+      <form id="p-menzil" action="https://miami.akcin.net/mtr/" method="get">
         <label for="try-mtr">¿Por dónde pasa su tráfico?</label>
         <p class="hint">Menzil traza la ruta desde Miami y pone cada salto en un mapa, con la evidencia de dónde está.</p>
         <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required><button type="submit">Trazar</button></div>
       </form>
+      <article class="card map-tool" id="p-piri">
+        <h3>¿Dónde llegan los cables a tierra?</h3>
+        <p class="hint">Explora los cables submarinos, centros de datos y puntos de intercambio de internet en el mapa de piri. Empieza por una ciudad que conozcas.</p>
+        <a href="https://piri.akcin.net/" class="btn primary">Abrir piri ↗</a>
+      </article>
     </div>
-    </div>
-
+    <p class="alltools"><a href="/es/tools/">Ver las 13 herramientas →</a></p>
+    <details class="tool-guide">
+    <summary>Sigue un paquete desde casa hasta el servidor</summary>
     <div class="routebox">
     <p class="jcap"><b>De su casa al servidor.</b> Elija una herramienta para ver qué hace en el recorrido.</p>
     <div class="jwrap">
@@ -742,13 +823,20 @@
     <a class="clock" href="#p-zamantp"><code>zamantp</code><span>mantiene en hora cada reloj del camino, para que los certificados, el DNSSEC y los registros sean confiables</span></a>
     </div>
 
-  </div>
-
-  <div class="wrap">
-
-<nav aria-label="Mehmet Akcin" class="card"><a href="/es/teaching/">Clases</a> · <a href="/es/speaker/">Kit para eventos</a> · <a href="/es/impact/">Impacto del código abierto</a> · <a href="/es/patents/">Patentes</a> · <a href="/es/research/">Notas de investigación</a> · <a href="/es/behind-the-internet/">Behind the Internet</a></nav>
-    <section id="writing-latest" class="reveal">
-      <div class="sh"><span class="num">01</span><h2>Lo más reciente</h2><span class="cmd">$ ls ~/blog</span></div>
+    <ul class="tlist">          <li class="trow" id="p-derbent"><a href="/es/tools/derbent/"><code>Derbent</code><span>Un chequeo BGP para cualquier ASN, IP o prefijo</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
+          <li class="trow" id="p-deha"><a href="/es/tools/deha/"><code>DEHA</code><span>Un juego de lógica que hice para mis hijos</span></a><b class="led na" title="Juego de lógica"><span class="vh">Juego de lógica</span></b></li>
+          <li class="trow" id="p-ferman"><a href="/es/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo con DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
+          <li class="trow" id="p-peyk"><a href="/es/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo que valida DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
+          <li class="trow" id="p-zamantp"><a href="/es/tools/zamantp/"><code>Zamantp</code><span>Servidor NTP con Network Time Security</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
+          <li class="trow" id="p-sancak"><a href="/es/tools/sancak/"><code>Sancak</code><span>Speaker BGP solo de anuncios para anycast</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
+          <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
+          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
+          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
+          <li class="trow" id="p-bekchi"><a href="/es/tools/bekchi/"><code>Bekchi</code><span>Revisa cada aparato de la red de la casa (Mac)</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li></ul>
+    </details>
+    </section>
+        <section id="writing-latest" class="reveal">
+      <div class="sh"><span class="num">02</span><h2>Lo más reciente</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/es/blog/derbent-chequeo-bgp/">
           <time datetime="2026-12-13">13 de diciembre de 2026 · 6 min de lectura</time>
@@ -769,91 +857,33 @@
           <span class="more">Leer →</span>
         </a>
       </div>
-      <p class="allposts-row"><a class="allposts" href="/es/blog/">Todos los artículos →</a> · <a class="allposts" href="/es/press/">Prensa</a></p>
+      <p class="allposts-row"><a class="allposts" href="/es/blog/">Todos los artículos →</a> · <a href="/es/research/">Notas de investigación</a> · <a href="/es/behind-the-internet/">Behind the Internet</a></p>
     </section>
 
-    <section id="projects">
-      <!-- The tools list is generated from content/projects.json. Add or change tools there. -->
-      <div class="sh"><span class="num">02</span><h2>Herramientas</h2><p>Todo aquí es gratis, y todo menos Bekchi y DEHA es de código abierto. Los nombres vienen de la historia otomana, donde cada palabra cumplía más o menos la misma función.</p></div>
-      <div class="feats">
-        <article class="feat card" id="p-pq">
-          <div class="fhead"><code>PQ Ready</code><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></div>
-          <p>Chequeo poscuántico para cualquier dominio</p>
-          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">Abrir PQ Ready</a><a class="btn" href="/es/tools/pq/">Detalles<span class="vh"> (PQ Ready)</span></a></div>
-        </article>
-        <article class="feat card" id="p-piri">
-          <div class="fhead"><code>piri</code><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></div>
-          <p>Un mapa de cables submarinos, centros de datos e IX</p>
-          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">Abrir piri</a><a class="btn" href="/es/tools/piri/">Detalles<span class="vh"> (piri)</span></a></div>
-        </article>
-        <article class="feat card" id="p-bekchi">
-          <div class="fhead"><code>Bekchi</code><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></div>
-          <p>Revisa cada aparato de la red de la casa (Mac)</p>
-          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Descargar para Mac<span class="vh"> (Bekchi)</span></a><a class="btn" href="/es/tools/bekchi/">Detalles<span class="vh"> (Bekchi)</span></a></div>
-        </article>
-      </div>
-      <div class="tgroups">
-      <div class="tgroup">
-        <h3>En la web</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-menzil"><a href="/es/tools/menzil/"><code>Menzil</code><span>Un traceroute visual sobre un mapa</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
-          <li class="trow" id="p-derbent"><a href="/es/tools/derbent/"><code>Derbent</code><span>Un chequeo BGP para cualquier ASN, IP o prefijo</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
-          <li class="trow" id="p-deha"><a href="/es/tools/deha/"><code>DEHA</code><span>Un juego de lógica que hice para mis hijos</span></a><b class="led na" title="Juego de lógica"><span class="vh">Juego de lógica</span></b></li>
-        </ul>
-      </div>
-      <div class="tgroup">
-        <h3>El kit anycast</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-ferman"><a href="/es/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo con DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
-          <li class="trow" id="p-peyk"><a href="/es/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo que valida DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
-          <li class="trow" id="p-zamantp"><a href="/es/tools/zamantp/"><code>Zamantp</code><span>Servidor NTP con Network Time Security</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
-          <li class="trow" id="p-sancak"><a href="/es/tools/sancak/"><code>Sancak</code><span>Speaker BGP solo de anuncios para anycast</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
-        </ul>
-      </div>
-      <div class="tgroup">
-        <h3>En tus servidores</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
-          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
-          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
-        </ul>
-      </div>
-      </div>
-      <p class="alltools"><a href="/es/tools/">Ver las 13 herramientas →</a></p>
 
+    <section id="speaking">
+      <div class="sh"><h2>Charlas y clases</h2></div>
+      <div class="invitation">
+        <div>
+          <h3>¿Qué pasa cuando escribes un nombre de dominio?</h3>
+          <p>Me gusta empezar con un rastreo en vivo desde Miami. Seguimos el paquete, cuestionamos lo que muestra el mapa y descubrimos qué nos falta por ver.</p>
+          <p>Doy clases en universidades sin cobrar honorarios. Para conferencias y podcasts, cuéntame quiénes asistirán y qué pregunta les gustaría resolver.</p>
+        </div>
+        <div class="invite-links">
+          <a class="btn primary" href="https://mehmet.edgeuno.com">Invítame a hablar →</a>
+          <a href="/es/teaching/">Ver cinco temas de clase →</a>
+          <a href="/es/speaker/">Kit de conferencista y foto →</a>
+          <a href="/es/talks/">Charlas y entrevistas anteriores →</a>
+        </div>
+      </div>
+    </section>
       <div class="earlier">
         <div class="card" id="patents">
           <h3>10 patentes otorgadas en EE. UU.</h3>
           <p class="meta">Figuro como inventor en 10 patentes estadounidenses cuyo titular es Microsoft Technology Licensing. Los títulos aparecen en inglés, tal como se registraron.</p>
-          <details>
-            <summary>Ver las 10 patentes</summary>
-            <div class="pat-group">Mitigación de ataques de red</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
-            </ul>
-            <div class="pat-group">Seguridad DNS</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
-            </ul>
-            <div class="pat-group">Operación de DNS</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
-            </ul>
-            <div class="pat-group">Distribución de contenido</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
-            </ul>
-          </details>
+          <p><a href="/es/patents/">Ver las 10 patentes →</a></p>
         </div>
       </div>
-    </section>
-
     <section id="contributions">
       <div class="sh">
         <span class="num">03</span><h2>Aportes al software libre</h2>
@@ -864,62 +894,21 @@
           <div class="project-info"><h3>Smokestack</h3>
           <p class="meta">Monitoreo de latencia</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155"><b>#155</b></a> Hice obligatorio revisar las mediciones afectadas y dar una aprobación explícita antes de que la retención por categoría pueda borrar datos históricos.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Hice que los errores de purga se informen por cada destino, sin cambiar cuánto tiempo se guardan los datos.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152"><b>#152</b></a> Hice que se cuenten todos los tiempos de espera al programar sondeos que corren uno tras otro.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151"><b>#151</b></a> Hice que las ediciones de categoría inválidas y los reinicios masivos se reviertan antes de avisar a las sondas.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150"><b>#150</b></a> Hice que las gráficas y las ventanas de disponibilidad usen el periodo de retención configurado.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149"><b>#149</b></a> Hice que se guarden los cambios de ruta y esquema HTTP al editar un destino.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148"><b>#148</b></a> Hice que cada eco ICMP se cuente una sola vez y tenga su propio tiempo de espera.</li>
-          </ul>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155"><b>#155</b></a> Hice obligatorio revisar las mediciones afectadas y dar una aprobación explícita antes de que la retención por categoría pueda borrar datos históricos.</li></ul>
         </article>
         <article class="card">
           <div class="project-info"><h3>BGPKIT Parser</h3>
           <p class="meta">Datos de enrutamiento BGP</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Corregí la codificación de atributos BGP largos y de rutas IPv6 con un siguiente salto IPv4.</li>
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Conservé el atributo ATOMIC_AGGREGATE al reconstruir actualizaciones BGP a partir de registros procesados.</li>
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393"><b>#393</b></a> Evité que se alteraran los prefijos IPv4 e IPv6 cuando MP_REACH no indica el siguiente salto.</li>
-          </ul>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Corregí la codificación de atributos BGP largos y de rutas IPv6 con un siguiente salto IPv4.</li></ul>
         </article>
         <article class="card">
           <div class="project-info"><h3>LibreNMS</h3>
           <p class="meta">Monitoreo de redes</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Corregí los filtros de la API de facturación que ignoraban el valor cero en el ID del cliente o la referencia.</li>
-            <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Agregué la detección automática del uso de memoria en equipos Huawei YunShan.</li>
-          </ul>
+            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Corregí los filtros de la API de facturación que ignoraban el valor cero en el ID del cliente o la referencia.</li></ul>
         </article>
-      </div>
-      <p class="inreview">Pendientes al 18 de diciembre: 24 pull requests abiertos en 17 repositorios de terceros, entre ellos el SDK de Go de Anthropic, Go, quiche y Pingora de Cloudflare, FRRouting, GoBGP, Apache Traffic Server, hyperglass, Prometheus y RIPE Atlas. Son propuestas de cambio, no aportes ya integrados. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Ver los pull requests abiertos</a></p>
-      <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Ver los aportes integrados en GitHub →</a>
-    </section>
-    <section id="work">
-      <div class="sh"><span class="num">04</span><h2>EdgeUno, mi trabajo de día</h2></div>
-      <div class="job">
-        <div class="card">
-          <h3>EdgeUno</h3>
-          <p class="meta">Fundador y CEO · 2018 → hoy · Miami</p>
-          <p>EdgeUno es una compañía de tecnología. Les vendemos conectividad, edge computing y seguridad a empresas de todas las Américas, para que su internet sea tan rápido y confiable como en cualquier parte del mundo.</p>
-          <ul class="lines">
-            <li><b>Conectividad.</b> Enlaces rápidos y confiables entre las Américas y el resto del mundo.</li>
-            <li><b>Edge computing.</b> Edge computing, bare metal, nube y GPU, cerca de quienes los usan.</li>
-            <li><b>Seguridad.</b> Protección DDoS y seguridad integradas en la red desde el principio.</li>
-          </ul>
-          <div class="facts">
-            <span><b>8</b> países</span>
-            <span><b>AS7195</b> <a href="https://asrank.caida.org/asns/7195">puesto 19 del mundo en CAIDA ↗</a></span>
-            <span><b>4</b> adquisiciones</span>
-            <a href="https://edgeuno.com/">edgeuno.com ↗</a>
-          </div>
-        </div>
-        <div class="card why">
-          <h3>Por qué fundé EdgeUno</h3>
-          <p>Tengo queratocono, una condición de los ojos que adelgaza y deforma la córnea. Hace años fui a Colombia buscando una cura. Mientras buscaba respuestas, me encontraba una y otra vez con otra cosa: internet era lentísimo.</p>
-          <p>Soy ingeniero, así que empecé a preguntarme por qué. La respuesta era sencilla y frustrante: las empresas en Latinoamérica pagaban más por un internet peor que el de sus pares en el resto del mundo, y casi nadie estaba construyendo pensando primero en ellas.</p>
-          <p class="quote">Todo el mundo en Latinoamérica merece un internet tan rápido y seguro como el de cualquier otro lugar del mundo.</p>
-        </div>
-      </div>
+      </div><p><a href="/es/impact/">Ver todos los aportes →</a></p></section>
       <div class="card advisor" id="aib">
         <div>
           <h3>Asesor del CEO de AIB Data Centers</h3>
@@ -928,19 +917,8 @@
           <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
         </div>
       </div>
-      <details class="card lead">
-        <summary>Mi forma de liderar</summary>
-        <ul>
-          <li><b>Primero la confianza, después la velocidad.</b> La velocidad solo funciona cuando la gente confía en el plan y en los demás. Primero resuelvo la confianza y luego avanzamos lo más rápido posible.</li>
-          <li><b>Exigencia alta, apoyo visible.</b> Le exijo mucho a mi equipo, y ellos deben ver que yo les respondo igual: con tiempo, herramientas y respaldo.</li>
-          <li><b>Hacerse cargo vale más que pedir permiso.</b> Quien está más cerca de un problema debe hacerse cargo. Mi trabajo es que pueda hacerlo, que quiera hacerlo y que sepa que tiene permiso.</li>
-          <li><b>Equivocarse por primera vez es parte de aprender.</b> Un error nuevo nos enseña. Repetir el mismo error es un problema de proceso, y arreglarlo le corresponde al liderazgo.</li>
-        </ul>
-      </details>
-    </section>
-
     <section id="path">
-      <div class="sh"><span class="num">05</span><h2>Trayectoria</h2></div>
+      <div class="sh"><span class="num">04</span><h2>Trayectoria</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3><a href="/es/talks/">IX.PR ↗</a></h3><span class="when">Fundador · Puerto Rico</span><p>Fundó IX.PR, el primer punto de intercambio de internet (IXP) del Caribe.</p></li>
         <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>Ayudé a desplegar anycast en L-root y formé parte del equipo original de diseño de DNSSEC para la raíz. El 16 de junio de 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. <a href="/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/">Mi relato y los videos →</a></p></li>
@@ -952,7 +930,7 @@
     </section>
 
     <section id="about">
-      <div class="sh"><span class="num">06</span><h2>Sobre mí</h2></div>
+      <div class="sh"><span class="num">05</span><h2>Sobre mí</h2></div>
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Biografía corta, puede copiarla para presentaciones y programas de eventos</div>
@@ -982,7 +960,7 @@
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="num">07</span><h2>Contacto</h2></div>
+      <div class="sh"><span class="num">06</span><h2>Contacto</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Comentarios sobre proyectos</h3><p>¿Encontró un error o quiere una función nueva? Abra un issue en la página del proyecto en GitHub.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Agende una reunión conmigo</h3><p>Preguntas sobre infraestructura en las Américas, una charla en su universidad o conferencia, o una conversación franca si está construyendo en infraestructura.</p><strong>mehmet.edgeuno.com ↗</strong></a>
@@ -1002,7 +980,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T03:12+00:00">2026-12-19 03:12 UTC</time> · v1.193</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T03:28+00:00">2026-12-19 03:28 UTC</time> · v1.195</span>
   </div>
 </footer>
 

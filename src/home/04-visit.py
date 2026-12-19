@@ -1,0 +1,16 @@
+T = [
+    ("Speaking and teaching", "Konuşmalar ve dersler", "Charlas y clases", "Palestras e aulas"),
+    ("What happens when you type a domain name?", "Bir alan adı yazdığınızda ne olur?", "¿Qué pasa cuando escribes un nombre de dominio?", "O que acontece quando você digita um nome de domínio?"),
+    ("I like to start with a live trace from Miami. We follow the packet, challenge what the map tells us and work out what we still can’t see.",
+     "Miami’den canlı bir rota takibiyle başlamayı seviyorum. Paketi izliyor, haritanın gösterdiklerini sorguluyor ve neleri hâlâ göremediğimizi birlikte keşfediyoruz.",
+     "Me gusta empezar con un rastreo en vivo desde Miami. Seguimos el paquete, cuestionamos lo que muestra el mapa y descubrimos qué nos falta por ver.",
+     "Gosto de começar com um rastreamento ao vivo a partir de Miami. Seguimos o pacote, questionamos o que o mapa mostra e descobrimos o que ainda não conseguimos ver."),
+    ("I give guest lectures at universities without a speaking fee. For conferences and podcasts, tell me who’s listening and one question they’d like answered.",
+     "Üniversitelerde konuk eğitmen olarak ücretsiz ders veriyorum. Konferans ve podcast davetlerinde dinleyicileri ve yanıtını merak ettikleri bir soruyu paylaşın.",
+     "Doy clases en universidades sin cobrar honorarios. Para conferencias y podcasts, cuéntame quiénes asistirán y qué pregunta les gustaría resolver.",
+     "Dou aulas como convidado em universidades sem cobrar cachê. Para palestras e podcasts, conte quem vai ouvir e que pergunta o público gostaria de esclarecer."),
+    ("Invite me to speak →", "Konuşmaya davet et →", "Invítame a hablar →", "Convide-me para falar →"),
+    ("Explore five class topics →", "Beş ders konusuna göz at →", "Ver cinco temas de clase →", "Ver cinco temas de aula →"),
+    ("Speaker kit and headshot →", "Konuşmacı dosyası ve fotoğraf →", "Kit de conferencista y foto →", "Kit do palestrante e foto →"),
+    ("Past talks and interviews →", "Geçmiş konuşmalar ve röportajlar →", "Charlas y entrevistas anteriores →", "Palestras e entrevistas anteriores →"),
+]

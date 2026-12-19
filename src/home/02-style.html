@@ -317,7 +317,6 @@
   .proof strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; color: var(--ink); }
   .proof span { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
   .quick-tools { margin-top: 36px; }
-  .quick-tools h2 { font-size: 20px; letter-spacing: -.35px; margin: 0 0 12px; }
   .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
   .quick-tools .try .row { margin-top: auto; }
@@ -501,4 +500,43 @@
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
+  /* Homepage reading order and featured projects */
+  .proof { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .proof a { justify-content:flex-start }
+  #work { padding-top:56px }
+  .founder { align-items:stretch }
+  .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
+  .founder .why p:first-child { margin-top:0 }
+  .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
+  .quick-tools { margin-top:0 }
+  .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
+  .quick-tools .map-tool h3 { font-size:18px; margin:0 0 4px }
+  .map-tool .btn { margin-top:auto }
+  .tool-guide { border-block:1px solid var(--line); margin-top:20px }
+  .tool-guide summary { cursor:pointer; font-weight:600; padding:16px 0 }
+  .tool-guide .routebox { margin:0 0 20px }
+  .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius:18px }
+  .invitation h3 { font-size:clamp(22px,2.4vw,30px); line-height:1.18; margin:0 }
+  .invitation p { color:var(--muted); margin:14px 0 0 }
+  .invite-links { display:grid; justify-items:start; gap:12px; border-left:1px solid var(--line); padding-left:32px }
+  .invite-links a { overflow-wrap:anywhere }
+  .invite-links a:not(.btn) { text-decoration:underline; text-underline-offset:4px }
+  .earlier { grid-template-columns:1fr; margin-top:32px }
+  .earlier .card { display:flex; align-items:baseline; gap:8px 24px; flex-wrap:wrap }
+  .earlier .card > * { margin:0 }
+  #contributions { padding-top:44px }
+  #contributions .lines { grid-template-columns:1fr }
+  #contributions .card { padding:16px 20px }
+  @media(max-width:920px) {
+    .quick-tools .try { grid-template-columns:1fr }
+    .proof { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .proof li:nth-child(odd) { border-left:0 }
+    .proof li:nth-child(n+3) { border-top:1px solid var(--line) }
+    .proof li a { display:flex; padding:14px; align-items:flex-start }
+    .proof li:nth-child(2) { border-top:0 }
+    .founder .why { padding:0 }
+    .invitation { grid-template-columns:1fr; gap:22px }
+    .invite-links { padding:0; border:0 }
+  }
 </style>

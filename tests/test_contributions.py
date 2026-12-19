@@ -1,4 +1,4 @@
-"""Keep the same upstream pull requests on each published homepage."""
+"""Check the homepage selection and complete localized contribution records."""
 
 import re
 import unittest
@@ -20,7 +20,12 @@ class ContributionTests(unittest.TestCase):
         for language in ("", "tr", "es", "pt"):
             with self.subTest(language=language):
                 page = (ROOT / language / "index.html").read_text(encoding="utf-8")
-                self.assertIn('href="#contributions"', page)
+                self.assertIn('href="' + ("/" + language if language else "") + '/#contributions"', page)
                 self.assertEqual(page.count('id="contributions"'), 1)
                 section = page.split('id="contributions"', 1)[1].split("</section>", 1)[0]
-                self.assertEqual(re.findall(pattern, section), links)
+                highlights = re.findall(pattern, section)
+                self.assertEqual(len(highlights), 3)
+                self.assertTrue(set(highlights).issubset(links))
+                self.assertEqual(len({link.split("/pull/")[0] for link in highlights}), 3)
+                full = (ROOT / language / "impact/index.html").read_text(encoding="utf-8")
+                self.assertEqual(re.findall(pattern, full), links)

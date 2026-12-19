@@ -221,7 +221,7 @@ def writing_block(l, posts):
       <div class="posts">
 {chr(10).join(cards)}
       </div>
-      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> · <a class="allposts" href="{PRESS[l]}">{u['press']}</a></p>
+      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> · {profile.link(LANGS[l]["prefix"], l, "research")} · {profile.link(LANGS[l]["prefix"], l, "behind-the-internet")}</p>
     </section>
 
 '''
@@ -273,7 +273,7 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-18T21:50:00-05:00"
+PROFILE_MODIFIED = "2026-12-19T03:25:00+00:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
@@ -308,9 +308,14 @@ def build_home(posts):
         commands = [dict(t=profile.local(l, labels), k=slug, h=prefix + slug + "/", s="/" + slug)
                     for slug, labels in profile.LABELS.items() if slug != "patents"]
         s = s.replace("%%PROFILE_COMMANDS%%", ", ".join(json.dumps(item, ensure_ascii=False) for item in commands) + ",")
-        links = " · ".join(profile.link(prefix, l, slug) for slug in profile.LABELS)
-        s = s.replace("%%PROFILELINKS%%", f'<nav aria-label="Mehmet Akcin" class="card">{links}</nav>')
-        s = s.replace("%%TEACH%%", f'<a class="btn" href="{prefix}teaching/">{profile.local(l, profile.LABELS["teaching"])} →</a>')
+        story = next(p for p in posts if p["id"] == journal.FEATURE)
+        s = (s.replace("%%PREFIX%%", prefix)
+             .replace("%%CEREMONY%%", story["langs"][l]["path"])
+             .replace("%%TOOL_COUNT%%", str(len(PROJ["tools"])))
+             .replace("%%TOOLS_URL%%", prefix + "tools/")
+             .replace("%%ALL_TOOLS%%", projects.all_tools_label(PROJ, l)))
+        invite = profile.local(l, ("Speaking &amp; teaching", "Konuşmalar ve dersler", "Charlas y clases", "Palestras e aulas"))
+        s = s.replace("%%TEACH%%", f'<a class="btn" href="#speaking">{invite} →</a>')
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
@@ -324,7 +329,8 @@ def build_home(posts):
         s = re.sub(r'<span class="num">\d\d</span>', nx, s)
         assert "%%" not in s, f"unfilled placeholder in {l}"
         pages[l] = s
-        write(paths[l] + "index.html", s)
+        # Keep complete records for the impact and patents pages.
+        write(paths[l] + "index.html", profile.home_highlights(s, prefix, l))
     return pages
 
 # ---------------------------------------------------------------- blog pages
