@@ -1,0 +1,136 @@
+{
+  "as_of": "2026-12-19",
+  "open": [
+    {
+      "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
+    },
+    {
+      "url": "https://github.com/anthropics/anthropic-sdk-go/pull/510"
+    },
+    {
+      "url": "https://github.com/apache/trafficserver/pull/14365"
+    },
+    {
+      "url": "https://github.com/bgp/bgpq4/pull/145"
+    },
+    {
+      "url": "https://github.com/bgp/bgpq4/pull/146"
+    },
+    {
+      "url": "https://github.com/cloudflare/pingora/pull/1215"
+    },
+    {
+      "url": "https://github.com/cloudflare/quiche/pull/2998"
+    },
+    {
+      "url": "https://github.com/FRRouting/frr/pull/24868"
+    },
+    {
+      "url": "https://github.com/FRRouting/frr/pull/24869"
+    },
+    {
+      "url": "https://github.com/FRRouting/frr/pull/24870"
+    },
+    {
+      "url": "https://github.com/golang/go/pull/84123"
+    },
+    {
+      "url": "https://github.com/h2o/quicly/pull/819"
+    },
+    {
+      "url": "https://github.com/hickory-dns/hickory-dns/pull/4311"
+    },
+    {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/829"
+    },
+    {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/830"
+    },
+    {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/831"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21726"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21727"
+    },
+    {
+      "url": "https://github.com/m3047/shodohflo/pull/18"
+    },
+    {
+      "url": "https://github.com/openprovider/Openprovider-WHMCS-domains/pull/610"
+    },
+    {
+      "url": "https://github.com/openprovider/Openprovider-WHMCS-domains/pull/611"
+    },
+    {
+      "url": "https://github.com/osquery/osquery/pull/9441"
+    },
+    {
+      "url": "https://github.com/osrg/gobgp/pull/4023"
+    },
+    {
+      "url": "https://github.com/paghiper/whmcs/pull/179"
+    },
+    {
+      "url": "https://github.com/prometheus/blackbox_exporter/pull/1769"
+    },
+    {
+      "url": "https://github.com/RIPE-NCC/ripe-atlas-tools/pull/261"
+    },
+    {
+      "url": "https://github.com/rsyslog/rsyslog/pull/8308"
+    }
+  ],
+  "merged": [
+    {
+      "url": "https://github.com/bgpkit/bgpkit-parser/pull/393",
+      "title": "fix(encoder): preserve MP_REACH prefixes when the next hop is absent"
+    },
+    {
+      "url": "https://github.com/bgpkit/bgpkit-parser/pull/394",
+      "title": "fix(encoder): preserve ATOMIC_AGGREGATE in MRT updates"
+    },
+    {
+      "url": "https://github.com/bgpkit/bgpkit-parser/pull/395",
+      "title": "fix(encoder): size MRT attributes and scope NEXT_HOP to IPv4"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21725",
+      "title": "Discover memory usage on Huawei YunShan devices"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21728",
+      "title": "Honor zero customer IDs and references in the billing API v0"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/148",
+      "title": "Count each ICMP echo once and enforce its own timeout"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/149",
+      "title": "Persist HTTP path and scheme changes when editing a target"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/150",
+      "title": "Use configured retention for graphs and availability windows"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/151",
+      "title": "Roll back invalid category edits and bulk resets before notifying probes"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/152",
+      "title": "Account for every timeout when scheduling serial probes"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/153",
+      "title": "Report per-target purge errors without changing retention policy"
+    },
+    {
+      "url": "https://github.com/nkglfr/smokestack/pull/155",
+      "title": "Require a counted preview before applying category retention"
+    }
+  ]
+}
