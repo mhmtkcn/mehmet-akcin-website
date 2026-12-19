@@ -1,19 +1,5 @@
 <script>
 (function () {
-  var menu = document.getElementById('menu-toggle');
-  var nav = document.getElementById('section-links');
-  menu.addEventListener('click', function () {
-    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
-  });
-  document.addEventListener('click', function (event) {
-    if (!menu.contains(event.target)) menu.setAttribute('aria-expanded', 'false');
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-      menu.setAttribute('aria-expanded', 'false');
-      if (nav.contains(document.activeElement)) menu.focus();
-    }
-  });
   var root = document.documentElement;
   try { document.getElementById('y').textContent = new Date().getFullYear(); } catch (e) {}
   try { console.log('%c$ whoami\n%cmehmet · builds pq, menzil, ferman, peyk, zamantp, sancak → https://github.com/mhmtkcn', 'color:#8b97a6;font-family:monospace', 'color:#8aa4ff;font-family:monospace;font-size:13px'); } catch (e) {}
@@ -77,6 +63,7 @@
   /* ---------- command palette: Cmd/Ctrl+K or "/" ---------- */
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
+    %%PROFILE_COMMANDS%%
     { t: 'Check a domain with PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Trace a route with Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
     { t: 'Check routing with Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },

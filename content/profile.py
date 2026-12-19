@@ -158,3 +158,31 @@ def render(l, prefix, home, posts, root):
               "Em junho de 2010 conduzi a primeira cerimônia da chave raiz do DNS em produção. Ao ver a gravação, repare nas pausas. Quem confere o próximo passo? Quem pode interromper o processo? Antes da próxima mudança em produção, pergunte à pessoa mais nova da equipe como ela faria para interrompê-la.")) + article("ceremony") + take(r'(<details class="card lead">.*?</details>)'),
         button("RSS",prefix+"feed.xml") + button("Blog",prefix+"blog/"))
     return pages
+
+SEARCH_TITLES = {
+    'teaching': ('Guest Lectures on DNS, BGP and Internet Infrastructure', 'DNS, BGP ve internet altyapısı dersleri', 'Clases sobre DNS, BGP e infraestructura de internet', 'Aulas sobre DNS, BGP e infraestrutura da internet'),
+    'speaker': ('Internet Infrastructure Speaker Kit', 'Konuşmacı dosyası, biyografi ve sunum konuları', 'Kit de conferencista y temas de charlas', 'Kit do palestrante e temas de palestras'),
+    'impact': ('Open Source Contributions and Impact', 'Açık kaynak projelerine katkılar', 'Contribuciones a proyectos de código abierto', 'Contribuições para projetos de código aberto'),
+    'patents': ('10 US Patents in DNS, Security and Content Delivery', 'DNS ve ağ güvenliği alanında 10 ABD patenti', '10 patentes de EE. UU. sobre DNS y redes', '10 patentes dos EUA sobre DNS e redes'),
+    'research': ('Research Notes on BGP, Data Centers and AI', 'BGP, veri merkezleri ve yapay zekâ araştırmaları', 'Investigación sobre BGP, centros de datos e IA', 'Pesquisa sobre BGP, data centers e IA'),
+    'behind-the-internet': ('Behind the Internet | Engineering and Leadership', 'Behind the Internet | Mühendislik ve liderlik', 'Behind the Internet | Ingeniería y liderazgo', 'Behind the Internet | Engenharia e liderança'),
+}
+
+SEARCH_DESCRIPTIONS = {
+    'teaching': ('Invite Mehmet Akcin to teach a university class on DNS, BGP, network design or founding EdgeUno. Explore five sessions built around real decisions.',
+                 'Mehmet Akcin’i DNS, BGP, ağ tasarımı veya EdgeUno’nun kuruluşu üzerine konuk ders vermeye davet edin. Beş ders konusunu inceleyin.',
+                 'Invita a Mehmet Akcin a tu universidad. Elige entre cinco clases sobre DNS, BGP, diseño de redes y la creación de EdgeUno.',
+                 'Convide Mehmet Akcin para uma aula na sua universidade. Escolha entre cinco temas sobre DNS, BGP, redes e a criação da EdgeUno.'),
+    'speaker': ('Download Mehmet Akcin’s biography, headshot and five talk topics for conferences, university events and podcasts. Browse past talks and request a date.',
+                'Mehmet Akcin’in biyografisini, fotoğrafını ve beş konuşma konusunu indirin. Geçmiş konuşmaları inceleyin ve etkinliğiniz için tarih önerin.',
+                'Descarga la biografía, la foto y cinco temas de Mehmet Akcin para conferencias y podcasts. Consulta sus charlas anteriores y propón una fecha.',
+                'Baixe a biografia, a foto e cinco temas de Mehmet Akcin para eventos e podcasts. Veja palestras anteriores e proponha uma data.'),
+    'impact': ('Explore Mehmet Akcin’s merged contributions to Smokestack, BGPKIT Parser and LibreNMS, with original pull requests, articles and patents.',
+               'Mehmet Akcin’in Smokestack, BGPKIT Parser ve LibreNMS projelerine kabul edilen katkılarını, yazılarını ve patentlerini inceleyin.',
+               'Consulta los aportes de Mehmet Akcin a Smokestack, BGPKIT Parser y LibreNMS con enlaces a los cambios aceptados, artículos y patentes.',
+               'Confira as contribuições de Mehmet Akcin para Smokestack, BGPKIT Parser e LibreNMS, com links para alterações aceitas, artigos e patentes.'),
+    'patents': ('Browse ten US patents naming Mehmet Akcin as an inventor, covering DNS security, cache management, network attack mitigation and content delivery.',
+                'Mehmet Akcin’in buluş sahibi olduğu DNS güvenliği, önbellek yönetimi, ağ saldırılarını önleme ve içerik dağıtımı konulu on ABD patentini inceleyin.',
+                'Explora diez patentes estadounidenses de Mehmet Akcin sobre seguridad DNS, gestión de caché, mitigación de ataques y distribución de contenido.',
+                'Conheça dez patentes dos EUA de Mehmet Akcin sobre segurança do DNS, cache, mitigação de ataques e distribuição de conteúdo.'),
+}

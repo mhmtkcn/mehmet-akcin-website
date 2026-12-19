@@ -57,6 +57,30 @@ def check_csp(context, base):
     return len(pages)
 
 
+def check_menu(page, base, prefix, width):
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(base + prefix + "impact/")
+    page.evaluate("document.fonts.ready")
+    menu = page.locator("#menu-toggle")
+    nav = page.locator("#section-links")
+    if width <= 1120:
+        menu.click()
+    expect(nav).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (prefix, width)
+    for group in nav.locator("details").all():
+        toggle = group.locator("summary")
+        toggle.click()
+        expect(group.locator("a").first).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(toggle).to_be_focused()
+        expect(group.locator("a").first).to_be_hidden()
+    nav.locator("summary").nth(1).click()
+    nav.locator('a[href$="/teaching/"]').click()
+    expect(page).to_have_url(base + prefix + "teaching/")
+    if width <= 1120:
+        expect(nav).to_be_hidden()
+
+
 def check_home(page, directory, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto((ROOT / directory / "index.html").as_uri())
@@ -91,6 +115,8 @@ if __name__ == "__main__":
         # The accessibility checker is injected as an inline script, which the pages' own policy correctly blocks.
         page = browser.new_context(bypass_csp=True).new_page()
         for language in (".", "tr", "es", "pt"):
+            for viewport in (375, 1121, 1440):
+                check_menu(page, base, "" if language == "." else language + "/", viewport)
             for viewport in (390, 1363):
                 check_home(page, language, viewport)
         for scheme in ("light", "dark"):
