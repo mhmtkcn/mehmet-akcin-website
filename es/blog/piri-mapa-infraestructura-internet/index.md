@@ -93,6 +93,10 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 ## Qué ha cambiado
 
+- **1.1.2, 19 de diciembre de 2026.** Ya nadie puede dejarte fuera de tu cuenta. Antes, ocho contraseñas incorrectas para un mismo usuario, enviadas desde cualquier lugar, lo bloqueaban durante 15 minutos. Ahora el navegador desde el que ya has iniciado sesión tiene su propio límite. Si llegan muchos intentos a la vez, los que sobran reciben enseguida un aviso de que el servicio está ocupado.
+
+- **1.1.1, 19 de diciembre de 2026.** El perfil de una red sigue a la vista al abrirla, aunque tengas desplegada la lista de lo que hay en el mapa. Y si eliges el mapa plano nada más cargar la página, el globo inicial ya no deshace tu elección.
+
 - **1.1.0, 19 de diciembre de 2026.** Al abrir una red o un país se quita el sitio que tenías elegido, y Borrar deja el enlace limpio. El mapa se abre como globo desde el principio y lo sigue siendo al cambiar entre Día y Noche. El panel de una red indica cuántos de sus sitios declarados están en el mapa, por ejemplo 274 de 287. La capa de población se desvanece al acercarte a una ciudad, la barra de escala ya no sale cortada y South American Crossing figura con Cirion Technologies como propietario.
 
 - **1.0.16, 19 de diciembre de 2026.** El botón Atrás vuelve a funcionar: al abrir una red, un país o un cable se añade un paso al historial del navegador, así que Atrás te lleva a lo que estabas viendo antes. La búsqueda de redes ya no se queda con resultados viejos, encuentra números AS escritos con ceros a la izquierda y trata los acentos igual que la búsqueda principal.
