@@ -93,6 +93,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 ## Qué ha cambiado
 
+- **1.0.16, 19 de diciembre de 2026.** El botón Atrás vuelve a funcionar: al abrir una red, un país o un cable se añade un paso al historial del navegador, así que Atrás te lleva a lo que estabas viendo antes. La búsqueda de redes ya no se queda con resultados viejos, encuentra números AS escritos con ceros a la izquierda y trata los acentos igual que la búsqueda principal.
+
 - **1.0.15, 18 de diciembre de 2026.** La búsqueda, los contadores y los filtros están listos antes. Hasta ahora esperaban a que terminara de cargar el mapa de fondo, aunque sus datos ya hubieran llegado. Con una conexión lenta eso ahorra unos segundos.
 
 - **1.0.14, 18 de diciembre de 2026.** El mapa aparece mucho más rápido. Los cables, los centros de datos y los puntos de intercambio solo se dibujaban cuando el mapa de fondo había terminado de cargar. Ahora se dibujan primero, en cuanto la página está lista: en una prueba con una conexión de 10 Mbps aparecieron en unos 1,5 segundos en lugar de 6. El archivo que alimenta la búsqueda y los filtros también pesa cerca de un 40% menos.

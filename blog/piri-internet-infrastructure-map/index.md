@@ -93,6 +93,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+- **1.0.16, December 19, 2026.** The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.
+
 - **1.0.15, December 18, 2026.** Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.
 
 - **1.0.14, December 18, 2026.** The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.

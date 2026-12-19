@@ -93,6 +93,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 ## O que mudou
 
+- **1.0.16, 19 de dezembro de 2026.** O botão Voltar funciona de novo: abrir uma rede, um país ou um cabo adiciona um passo ao histórico do navegador, então Voltar leva você ao que estava vendo antes. A busca de redes não fica mais presa a resultados antigos, encontra números AS digitados com zeros à esquerda e trata os acentos do mesmo jeito que a busca principal.
+
 - **1.0.15, 18 de dezembro de 2026.** A busca, os contadores e os filtros ficam prontos mais cedo. Antes eles esperavam o mapa de fundo terminar de carregar, mesmo quando os dados já tinham chegado. Em uma conexão lenta, isso economiza alguns segundos.
 
 - **1.0.14, 18 de dezembro de 2026.** O mapa aparece muito mais rápido. Os cabos, os data centers e os pontos de troca de tráfego só eram desenhados depois que o mapa de fundo terminava de carregar. Agora eles são desenhados primeiro, assim que a página fica pronta: em um teste com uma conexão de 10 Mbps, apareceram em cerca de 1,5 segundo em vez de 6. O arquivo que alimenta a busca e os filtros também ficou uns 40% menor.

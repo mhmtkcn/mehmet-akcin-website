@@ -93,6 +93,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 ## Neler değişti?
 
+- **1.0.16, 19 Aralık 2026.** Geri düğmesi yeniden çalışıyor: bir ağ, ülke ya da kablo açtığınızda tarayıcı geçmişine bir adım ekleniyor, böylece Geri sizi az önce baktığınız yere götürüyor. Ağ araması da artık eski sonuçlarla karışmıyor, başında sıfır olan AS numaralarını buluyor ve aksanlı harfleri ana aramayla aynı şekilde eşleştiriyor.
+
 - **1.0.15, 18 Aralık 2026.** Arama, sayılar ve filtreler artık daha erken hazır. Eskiden verileri gelmiş olsa bile arka plan haritasının yüklenmesini bekliyorlardı. Yavaş bir bağlantıda bu birkaç saniye kazandırıyor.
 
 - **1.0.14, 18 Aralık 2026.** Harita artık çok daha çabuk açılıyor. Kablolar, veri merkezleri ve internet değişim noktaları eskiden ancak arka plan haritası tamamen yüklendikten sonra çiziliyordu. Şimdi sayfa hazır olur olmaz ilk onlar çiziliyor: 10 Mbps’lik bir bağlantıyla yapılan testte 6 saniye yerine yaklaşık 1,5 saniyede göründüler. Aramayı ve filtreleri besleyen dosya da yaklaşık %40 küçüldü.

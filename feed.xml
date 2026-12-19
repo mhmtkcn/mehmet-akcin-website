@@ -411,6 +411,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>What’s changed</h2>
 <ul>
+<li><b>1.0.16, December 19, 2026.</b> The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.</li>
 <li><b>1.0.15, December 18, 2026.</b> Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.</li>
 <li><b>1.0.14, December 18, 2026.</b> The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.</li>
 <li><b>1.0.13, December 18, 2026.</b> Two additions. A new “Population density” option in “Map views” shades the land by people per km², using the European Commission’s GHSL estimate for 2025. It sits under the cables and data centers, so you can see where the infrastructure is against where people live. piri also has optional sign-in now, for features that will need an account later. Nothing on the map needs one today. Accounts are by invite or approval, and piri keeps only a username and a password hash, with no email address.</li>
