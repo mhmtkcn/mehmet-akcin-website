@@ -1,0 +1,51 @@
+    <section id="projects" class="quick-tools">
+      <div class="sh"><h2>Try my tools</h2></div>
+    <div class="try">
+      <form id="p-pq" action="https://pq.akcin.net/" method="get">
+        <label for="try-pq">Is your domain ready for quantum computers?</label>
+        <p class="hint">PQ Ready checks your website, every server behind it, email and DNS, then tells you what to fix.</p>
+        <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required><button type="submit">Check</button></div>
+      </form>
+      <form id="p-menzil" action="https://miami.akcin.net/mtr/" method="get">
+        <label for="try-mtr">Where does your traffic go?</label>
+        <p class="hint">Menzil traces the route from Miami and puts every hop on a map, with the evidence for where it is.</p>
+        <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required><button type="submit">Trace</button></div>
+      </form>
+      <article class="card map-tool" id="p-piri">
+        <h3>Where do the cables land?</h3>
+        <p class="hint">Explore piri’s map of submarine cables, data centers and internet exchanges. Start with a city you know.</p>
+        <a href="https://piri.akcin.net/" class="btn primary">Open piri ↗</a>
+      </article>
+    </div>
+    <p class="alltools"><a href="%%TOOLS_URL%%">%%ALL_TOOLS%% →</a></p>
+    <details class="tool-guide">
+    <summary>Follow a packet from home to server</summary>
+    <div class="routebox">
+    <p class="jcap"><b>From home to server.</b> Choose a tool to see what it does along the way.</p>
+    <div class="jwrap">
+    <ol class="journey" aria-label="Where each tool sits on the path a request takes">
+      <li class="jz" style="--n:1"><span class="jzl">at home</span><ol>
+        <li style="--i:0"><a href="#p-bekchi"><code>bekchi</code><span>watches the devices</span></a></li></ol></li>
+      <li class="jz" style="--n:2"><span class="jzl">finding the server</span><ol>
+        <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
+        <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li></ol></li>
+      <li class="jz" style="--n:3"><span class="jzl">getting there</span><ol>
+        <li style="--i:3"><a href="#p-sancak"><code>sancak</code><span>announces the route</span></a></li>
+        <li style="--i:4"><a href="#p-derbent"><code>derbent</code><span>checks the route</span></a></li>
+        <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
+      <li class="jz" style="--n:1"><span class="jzl">on the wire</span><ol>
+        <li style="--i:6"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
+      <li class="jz" style="--n:3"><span class="jzl">at the server</span><ol>
+        <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
+        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li>
+        <li style="--i:9"><a href="#p-nabiz"><code>nabiz</code><span>takes its pulse</span></a></li></ol></li>
+    </ol>
+    <span class="pkt" aria-hidden="true"></span>
+    </div>
+    <a class="clock" href="#p-zamantp"><code>zamantp</code><span>keeps every clock on the path in step, so certificates, DNSSEC and logs can be trusted</span></a>
+    </div>
+
+    %%PROJECTS%%
+    </details>
+    </section>
+    %%WRITING%%

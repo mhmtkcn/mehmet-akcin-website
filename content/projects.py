@@ -97,39 +97,15 @@ def row(t, lang, prefix):
             f'<code>{esc(t["name"])}</code><span>{esc(t["tagline"][lang])}</span></a>{led(t, lang)}</li>')
 
 
-def feature(t, lang, prefix):
-    primary = next((a for a in t["links"] if a["primary"]), None)
-    first = (f'<a class="btn primary" href="{esc(primary["href"][lang])}">{_named(primary["label"][lang], t["name"])}</a>'
-             if primary else "")
-    return f"""        <article class="feat card" id="p-{t['slug']}">
-          <div class="fhead"><code>{esc(t['name'])}</code>{led(t, lang)}</div>
-          <p>{esc(t['tagline'][lang])}</p>
-          <div class="plinks">{first}<a class="btn" href="{tool_path(prefix, t['slug'])}">{_named(_t('details', lang), t['name'])}</a></div>
-        </article>"""
+def all_tools_label(data, lang):
+    return _t("all", lang).format(n=len(data["tools"]))
 
 
 def home_section(data, lang, prefix):
-    by_slug = {t["slug"]: t for t in data["tools"]}
-    feats = "\n".join(feature(by_slug[s], lang, prefix) for s in data["featured"])
-    groups = []
-    for g in data["groups"]:
-        rows = [row(t, lang, prefix) for t in data["tools"] if t["group"] == g["id"] and t["slug"] not in data["featured"]]
-        if rows:
-            groups.append(f"""      <div class="tgroup">
-        <h3>{esc(g['title'][lang])}</h3>
-        <ul class="tlist">
-{chr(10).join(rows)}
-        </ul>
-      </div>""")
-    n = len(data["tools"])
-    return f"""<div class="sh"><span class="num">01</span><h2>{esc(data['section']['title'][lang])}</h2><p>{data['section']['intro'][lang]}</p></div>
-      <div class="feats">
-{feats}
-      </div>
-      <div class="tgroups">
-{chr(10).join(groups)}
-      </div>
-      <p class="alltools"><a href="{prefix}tools/">{_t('all', lang).format(n=n)} →</a></p>"""
+    """Keep existing project fragments in the expandable packet guide."""
+    rows = [row(tool, lang, prefix) for tool in data["tools"]
+            if tool["slug"] not in {"pq", "menzil", "piri"}]
+    return '<ul class="tlist">' + "\n".join(rows) + '</ul>'
 
 
 def index_body(data, lang, prefix):

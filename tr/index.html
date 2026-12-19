@@ -59,7 +59,7 @@
   "name": "Mehmet Akcin | EdgeUno Kurucusu ve CEO’su",
   "inLanguage": "tr",
   "dateCreated": "2026-12-03T15:14:54-05:00",
-  "dateModified": "2026-12-18T21:50:00-05:00",
+  "dateModified": "2026-12-19T03:25:00+00:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://mehmet.akcin.net/#person",
@@ -415,7 +415,6 @@
   .proof strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; color: var(--ink); }
   .proof span { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
   .quick-tools { margin-top: 36px; }
-  .quick-tools h2 { font-size: 20px; letter-spacing: -.35px; margin: 0 0 12px; }
   .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
   .quick-tools .try .row { margin-top: auto; }
@@ -599,6 +598,45 @@
     .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
+  /* Homepage reading order and featured projects */
+  .proof { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .proof a { justify-content:flex-start }
+  #work { padding-top:56px }
+  .founder { align-items:stretch }
+  .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
+  .founder .why p:first-child { margin-top:0 }
+  .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
+  .quick-tools { margin-top:0 }
+  .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
+  .quick-tools .map-tool h3 { font-size:18px; margin:0 0 4px }
+  .map-tool .btn { margin-top:auto }
+  .tool-guide { border-block:1px solid var(--line); margin-top:20px }
+  .tool-guide summary { cursor:pointer; font-weight:600; padding:16px 0 }
+  .tool-guide .routebox { margin:0 0 20px }
+  .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius:18px }
+  .invitation h3 { font-size:clamp(22px,2.4vw,30px); line-height:1.18; margin:0 }
+  .invitation p { color:var(--muted); margin:14px 0 0 }
+  .invite-links { display:grid; justify-items:start; gap:12px; border-left:1px solid var(--line); padding-left:32px }
+  .invite-links a { overflow-wrap:anywhere }
+  .invite-links a:not(.btn) { text-decoration:underline; text-underline-offset:4px }
+  .earlier { grid-template-columns:1fr; margin-top:32px }
+  .earlier .card { display:flex; align-items:baseline; gap:8px 24px; flex-wrap:wrap }
+  .earlier .card > * { margin:0 }
+  #contributions { padding-top:44px }
+  #contributions .lines { grid-template-columns:1fr }
+  #contributions .card { padding:16px 20px }
+  @media(max-width:920px) {
+    .quick-tools .try { grid-template-columns:1fr }
+    .proof { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .proof li:nth-child(odd) { border-left:0 }
+    .proof li:nth-child(n+3) { border-top:1px solid var(--line) }
+    .proof li a { display:flex; padding:14px; align-items:flex-start }
+    .proof li:nth-child(2) { border-top:0 }
+    .founder .why { padding:0 }
+    .invitation { grid-template-columns:1fr; gap:22px }
+    .invite-links { padding:0; border:0 }
+  }
 </style>
 
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
@@ -692,31 +730,74 @@
         <div class="cta">
           <a class="btn primary" href="#projects">Araçlarımı keşfedin</a>
           <a class="btn" href="#work">EdgeUno’daki çalışmalarım</a>
-          <a class="btn" href="/tr/teaching/">Dersler →</a>
+          <a class="btn" href="#speaking">Konuşmalar ve dersler →</a>
         </div>
       </div>
     </div>
     <ul class="proof">
-      <li><a href="#path"><strong>2010</strong><span>İlk üretim DNS kök anahtar töreni</span></a></li>
-      <li><a href="#patents"><strong>10</strong><span>Tescilli ABD patenti</span></a></li>
-      <li><a href="#contributions"><strong>Açık kaynak</strong><span>Ana koda dahil edilen katkılar</span></a></li>
+      <li><a href="#path"><strong>20+</strong><span>Yılı aşkın internet altyapısı deneyimi</span></a></li>
+      <li><a href="/tr/patents/"><strong>10</strong><span>Tescilli ABD patenti</span></a></li>
+      <li><a href="#projects"><strong>13</strong><span>Ücretsiz araç</span></a></li>
+      <li><a href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/"><strong>2010</strong><span>İlk üretim DNS kök anahtar töreni</span></a></li>
     </ul>
-    <div class="quick-tools">
-      <h2>Araçlarımı deneyin</h2>
+  </div>
+  <div class="wrap">
+    <section id="work">
+      <div class="sh"><span class="num">01</span><h2>EdgeUno’yu neden kurdum</h2></div>
+      <div class="job founder">
+        <div class="card why">
+          <p>Bende keratokonus var; korneayı incelten ve şeklini bozan bir göz hastalığı. Yıllar önce tedavi aramak için Kolombiya’ya gittim. Orada cevap ararken sürekli başka bir şeyle karşılaştım: internet inanılmaz yavaştı.</p>
+          <p>Mühendisim; doğal olarak nedenini sorgulamaya başladım. Cevap basit ama can sıkıcıydı. Latin Amerika’daki şirketler, dünyanın başka yerlerindeki benzerlerinden daha kötü internete daha fazla para ödüyordu ve bu bölgeyi önceliğine alan şirket yok denecek kadar azdı.</p>
+          <p class="quote">Latin Amerika’daki herkes, dünyanın her yerindeki kadar hızlı ve güvenli bir interneti hak ediyor.</p>
+        </div>
+        <div class="card">
+          <h3>EdgeUno</h3>
+          <p class="meta">Kurucu ve CEO · 2018 → bugün · Miami</p>
+          <ul class="lines">
+            <li><b>Bağlantı.</b> Amerika kıtası ile dünyanın geri kalanı arasında hızlı ve güvenilir bağlantılar.</li>
+            <li><b>Edge bilişim.</b> Edge bilişim, bare metal, bulut ve GPU; kullanan insanlara yakın.</li>
+            <li><b>Güvenlik.</b> DDoS koruması ve güvenlik, en baştan ağın içine yerleşik.</li>
+          </ul>
+          <div class="facts">
+            <span><b>8</b> ülke</span>
+            <span><b>AS7195</b> <a href="https://asrank.caida.org/asns/7195">CAIDA AS Rank ↗</a></span>
+            <span><b>4</b> satın alma</span>
+            <a href="https://edgeuno.com/">edgeuno.com ↗</a>
+          </div>
+        </div>
+      </div>
+      <details class="card lead">
+        <summary>Liderlik anlayışım</summary>
+        <ul>
+          <li><b>Önce güven, sonra hız.</b> Hız ancak insanlar plana ve birbirine güvendiğinde işe yarar. Önce güveni sağlarım, sonra olabildiğince hızlı ilerleriz.</li>
+          <li><b>Yüksek standart, görünür destek.</b> Ekibimden çok şey beklerim. Karşılığında zamanımı, imkânları ve desteğimi en az o kadar verdiğimi görebilmeliler.</li>
+          <li><b>Sahiplenmek, izin beklemekten iyidir.</b> Sorunun en yakınındaki kişi o sorunun sahibi olmalı. Benim işim, bunu yapabilecek donanımda olmalarını, istekli olmalarını ve buna yetkileri olduğunu bilmelerini sağlamak.</li>
+          <li><b>Yeni hatalar öğrenmenin bedelidir.</b> İlk kez yapılan hata öğrenmenin parçasıdır. Aynı hata iki kez yapılıyorsa sorun süreçtedir ve onu düzeltmek liderliğin işidir.</li>
+        </ul>
+      </details>
+    </section>
+    <section id="projects" class="quick-tools">
+      <div class="sh"><h2>Araçlarımı deneyin</h2></div>
     <div class="try">
-      <form action="https://pq.akcin.net/" method="get">
+      <form id="p-pq" action="https://pq.akcin.net/" method="get">
         <label for="try-pq">Alan adınız kuantum bilgisayarlara hazır mı?</label>
         <p class="hint">PQ Ready web sitenizi, arkasındaki her sunucuyu, e-postanızı ve DNS’inizi kontrol eder, sonra neyi düzeltmeniz gerektiğini söyler.</p>
         <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required><button type="submit">Kontrol et</button></div>
       </form>
-      <form action="https://miami.akcin.net/mtr/" method="get">
+      <form id="p-menzil" action="https://miami.akcin.net/mtr/" method="get">
         <label for="try-mtr">Trafiğiniz nereden geçiyor?</label>
         <p class="hint">Menzil rotayı Miami’den izler ve her atlamayı, nerede olduğunun kanıtıyla birlikte haritaya koyar.</p>
         <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required><button type="submit">İzle</button></div>
       </form>
+      <article class="card map-tool" id="p-piri">
+        <h3>Denizaltı kabloları nerede karaya çıkıyor?</h3>
+        <p class="hint">piri haritasında denizaltı kablolarını, veri merkezlerini ve internet değişim noktalarını keşfedin. Bildiğiniz bir şehirden başlayın.</p>
+        <a href="https://piri.akcin.net/" class="btn primary">piri’yi aç ↗</a>
+      </article>
     </div>
-    </div>
-
+    <p class="alltools"><a href="/tr/tools/">13 aracın hepsini gör →</a></p>
+    <details class="tool-guide">
+    <summary>Bir paketin evden sunucuya yolculuğunu izle</summary>
     <div class="routebox">
     <p class="jcap"><b>Evden sunucuya.</b> Yol boyunca hangi aracın ne işe yaradığını görmek için adına dokunun.</p>
     <div class="jwrap">
@@ -742,13 +823,20 @@
     <a class="clock" href="#p-zamantp"><code>zamantp</code><span>yol üzerindeki her saati aynı ayarda tutar; sertifikalara, DNSSEC’e ve kayıtlara güvenilebilsin diye</span></a>
     </div>
 
-  </div>
-
-  <div class="wrap">
-
-<nav aria-label="Mehmet Akcin" class="card"><a href="/tr/teaching/">Dersler</a> · <a href="/tr/speaker/">Konuşmacı dosyası</a> · <a href="/tr/impact/">Açık kaynak katkıları</a> · <a href="/tr/patents/">Patentler</a> · <a href="/tr/research/">Araştırma notları</a> · <a href="/tr/behind-the-internet/">Behind the Internet</a></nav>
-    <section id="writing-latest" class="reveal">
-      <div class="sh"><span class="num">01</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
+    <ul class="tlist">          <li class="trow" id="p-derbent"><a href="/tr/tools/derbent/"><code>Derbent</code><span>Her ASN, IP veya prefix için BGP kontrolü</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
+          <li class="trow" id="p-deha"><a href="/tr/tools/deha/"><code>DEHA</code><span>Çocuklarım için yaptığım bir mantık oyunu</span></a><b class="led na" title="Mantık oyunu"><span class="vh">Mantık oyunu</span></b></li>
+          <li class="trow" id="p-ferman"><a href="/tr/tools/ferman/"><code>Ferman DNS</code><span>DNSSEC destekli yetkili DNS sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
+          <li class="trow" id="p-peyk"><a href="/tr/tools/peyk/"><code>Peyk DNS</code><span>DNSSEC doğrulayan özyinelemeli DNS çözümleyici</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
+          <li class="trow" id="p-zamantp"><a href="/tr/tools/zamantp/"><code>Zamantp</code><span>Network Time Security destekli NTP sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
+          <li class="trow" id="p-sancak"><a href="/tr/tools/sancak/"><code>Sancak</code><span>Anycast için yalnızca duyuru yapan BGP konuşmacısı</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
+          <li class="trow" id="p-kalkan"><a href="/tr/tools/kalkan/"><code>Kalkan</code><span>Linux ve BSD sunucular için dikkatli sıkılaştırma</span></a><b class="led na" title="Kendi şifrelemesi yok"><span class="vh">Kendi şifrelemesi yok</span></b></li>
+          <li class="trow" id="p-hekim"><a href="/tr/tools/hekim/"><code>Hekim</code><span>Linux sunucuları kritik CVE’lere karşı yamalı tutar</span></a><b class="led ready" title="Post-kuantuma hazır"><span class="vh">Post-kuantuma hazır</span></b></li>
+          <li class="trow" id="p-nabiz"><a href="/tr/tools/nabiz/"><code>Nabız</code><span>Linux sunucular için sağlık bekçisi</span></a><b class="led ready" title="Post-kuantuma hazır"><span class="vh">Post-kuantuma hazır</span></b></li>
+          <li class="trow" id="p-bekchi"><a href="/tr/tools/bekchi/"><code>Bekchi</code><span>Ev ağınızdaki her cihazı kontrol eder (Mac)</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li></ul>
+    </details>
+    </section>
+        <section id="writing-latest" class="reveal">
+      <div class="sh"><span class="num">02</span><h2>Son yazılar</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/tr/blog/derbent-bgp-kontrolu/">
           <time datetime="2026-12-13">13 Aralık 2026 · 5 dk okuma</time>
@@ -769,91 +857,33 @@
           <span class="more">Oku →</span>
         </a>
       </div>
-      <p class="allposts-row"><a class="allposts" href="/tr/blog/">Tüm yazılar →</a> · <a class="allposts" href="/tr/press/">Basın</a></p>
+      <p class="allposts-row"><a class="allposts" href="/tr/blog/">Tüm yazılar →</a> · <a href="/tr/research/">Araştırma notları</a> · <a href="/tr/behind-the-internet/">Behind the Internet</a></p>
     </section>
 
-    <section id="projects">
-      <!-- The tools list is generated from content/projects.json. Add or change tools there. -->
-      <div class="sh"><span class="num">02</span><h2>Araçlar</h2><p>Buradaki her şey ücretsiz; Bekchi ve DEHA dışındakilerin hepsi açık kaynak. İsimler Osmanlı tarihinden geliyor; her kelime aşağı yukarı aynı işi görüyordu.</p></div>
-      <div class="feats">
-        <article class="feat card" id="p-pq">
-          <div class="fhead"><code>PQ Ready</code><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></div>
-          <p>Her alan adı için kuantum sonrası hazırlık testi</p>
-          <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">PQ Ready’yi aç</a><a class="btn" href="/tr/tools/pq/">Ayrıntılar<span class="vh"> (PQ Ready)</span></a></div>
-        </article>
-        <article class="feat card" id="p-piri">
-          <div class="fhead"><code>piri</code><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></div>
-          <p>Denizaltı kabloları, veri merkezleri ve IX’lerin haritası</p>
-          <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">piri’yi aç</a><a class="btn" href="/tr/tools/piri/">Ayrıntılar<span class="vh"> (piri)</span></a></div>
-        </article>
-        <article class="feat card" id="p-bekchi">
-          <div class="fhead"><code>Bekchi</code><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></div>
-          <p>Ev ağınızdaki her cihazı kontrol eder (Mac)</p>
-          <div class="plinks"><a class="btn primary" href="/bekchi/Bekchi-mac.zip">Mac için indir<span class="vh"> (Bekchi)</span></a><a class="btn" href="/tr/tools/bekchi/">Ayrıntılar<span class="vh"> (Bekchi)</span></a></div>
-        </article>
-      </div>
-      <div class="tgroups">
-      <div class="tgroup">
-        <h3>Web’de</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-menzil"><a href="/tr/tools/menzil/"><code>Menzil</code><span>Haritada görsel traceroute</span></a><b class="led na" title="Kendi şifrelemesi yok"><span class="vh">Kendi şifrelemesi yok</span></b></li>
-          <li class="trow" id="p-derbent"><a href="/tr/tools/derbent/"><code>Derbent</code><span>Her ASN, IP veya prefix için BGP kontrolü</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
-          <li class="trow" id="p-deha"><a href="/tr/tools/deha/"><code>DEHA</code><span>Çocuklarım için yaptığım bir mantık oyunu</span></a><b class="led na" title="Mantık oyunu"><span class="vh">Mantık oyunu</span></b></li>
-        </ul>
-      </div>
-      <div class="tgroup">
-        <h3>Anycast seti</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-ferman"><a href="/tr/tools/ferman/"><code>Ferman DNS</code><span>DNSSEC destekli yetkili DNS sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
-          <li class="trow" id="p-peyk"><a href="/tr/tools/peyk/"><code>Peyk DNS</code><span>DNSSEC doğrulayan özyinelemeli DNS çözümleyici</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
-          <li class="trow" id="p-zamantp"><a href="/tr/tools/zamantp/"><code>Zamantp</code><span>Network Time Security destekli NTP sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
-          <li class="trow" id="p-sancak"><a href="/tr/tools/sancak/"><code>Sancak</code><span>Anycast için yalnızca duyuru yapan BGP konuşmacısı</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
-        </ul>
-      </div>
-      <div class="tgroup">
-        <h3>Sunucularınızda</h3>
-        <ul class="tlist">
-          <li class="trow" id="p-kalkan"><a href="/tr/tools/kalkan/"><code>Kalkan</code><span>Linux ve BSD sunucular için dikkatli sıkılaştırma</span></a><b class="led na" title="Kendi şifrelemesi yok"><span class="vh">Kendi şifrelemesi yok</span></b></li>
-          <li class="trow" id="p-hekim"><a href="/tr/tools/hekim/"><code>Hekim</code><span>Linux sunucuları kritik CVE’lere karşı yamalı tutar</span></a><b class="led ready" title="Post-kuantuma hazır"><span class="vh">Post-kuantuma hazır</span></b></li>
-          <li class="trow" id="p-nabiz"><a href="/tr/tools/nabiz/"><code>Nabız</code><span>Linux sunucular için sağlık bekçisi</span></a><b class="led ready" title="Post-kuantuma hazır"><span class="vh">Post-kuantuma hazır</span></b></li>
-        </ul>
-      </div>
-      </div>
-      <p class="alltools"><a href="/tr/tools/">13 aracın hepsini gör →</a></p>
 
+    <section id="speaking">
+      <div class="sh"><h2>Konuşmalar ve dersler</h2></div>
+      <div class="invitation">
+        <div>
+          <h3>Bir alan adı yazdığınızda ne olur?</h3>
+          <p>Miami’den canlı bir rota takibiyle başlamayı seviyorum. Paketi izliyor, haritanın gösterdiklerini sorguluyor ve neleri hâlâ göremediğimizi birlikte keşfediyoruz.</p>
+          <p>Üniversitelerde konuk eğitmen olarak ücretsiz ders veriyorum. Konferans ve podcast davetlerinde dinleyicileri ve yanıtını merak ettikleri bir soruyu paylaşın.</p>
+        </div>
+        <div class="invite-links">
+          <a class="btn primary" href="https://mehmet.edgeuno.com">Konuşmaya davet et →</a>
+          <a href="/tr/teaching/">Beş ders konusuna göz at →</a>
+          <a href="/tr/speaker/">Konuşmacı dosyası ve fotoğraf →</a>
+          <a href="/tr/talks/">Geçmiş konuşmalar ve röportajlar →</a>
+        </div>
+      </div>
+    </section>
       <div class="earlier">
         <div class="card" id="patents">
           <h3>Tescilli 10 ABD patenti</h3>
           <p class="meta">Hak sahibi Microsoft Technology Licensing olan 10 ABD patentinde buluş sahibi olarak adım geçiyor. Patent adları, tescil edildikleri İngilizce hâliyle verilmiştir.</p>
-          <details>
-            <summary>10 patentin tamamını görün</summary>
-            <div class="pat-group">Ağ saldırılarını önleme</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
-            </ul>
-            <div class="pat-group">DNS güvenliği</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
-            </ul>
-            <div class="pat-group">DNS operasyonları</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
-            </ul>
-            <div class="pat-group">İçerik dağıtımı</div>
-            <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
-            </ul>
-          </details>
+          <p><a href="/tr/patents/">10 patentin tamamını görün →</a></p>
         </div>
       </div>
-    </section>
-
     <section id="contributions">
       <div class="sh">
         <span class="num">03</span><h2>Açık kaynak projelerine katkılarım</h2>
@@ -864,62 +894,21 @@
           <div class="project-info"><h3>Smokestack</h3>
           <p class="meta">Gecikme izleme</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155"><b>#155</b></a> Kategori saklama ayarları geçmiş verileri silmeden önce etkilenecek ölçümlerin önizlenmesini ve açık onay verilmesini zorunlu kıldım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153"><b>#153</b></a> Saklama süresini değiştirmeden, temizleme hatalarının her hedef için ayrı raporlanmasını sağladım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152"><b>#152</b></a> Art arda çalışan ölçümler planlanırken her zaman aşımının hesaba katılmasını sağladım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151"><b>#151</b></a> Geçersiz kategori düzenlemelerinin ve toplu sıfırlamaların, ölçüm ajanlarına haber verilmeden önce geri alınmasını sağladım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150"><b>#150</b></a> Grafiklerin ve erişilebilirlik pencerelerinin ayarlanan saklama süresini kullanmasını sağladım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149"><b>#149</b></a> Bir hedef düzenlendiğinde HTTP yolu ve şema değişikliklerinin kaydedilmesini sağladım.</li>
-            <li><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148"><b>#148</b></a> Her ICMP yankısının yalnızca bir kez sayılmasını ve kendi zaman aşımına sahip olmasını sağladım.</li>
-          </ul>
+            <li><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155"><b>#155</b></a> Kategori saklama ayarları geçmiş verileri silmeden önce etkilenecek ölçümlerin önizlenmesini ve açık onay verilmesini zorunlu kıldım.</li></ul>
         </article>
         <article class="card">
           <div class="project-info"><h3>BGPKIT Parser</h3>
           <p class="meta">BGP yönlendirme verileri</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Uzun BGP özniteliklerinin ve sonraki atlama adresi IPv4 olan IPv6 rotalarının kodlanmasını düzelttim.</li>
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394"><b>#394</b></a> Ayrıştırılan kayıtlardan BGP güncellemeleri oluşturulurken ATOMIC_AGGREGATE özniteliğinin kaybolmasını önledim.</li>
-            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393"><b>#393</b></a> MP_REACH içinde sonraki atlama adresi olmadığında IPv4 ve IPv6 öneklerinin bozulmasını önledim.</li>
-          </ul>
+            <li><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395"><b>#395</b></a> Uzun BGP özniteliklerinin ve sonraki atlama adresi IPv4 olan IPv6 rotalarının kodlanmasını düzelttim.</li></ul>
         </article>
         <article class="card">
           <div class="project-info"><h3>LibreNMS</h3>
           <p class="meta">Ağ izleme</p></div>
           <ul class="lines">
-            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Faturalama API’sinde müşteri numarası veya referans değeri sıfır olduğunda filtrelerin çalışmasını sağladım.</li>
-            <li><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725"><b>#21725</b></a> Huawei YunShan cihazlarında bellek kullanımının otomatik olarak algılanmasını sağladım.</li>
-          </ul>
+            <li><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728"><b>#21728</b></a> Faturalama API’sinde müşteri numarası veya referans değeri sıfır olduğunda filtrelerin çalışmasını sağladım.</li></ul>
         </article>
-      </div>
-      <p class="inreview">Henüz açık (18 Aralık): Anthropic’in Go SDK’sı, Go, Cloudflare’in quiche ve Pingora projeleri, FRRouting, GoBGP, Apache Traffic Server, hyperglass, Prometheus ve RIPE Atlas dahil 17 bağımsız depoda 24 pull request. Bunlar önerilen değişiklikler; henüz ana koda dahil edilmedi. <a href="https://github.com/search?q=is%3Apr+is%3Aopen+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">İncelemedeki pull request’leri gör</a></p>
-      <a class="allposts" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">GitHub’da kabul edilen katkılarımı gör →</a>
-    </section>
-    <section id="work">
-      <div class="sh"><span class="num">04</span><h2>EdgeUno, asıl işim</h2></div>
-      <div class="job">
-        <div class="card">
-          <h3>EdgeUno</h3>
-          <p class="meta">Kurucu ve CEO · 2018 → bugün · Miami</p>
-          <p>EdgeUno bir teknoloji şirketi. Amerika kıtasındaki işletmelere bağlantı, edge bilişim ve güvenlik sağlıyoruz; böylece internetleri dünyanın her yerindeki kadar hızlı ve güvenilir oluyor.</p>
-          <ul class="lines">
-            <li><b>Bağlantı.</b> Amerika kıtası ile dünyanın geri kalanı arasında hızlı ve güvenilir bağlantılar.</li>
-            <li><b>Edge bilişim.</b> Edge bilişim, bare metal, bulut ve GPU; kullanan insanlara yakın.</li>
-            <li><b>Güvenlik.</b> DDoS koruması ve güvenlik, en baştan ağın içine yerleşik.</li>
-          </ul>
-          <div class="facts">
-            <span><b>8</b> ülke</span>
-            <span><b>AS7195</b> <a href="https://asrank.caida.org/asns/7195">CAIDA’da dünya 19.’su ↗</a></span>
-            <span><b>4</b> satın alma</span>
-            <a href="https://edgeuno.com/">edgeuno.com ↗</a>
-          </div>
-        </div>
-        <div class="card why">
-          <h3>EdgeUno’yu neden kurdum</h3>
-          <p>Bende keratokonus var; korneayı incelten ve şeklini bozan bir göz hastalığı. Yıllar önce tedavi aramak için Kolombiya’ya gittim. Orada cevap ararken sürekli başka bir şeyle karşılaştım: internet inanılmaz yavaştı.</p>
-          <p>Mühendisim; doğal olarak nedenini sorgulamaya başladım. Cevap basit ama can sıkıcıydı. Latin Amerika’daki şirketler, dünyanın başka yerlerindeki benzerlerinden daha kötü internete daha fazla para ödüyordu ve bu bölgeyi önceliğine alan şirket yok denecek kadar azdı.</p>
-          <p class="quote">Latin Amerika’daki herkes, dünyanın her yerindeki kadar hızlı ve güvenli bir interneti hak ediyor.</p>
-        </div>
-      </div>
+      </div><p><a href="/tr/impact/">Tüm katkıları gör →</a></p></section>
       <div class="card advisor" id="aib">
         <div>
           <h3>AIB Data Centers CEO Danışmanı</h3>
@@ -928,19 +917,8 @@
           <a class="tkr" href="https://finance.yahoo.com/quote/AIB/" rel="noopener"><b>AIB</b> NYSE American ↗</a>
         </div>
       </div>
-      <details class="card lead">
-        <summary>Liderlik anlayışım</summary>
-        <ul>
-          <li><b>Önce güven, sonra hız.</b> Hız ancak insanlar plana ve birbirine güvendiğinde işe yarar. Önce güveni sağlarım, sonra olabildiğince hızlı ilerleriz.</li>
-          <li><b>Yüksek standart, görünür destek.</b> Ekibimden çok şey beklerim. Karşılığında zamanımı, imkânları ve desteğimi en az o kadar verdiğimi görebilmeliler.</li>
-          <li><b>Sahiplenmek, izin beklemekten iyidir.</b> Sorunun en yakınındaki kişi o sorunun sahibi olmalı. Benim işim, bunu yapabilecek donanımda olmalarını, istekli olmalarını ve buna yetkileri olduğunu bilmelerini sağlamak.</li>
-          <li><b>Yeni hatalar öğrenmenin bedelidir.</b> İlk kez yapılan hata öğrenmenin parçasıdır. Aynı hata iki kez yapılıyorsa sorun süreçtedir ve onu düzeltmek liderliğin işidir.</li>
-        </ul>
-      </details>
-    </section>
-
     <section id="path">
-      <div class="sh"><span class="num">05</span><h2>Kariyer</h2></div>
+      <div class="sh"><span class="num">04</span><h2>Kariyer</h2></div>
       <ol class="hops">
         <li><span class="n">1</span><h3><a href="/tr/talks/">IX.PR ↗</a></h3><span class="when">Kurucu · Porto Riko</span><p>Karayipler’in ilk internet değişim noktası IX.PR’ı kurdu.</p></li>
         <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>L-root’u anycast’e geçiren ekipte ve kök DNSSEC sisteminin ilk tasarım ekibinde yer aldım. 16 Haziran 2010’da DNS kök bölgesinde kullanılacak ilk KSK’yı ürettiğimiz töreni yönettim. <a href="/tr/blog/dns-kok-anahtarini-urettigimiz-gun/">O gün ve tören kayıtları →</a></p></li>
@@ -952,7 +930,7 @@
     </section>
 
     <section id="about">
-      <div class="sh"><span class="num">06</span><h2>Hakkımda</h2></div>
+      <div class="sh"><span class="num">05</span><h2>Hakkımda</h2></div>
       <div class="about">
         <div class="card bio clamp" id="bio">
           <div class="k">Kısa biyografi; tanıtımlar ve etkinlik programları için kopyalayabilirsiniz</div>
@@ -982,7 +960,7 @@
     </section>
 
     <section id="contact">
-      <div class="sh"><span class="num">07</span><h2>İletişim</h2></div>
+      <div class="sh"><span class="num">06</span><h2>İletişim</h2></div>
       <div class="hello-links">
         <a class="card" href="https://github.com/mhmtkcn"><h3>Proje geri bildirimi</h3><p>Bir hata mı buldunuz, bir özellik mi istiyorsunuz? Projenin GitHub sayfasında bir issue açın.</p><strong>github.com/mhmtkcn ↗</strong></a>
         <a class="card" href="https://mehmet.edgeuno.com"><h3>Benimle görüşme ayarlayın</h3><p>Amerika kıtasında altyapıyla ilgili sorularınız, üniversitenizde ya da konferansınızda bir konuşma veya altyapı alanında bir şey kuruyorsanız açık bir sohbet için.</p><strong>mehmet.edgeuno.com ↗</strong></a>
@@ -1002,7 +980,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T03:20+00:00">2026-12-19 03:20 UTC</time> · v1.195</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T03:29+00:00">2026-12-19 03:29 UTC</time> · v1.196</span>
   </div>
 </footer>
 
