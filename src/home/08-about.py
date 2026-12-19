@@ -71,4 +71,8 @@ T = [
  '>Biyografinin tamamını oku</button>',
  '>Ver la biografía completa</button>',
  '>Ler a biografia completa</button>'),
+('<p class="meta ypo">Member of YPO, Miami.</p>',
+ '<p class="meta ypo">YPO üyesi, Miami.</p>',
+ '<p class="meta ypo">Miembro de YPO, Miami.</p>',
+ '<p class="meta ypo">Membro da YPO, Miami.</p>'),
 ]
