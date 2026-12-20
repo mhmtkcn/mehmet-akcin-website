@@ -34,7 +34,7 @@ def menu(lang, prefix, ui, current):
                               ('research/', 'research')])
     events = group(label('speaking'), [('teaching/', 'teaching'), ('speaker/', 'speaker'),
                                        ('talks/', 'talks'), ('press/', 'press')])
-    about = group(label('about'), [('#about', 'bio'), ('#path', 'path'), ('#work', 'work'),
+    about = group(label('about'), [('#about', 'bio'), ('#path', 'path'), ('#work', 'work'), ('story/', 'story'),
                                     ('patents/', 'patents'), ('impact/', 'impact'),
                                     ('#contributions', 'contributions')])
     return f"""<button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>{label('menu')}</button>

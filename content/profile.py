@@ -12,6 +12,7 @@ LABELS = {
     "patents": ("Patents", "Patentler", "Patentes", "Patentes"),
     "research": ("Research notes", "Araştırma notları", "Notas de investigación", "Notas de pesquisa"),
     "behind-the-internet": ("Behind the Internet",) * 4,
+    "story": ("Why I built EdgeUno", "EdgeUno’yu neden kurdum", "Por qué fundé EdgeUno", "Por que fundei a EdgeUno"),
 }
 CSS = """
 .profile{margin:auto;max-width:850px;padding-block:clamp(32px,6vw,78px);overflow-wrap:anywhere}
@@ -33,6 +34,7 @@ CSS = """
 .profile .pat .yr{margin-left:auto}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
 .profile summary{cursor:pointer;font-weight:700}
+.profile blockquote{margin:1.6rem 0 0;padding-left:18px;border-left:3px solid var(--signal);font-size:clamp(1.3rem,2.4vw,1.6rem);font-weight:600;line-height:1.35;text-wrap:balance}
 @media(max-width:540px){.profile img{float:none;margin:0 0 16px}}
 """
 
@@ -157,6 +159,34 @@ def render(l, prefix, home, posts, root):
               "En junio de 2010 dirigí la primera ceremonia de la clave raíz del DNS en producción. Al ver la grabación, fíjate en las pausas. ¿Quién verifica el paso siguiente? ¿Quién puede detener el proceso? Antes del próximo cambio en producción, pregúntale a la persona más nueva del equipo cómo lo detendría.",
               "Em junho de 2010 conduzi a primeira cerimônia da chave raiz do DNS em produção. Ao ver a gravação, repare nas pausas. Quem confere o próximo passo? Quem pode interromper o processo? Antes da próxima mudança em produção, pergunte à pessoa mais nova da equipe como ela faria para interrompê-la.")) + article("ceremony") + take(r'(<details class="card lead">.*?</details>)'),
         button("RSS",prefix+"feed.xml") + button("Blog",prefix+"blog/"))
+    trip, why = re.findall(r'<p>(.*?)</p>', take(r'<div class="card why">(.*?)<p class="quote">'), re.S)
+    rank = '<a href="https://asrank.caida.org/asns/7195">CAIDA AS Rank</a>'
+    quote = take(r'<p class="quote">(.*?)</p>')
+    pages["story"] = (
+        t("A trip to Colombia for my eyes turned into a company. This is how it happened.",
+          "Gözlerim için Kolombiya’ya yaptığım bir yolculuk sonunda bir şirkete dönüştü. Hikâye şöyle başladı.",
+          "Un viaje a Colombia por mis ojos terminó convirtiéndose en una empresa. Así pasó.",
+          "Uma viagem à Colômbia por causa dos meus olhos acabou virando uma empresa. Foi assim."),
+        row(t("A trip for my eyes", "Gözlerim için bir yolculuk", "Un viaje por mis ojos", "Uma viagem pelos meus olhos"), trip)
+        + row(t("Asking why", "Neden diye sormak", "Preguntarme por qué", "Perguntar por quê"), why)
+        + row(t("Work I already knew", "Zaten bildiğim iş", "Un trabajo que ya conocía", "Um trabalho que eu já conhecia"),
+              t("By then I had spent more than ten years on parts of the internet most people never see. At ICANN I helped bring anycast to L-root and ran the first DNS root key ceremony. At Microsoft I worked on DNS, and at Yahoo on interconnection strategy for its global network. I had also founded IX.PR, the first internet exchange point in the Caribbean. Slow, expensive connectivity was a problem I knew how to work on.",
+                "O zamana kadar on yılı aşkın süredir internetin çoğu insanın hiç görmediği kısımlarında çalışmıştım. ICANN’de L-root’a anycast getirilmesine yardım ettim ve ilk DNS kök anahtarı törenini yönettim. Microsoft’ta DNS üzerinde, Yahoo’da ise küresel ağın ara bağlantı stratejisi üzerinde çalıştım. Karayipler’in ilk internet değişim noktası IX.PR’ı da kurmuştum. Yavaş ve pahalı bağlantı, üzerinde nasıl çalışılacağını bildiğim bir sorundu.",
+                "Para entonces llevaba más de diez años trabajando en partes de internet que casi nadie ve. En ICANN ayudé a llevar anycast a L-root y dirigí la primera ceremonia de la clave raíz del DNS. En Microsoft trabajé en DNS y en Yahoo, en la estrategia de interconexión de su red global. También había fundado IX.PR, el primer punto de intercambio de internet del Caribe. Una conectividad lenta y cara era un problema que sabía cómo atacar.",
+                "Naquela época eu já tinha mais de dez anos de trabalho em partes da internet que quase ninguém vê. Na ICANN ajudei a levar anycast para o L-root e conduzi a primeira cerimônia da chave raiz do DNS. Na Microsoft trabalhei com DNS e, na Yahoo, com a estratégia de interconexão da rede global. Também tinha fundado o IX.PR, o primeiro ponto de troca de tráfego do Caribe. Conectividade lenta e cara era um problema que eu sabia como atacar."))
+        + row(t("Starting EdgeUno", "EdgeUno’yu kurmak", "Fundar EdgeUno", "Fundar a EdgeUno"),
+              t(f"I founded EdgeUno in 2018 to build a network for Latin America first. We grew through four acquisitions and partnerships. Today EdgeUno sells connectivity, edge compute and security in eight countries: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. As of December 2026 our network, AS7195, ranks #19 worldwide in {rank}, the highest of any Latin American network.",
+                f"EdgeUno’yu 2018’de, önce Latin Amerika için bir ağ kurmak üzere başlattım. Dört satın alma ve ortaklıklarla büyüdük. Bugün EdgeUno sekiz ülkede bağlantı, edge bilişim ve güvenlik hizmeti sunuyor: ABD, Meksika, Brezilya, Kolombiya, Şili, Peru, Arjantin ve Ekvador. Aralık 2026 itibarıyla ağımız AS7195, {rank} sıralamasında dünyada 19. sırada. Bu, Latin Amerikalı ağlar arasındaki en yüksek sıra.",
+                f"Fundé EdgeUno en 2018 para construir una red pensando primero en Latinoamérica. Crecimos con cuatro adquisiciones y alianzas. Hoy EdgeUno vende conectividad, edge computing y seguridad en ocho países: Estados Unidos, México, Brasil, Colombia, Chile, Perú, Argentina y Ecuador. A diciembre de 2026, nuestra red, AS7195, ocupa el puesto 19 del mundo en el {rank}, el más alto de cualquier red latinoamericana.",
+                f"Fundei a EdgeUno em 2018 para construir uma rede pensando primeiro na América Latina. Crescemos com quatro aquisições e parcerias. Hoje a EdgeUno vende conectividade, edge computing e segurança em oito países: Estados Unidos, México, Brasil, Colômbia, Chile, Peru, Argentina e Equador. Em dezembro de 2026, nossa rede, AS7195, ocupa o 19º lugar no mundo no {rank}, a melhor posição entre as redes latino-americanas."))
+        + row(t("Back to where it started", "Başladığı yere dönmek", "Volver al principio", "De volta ao começo"),
+              t("This all started with my eyes, so this part matters to me.",
+                "Her şey gözlerimle başladı, bu yüzden bu kısım benim için çok önemli.",
+                "Todo empezó por mis ojos, así que esta parte me importa mucho.",
+                "Tudo começou pelos meus olhos, então essa parte é importante para mim.")
+              + " " + take(r'<div class="big">200\+</div><p>(.*?)</p>'))
+        + f'<blockquote>{quote}</blockquote>',
+        button(t("Visit EdgeUno", "EdgeUno’yu ziyaret et", "Visita EdgeUno", "Visite a EdgeUno"), "https://edgeuno.com/"))
     return pages
 
 SEARCH_TITLES = {
@@ -166,6 +196,7 @@ SEARCH_TITLES = {
     'patents': ('10 US Patents in DNS, Security and Content Delivery', 'DNS ve ağ güvenliği alanında 10 ABD patenti', '10 patentes de EE. UU. sobre DNS y redes', '10 patentes dos EUA sobre DNS e redes'),
     'research': ('Research Notes on BGP, Data Centers and AI', 'BGP, veri merkezleri ve yapay zekâ araştırmaları', 'Investigación sobre BGP, centros de datos e IA', 'Pesquisa sobre BGP, data centers e IA'),
     'behind-the-internet': ('Behind the Internet | Engineering and Leadership', 'Behind the Internet | Mühendislik ve liderlik', 'Behind the Internet | Ingeniería y liderazgo', 'Behind the Internet | Engenharia e liderança'),
+    'story': ('Why I Built EdgeUno for Latin America', 'EdgeUno’yu neden Latin Amerika için kurdum', 'Por qué fundé EdgeUno para Latinoamérica', 'Por que fundei a EdgeUno para a América Latina'),
 }
 
 SEARCH_DESCRIPTIONS = {
@@ -185,6 +216,10 @@ SEARCH_DESCRIPTIONS = {
                 'Mehmet Akcin’in buluş sahibi olduğu DNS güvenliği, önbellek yönetimi, ağ saldırılarını önleme ve içerik dağıtımı konulu on ABD patentini inceleyin.',
                 'Explora diez patentes estadounidenses de Mehmet Akcin sobre seguridad DNS, gestión de caché, mitigación de ataques y distribución de contenido.',
                 'Conheça dez patentes dos EUA de Mehmet Akcin sobre segurança do DNS, cache, mitigação de ataques e distribuição de conteúdo.'),
+    'story': ('A trip to Colombia in search of a keratoconus cure showed Mehmet Akcin how slow and costly Latin America’s internet was. In 2018 he founded EdgeUno to fix it.',
+              'Keratokonus tedavisi için gittiği Kolombiya’da Mehmet Akcin, Latin Amerika’da internetin ne kadar yavaş ve pahalı olduğunu gördü. 2018’de bunu değiştirmek için EdgeUno’yu kurdu.',
+              'Un viaje a Colombia en busca de una cura para su queratocono le mostró a Mehmet Akcin lo lento y caro que era internet en Latinoamérica. En 2018 fundó EdgeUno.',
+              'Uma viagem à Colômbia em busca de uma cura para o ceratocone mostrou a Mehmet Akcin como a internet na América Latina era lenta e cara. Em 2018 ele fundou a EdgeUno.'),
 }
 
 
