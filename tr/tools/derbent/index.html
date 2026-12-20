@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Derbent’in verisi nereden geliyor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "RIPE NCC’nin RIPEstat ve RIS hizmetlerinden. Derbent bir ön ekin kim tarafından duyurulduğunu, komşularını, gözlenen AS yollarını, yönlendirme kayıt defteri tutarlılığını ve RPKI köken doğrulamasını, her kaynak ve zaman damgasıyla birlikte gösterir. Ücretsizdir ve BSD-3-Clause ile açık kaynaklıdır."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Derbent ile ne kontrol edebilirim?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>Derbent’in verisi nereden geliyor?</summary><p>RIPE NCC’nin RIPEstat ve RIS hizmetlerinden. Derbent bir ön ekin kim tarafından duyurulduğunu, komşularını, gözlenen AS yollarını, yönlendirme kayıt defteri tutarlılığını ve RPKI köken doğrulamasını, her kaynak ve zaman damgasıyla birlikte gösterir. Ücretsizdir ve BSD-3-Clause ile açık kaynaklıdır.</p></details>
 <details><summary>Derbent ile ne kontrol edebilirim?</summary><p>Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu yüzden RIPE hizmet bölgesini kapsar.</p></details>
 <details><summary>Hesap veya API anahtarı gerekiyor mu?</summary><p>Hayır. bgp.akcin.net üzerindeki canlı site ücretsizdir ve kaynağı GitHub’da BSD-3-Clause lisansıyla açıktır. Betikler için küçük bir JSON API’si de vardır.</p></details>
 <details><summary>Derbent trafiğimin geçtiği her yolu gösterir mi?</summary><p>Hayır. RIPE RIS platformunun gözlemlediği BGP durumunu gösterir; bu, internet yönlendirmesinin bir örneğidir, paketlerinizin geçtiği kesin yol değildir. Onu trafiğinizin kaydı değil, araştırılacak bir kanıt olarak görün.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

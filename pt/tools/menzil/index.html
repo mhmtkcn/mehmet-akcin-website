@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Em que o Menzil difere de um traceroute comum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Um traceroute comum lista endereços IP e atrasos. O Menzil executa o mtr, posiciona cada salto no mapa usando registros de pontos de troca, nomes de roteadores e medições do RIPE, descarta qualquer local que o tempo de ida e volta torne fisicamente impossível e mostra a evidência de cada posição. Não registra o que você rastreia."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Como o Menzil posiciona os routers no mapa?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>Em que o Menzil difere de um traceroute comum?</summary><p>Um traceroute comum lista endereços IP e atrasos. O Menzil executa o mtr, posiciona cada salto no mapa usando registros de pontos de troca, nomes de roteadores e medições do RIPE, descarta qualquer local que o tempo de ida e volta torne fisicamente impossível e mostra a evidência de cada posição. Não registra o que você rastreia.</p></details>
 <details><summary>Como o Menzil posiciona os routers no mapa?</summary><p>Estima a posição de cada salto a partir da latência e dados públicos de infraestrutura, em vez de confiar no endereço de registro do IP, e cada salto mostra qual método o posicionou. A geolocalização é uma estimativa com limites, não uma verdade absoluta.</p></details>
 <details><summary>Minha trilha é privada?</summary><p>Traçar o seu próprio IP é privado por padrão: a trilha não é salva como link público. Trilhas públicas recebem um id curto e link permanente apenas quando você decide compartilhá-las.</p></details>
 <details><summary>O que significa a estimativa de travessia de fronteira?</summary><p>Compara o tempo de ida e volta de cada salto com uma estimativa da velocidade da luz sobre a distância mapeada, e marca saltos que respondem muito mais devagar do que a física sugere. É uma inferência das medições, não uma medição do cabo em si.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";
