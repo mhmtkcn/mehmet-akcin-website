@@ -45,6 +45,7 @@ class SiteBuildTest(unittest.TestCase):
         for name in ("build.py", "mehmet-akcin.jpg"):
             shutil.copy2(ROOT / name, cls.site / name)
         shutil.copytree(ROOT / "src" / "home", cls.site / "src" / "home")
+        shutil.copytree(ROOT / "src" / "brand", cls.site / "src" / "brand")
         shutil.copytree(ROOT / "content", cls.site / "content")
         (cls.site / "assets").mkdir()
         shutil.copy2(ROOT / "assets" / "analytics.js", cls.site / "assets" / "analytics.js")

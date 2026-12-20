@@ -12,7 +12,6 @@ TEXT = {
     'about': ('About', 'Hakkımda', 'Acerca de mí', 'Sobre mim'),
     'bio': ('Biography', 'Biyografi', 'Biografía', 'Biografia'),
     'path': ('Career', 'Kariyer', 'Trayectoria', 'Carreira'),
-    'contact': ('Contact', 'İletişim', 'Contacto', 'Contato'),
     'work': ('Work at EdgeUno', 'EdgeUno’daki çalışmalarım', 'Mi trabajo en EdgeUno', 'Meu trabalho na EdgeUno'),
     'contributions': ('Contributions', 'Katkılar', 'Aportes', 'Contribuições'),
 }
@@ -31,17 +30,16 @@ def menu(lang, prefix, ui, current):
         links = ''.join(link(path, label(key)) for path, key in items)
         return f'<details class="submenu"><summary>{name}</summary><div>{links}</div></details>'
 
-    blog = group(ui['blog'], [('blog/', 'articles'), ('behind-the-internet/', 'behind-the-internet')])
+    blog = group(ui['blog'], [('blog/', 'articles'), ('behind-the-internet/', 'behind-the-internet'),
+                              ('research/', 'research')])
     events = group(label('speaking'), [('teaching/', 'teaching'), ('speaker/', 'speaker'),
                                        ('talks/', 'talks'), ('press/', 'press')])
     about = group(label('about'), [('#about', 'bio'), ('#path', 'path'), ('#work', 'work'),
                                     ('patents/', 'patents'), ('impact/', 'impact'),
-                                    ('#contributions', 'contributions'), ('#contact', 'contact')])
+                                    ('#contributions', 'contributions')])
     return f"""<button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>{label('menu')}</button>
     <nav id="section-links" class="nav" aria-label="{ui['nav_aria']}">
-      {link('', ui['home'])}
       {link('tools/', ui['tools'])}
-      {link('research/', label('research'))}
       {blog}
       {events}
       {about}

@@ -11,6 +11,6 @@ T = [
      "Dou aulas como convidado em universidades sem cobrar cachê. Para palestras e podcasts, conte quem vai ouvir e que pergunta o público gostaria de esclarecer."),
     ("Invite me to speak →", "Konuşmaya davet et →", "Invítame a hablar →", "Convide-me para falar →"),
     ("Explore five class topics →", "Beş ders konusuna göz at →", "Ver cinco temas de clase →", "Ver cinco temas de aula →"),
-    ("Speaker kit and headshot →", "Konuşmacı dosyası ve fotoğraf →", "Kit de conferencista y foto →", "Kit do palestrante e foto →"),
+    ("Have a date in mind? Book a call ↗", "Tarih belli mi? Görüşme ayarlayın ↗", "¿Ya tienes fecha? Agenda una llamada ↗", "Já tem uma data? Marque uma conversa ↗"),
     ("Past talks and interviews →", "Geçmiş konuşmalar ve röportajlar →", "Charlas y entrevistas anteriores →", "Palestras e entrevistas anteriores →"),
 ]
