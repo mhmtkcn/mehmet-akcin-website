@@ -19,7 +19,7 @@ All free and open source, built in his own time. Each states whether it is post-
 - PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
 - Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
 - Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ (version 0.4.0; summary for LLMs at https://bgp.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause). Data: RIPE NCC RIPEstat and RIS, under the RIPEstat terms and conditions.
-- piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm, satellite and population density layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 1.1.2; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak, GCAT (CC BY 4.0) and GHSL population data from the European Commission JRC (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
+- piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm, satellite and population density layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 1.1.4; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak, GCAT (CC BY 4.0) and GHSL population data from the European Commission JRC (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
 - Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
 - Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
 - Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
@@ -1037,6 +1037,10 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+- 1.1.4, December 20, 2026. piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.
+
+- 1.1.3, December 20, 2026. piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.
+
 - 1.1.2, December 19, 2026. Nobody can lock you out of your account any more. Eight wrong passwords for a username, sent from anywhere, used to block it for 15 minutes. A browser you have signed in from before now has its own limit. When many sign-ins arrive at once, the extra ones get a quick "busy, try again" answer.
 
 - 1.1.1, December 19, 2026. A network's profile stays in view when you open it, even with the list of what is on the map open. Choosing Flat right after the page loads is no longer undone by the opening globe.
@@ -1170,6 +1174,10 @@ Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private tes
 By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-home-network-security/
 
 Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.
+
+Visit devicehawk.app
+
+Try the interactive demo. Explore a home with 24 devices and see which three need attention. The demo uses sample data, so you can try it without scanning your Wi-Fi.
 
 ## See how it works
 

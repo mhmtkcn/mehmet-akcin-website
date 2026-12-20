@@ -3,7 +3,7 @@ title: "Bekchi’den DeviceHawk’a"
 author: Mehmet Akcin
 language: tr
 published: 2026-12-11
-updated: 2026-12-19
+updated: 2026-12-20
 canonical: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/
 ---
 
@@ -14,6 +14,10 @@ Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, mac
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 
 Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.
+
+[devicehawk.app sitesini ziyaret edin](https://devicehawk.app/)
+
+[Etkileşimli demoyu deneyin](https://devicehawk.app/#demo). 24 cihazın bağlı olduğu örnek bir evi keşfedin ve hangi üç cihazın dikkat gerektirdiğini görün. Demo örnek veriler kullanır ve Wi-Fi ağınızı taramaz.
 
 ## Nasıl çalışır?
 
