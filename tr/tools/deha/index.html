@@ -47,42 +47,78 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DEHA",
-  "description": "Çocuklarım için yaptığım bir mantık oyunu",
-  "url": "https://mehmet.akcin.net/tr/tools/deha/",
-  "inLanguage": "tr",
-  "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Web",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-12",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DEHA",
+      "description": "Çocuklarım için yaptığım bir mantık oyunu",
+      "url": "https://mehmet.akcin.net/tr/tools/deha/",
+      "inLanguage": "tr",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-12",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tr/tools/deha/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "DEHA kaç yaş için?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mehmet’in çocukları için yapıldı; günlük aritmetiğin ötesine geçen hiçbir şey kullanmıyor: örüntü görme, çıkarım yapma ve planlama. Yetişkinler de takılıyor; asıl amaç buydu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DEHA oyuncuları takip ediyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Hesap, reklam ve oyun üzerinde analitik yok. Yazdığınız hiçbir şey tarayıcınızdan çıkmıyor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DEHA ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet, tamamen ücretsiz, ücret duvarı yok. Tarayıcıda mehmet.akcin.net/games/deha/ üzerinde herhangi bir cihazda çalışır."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -197,6 +233,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -282,6 +324,11 @@
   <p class="pqbox na"><b>Mantık oyunu</b><span>Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>DEHA kaç yaş için?</summary><p>Mehmet’in çocukları için yapıldı; günlük aritmetiğin ötesine geçen hiçbir şey kullanmıyor: örüntü görme, çıkarım yapma ve planlama. Yetişkinler de takılıyor; asıl amaç buydu.</p></details>
+<details><summary>DEHA oyuncuları takip ediyor mu?</summary><p>Hayır. Hesap, reklam ve oyun üzerinde analitik yok. Yazdığınız hiçbir şey tarayıcınızdan çıkmıyor.</p></details>
+<details><summary>DEHA ücretsiz mi?</summary><p>Evet, tamamen ücretsiz, ücret duvarı yok. Tarayıcıda mehmet.akcin.net/games/deha/ üzerinde herhangi bir cihazda çalışır.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Yayımlandı: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-12">12 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-pq"><a href="/tr/tools/pq/"><code>PQ Ready</code><span>Her alan adı için kuantum sonrası hazırlık testi</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
@@ -305,7 +352,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

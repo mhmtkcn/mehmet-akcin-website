@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Nabız",
-  "description": "Vigilante de salud para servidores Linux",
-  "url": "https://mehmet.akcin.net/es/tools/nabiz/",
-  "inLanguage": "es-CO",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-13",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Nabız",
+      "description": "Vigilante de salud para servidores Linux",
+      "url": "https://mehmet.akcin.net/es/tools/nabiz/",
+      "inLanguage": "es-CO",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-13",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/nabiz",
+      "sameAs": "https://github.com/mhmtkcn/nabiz"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/nabiz",
-  "sameAs": "https://github.com/mhmtkcn/nabiz"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/es/tools/nabiz/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué vigila Nabız?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Nabız manda datos a afuera?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Nabız puede actuar, no solo alertar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox"><b>Listo para la era post-cuántica</b><span>HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué vigila Nabız?</summary><p>CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano.</p></details>
+<details><summary>¿Nabız manda datos a afuera?</summary><p>No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada.</p></details>
+<details><summary>¿Nabız puede actuar, no solo alertar?</summary><p>Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-13">13 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-13">13 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
@@ -306,7 +353,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

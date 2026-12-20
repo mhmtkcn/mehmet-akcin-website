@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Ferman DNS",
-  "description": "Servidor DNS autoritativo con DNSSEC",
-  "url": "https://mehmet.akcin.net/es/tools/ferman/",
-  "inLanguage": "es-CO",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ferman DNS",
+      "description": "Servidor DNS autoritativo con DNSSEC",
+      "url": "https://mehmet.akcin.net/es/tools/ferman/",
+      "inLanguage": "es-CO",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/ferman-dns",
+      "sameAs": "https://github.com/mhmtkcn/ferman-dns"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/ferman-dns",
-  "sameAs": "https://github.com/mhmtkcn/ferman-dns"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/es/tools/ferman/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirve Ferman?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Servir zonas DNS de las que usted es autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto ocupa ejecutarlo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un solo binario estático de unos 2 MB sin dependencias fuera de la biblioteca estándar de Go. La memoria inactiva es de unos 8 MB, así que cabe en hosts pequeños y en contenedores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo lo instalo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Descargue el paquete para su sistema desde el último release en GitHub, o use el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Lista para la era poscuántica</b><span>El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.</span></p>
   <p class="kitnote">Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.</p>
 </section>
+<section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué sirve Ferman?</summary><p>Servir zonas DNS de las que usted es autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general.</p></details>
+<details><summary>¿Cuánto ocupa ejecutarlo?</summary><p>Un solo binario estático de unos 2 MB sin dependencias fuera de la biblioteca estándar de Go. La memoria inactiva es de unos 8 MB, así que cabe en hosts pequeños y en contenedores.</p></details>
+<details><summary>¿Cómo lo instalo?</summary><p>Descargue el paquete para su sistema desde el último release en GitHub, o use el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-peyk"><a href="/es/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo que valida DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

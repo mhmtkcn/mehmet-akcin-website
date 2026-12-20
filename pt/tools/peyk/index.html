@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Peyk DNS",
-  "description": "Resolvedor DNS recursivo com validação DNSSEC",
-  "url": "https://mehmet.akcin.net/pt/tools/peyk/",
-  "inLanguage": "pt-BR",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-18",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Peyk DNS",
+      "description": "Resolvedor DNS recursivo com validação DNSSEC",
+      "url": "https://mehmet.akcin.net/pt/tools/peyk/",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/peyk-dns",
+      "sameAs": "https://github.com/mhmtkcn/peyk-dns"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/peyk-dns",
-  "sameAs": "https://github.com/mhmtkcn/peyk-dns"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/pt/tools/peyk/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Para que serve o Peyk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Responder consultas DNS para os seus próprios clientes. Começa nos servidores raiz, segue as delegações, valida DNSSEC e guarda o que aprende, mas não guarda zonas próprias nem encaminha a ninguém. Para um resolvedor com blocklists ou zonas locais, use Unbound ou Knot Resolver."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Peyk valida DNSSEC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, com -dnssec validate: as respostas são verificadas da âncora de confiança raiz para baixo, com AD marcado quando validam e SERVFAIL mais um Extended DNS Error explicativo quando não. NSEC, NSEC3 curingas e Ed25519 são suportados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Clientes podem usar DNS criptografado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. DNS sobre TLS na porta 853 e DNS sobre HTTPS em /dns-query, apenas TLS 1.3, com a troca pós-quântica X25519+ML-KEM-768 preferida, ou exigida com -pq-only."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Pronta para a era pós-quântica</b><span>DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje.</span></p>
   <p class="kitnote">Os quatro têm licença BSD e saem como pacotes .deb, .rpm e Homebrew. As assinaturas das versões ainda usam ECDSA; assinar com ML-DSA está nos planos.</p>
 </section>
+<section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>Para que serve o Peyk?</summary><p>Responder consultas DNS para os seus próprios clientes. Começa nos servidores raiz, segue as delegações, valida DNSSEC e guarda o que aprende, mas não guarda zonas próprias nem encaminha a ninguém. Para um resolvedor com blocklists ou zonas locais, use Unbound ou Knot Resolver.</p></details>
+<details><summary>O Peyk valida DNSSEC?</summary><p>Sim, com -dnssec validate: as respostas são verificadas da âncora de confiança raiz para baixo, com AD marcado quando validam e SERVFAIL mais um Extended DNS Error explicativo quando não. NSEC, NSEC3 curingas e Ed25519 são suportados.</p></details>
+<details><summary>Clientes podem usar DNS criptografado?</summary><p>Sim. DNS sobre TLS na porta 853 e DNS sobre HTTPS em /dns-query, apenas TLS 1.3, com a troca pós-quântica X25519+ML-KEM-768 preferida, ou exigida com -pq-only.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-18">18 de dezembro de 2026</time></small></p>
 <section class="tsec"><h2>Ferramentas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/pt/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo com DNSSEC</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

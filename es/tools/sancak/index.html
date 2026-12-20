@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Sancak",
-  "description": "Speaker BGP solo de anuncios para anycast",
-  "url": "https://mehmet.akcin.net/es/tools/sancak/",
-  "inLanguage": "es-CO",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Sancak",
+      "description": "Speaker BGP solo de anuncios para anycast",
+      "url": "https://mehmet.akcin.net/es/tools/sancak/",
+      "inLanguage": "es-CO",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/sancak",
+      "sameAs": "https://github.com/mhmtkcn/sancak"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/sancak",
-  "sameAs": "https://github.com/mhmtkcn/sancak"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/es/tools/sancak/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirve Sancak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a sus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué Sancak solo anuncia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a sus routers y retira rutas; no ejecuta las decisiones de enrutamiento de su red."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo cambiar su configuración sin cortar sesiones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Lista para la era poscuántica</b><span>Con TCP-AO, que usa secretos compartidos. Aún no: las sesiones que siguen en TCP-MD5 y las firmas RSA dentro de RPKI.</span></p>
   <p class="kitnote">Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.</p>
 </section>
+<section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué sirve Sancak?</summary><p>Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a sus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante.</p></details>
+<details><summary>¿Por qué Sancak solo anuncia?</summary><p>Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a sus routers y retira rutas; no ejecuta las decisiones de enrutamiento de su red.</p></details>
+<details><summary>¿Puedo cambiar su configuración sin cortar sesiones?</summary><p>Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/es/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo con DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "piri",
-  "description": "A map of subsea cables, data centers and exchanges",
-  "url": "https://mehmet.akcin.net/tools/piri/",
-  "inLanguage": "en",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Web",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-18",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "piri",
+      "description": "A map of subsea cables, data centers and exchanges",
+      "url": "https://mehmet.akcin.net/tools/piri/",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/piri",
+      "sameAs": "https://github.com/mhmtkcn/piri"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/piri",
-  "sameAs": "https://github.com/mhmtkcn/piri"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tools/piri/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What data does piri show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subsea cables with ownership evidence, data centers, internet exchanges and terrestrial fibre, assembled from PeeringDB, TeleGeography, RIPE and other public sources, each with its own license and credits. Network presence reflects declared facilities, not inferred physical paths."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use piri for commercial work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the credits first. Some layers, like the TeleGeography cable routes, are licensed for non-commercial use, so commercial reuse needs a licensed source. The map code itself is MIT."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How current is the data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The dataset is refreshed on a schedule from its sources; each release notes what changed. For licensing-sensitive fields, check the source terms linked in the credits page before republishing."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox"><b>Post-quantum ready</b><span>Served over TLS 1.3 with X25519 + ML-KEM-768, and its security policy only lets the page connect to hosts that use it too. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Questions</h2>
+<details><summary>What data does piri show?</summary><p>Subsea cables with ownership evidence, data centers, internet exchanges and terrestrial fibre, assembled from PeeringDB, TeleGeography, RIPE and other public sources, each with its own license and credits. Network presence reflects declared facilities, not inferred physical paths.</p></details>
+<details><summary>Can I use piri for commercial work?</summary><p>Read the credits first. Some layers, like the TeleGeography cable routes, are licensed for non-commercial use, so commercial reuse needs a licensed source. The map code itself is MIT.</p></details>
+<details><summary>How current is the data?</summary><p>The dataset is refreshed on a schedule from its sources; each release notes what changed. For licensing-sensitive fields, check the source terms linked in the credits page before republishing.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-12">December 12, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-18">December 18, 2026</time></small></p>
 <section class="tsec"><h2>Related tools</h2><ul class="tlist">
           <li class="trow" id="p-pq"><a href="/tools/pq/"><code>PQ Ready</code><span>Post-quantum readiness check for any domain</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
@@ -307,7 +354,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
