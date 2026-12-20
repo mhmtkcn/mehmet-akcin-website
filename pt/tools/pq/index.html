@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Em que o PQ Ready difere de outros verificadores pós-quânticos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Muitos verificadores testam apenas o handshake HTTPS de um único host. O PQ Ready também verifica os outros servidores por trás do domínio, seus subdomínios, o e-mail, os scripts de terceiros e o DNS, dá ao domínio inteiro uma pontuação de 0 a 100 e indica a correção de cada lacuna. É gratuito e de código aberto."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "O que o PQ Ready realmente testa?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -256,7 +264,7 @@
       <a href="/pt/tools/">Ferramentas</a>
       <details class="submenu"><summary>Blog</summary><div><a href="/pt/blog/">Artigos</a><a href="/pt/behind-the-internet/">Behind the Internet</a><a href="/pt/research/">Pesquisa</a></div></details>
       <details class="submenu"><summary>Palestras e aulas</summary><div><a href="/pt/teaching/">Aulas</a><a href="/pt/speaker/">Kit para eventos</a><a href="/pt/talks/">Palestras e entrevistas</a><a href="/pt/press/">Imprensa</a></div></details>
-      <details class="submenu"><summary>Sobre mim</summary><div><a href="/pt/#about">Biografia</a><a href="/pt/#path">Carreira</a><a href="/pt/#work">Meu trabalho na EdgeUno</a><a href="/pt/patents/">Patentes</a><a href="/pt/impact/">Impacto do código aberto</a><a href="/pt/#contributions">Contribuições</a></div></details>
+      <details class="submenu"><summary>Sobre mim</summary><div><a href="/pt/#about">Biografia</a><a href="/pt/#path">Carreira</a><a href="/pt/#work">Meu trabalho na EdgeUno</a><a href="/pt/story/">Por que fundei a EdgeUno</a><a href="/pt/patents/">Patentes</a><a href="/pt/impact/">Impacto do código aberto</a><a href="/pt/#contributions">Contribuições</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Agendar</a>
     </nav>
     <script>
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>Em que o PQ Ready difere de outros verificadores pós-quânticos?</summary><p>Muitos verificadores testam apenas o handshake HTTPS de um único host. O PQ Ready também verifica os outros servidores por trás do domínio, seus subdomínios, o e-mail, os scripts de terceiros e o DNS, dá ao domínio inteiro uma pontuação de 0 a 100 e indica a correção de cada lacuna. É gratuito e de código aberto.</p></details>
 <details><summary>O que o PQ Ready realmente testa?</summary><p>Testa seu site, endereços IP amostrados, subdomínios, e-mail e DNS para suporte a troca de chaves pós-quântica, e dá uma correção para cada lacuna. É um guia, não uma verificação de conformidade: compare os resultados com a sua própria configuração antes de agir.</p></details>
 <details><summary>O PQ Ready é gratuito?</summary><p>Sim. Roda no seu navegador em pq.akcin.net, e a versão de linha de comando é open source sob Apache-2.0 no GitHub. Sem conta, sem custo.</p></details>
 <details><summary>Com que frequência devo executá-lo?</summary><p>Execute-o sempre que mudar a terminação TLS, adicionar um subdomínio ou mover hosts. A pontuação muda quando a troca de chaves, o e-mail ou o DNS mudam, então é mais útil logo após mudanças de infraestrutura.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

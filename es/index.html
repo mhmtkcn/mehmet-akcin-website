@@ -2,7 +2,7 @@
 <html lang="es-CO" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk=' 'sha256-yCF9GbS/23kwwucZA7u0g3fzDEkDmcMay3qafK5DuHI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AvfLBSqYdwOfd1FlsD06sayR8gVClVi53r2surtUvwE=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -608,6 +608,7 @@
   .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
   .founder .why p:first-child { margin-top:0 }
   .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
+  .founder .why .more { margin-top:20px }
   .quick-tools { margin-top:0 }
   .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
@@ -652,7 +653,7 @@
       <a href="/es/tools/">Herramientas</a>
       <details class="submenu"><summary>Blog</summary><div><a href="/es/blog/">Artículos</a><a href="/es/behind-the-internet/">Behind the Internet</a><a href="/es/research/">Investigación</a></div></details>
       <details class="submenu"><summary>Charlas y clases</summary><div><a href="/es/teaching/">Clases</a><a href="/es/speaker/">Kit para eventos</a><a href="/es/talks/">Charlas y entrevistas</a><a href="/es/press/">Prensa</a></div></details>
-      <details class="submenu"><summary>Acerca de mí</summary><div><a href="/es/#about">Biografía</a><a href="/es/#path">Trayectoria</a><a href="/es/#work">Mi trabajo en EdgeUno</a><a href="/es/patents/">Patentes</a><a href="/es/impact/">Impacto del código abierto</a><a href="/es/#contributions">Aportes</a></div></details>
+      <details class="submenu"><summary>Acerca de mí</summary><div><a href="/es/#about">Biografía</a><a href="/es/#path">Trayectoria</a><a href="/es/#work">Mi trabajo en EdgeUno</a><a href="/es/story/">Por qué fundé EdgeUno</a><a href="/es/patents/">Patentes</a><a href="/es/impact/">Impacto del código abierto</a><a href="/es/#contributions">Aportes</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Agendar</a>
     </nav>
     <script>
@@ -744,6 +745,7 @@
           <p>Tengo queratocono, una condición de los ojos que adelgaza y deforma la córnea. Hace años fui a Colombia buscando una cura. Mientras buscaba respuestas, me encontraba una y otra vez con otra cosa: internet era lentísimo.</p>
           <p>Soy ingeniero, así que empecé a preguntarme por qué. La respuesta era sencilla y frustrante: las empresas en Latinoamérica pagaban más por un internet peor que el de sus pares en el resto del mundo, y casi nadie estaba construyendo pensando primero en ellas.</p>
           <p class="quote">Todo el mundo en Latinoamérica merece un internet tan rápido y seguro como el de cualquier otro lugar del mundo.</p>
+          <p class="more"><a href="/es/story/">Lee la historia completa →</a></p>
         </div>
         <div class="card">
           <h3>EdgeUno</h3>
@@ -976,7 +978,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span><span class="buildinfo">actualizado <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span><span class="buildinfo">actualizado <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
   </div>
 </footer>
 
@@ -1053,7 +1055,7 @@
   /* ---------- command palette: Cmd/Ctrl+K or "/" ---------- */
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
-    {"t": "Clases", "k": "teaching", "h": "/es/teaching/", "s": "/teaching"}, {"t": "Kit para eventos", "k": "speaker", "h": "/es/speaker/", "s": "/speaker"}, {"t": "Impacto del código abierto", "k": "impact", "h": "/es/impact/", "s": "/impact"}, {"t": "Notas de investigación", "k": "research", "h": "/es/research/", "s": "/research"}, {"t": "Behind the Internet", "k": "behind-the-internet", "h": "/es/behind-the-internet/", "s": "/behind-the-internet"},
+    {"t": "Clases", "k": "teaching", "h": "/es/teaching/", "s": "/teaching"}, {"t": "Kit para eventos", "k": "speaker", "h": "/es/speaker/", "s": "/speaker"}, {"t": "Impacto del código abierto", "k": "impact", "h": "/es/impact/", "s": "/impact"}, {"t": "Notas de investigación", "k": "research", "h": "/es/research/", "s": "/research"}, {"t": "Behind the Internet", "k": "behind-the-internet", "h": "/es/behind-the-internet/", "s": "/behind-the-internet"}, {"t": "Por qué fundé EdgeUno", "k": "story", "h": "/es/story/", "s": "/story"},
     { t: 'Revisar un dominio con PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Trazar una ruta con Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
     { t: 'Revisar el enrutamiento con Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },
