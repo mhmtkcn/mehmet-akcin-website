@@ -93,6 +93,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 ## Neler değişti?
 
+- **1.1.3, 20 Aralık 2026.** piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.
+
 - **1.1.2, 19 Aralık 2026.** Artık kimse sizi hesabınızın dışında bırakamaz. Eskiden bir kullanıcı adı için herhangi bir yerden sekiz kez yanlış parola girilince o hesap 15 dakika kilitleniyordu. Şimdi daha önce giriş yaptığınız tarayıcının kendi sınırı var. Aynı anda çok fazla giriş denemesi gelirse fazlası bekletilmiyor, hemen "meşgul, yeniden deneyin" yanıtı alıyor.
 
 - **1.1.1, 19 Aralık 2026.** Bir ağı açtığınızda, haritada görünenlerin listesi açık olsa bile ağın profili ekranda kalıyor. Sayfa açılır açılmaz düz haritayı seçerseniz açılıştaki küre görünümü artık bu seçimi geri almıyor.
