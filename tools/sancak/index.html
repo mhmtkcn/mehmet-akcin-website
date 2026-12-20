@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Sancak",
-  "description": "Announce-only BGP speaker for anycast",
-  "url": "https://mehmet.akcin.net/tools/sancak/",
-  "inLanguage": "en",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Sancak",
+      "description": "Announce-only BGP speaker for anycast",
+      "url": "https://mehmet.akcin.net/tools/sancak/",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/sancak",
+      "sameAs": "https://github.com/mhmtkcn/sancak"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/sancak",
-  "sameAs": "https://github.com/mhmtkcn/sancak"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tools/sancak/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Sancak for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Announcing anycast service prefixes over BGP so traffic flows to your sites. Each prefix is announced only while its health check passes, and when a service fails the route is withdrawn within seconds with the graceful-shutdown community first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Sancak only announce?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It keeps the code small and the failure modes simple: it is a banner, not a router. It opens sessions to your routers and withdraws routes; it does not run the routing decisions of your network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change its config without dropping sessions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. systemctl reload sancak (SIGHUP) reloads prefixes, checks, communities and neighbors live, draining removed ones first, and graceful restart (RFC 4724) lets you upgrade while routers keep forwarding."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Post-quantum ready</b><span>With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.</span></p>
   <p class="kitnote">All four are BSD-licensed and ship as .deb, .rpm and Homebrew packages. Release signatures still use ECDSA; signing with ML-DSA is planned.</p>
 </section>
+<section class="tsec faq"><h2>Questions</h2>
+<details><summary>What is Sancak for?</summary><p>Announcing anycast service prefixes over BGP so traffic flows to your sites. Each prefix is announced only while its health check passes, and when a service fails the route is withdrawn within seconds with the graceful-shutdown community first.</p></details>
+<details><summary>Why does Sancak only announce?</summary><p>It keeps the code small and the failure modes simple: it is a banner, not a router. It opens sessions to your routers and withdraws routes; it does not run the routing decisions of your network.</p></details>
+<details><summary>Can I change its config without dropping sessions?</summary><p>Yes. systemctl reload sancak (SIGHUP) reloads prefixes, checks, communities and neighbors live, draining removed ones first, and graceful restart (RFC 4724) lets you upgrade while routers keep forwarding.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-17">December 17, 2026</time></small></p>
 <section class="tsec"><h2>Related tools</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/tools/ferman/"><code>Ferman DNS</code><span>Authoritative DNS server with DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

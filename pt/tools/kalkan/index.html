@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Kalkan",
-  "description": "Hardening cuidadoso para servidores Linux e BSD",
-  "url": "https://mehmet.akcin.net/pt/tools/kalkan/",
-  "inLanguage": "pt-BR",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Kalkan",
+      "description": "Hardening cuidadoso para servidores Linux e BSD",
+      "url": "https://mehmet.akcin.net/pt/tools/kalkan/",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/kalkan",
+      "sameAs": "https://github.com/mhmtkcn/kalkan"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/kalkan",
-  "sameAs": "https://github.com/mhmtkcn/kalkan"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/pt/tools/kalkan/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "É seguro rodar o Kalkan no meu servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comece em somente leitura. Os comandos audit e plan produzem um plano JSON e não mudam nada; o assistente pergunta antes de mexer em suposições de autenticação. Aplique mudanças só após revisar o plano, e teste primeiro numa cópia descartável."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais sistemas o Kalkan suporta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD e OpenBSD. É uma CLI Go sem dependências, licenciada Apache-2.0, e a versão 0.1.0-dev é experimental."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Kalkan automatiza o endurecimento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não por padrão. É interativo e cauteloso: produz um plano que você revisa, e a automação existe mas fica desligada até você ligá-la. Leia o guia do próprio projeto antes de ativar algo em produção."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox na"><b>Sem criptografia própria</b><span>O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>É seguro rodar o Kalkan no meu servidor?</summary><p>Comece em somente leitura. Os comandos audit e plan produzem um plano JSON e não mudam nada; o assistente pergunta antes de mexer em suposições de autenticação. Aplique mudanças só após revisar o plano, e teste primeiro numa cópia descartável.</p></details>
+<details><summary>Quais sistemas o Kalkan suporta?</summary><p>Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD e OpenBSD. É uma CLI Go sem dependências, licenciada Apache-2.0, e a versão 0.1.0-dev é experimental.</p></details>
+<details><summary>O Kalkan automatiza o endurecimento?</summary><p>Não por padrão. É interativo e cauteloso: produz um plano que você revisa, e a automação existe mas fica desligada até você ligá-la. Leia o guia do próprio projeto antes de ativar algo em produção.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositório criado: <time datetime="2026-12-12">12 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-17">17 de dezembro de 2026</time></small></p>
 <section class="tsec"><h2>Ferramentas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-hekim"><a href="/pt/tools/hekim/"><code>Hekim</code><span>Mantém servidores Linux atualizados contra CVEs críticos</span></a><b class="led ready" title="Pronto para o pós-quântico"><span class="vh">Pronto para o pós-quântico</span></b></li>
@@ -306,7 +353,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

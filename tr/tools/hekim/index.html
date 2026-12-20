@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Hekim",
-  "description": "Linux sunucuları kritik CVE’lere karşı yamalı tutar",
-  "url": "https://mehmet.akcin.net/tr/tools/hekim/",
-  "inLanguage": "tr",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Hekim",
+      "description": "Linux sunucuları kritik CVE’lere karşı yamalı tutar",
+      "url": "https://mehmet.akcin.net/tr/tools/hekim/",
+      "inLanguage": "tr",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/hekim",
+      "sameAs": "https://github.com/mhmtkcn/hekim"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/hekim",
-  "sameAs": "https://github.com/mhmtkcn/hekim"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tr/tools/hekim/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hekim kurulumda sunucumu değiştirir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hekim ne sıklıkla kontrol eder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Günde iki kez, 06:00 ve 18:00’de; systemd zamanlayıcısı veya cron kaydıyla kritik ve aktif olarak sömürülen CVE beslemelerini okur ve sunucu için bir not verir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hekim uyarı yığınıma uyabilir mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Slack, Teams, Discord, PagerDuty ve Prometheus’a rapor verir; her sürüm sağlama toplamaları, Sigstore imzaları ve yapım kanıtıyla .deb, .rpm, .apk ve Arch paketleri taşır."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox"><b>Post-kuantuma hazır</b><span>CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>Hekim kurulumda sunucumu değiştirir mi?</summary><p>Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır.</p></details>
+<details><summary>Hekim ne sıklıkla kontrol eder?</summary><p>Günde iki kez, 06:00 ve 18:00’de; systemd zamanlayıcısı veya cron kaydıyla kritik ve aktif olarak sömürülen CVE beslemelerini okur ve sunucu için bir not verir.</p></details>
+<details><summary>Hekim uyarı yığınıma uyabilir mi?</summary><p>Evet. Slack, Teams, Discord, PagerDuty ve Prometheus’a rapor verir; her sürüm sağlama toplamaları, Sigstore imzaları ve yapım kanıtıyla .deb, .rpm, .apk ve Arch paketleri taşır.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Yayımlandı: <time datetime="2026-12-10">10 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/tr/tools/kalkan/"><code>Kalkan</code><span>Linux ve BSD sunucular için dikkatli sıkılaştırma</span></a><b class="led na" title="Kendi şifrelemesi yok"><span class="vh">Kendi şifrelemesi yok</span></b></li>
@@ -306,7 +353,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

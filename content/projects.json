@@ -1,5 +1,5 @@
 {
- "_how": "Every tool on the site comes from this file: the homepage list, /tools/ and each /tools/<slug>/ page, in four languages. To add a tool, add an entry to tools (and its dates to project-dates.json). Text must be written for each language, never word for word.",
+ "_how": "Every tool on the site comes from this file: the homepage list, /tools/ and each /tools/<slug>/ page, in four languages. Each tool has an optional faq of question/answer pairs per language, rendered on the tool page and published as FAQPage schema; answers must come from the tool's own README or docs, never invented. To add a tool, add an entry to tools (and its dates to project-dates.json). Text must be written for each language, never word for word.",
  "section": {
   "title": {
    "en": "Tools",
@@ -149,7 +149,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What does PQ Ready actually test?",
+      "It tests your website, sampled IP addresses, subdomains, email and DNS for post-quantum key exchange support, and gives each gap a fix. It is a guide, not a compliance scan: compare its results with your own server configuration before acting on them."
+     ],
+     [
+      "Is PQ Ready free?",
+      "Yes. It runs in your browser at pq.akcin.net, and the command-line version is open source under Apache-2.0 on GitHub. No account, no fee."
+     ],
+     [
+      "How often should I run it?",
+      "Run it whenever you change TLS termination, add a subdomain or move hosts. The score moves when key exchange, email or DNS configuration changes, so it is most useful right after infrastructure changes."
+     ]
+    ],
+    "tr": [
+     [
+      "PQ Ready gerçekte neyi test eder?",
+      "Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın."
+     ],
+     [
+      "PQ Ready ücretsiz mi?",
+      "Evet. Tarayıcınızda pq.akcin.net üzerinde çalışır; komut satırı sürümü GitHub’da Apache-2.0 lisansıyla açık kaynaktır. Hesap, ücret yok."
+     ],
+     [
+      "Ne sıklıkla çalıştırmalıyım?",
+      "TLS sonlandırmayı değiştirdiğinizde, alt alan adı eklediğinizde veya sunucuları taşıdığınızda çalıştırın. Puan; anahtar değişimi, e-posta veya DNS yapılandırması değiştiğinde hareket eder; altyapı değişikliklerinden hemen sonra en faydalıdır."
+     ]
+    ],
+    "es": [
+     [
+      "¿Qué prueba realmente PQ Ready?",
+      "Prueba su sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compare los resultados con su propia configuración antes de actuar."
+     ],
+     [
+      "¿PQ Ready es gratuito?",
+      "Sí. Funciona en su navegador en pq.akcin.net, y la versión de línea de comandos es de código abierto bajo Apache-2.0 en GitHub. Sin cuenta, sin costo."
+     ],
+     [
+      "¿Con qué frecuencia debería ejecutarlo?",
+      "Ejecútelo cuando cambie la terminación TLS, agregue un subdominio o mueva hosts. La puntuación cambia cuando cambia el intercambio de claves, el correo o el DNS, así que es más útil justo después de cambios de infraestructura."
+     ]
+    ],
+    "pt": [
+     [
+      "O que o PQ Ready realmente testa?",
+      "Testa seu site, endereços IP amostrados, subdomínios, e-mail e DNS para suporte a troca de chaves pós-quântica, e dá uma correção para cada lacuna. É um guia, não uma verificação de conformidade: compare os resultados com a sua própria configuração antes de agir."
+     ],
+     [
+      "O PQ Ready é gratuito?",
+      "Sim. Roda no seu navegador em pq.akcin.net, e a versão de linha de comando é open source sob Apache-2.0 no GitHub. Sem conta, sem custo."
+     ],
+     [
+      "Com que frequência devo executá-lo?",
+      "Execute-o sempre que mudar a terminação TLS, adicionar um subdomínio ou mover hosts. A pontuação muda quando a troca de chaves, o e-mail ou o DNS mudam, então é mais útil logo após mudanças de infraestrutura."
+     ]
+    ]
+   }
   },
   {
    "slug": "menzil",
@@ -227,7 +285,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "How does Menzil place routers on the map?",
+      "It estimates each hop's position from latency and public infrastructure data rather than trusting the IP registration address, and every hop shows which method placed it. Geolocation is an estimate with limits, not ground truth."
+     ],
+     [
+      "Is my trace private?",
+      "Tracing your own IP is private by default: the trace is not saved as a public link. Public traces get a short id and a permanent link only when you choose to share them."
+     ],
+     [
+      "What does the border-crossing time estimate mean?",
+      "It compares each hop's round-trip time with a speed-of-light estimate over the mapped distance, so a hop that answers far slower than physics suggests is flagged for a closer look. It is an inference from measurements, not a measurement of the cable itself."
+     ]
+    ],
+    "tr": [
+     [
+      "Menzil yönlendiricileri haritada nasıl konumlandırır?",
+      "Her geçidin konumunu, IP kayıt adresine güvenmek yerine gecikme ve kamu altyapı verilerinden tahmin eder; her geçit onu yerleştiren yöntemi gösterir. Coğrafi konumlandırma bir tahmindir, sınırları vardır; kesin gerçek değildir."
+     ],
+     [
+      "İzlemem gizli mi?",
+      "Kendi IP’nizi izlemek varsayılan olarak gizlidir: izleme genel bağlantı olarak kaydedilmez. Genel izlemeler yalnızca paylaştığınızda kısa bir kimlik ve kalıcı bağlantı alır."
+     ],
+     [
+      "Sınır geçişi süre tahmini ne anlama gelir?",
+      "Her geçidin gidiş-dönüş süresini, haritalanan mesafenin ışık hızına göre tahminiyle karşılaştırır; fiziğin öngördüğünden çok daha yavaş yanıtlayan geçitler daha dikkatli incelenmek için işaretlenir. Bu, ölçümlerden çıkarımdır, kablonun kendisinin ölçümü değildir."
+     ]
+    ],
+    "es": [
+     [
+      "¿Cómo ubica Menzil a los routers en el mapa?",
+      "Estima la posición de cada salto a partir de la latencia y datos públicos de infraestructura, en lugar de confiar en la dirección de registro de la IP, y cada salto muestra qué método lo ubicó. La geolocalización es una estimación con límites, no una verdad absoluta."
+     ],
+     [
+      "¿Mi trazado es privado?",
+      "Trazar su propia IP es privado de forma predeterminada: el trazado no se guarda como enlace público. Los trazados públicos reciben un id corto y un enlace permanente solo cuando usted decide compartirlos."
+     ],
+     [
+      "¿Qué significa la estimación de cruce de frontera?",
+      "Compara el tiempo de ida y vuelta de cada salto con una estimación de la velocidad de la luz sobre la distancia mapeada, y marca los saltos que responden mucho más lento de lo que sugiere la física. Es una inferencia de mediciones, no una medición del cable en sí."
+     ]
+    ],
+    "pt": [
+     [
+      "Como o Menzil posiciona os routers no mapa?",
+      "Estima a posição de cada salto a partir da latência e dados públicos de infraestrutura, em vez de confiar no endereço de registro do IP, e cada salto mostra qual método o posicionou. A geolocalização é uma estimativa com limites, não uma verdade absoluta."
+     ],
+     [
+      "Minha trilha é privada?",
+      "Traçar o seu próprio IP é privado por padrão: a trilha não é salva como link público. Trilhas públicas recebem um id curto e link permanente apenas quando você decide compartilhá-las."
+     ],
+     [
+      "O que significa a estimativa de travessia de fronteira?",
+      "Compara o tempo de ida e volta de cada salto com uma estimativa da velocidade da luz sobre a distância mapeada, e marca saltos que respondem muito mais devagar do que a física sugere. É uma inferência das medições, não uma medição do cabo em si."
+     ]
+    ]
+   }
   },
   {
    "slug": "derbent",
@@ -320,7 +436,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What can I check with Derbent?",
+      "An ASN, an IP address or a prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation. It reads RIPE NCC RIS and RIPEstat data, so it covers the RIPE service region."
+     ],
+     [
+      "Do I need an account or API key?",
+      "No. The live site at bgp.akcin.net is free to use, and the source is open under BSD-3-Clause. There is also a small JSON API for scripts."
+     ],
+     [
+      "Does Derbent show every path my traffic takes?",
+      "No. It shows the BGP state as observed by the RIPE RIS platform, which is a sample of the internet's routing, not the exact path your packets take. Treat it as evidence to investigate, not a capture of your traffic."
+     ]
+    ],
+    "tr": [
+     [
+      "Derbent ile ne kontrol edebilirim?",
+      "Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu yüzden RIPE hizmet bölgesini kapsar."
+     ],
+     [
+      "Hesap veya API anahtarı gerekiyor mu?",
+      "Hayır. bgp.akcin.net üzerindeki canlı site ücretsizdir ve kaynağı GitHub’da BSD-3-Clause lisansıyla açıktır. Betikler için küçük bir JSON API’si de vardır."
+     ],
+     [
+      "Derbent trafiğimin geçtiği her yolu gösterir mi?",
+      "Hayır. RIPE RIS platformunun gözlemlediği BGP durumunu gösterir; bu, internet yönlendirmesinin bir örneğidir, paketlerinizin geçtiği kesin yol değildir. Onu trafiğinizin kaydı değil, araştırılacak bir kanıt olarak görün."
+     ]
+    ],
+    "es": [
+     [
+      "¿Qué puedo verificar con Derbent?",
+      "Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, así que cubre la región de servicio de RIPE."
+     ],
+     [
+      "¿Necesito cuenta o clave de API?",
+      "No. El sitio en vivo en bgp.akcin.net es gratuito, y el código es abierto bajo BSD-3-Clause. También hay una pequeña API JSON para scripts."
+     ],
+     [
+      "¿Derbent muestra todas las rutas que toma mi tráfico?",
+      "No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de sus paquetes. Trátelo como evidencia para investigar, no como una captura de su tráfico."
+     ]
+    ],
+    "pt": [
+     [
+      "O que posso verificar com o Derbent?",
+      "Um ASN, um endereço IP ou um prefixo: quem o anuncia, seus vizinhos, caminhos AS observados, consistência dos registros de roteamento e validação de origem RPKI. Lê dados da RIPE NCC RIS e RIPEstat, então cobre a região de serviço da RIPE."
+     ],
+     [
+      "Preciso de conta ou chave de API?",
+      "Não. O site ao vivo em bgp.akcin.net é gratuito, e o código é aberto sob BSD-3-Clause. Há também uma pequena API JSON para scripts."
+     ],
+     [
+      "O Derbent mostra todos os caminhos que meu tráfego segue?",
+      "Não. Mostra o estado BGP observado pela plataforma RIPE RIS, que é uma amostra do roteamento da internet, não o caminho exato dos seus pacotes. Trate como evidência para investigar, não como uma captura do seu tráfego."
+     ]
+    ]
+   }
   },
   {
    "slug": "piri",
@@ -413,7 +587,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What data does piri show?",
+      "Subsea cables with ownership evidence, data centers, internet exchanges and terrestrial fibre, assembled from PeeringDB, TeleGeography, RIPE and other public sources, each with its own license and credits. Network presence reflects declared facilities, not inferred physical paths."
+     ],
+     [
+      "Can I use piri for commercial work?",
+      "Read the credits first. Some layers, like the TeleGeography cable routes, are licensed for non-commercial use, so commercial reuse needs a licensed source. The map code itself is MIT."
+     ],
+     [
+      "How current is the data?",
+      "The dataset is refreshed on a schedule from its sources; each release notes what changed. For licensing-sensitive fields, check the source terms linked in the credits page before republishing."
+     ]
+    ],
+    "tr": [
+     [
+      "piri hangi verileri gösteriyor?",
+      "Sahiplik kanıtı olan denizaltı kablosunu, veri merkezlerini, internet noktalarını ve karasal fiberi; PeeringDB, TeleGeography, RIPE ve diğer kamu kaynaklarından derler; her birinin kendi lisansı ve künyesi vardır. Ağ varlığı, çıkarılmış fiziksel yollar değil, bildirilen tesisleri yansıtır."
+     ],
+     [
+      "piri’yi ticari işlerde kullanabilir miyim?",
+      "Önce künyeyi okuyun. TeleGeography kablo rotaları gibi bazı katmanlar ticari olmayan kullanım için lisanslıdır; bu yüzden ticari yeniden kullanım lisanslı bir kaynak gerektirir. Harita kodunun kendisi MIT’tir."
+     ],
+     [
+      "Veriler ne kadar güncel?",
+      "Veri kümesi kaynaklarından zamanında yenilenir; her sürüm neyin değiştiğini not eder. Lisansa duyarlı alanlar için, yeniden yayımlamadan önce künye sayfasındaki kaynak şartlarını kontrol edin."
+     ]
+    ],
+    "es": [
+     [
+      "¿Qué datos muestra piri?",
+      "Cables submarinos con evidencia de propiedad, centros de datos, puntos de intercambio de internet y fibra terrestre, ensamblados desde PeeringDB, TeleGeography, RIPE y otras fuentes públicas, cada uno con su licencia y créditos. La presencia de red refleja instalaciones declaradas, no rutas físicas inferidas."
+     ],
+     [
+      "¿Puedo usar piri en trabajo comercial?",
+      "Lea primero los créditos. Algunas capas, como las rutas de cables de TeleGeography, tienen licencia de uso no comercial, así que la reutilización comercial requiere una fuente licenciada. El código del mapa en sí es MIT."
+     ],
+     [
+      "¿Qué tan actualizados están los datos?",
+      "El conjunto se refresca según un calendario desde sus fuentes; cada versión anota qué cambió. Para campos sensibles a licencias, revise los términos de la fuente en la página de créditos antes de republicar."
+     ]
+    ],
+    "pt": [
+     [
+      "Quais dados o piri mostra?",
+      "Cabos submarinos com evidência de propriedade, centros de dados, pontos de troca de internet e fibra terrestre, montados a partir de PeeringDB, TeleGeography, RIPE e outras fontes públicas, cada um com sua licença e créditos. A presença de rede reflete instalações declaradas, não rotas físicas inferidas."
+     ],
+     [
+      "Posso usar o piri em trabalho comercial?",
+      "Leia primeiro os créditos. Algumas camadas, como as rotas de cabos da TeleGeography, têm licença de uso não comercial, então o reaproveitamento comercial exige uma fonte licenciada. O código do mapa em si é MIT."
+     ],
+     [
+      "Quão atualizados estão os dados?",
+      "O conjunto é atualizado conforme um calendário a partir de suas fontes; cada versão anota o que mudou. Para campos sensíveis a licenças, verifique os termos da fonte na página de créditos antes de republicar."
+     ]
+    ]
+   }
   },
   {
    "slug": "deha",
@@ -491,7 +723,65 @@
       "pt": "Por que eu fiz"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What age is DEHA for?",
+      "It was built for Mehmet's kids and uses nothing beyond everyday arithmetic: pattern spotting, deduction and planning. Adults get stuck on it too, which was the point."
+     ],
+     [
+      "Does DEHA track players?",
+      "No. There is no account, no ads and no analytics on the game. Nothing you type leaves your browser."
+     ],
+     [
+      "Is DEHA free?",
+      "Yes, completely free with no paywall. It runs in the browser at mehmet.akcin.net/games/deha/ on any device."
+     ]
+    ],
+    "tr": [
+     [
+      "DEHA kaç yaş için?",
+      "Mehmet’in çocukları için yapıldı; günlük aritmetiğin ötesine geçen hiçbir şey kullanmıyor: örüntü görme, çıkarım yapma ve planlama. Yetişkinler de takılıyor; asıl amaç buydu."
+     ],
+     [
+      "DEHA oyuncuları takip ediyor mu?",
+      "Hayır. Hesap, reklam ve oyun üzerinde analitik yok. Yazdığınız hiçbir şey tarayıcınızdan çıkmıyor."
+     ],
+     [
+      "DEHA ücretsiz mi?",
+      "Evet, tamamen ücretsiz, ücret duvarı yok. Tarayıcıda mehmet.akcin.net/games/deha/ üzerinde herhangi bir cihazda çalışır."
+     ]
+    ],
+    "es": [
+     [
+      "¿Para qué edad es DEHA?",
+      "Se construyó para los hijos de Mehmet y no usa nada más allá de la aritmética cotidiana: detectar patrones, deducir y planificar. A los adultos también les cuesta atascarse, y ese era el punto."
+     ],
+     [
+      "¿DEHA rastrea a los jugadores?",
+      "No. No hay cuenta, ni anuncios ni analítica en el juego. Nada de lo que escribe sale de su navegador."
+     ],
+     [
+      "¿DEHA es gratuito?",
+      "Sí, completamente gratis y sin muro de pago. Funciona en el navegador en mehmet.akcin.net/games/deha/ en cualquier dispositivo."
+     ]
+    ],
+    "pt": [
+     [
+      "Para qual idade é o DEHA?",
+      "Foi feito para os filhos de Mehmet e não usa nada além de aritmética do dia a dia: perceber padrões, deduzir e planejar. Adultos também travam nele, e esse era o objetivo."
+     ],
+     [
+      "O DEHA rastreia os jogadores?",
+      "Não. Não há conta, nem anúncios nem analítica no jogo. Nada que você digita sai do seu navegador."
+     ],
+     [
+      "O DEHA é gratuito?",
+      "Sim, totalmente gratuito e sem paywall. Roda no navegador em mehmet.akcin.net/games/deha/ em qualquer dispositivo."
+     ]
+    ]
+   }
   },
   {
    "slug": "ferman",
@@ -555,7 +845,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What is Ferman for?",
+      "Serving DNS zones you are authoritative for. It reads standard zone files, answers over UDP and TCP, serves zones signed elsewhere with DNSSEC, and never recurses. It is not a resolver for general browsing."
+     ],
+     [
+      "How big is it to run?",
+      "One static binary of about 2 MB with no dependencies outside the Go standard library. Idle memory is around 8 MB, so it fits on small hosts and in containers."
+     ],
+     [
+      "How do I install it?",
+      "Download the package for your system from the latest GitHub release, or use the Homebrew tap: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL and ARM64 packages are provided, with checksums and build provenance."
+     ]
+    ],
+    "tr": [
+     [
+      "Ferman ne için?",
+      "Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir."
+     ],
+     [
+      "Çalıştırmak ne kadar yer?",
+      "Go standart kitaplığının dışındaki bağımlılığı olmayan, yaklaşık 2 MB’lık tek bir statik ikili. Boşta bellek yaklaşık 8 MB; bu yüzden küçük sunuculara ve konteynerlere sığar."
+     ],
+     [
+      "Nasıl kurarım?",
+      "En güncel GitHub sürümünden sisteminize uygun paketi indirin veya Homebrew tap’ını kullanın: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL ve ARM64 paketleri, sağlama toplamaları ve yapım kanıtıyla birlikte gelir."
+     ]
+    ],
+    "es": [
+     [
+      "¿Para qué sirve Ferman?",
+      "Servir zonas DNS de las que usted es autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general."
+     ],
+     [
+      "¿Cuánto ocupa ejecutarlo?",
+      "Un solo binario estático de unos 2 MB sin dependencias fuera de la biblioteca estándar de Go. La memoria inactiva es de unos 8 MB, así que cabe en hosts pequeños y en contenedores."
+     ],
+     [
+      "¿Cómo lo instalo?",
+      "Descargue el paquete para su sistema desde el último release en GitHub, o use el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación."
+     ]
+    ],
+    "pt": [
+     [
+      "Para que serve o Ferman?",
+      "Servir zonas DNS das quais você é autoritativo. Lê arquivos de zona padrão, responde por UDP e TCP, serve zonas assinadas em outro lugar com DNSSEC e nunca faz recursão. Não é um resolvedor para navegação geral."
+     ],
+     [
+      "Quanto espaço ocupa rodá-lo?",
+      "Um único binário estático de cerca de 2 MB sem dependências fora da biblioteca padrão do Go. A memória ociosa é de cerca de 8 MB, então cabe em hosts pequenos e em contêineres."
+     ],
+     [
+      "Como instalo?",
+      "Baixe o pacote para o seu sistema no release mais recente no GitHub, ou use o tap do Homebrew: brew install mhmtkcn/tap/ferman. Há pacotes para Debian, Ubuntu, Fedora, RHEL e ARM64, com somas de verificação e procedência da compilação."
+     ]
+    ]
+   }
   },
   {
    "slug": "peyk",
@@ -619,7 +967,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What is Peyk for?",
+      "Answering DNS queries for your own clients. It starts at the root servers, follows delegations, validates DNSSEC and caches what it learns, but holds no zones of its own and forwards to nobody. For a resolver with blocklists or local zones, use Unbound or Knot Resolver."
+     ],
+     [
+      "Does Peyk validate DNSSEC?",
+      "Yes, with -dnssec validate: answers are checked from the root trust anchor down, with AD set when they validate and SERVFAIL plus an explanatory Extended DNS Error when they do not. NSEC, NSEC3, wildcards and Ed25519 are supported."
+     ],
+     [
+      "Can clients use encrypted DNS?",
+      "Yes. DNS over TLS on port 853 and DNS over HTTPS at /dns-query, TLS 1.3 only, with the post-quantum X25519+ML-KEM-768 key exchange preferred, or required with -pq-only."
+     ]
+    ],
+    "tr": [
+     [
+      "Peyk ne için?",
+      "Kendi istemcileriniz için DNS sorgularını yanıtlamak için. Kök sunuculardan başlar, yetkilendirmeleri takip eder, DNSSEC’yi doğrular ve öğrendiklerini önbelleğe alır; kendi bölgesini tutmaz ve kimseye iletmez. Kara listeleri veya yerel bölgeler olan bir çözümleyici için Unbound veya Knot Resolver kullanın."
+     ],
+     [
+      "Peyk DNSSEC doğrular mı?",
+      "Evet, -dnssec validate ile: yanıtlar kök güven çapasından aşağıya doğru kontrol edilir; doğrulandığında AD işaretlenir, doğrulanmadığında SERVFAIL ve açıklayıcı bir Extended DNS Error verilir. NSEC, NSEC3, jokerler ve Ed25519 desteklenir."
+     ],
+     [
+      "İstemciler şifreli DNS kullanabilir mi?",
+      "Evet. 853 portunda DNS over TLS ve /dns-query üzerinde DNS over HTTPS; yalnızca TLS 1.3, kuantum sonrası X25519+ML-KEM-768 anahtar değişimi tercih edilir veya -pq-only ile zorunlu tutulur."
+     ]
+    ],
+    "es": [
+     [
+      "¿Para qué sirve Peyk?",
+      "Responder consultas DNS a sus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, use Unbound o Knot Resolver."
+     ],
+     [
+      "¿Peyk valida DNSSEC?",
+      "Sí, con -dnssec validate: las respuestas se verifican desde la raíz de confianza hacia abajo, con AD cuando validan y SERVFAIL más un Extended DNS Error explicativo cuando no. Se soportan NSEC, NSEC3, comodines y Ed25519."
+     ],
+     [
+      "¿Los clientes pueden usar DNS cifrado?",
+      "Sí. DNS sobre TLS en el puerto 853 y DNS sobre HTTPS en /dns-query, solo TLS 1.3, con el intercambio poscuántico X25519+ML-KEM-768 preferido, o requerido con -pq-only."
+     ]
+    ],
+    "pt": [
+     [
+      "Para que serve o Peyk?",
+      "Responder consultas DNS para os seus próprios clientes. Começa nos servidores raiz, segue as delegações, valida DNSSEC e guarda o que aprende, mas não guarda zonas próprias nem encaminha a ninguém. Para um resolvedor com blocklists ou zonas locais, use Unbound ou Knot Resolver."
+     ],
+     [
+      "O Peyk valida DNSSEC?",
+      "Sim, com -dnssec validate: as respostas são verificadas da âncora de confiança raiz para baixo, com AD marcado quando validam e SERVFAIL mais um Extended DNS Error explicativo quando não. NSEC, NSEC3 curingas e Ed25519 são suportados."
+     ],
+     [
+      "Clientes podem usar DNS criptografado?",
+      "Sim. DNS sobre TLS na porta 853 e DNS sobre HTTPS em /dns-query, apenas TLS 1.3, com a troca pós-quântica X25519+ML-KEM-768 preferida, ou exigida com -pq-only."
+     ]
+    ]
+   }
   },
   {
    "slug": "zamantp",
@@ -683,7 +1089,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What is Zamantp for?",
+      "Serving time to NTP clients from your host's clock (RFC 5905, versions 1 to 4). It does not set or steer the system clock, so pair it with chrony or ntpd for discipline. It is not a replacement for public NTP pools on the open internet."
+     ],
+     [
+      "Does it support Network Time Security?",
+      "Yes, optional NTS with post-quantum key establishment, so clients can verify the server and encrypt the exchange. Without NTS it is plain NTP."
+     ],
+     [
+      "How small is it?",
+      "One static binary of about 2.5 MB, one source file, no dependencies outside the Go standard library, using about 3 MB of memory. Install with a release package or brew install mhmtkcn/tap/zamantp."
+     ]
+    ],
+    "tr": [
+     [
+      "Zamantp ne için?",
+      "Sunucunuzun saatinden NTP istemcilerine zaman vermek için (RFC 5905, sürüm 1-4). Sistem saatini ayarlamaz veya yönetmez; bu yüzden saat disiplini için chrony veya ntpd ile kullanın. Açık internet için genel NTP havuzlarının yerine geçmez."
+     ],
+     [
+      "Network Time Security destekliyor mu?",
+      "Evet, isteğe bağlı NTS ve kuantum sonrası anahtar kurulumu; istemciler sunucuyu doğrulayıp aktarımı şifreleyebilir. NTS yoksa düz NTP’dır."
+     ],
+     [
+      "Ne kadar küçük?",
+      "Yaklaşık 2.5 MB’lık tek statik ikili, tek kaynak dosya, Go standart kitaplığının dışında bağımlılık yok, yaklaşık 3 MB bellek kullanır. Sürüm paketiyle veya brew install mhmtkcn/tap/zamantp ile kurun."
+     ]
+    ],
+    "es": [
+     [
+      "¿Para qué sirve Zamantp?",
+      "Servir tiempo a clientes NTP desde el reloj de su host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úselo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto."
+     ],
+     [
+      "¿Admite Network Time Security?",
+      "Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple."
+     ],
+     [
+      "Qué tan pequeño es?",
+      "Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instale con un paquete de release o brew install mhmtkcn/tap/zamantp."
+     ]
+    ],
+    "pt": [
+     [
+      "Para que serve o Zamantp?",
+      "Servir tempo a clientes NTP a partir do relógio do seu host (RFC 5905, versões 1 a 4). Ele não define nem controla o relógio do sistema, então use com chrony ou ntpd para disciplina. Não substitui pools NTP públicos na internet aberta."
+     ],
+     [
+      "Ele suporta Network Time Security?",
+      "Sim, NTS opcional com estabelecimento de chaves pós-quântico, para que clientes verifiquem o servidor e criptografem a troca. Sem NTS é NTP simples."
+     ],
+     [
+      "Quão pequeno é?",
+      "Um binário estático de cerca de 2.5 MB, um arquivo de origem, sem dependências fora da biblioteca padrão do Go, usando cerca de 3 MB de memória. Instale com um pacote de release ou brew install mhmtkcn/tap/zamantp."
+     ]
+    ]
+   }
   },
   {
    "slug": "sancak",
@@ -747,7 +1211,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What is Sancak for?",
+      "Announcing anycast service prefixes over BGP so traffic flows to your sites. Each prefix is announced only while its health check passes, and when a service fails the route is withdrawn within seconds with the graceful-shutdown community first."
+     ],
+     [
+      "Why does Sancak only announce?",
+      "It keeps the code small and the failure modes simple: it is a banner, not a router. It opens sessions to your routers and withdraws routes; it does not run the routing decisions of your network."
+     ],
+     [
+      "Can I change its config without dropping sessions?",
+      "Yes. systemctl reload sancak (SIGHUP) reloads prefixes, checks, communities and neighbors live, draining removed ones first, and graceful restart (RFC 4724) lets you upgrade while routers keep forwarding."
+     ]
+    ],
+    "tr": [
+     [
+      "Sancak ne için?",
+      "Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir."
+     ],
+     [
+      "Sancak neden yalnızca duyuru yapar?",
+      "Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez."
+     ],
+     [
+      "Yapılandırmasını oturumları düşürmeden değiştirebilir miyim?",
+      "Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır."
+     ]
+    ],
+    "es": [
+     [
+      "¿Para qué sirve Sancak?",
+      "Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a sus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante."
+     ],
+     [
+      "¿Por qué Sancak solo anuncia?",
+      "Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a sus routers y retira rutas; no ejecuta las decisiones de enrutamiento de su red."
+     ],
+     [
+      "¿Puedo cambiar su configuración sin cortar sesiones?",
+      "Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando."
+     ]
+    ],
+    "pt": [
+     [
+      "Para que serve o Sancak?",
+      "Anunciar prefixos de serviços anycast via BGP para que o tráfego flua para seus sites. Cada prefixo é anunciado somente enquanto sua verificação de saúde passa, e quando um serviço falha a rota é retirada em segundos, primeiro com a comunidade de shutdown gracioso."
+     ],
+     [
+      "Por que o Sancak só anuncia?",
+      "Para manter o código pequeno e os modos de falha simples: é uma bandeira, não um roteador. Abre sessões para seus routers e retira rotas; não executa as decisões de roteamento da sua rede."
+     ],
+     [
+      "Posso mudar a configuração sem derrubar sessões?",
+      "Sim. systemctl reload sancak (SIGHUP) recarrega prefixos, verificações, comunidades e vizinhos ao vivo, drenando os removidos primeiro, e o restart gracioso (RFC 4724) permite atualizar enquanto os routers seguem encaminhando."
+     ]
+    ]
+   }
   },
   {
    "slug": "kalkan",
@@ -825,7 +1347,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "Is Kalkan safe to run on my server?",
+      "Start read-only. The audit and plan commands produce a JSON plan and change nothing; the wizard asks before touching authentication assumptions. Apply changes only after reviewing the plan, and test on a disposable copy first."
+     ],
+     [
+      "Which systems does Kalkan support?",
+      "Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD and OpenBSD. It is a dependency-free Go CLI, Apache-2.0 licensed, and version 0.1.0-dev is experimental."
+     ],
+     [
+      "Does Kalkan automate hardening?",
+      "Not by default. It is interactive and cautious: it produces a plan you review, and automation exists but is off until you turn it on. Read the project's own guidance before enabling anything in production."
+     ]
+    ],
+    "tr": [
+     [
+      "Kalkan sunucumda çalıştırmak için güvenli mi?",
+      "Salt okunur başlayın. audit ve plan komutları bir JSON plan üretir ve hiçbir şey değiştirmez; sihirbaz kimlik varsayımlarına dokunmadan önce sorar. Değişiklikleri yalnızca planı gözden geçirdikten sonra uygulayın ve önce tüketilebilir bir kopyada test edin."
+     ],
+     [
+      "Kalkan hangi sistemleri destekler?",
+      "Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD. Bağımlılıksız bir Go CLI, Apache-2.0 lisanslı ve 0.1.0-dev sürümü deneyseldir."
+     ],
+     [
+      "Kalkan sıkılaştırmayı otomatikleştirir mi?",
+      "Varsayılan olarak hayır. Etkileşimli ve temkinlidir: gözden geçireceğiniz bir plan üretir; otomasyon vardır ama siz açana kadar kapalıdır. Üretimde bir şey açmadan önce projenin kendi rehberini okuyun."
+     ]
+    ],
+    "es": [
+     [
+      "¿Es seguro ejecutar Kalkan en mi servidor?",
+      "Empiece en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplique cambios solo tras revisar el plan, y pruebe primero en una copia desechable."
+     ],
+     [
+      "¿Qué sistemas admite Kalkan?",
+      "Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD y OpenBSD. Es una CLI de Go sin dependencias, con licencia Apache-2.0, y la versión 0.1.0-dev es experimental."
+     ],
+     [
+      "¿Kalkan automatiza el endurecimiento?",
+      "No por defecto. Es interactivo y cauteloso: produce un plan que usted revisa, y la automatización existe pero está apagada hasta que usted la encienda. Lea la guía del propio proyecto antes de activar nada en producción."
+     ]
+    ],
+    "pt": [
+     [
+      "É seguro rodar o Kalkan no meu servidor?",
+      "Comece em somente leitura. Os comandos audit e plan produzem um plano JSON e não mudam nada; o assistente pergunta antes de mexer em suposições de autenticação. Aplique mudanças só após revisar o plano, e teste primeiro numa cópia descartável."
+     ],
+     [
+      "Quais sistemas o Kalkan suporta?",
+      "Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD e OpenBSD. É uma CLI Go sem dependências, licenciada Apache-2.0, e a versão 0.1.0-dev é experimental."
+     ],
+     [
+      "O Kalkan automatiza o endurecimento?",
+      "Não por padrão. É interativo e cauteloso: produz um plano que você revisa, e a automação existe mas fica desligada até você ligá-la. Leia o guia do próprio projeto antes de ativar algo em produção."
+     ]
+    ]
+   }
   },
   {
    "slug": "hekim",
@@ -903,7 +1483,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "Will Hekim change my server on install?",
+      "No. Out of the box it changes nothing: it reads the critical CVE feeds and reports what it finds. Packages install in notify-only mode. Automatic patching, reboots and mitigations stay off until you turn them on."
+     ],
+     [
+      "How often does Hekim check?",
+      "Twice a day, at 06:00 and 18:00, through a systemd timer or a cron entry, reading critical and actively exploited CVE feeds and reporting a grade for the host."
+     ],
+     [
+      "Can Hekim fit my alerting stack?",
+      "Yes. It reports to Slack, Teams, Discord, PagerDuty and Prometheus, and every release carries .deb, .rpm, .apk and Arch packages with checksums, Sigstore signatures and build provenance."
+     ]
+    ],
+    "tr": [
+     [
+      "Hekim kurulumda sunucumu değiştirir mi?",
+      "Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır."
+     ],
+     [
+      "Hekim ne sıklıkla kontrol eder?",
+      "Günde iki kez, 06:00 ve 18:00’de; systemd zamanlayıcısı veya cron kaydıyla kritik ve aktif olarak sömürülen CVE beslemelerini okur ve sunucu için bir not verir."
+     ],
+     [
+      "Hekim uyarı yığınıma uyabilir mi?",
+      "Evet. Slack, Teams, Discord, PagerDuty ve Prometheus’a rapor verir; her sürüm sağlama toplamaları, Sigstore imzaları ve yapım kanıtıyla .deb, .rpm, .apk ve Arch paketleri taşır."
+     ]
+    ],
+    "es": [
+     [
+      "¿Cambiará Hekim mi servidor al instalarse?",
+      "No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que usted los active."
+     ],
+     [
+      "¿Con qué frecuencia revisa Hekim?",
+      "Dos veces al día, a las 06:00 y 18:00, mediante un temporizador de systemd o una entrada de cron, leyendo feeds de CVE críticos y activamente explotados y dando una nota al host."
+     ],
+     [
+      "¿Puede Hekim integrarse con mi stack de alertas?",
+      "Sí. Informa a Slack, Teams, Discord, PagerDuty y Prometheus, y cada release trae paquetes .deb, .rpm, .apk y Arch con sumas de verificación, firmas Sigstore y procedencia de la compilación."
+     ]
+    ],
+    "pt": [
+     [
+      "O Hekim muda meu servidor ao instalar?",
+      "Não. Por padrão ele não muda nada: lê os feeds de CVE críticos e relata o que encontra. Os pacotes instalam em modo somente-notificação. Patching, reboots e mitigação automáticos ficam desligados até você ligá-los."
+     ],
+     [
+      "Com que frequência o Hekim verifica?",
+      "Duas vezes ao dia, às 06:00 e 18:00, por um timer do systemd ou entrada de cron, lendo feeds de CVE críticos e ativamente explorados e dando uma nota ao host."
+     ],
+     [
+      "O Hekim se encaixa na minha pilha de alertas?",
+      "Sim. Reporta a Slack, Teams, Discord, PagerDuty e Prometheus, e cada release traz pacotes .deb, .rpm, .apk e Arch com somas de verificação, assinaturas Sigstore e procedência da compilação."
+     ]
+    ]
+   }
   },
   {
    "slug": "nabiz",
@@ -981,7 +1619,65 @@
       "pt": "Código-fonte"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What does Nabız watch?",
+      "CPU, memory, swap, disk and inodes on paths you configure, RX and TX bandwidth per interface, interface state and selected systemd units. A failed measurement is reported as a critical fault, not as healthy."
+     ],
+     [
+      "Does Nabız phone home?",
+      "No. It has no central server and no vendor telemetry. It reports only to the alert and heartbeat destinations you configure explicitly, and check mode changes nothing and sends nothing."
+     ],
+     [
+      "Can Nabız act, not just alert?",
+      "It has restricted remediation actions you configure deliberately, plus an external heartbeat so a dead watchdog is noticed. It is not a replacement for external monitoring; test recovery under simulated failures first."
+     ]
+    ],
+    "tr": [
+     [
+      "Nabız neyi izler?",
+      "Yapılandırdığınız yollarda CPU, bellek, swap, disk ve inode’ları; arayüz başına RX ve TX bant genişliği; arayüz durumu ve seçilen systemd birimlerini. Başarısız bir ölçüm sağlıklı değil, kritik arıza olarak bildirilir."
+     ],
+     [
+      "Nabız dışarıya veri gönderir mi?",
+      "Hayır. Merkezî sunucusu ve üretici telemetrisi yoktur. Yalnızca açıkça yapılandırdığınız uyarı ve heartbeat hedeflerine rapor verir; check modu hiçbir şey değiştirmez ve hiçbir şey göndermez."
+     ],
+     [
+      "Nabız sadece uyar mı, harekete de geçer mi?",
+      "Kasıtlı yapılandırdığınız kısıtlı onarım eylemleri ve ölen bir bekçinin fark edilmesi için dış heartbeat’i vardır. Dış izlemenin yerine geçmez; önce simüle arızalarla kurtarmayı test edin."
+     ]
+    ],
+    "es": [
+     [
+      "¿Qué vigila Nabız?",
+      "CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
+     ],
+     [
+      "¿Nabız manda datos a afuera?",
+      "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada."
+     ],
+     [
+      "¿Nabız puede actuar, no solo alertar?",
+      "Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero."
+     ]
+    ],
+    "pt": [
+     [
+      "O que o Nabız observa?",
+      "CPU, memória, swap, disco e inodes em caminhos que você configura, largura de banda RX e TX por interface, estado de interfaces e unidades systemd selecionadas. Uma medição falha é reportada como falha crítica, não como saudável."
+     ],
+     [
+      "O Nabız manda dados para fora?",
+      "Não. Não tem servidor central nem telemetria do fornecedor. Reporta somente aos destinos de alerta e heartbeat que você configura explicitamente, e o modo check não muda nem envia nada."
+     ],
+     [
+      "O Nabız pode agir, não só alertar?",
+      "Tem ações de remediação restritas que você configura de propósito, mais um heartbeat externo para que um vigilante morto seja notado. Não substitui a monitorização externa; teste a recuperação com falhas simuladas primeiro."
+     ]
+    ]
+   }
   },
   {
    "slug": "bekchi",
@@ -1052,7 +1748,65 @@
       "pt": "História do projeto"
      }
     }
-   ]
+   ],
+   "faq": {
+    "en": [
+     [
+      "What is DeviceHawk?",
+      "A Mac app, formerly called Bekchi, that helps people identify devices on their home network and check the software versions they run. It is in private testing, so access is by invitation."
+     ],
+     [
+      "Why was Bekchi renamed?",
+      "The project became DeviceHawk as it grew beyond its first scope; the old Bekchi build is retired. The project history is on the site's blog."
+     ],
+     [
+      "Is DeviceHawk open source?",
+      "The public record of the project is the blog post and this page. DeviceHawk itself is distributed privately during testing; the retired Bekchi build is no longer available."
+     ]
+    ],
+    "tr": [
+     [
+      "DeviceHawk nedir?",
+      "Eskiden Bekchi denilen, insanların ev ağlarındaki cihazları tanımalarına ve çalıştırdıkları yazılım sürümlerini kontrol etmelerine yardımcı olan bir Mac uygulaması. Özel testte; erişim davetle."
+     ],
+     [
+      "Bekchi neden yeniden adlandırıldı?",
+      "Proje ilk kapsamının ötesine geçerken DeviceHawk oldu; eski Bekchi sürümü emekliye ayrıldı. Proje geçmişi sitenin blogunda."
+     ],
+     [
+      "DeviceHawk açık kaynak mı?",
+      "Projenin kamusal kaydı blog yazısı ve bu sayfadır. DeviceHawk test sırasında özel dağıtılır; emekli Bekchi sürümü artık mevcut değil."
+     ]
+    ],
+    "es": [
+     [
+      "¿Qué es DeviceHawk?",
+      "Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en su red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación."
+     ],
+     [
+      "¿Por qué Bekchi cambió de nombre?",
+      "El proyecto se volvió DeviceHawk al crecer más allá de su primer alcance; la antigua build de Bekchi está retirada. La historia del proyecto está en el blog del sitio."
+     ],
+     [
+      "¿DeviceHawk es de código abierto?",
+      "El registro público del proyecto es la entrada del blog y esta página. DeviceHawk se distribuye en privado durante las pruebas; la build retirada de Bekchi ya no está disponible."
+     ]
+    ],
+    "pt": [
+     [
+      "O que é o DeviceHawk?",
+      "Um app para Mac, antes chamado Bekchi, que ajuda a identificar dispositivos na sua rede doméstica e conferir as versões de software em uso. Está em testes privados, então o acesso é por convite."
+     ],
+     [
+      "Por que Bekchi mudou de nome?",
+      "O projeto virou DeviceHawk ao crescer além do escopo inicial; o build antigo do Bekchi foi aposentado. A história do projeto está no blog do site."
+     ],
+     [
+      "O DeviceHawk é open source?",
+      "O registro público do projeto é o post do blog e esta página. O DeviceHawk é distribuído em privado durante os testes; o build aposentado do Bekchi não está mais disponível."
+     ]
+    ]
+   }
   }
  ]
 }

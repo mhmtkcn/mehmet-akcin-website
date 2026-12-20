@@ -47,37 +47,73 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DeviceHawk",
-  "description": "Identify devices on your Wi-Fi · Private Mac preview",
-  "url": "https://mehmet.akcin.net/tools/bekchi/",
-  "inLanguage": "en",
-  "applicationCategory": "SecurityApplication",
-  "operatingSystem": "macOS",
-  "dateModified": "2026-12-19",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DeviceHawk",
+      "description": "Identify devices on your Wi-Fi · Private Mac preview",
+      "url": "https://mehmet.akcin.net/tools/bekchi/",
+      "inLanguage": "en",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "macOS",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "alternateName": "Bekchi"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "alternateName": "Bekchi"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tools/bekchi/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DeviceHawk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Mac app, formerly called Bekchi, that helps people identify devices on their home network and check the software versions they run. It is in private testing, so access is by invitation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why was Bekchi renamed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The project became DeviceHawk as it grew beyond its first scope; the old Bekchi build is retired. The project history is on the site's blog."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DeviceHawk open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The public record of the project is the blog post and this page. DeviceHawk itself is distributed privately during testing; the retired Bekchi build is no longer available."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -192,6 +228,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -277,6 +319,11 @@
   <p class="pqbox na"><b>Private preview</b><span>DeviceHawk is in private testing for Apple silicon Macs running macOS 13 or later.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Questions</h2>
+<details><summary>What is DeviceHawk?</summary><p>A Mac app, formerly called Bekchi, that helps people identify devices on their home network and check the software versions they run. It is in private testing, so access is by invitation.</p></details>
+<details><summary>Why was Bekchi renamed?</summary><p>The project became DeviceHawk as it grew beyond its first scope; the old Bekchi build is retired. The project history is on the site&#x27;s blog.</p></details>
+<details><summary>Is DeviceHawk open source?</summary><p>The public record of the project is the blog post and this page. DeviceHawk itself is distributed privately during testing; the retired Bekchi build is no longer available.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Published: <time datetime="2026-12-11">December 11, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-19">December 19, 2026</time></small></p>
 <section class="tsec"><h2>Related tools</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/tools/kalkan/"><code>Kalkan</code><span>Careful hardening for Linux and BSD servers</span></a><b class="led na" title="No crypto of its own"><span class="vh">No crypto of its own</span></b></li>
@@ -299,7 +346,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

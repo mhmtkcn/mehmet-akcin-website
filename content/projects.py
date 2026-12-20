@@ -19,6 +19,7 @@ LABELS = {
     "related": ("Related tools", "İlgili araçlar", "Herramientas relacionadas", "Ferramentas relacionadas"),
     "home": ("Home", "Ana sayfa", "Inicio", "Início"),
     "name_origin": ("The name", "Adın anlamı", "El nombre", "O nome"),
+    "faq": ("Questions", "Sık sorulanlar", "Preguntas frecuentes", "Perguntas frequentes"),
 }
 
 
@@ -128,6 +129,24 @@ def index_body(data, lang, prefix):
 </div>"""
 
 
+def faq_body(t, lang):
+    rows = t.get("faq", {}).get(lang) or []
+    if not rows:
+        return ""
+    inner = "\n".join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in rows)
+    return (f'<section class="tsec faq"><h2>{_t("faq", lang)}</h2>\n'
+            + inner + "\n</section>")
+
+
+def faq_graph(t, lang, url):
+    rows = t.get("faq", {}).get(lang) or []
+    if not rows:
+        return None
+    return {"@context": "https://schema.org", "@type": "FAQPage", "url": url,
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in rows]}
+
+
 def tool_body(data, t, lang, prefix, dates_html):
     status_heading = t["name"] if t["slug"] == "bekchi" else _t("pq", lang)
     g = next(x for x in data["groups"] if x["id"] == t["group"])
@@ -138,6 +157,7 @@ def tool_body(data, t, lang, prefix, dates_html):
   <div class="install"><code tabindex="0">{esc(t['install'])}</code><button type="button" class="copy" data-done="{_t('copied', lang)}">{_t('copy', lang)}</button></div>
 </section>"""
     note = f'<p class="kitnote">{g["note"][lang]}</p>' if g.get("note") else ""
+    faq_html = faq_body(t, lang)
     related = [row(x, lang, prefix) for x in data["tools"] if x["group"] == t["group"] and x["slug"] != t["slug"]]
     related_html = (f'<section class="tsec"><h2>{_t("related", lang)}</h2><ul class="tlist">\n'
                     + "\n".join(related) + "\n</ul></section>") if related else ""
@@ -156,6 +176,7 @@ def tool_body(data, t, lang, prefix, dates_html):
   <p class="pqbox{na}"><b>{esc(t['pq']['label'][lang])}</b><span>{t['pq']['detail'][lang]}</span></p>
   {note}
 </section>
+{faq_html}
 <p class="tdates">{dates_html}</p>
 {related_html}
 </div>
@@ -185,6 +206,12 @@ CSS = """
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"\2212"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 """

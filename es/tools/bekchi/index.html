@@ -47,37 +47,73 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "DeviceHawk",
-  "description": "Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac",
-  "url": "https://mehmet.akcin.net/es/tools/bekchi/",
-  "inLanguage": "es-CO",
-  "applicationCategory": "SecurityApplication",
-  "operatingSystem": "macOS",
-  "dateModified": "2026-12-19",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DeviceHawk",
+      "description": "Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac",
+      "url": "https://mehmet.akcin.net/es/tools/bekchi/",
+      "inLanguage": "es-CO",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "macOS",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "alternateName": "Bekchi"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "alternateName": "Bekchi"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/es/tools/bekchi/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es DeviceHawk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en su red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué Bekchi cambió de nombre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El proyecto se volvió DeviceHawk al crecer más allá de su primer alcance; la antigua build de Bekchi está retirada. La historia del proyecto está en el blog del sitio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿DeviceHawk es de código abierto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El registro público del proyecto es la entrada del blog y esta página. DeviceHawk se distribuye en privado durante las pruebas; la build retirada de Bekchi ya no está disponible."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -192,6 +228,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -277,6 +319,11 @@
   <p class="pqbox na"><b>Prueba privada</b><span>DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Qué es DeviceHawk?</summary><p>Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en su red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación.</p></details>
+<details><summary>¿Por qué Bekchi cambió de nombre?</summary><p>El proyecto se volvió DeviceHawk al crecer más allá de su primer alcance; la antigua build de Bekchi está retirada. La historia del proyecto está en el blog del sitio.</p></details>
+<details><summary>¿DeviceHawk es de código abierto?</summary><p>El registro público del proyecto es la entrada del blog y esta página. DeviceHawk se distribuye en privado durante las pruebas; la build retirada de Bekchi ya no está disponible.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-11">11 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-19">19 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
@@ -299,7 +346,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";
