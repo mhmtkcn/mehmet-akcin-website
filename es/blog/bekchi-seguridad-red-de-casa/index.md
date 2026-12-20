@@ -3,7 +3,7 @@ title: "De Bekchi a DeviceHawk"
 author: Mehmet Akcin
 language: es-CO
 published: 2026-12-11
-updated: 2026-12-19
+updated: 2026-12-20
 canonical: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/
 ---
 
@@ -14,6 +14,10 @@ Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk es
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 
 ¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.
+
+[Visita devicehawk.app](https://devicehawk.app/)
+
+[Prueba la demo interactiva](https://devicehawk.app/#demo). Explora una casa con 24 dispositivos y descubre cuáles son los tres que necesitan atención. La demo usa datos de ejemplo y no analiza tu red Wi-Fi.
 
 ## Ver cómo funciona
 

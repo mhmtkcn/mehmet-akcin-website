@@ -520,6 +520,8 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Neler değişti?</h2>
 <ul>
+<li><b>1.1.4, 20 Aralık 2026.</b> piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.</li>
+<li><b>1.1.3, 20 Aralık 2026.</b> piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.</li>
 <li><b>1.1.2, 19 Aralık 2026.</b> Artık kimse sizi hesabınızın dışında bırakamaz. Eskiden bir kullanıcı adı için herhangi bir yerden sekiz kez yanlış parola girilince o hesap 15 dakika kilitleniyordu. Şimdi daha önce giriş yaptığınız tarayıcının kendi sınırı var. Aynı anda çok fazla giriş denemesi gelirse fazlası bekletilmiyor, hemen "meşgul, yeniden deneyin" yanıtı alıyor.</li>
 <li><b>1.1.1, 19 Aralık 2026.</b> Bir ağı açtığınızda, haritada görünenlerin listesi açık olsa bile ağın profili ekranda kalıyor. Sayfa açılır açılmaz düz haritayı seçerseniz açılıştaki küre görünümü artık bu seçimi geri almıyor.</li>
 <li><b>1.1.0, 19 Aralık 2026.</b> Bir ağ ya da ülke açtığınızda daha önce seçtiğiniz yer artık kalkıyor, Temizle de bağlantıyı tertemiz bırakıyor. Harita doğrudan küre olarak açılıyor ve Gündüz ile Gece arasında geçince de küre kalıyor. Bir ağın panelinde, bildirdiği yerlerden kaçının haritada olduğu yazıyor; örneğin 287 yerden 274'ü. Nüfus katmanı bir şehre yaklaştıkça soluklaşıyor, ölçek çubuğu artık kesilmiyor ve South American Crossing'in sahibi olarak Cirion Technologies görünüyor.</li>
@@ -577,6 +579,9 @@ sudo ./kalkan audit</code></pre>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.</description>
     <content:encoded><![CDATA[<p><i>Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.</i></p><p>Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.</p>
+<p class="cta"><a class="btn primary" href="https://devicehawk.app/">devicehawk.app sitesini ziyaret edin</a></p>
+<p><a href="https://devicehawk.app/#demo">Etkileşimli demoyu deneyin</a>. 24 cihazın bağlı olduğu örnek bir evi keşfedin ve hangi üç cihazın dikkat gerektirdiğini görün. Demo örnek veriler kullanır ve Wi-Fi ağınızı taramaz.</p>
+<!--benchmark-->
 <h2>Nasıl çalışır?</h2>
 <ol><li><b>Cihazı seçin</b>. Listeden bir cihaz seçip modelini televizyonun ayarlarında yazan modelle karşılaştırın.</li><li><b>Ad verin</b>. Emin olduğunuzda Identify device düğmesine basın. “Salondaki televizyon” gibi bir ad seçin.</li><li><b>Sürümü kaydedin</b>. Televizyonun ayarlarında yazan sürümü olduğu gibi girin. İsterseniz üreticinin HTTPS bağlantısını da kaydedin.</li><li><b>Yeniden kontrol edin</b>. Scan Now ile yeni bir rapor oluşturun. Bir uyarı varsa güncellemeden önce model ve sürüm bilgilerini karşılaştırın.</li></ol>
 <p>Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.</p>

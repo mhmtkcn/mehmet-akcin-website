@@ -520,6 +520,8 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Qué ha cambiado</h2>
 <ul>
+<li><b>1.1.4, 20 de diciembre de 2026.</b> piri ahora se abre con el tema Día y el mapa plano, ajustado para que todo el mundo quepa en la ventana. El tema o la vista que elegiste antes sigue mandando.</li>
+<li><b>1.1.3, 20 de diciembre de 2026.</b> piri tiene un logo nuevo: una «p» cuyo aro es el núcleo de un cable. Los botones seleccionados (Día y Noche, las vistas del mapa y las pestañas de la lista) ahora se ven igual. En el móvil el botón de minimizar apunta hacia abajo, y las casillas y el cursor de texto usan el verde azulado de piri.</li>
 <li><b>1.1.2, 19 de diciembre de 2026.</b> Ya nadie puede dejarte fuera de tu cuenta. Antes, ocho contraseñas incorrectas para un mismo usuario, enviadas desde cualquier lugar, lo bloqueaban durante 15 minutos. Ahora el navegador desde el que ya has iniciado sesión tiene su propio límite. Si llegan muchos intentos a la vez, los que sobran reciben enseguida un aviso de que el servicio está ocupado.</li>
 <li><b>1.1.1, 19 de diciembre de 2026.</b> El perfil de una red sigue a la vista al abrirla, aunque tengas desplegada la lista de lo que hay en el mapa. Y si eliges el mapa plano nada más cargar la página, el globo inicial ya no deshace tu elección.</li>
 <li><b>1.1.0, 19 de diciembre de 2026.</b> Al abrir una red o un país se quita el sitio que tenías elegido, y Borrar deja el enlace limpio. El mapa se abre como globo desde el principio y lo sigue siendo al cambiar entre Día y Noche. El panel de una red indica cuántos de sus sitios declarados están en el mapa, por ejemplo 274 de 287. La capa de población se desvanece al acercarte a una ciudad, la barra de escala ya no sale cortada y South American Crossing figura con Cirion Technologies como propietario.</li>
@@ -577,6 +579,9 @@ sudo ./kalkan audit</code></pre>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.</description>
     <content:encoded><![CDATA[<p><i>Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.</i></p><p>¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.</p>
+<p class="cta"><a class="btn primary" href="https://devicehawk.app/">Visita devicehawk.app</a></p>
+<p><a href="https://devicehawk.app/#demo">Prueba la demo interactiva</a>. Explora una casa con 24 dispositivos y descubre cuáles son los tres que necesitan atención. La demo usa datos de ejemplo y no analiza tu red Wi-Fi.</p>
+<!--benchmark-->
 <h2>Ver cómo funciona</h2>
 <ol><li><b>Elige un dispositivo</b>. Ábrelo en el panel y compara el modelo con el que aparece en la configuración del televisor.</li><li><b>Ponle un nombre</b>. Cuando sepas cuál es, elige Identify device y guárdalo como “Televisor de la sala”.</li><li><b>Guarda la versión</b>. Copia la versión exacta del software que aparece en el televisor. También puedes guardar el enlace HTTPS del fabricante.</li><li><b>Vuelve a revisar</b>. Elige Scan Now para crear otro informe. Si ves un aviso, compara el modelo y la versión antes de actualizar.</li></ol>
 <p>Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.</p>

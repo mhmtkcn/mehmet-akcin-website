@@ -93,6 +93,10 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 ## Qué ha cambiado
 
+- **1.1.4, 20 de diciembre de 2026.** piri ahora se abre con el tema Día y el mapa plano, ajustado para que todo el mundo quepa en la ventana. El tema o la vista que elegiste antes sigue mandando.
+
+- **1.1.3, 20 de diciembre de 2026.** piri tiene un logo nuevo: una «p» cuyo aro es el núcleo de un cable. Los botones seleccionados (Día y Noche, las vistas del mapa y las pestañas de la lista) ahora se ven igual. En el móvil el botón de minimizar apunta hacia abajo, y las casillas y el cursor de texto usan el verde azulado de piri.
+
 - **1.1.2, 19 de diciembre de 2026.** Ya nadie puede dejarte fuera de tu cuenta. Antes, ocho contraseñas incorrectas para un mismo usuario, enviadas desde cualquier lugar, lo bloqueaban durante 15 minutos. Ahora el navegador desde el que ya has iniciado sesión tiene su propio límite. Si llegan muchos intentos a la vez, los que sobran reciben enseguida un aviso de que el servicio está ocupado.
 
 - **1.1.1, 19 de diciembre de 2026.** El perfil de una red sigue a la vista al abrirla, aunque tengas desplegada la lista de lo que hay en el mapa. Y si eliges el mapa plano nada más cargar la página, el globo inicial ya no deshace tu elección.

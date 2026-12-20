@@ -3,7 +3,7 @@ title: "From Bekchi to DeviceHawk"
 author: Mehmet Akcin
 language: en
 published: 2026-12-11
-updated: 2026-12-19
+updated: 2026-12-20
 canonical: https://mehmet.akcin.net/blog/bekchi-home-network-security/
 ---
 
@@ -14,6 +14,10 @@ Formerly Bekchi. The original Mac build is retired. DeviceHawk is in private tes
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-11
 
 Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.
+
+[Visit devicehawk.app](https://devicehawk.app/)
+
+[Try the interactive demo](https://devicehawk.app/#demo). Explore a home with 24 devices and see which three need attention. The demo uses sample data, so you can try it without scanning your Wi-Fi.
 
 ## See how it works
 
