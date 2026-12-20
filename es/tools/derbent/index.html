@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "¿De dónde salen los datos de Derbent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De RIPEstat y RIS de RIPE NCC. Derbent muestra quién anuncia un prefijo, sus vecinos, los AS path observados, la coherencia de los registros de enrutamiento y la validación de origen RPKI, con cada fuente y marca de tiempo. Es gratis y de código abierto bajo BSD-3-Clause."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Qué puedo verificar con Derbent?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿De dónde salen los datos de Derbent?</summary><p>De RIPEstat y RIS de RIPE NCC. Derbent muestra quién anuncia un prefijo, sus vecinos, los AS path observados, la coherencia de los registros de enrutamiento y la validación de origen RPKI, con cada fuente y marca de tiempo. Es gratis y de código abierto bajo BSD-3-Clause.</p></details>
 <details><summary>¿Qué puedo verificar con Derbent?</summary><p>Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, así que cubre la región de servicio de RIPE.</p></details>
 <details><summary>¿Necesito cuenta o clave de API?</summary><p>No. El sitio en vivo en bgp.akcin.net es gratuito, y el código es abierto bajo BSD-3-Clause. También hay una pequeña API JSON para scripts.</p></details>
 <details><summary>¿Derbent muestra todas las rutas que toma mi tráfico?</summary><p>No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de sus paquetes. Trátelo como evidencia para investigar, no como una captura de su tráfico.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

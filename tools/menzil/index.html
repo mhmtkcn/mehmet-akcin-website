@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How is Menzil different from a normal traceroute?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A normal traceroute lists IP addresses and delays. Menzil runs mtr, places each hop on a map using exchange records, router names and RIPE measurements, rejects any location the round-trip time makes physically impossible, and shows the evidence for each placement. It does not log what you trace."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How does Menzil place routers on the map?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Questions</h2>
+<details><summary>How is Menzil different from a normal traceroute?</summary><p>A normal traceroute lists IP addresses and delays. Menzil runs mtr, places each hop on a map using exchange records, router names and RIPE measurements, rejects any location the round-trip time makes physically impossible, and shows the evidence for each placement. It does not log what you trace.</p></details>
 <details><summary>How does Menzil place routers on the map?</summary><p>It estimates each hop&#x27;s position from latency and public infrastructure data rather than trusting the IP registration address, and every hop shows which method placed it. Geolocation is an estimate with limits, not ground truth.</p></details>
 <details><summary>Is my trace private?</summary><p>Tracing your own IP is private by default: the trace is not saved as a public link. Public traces get a short id and a permanent link only when you choose to share them.</p></details>
 <details><summary>What does the border-crossing time estimate mean?</summary><p>It compares each hop&#x27;s round-trip time with a speed-of-light estimate over the mapped distance, so a hop that answers far slower than physics suggests is flagged for a closer look. It is an inference from measurements, not a measurement of the cable itself.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">updated <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

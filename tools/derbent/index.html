@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "Where does Derbent’s data come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From RIPE NCC’s RIPEstat and RIS. Derbent shows who announces a prefix, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, with each source and timestamp listed. It is free and open source under BSD-3-Clause."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What can I check with Derbent?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Questions</h2>
+<details><summary>Where does Derbent’s data come from?</summary><p>From RIPE NCC’s RIPEstat and RIS. Derbent shows who announces a prefix, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, with each source and timestamp listed. It is free and open source under BSD-3-Clause.</p></details>
 <details><summary>What can I check with Derbent?</summary><p>An ASN, an IP address or a prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation. It reads RIPE NCC RIS and RIPEstat data, so it covers the RIPE service region.</p></details>
 <details><summary>Do I need an account or API key?</summary><p>No. The live site at bgp.akcin.net is free to use, and the source is open under BSD-3-Clause. There is also a small JSON API for scripts.</p></details>
 <details><summary>Does Derbent show every path my traffic takes?</summary><p>No. It shows the BGP state as observed by the RIPE RIS platform, which is a sample of the internet&#x27;s routing, not the exact path your packets take. Treat it as evidence to investigate, not a capture of your traffic.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">updated <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
