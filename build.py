@@ -668,6 +668,7 @@ def visual_panel(p, l):
     return "".join(out)
 
 RELATED = {
+    "claude-skills": ("ai-skills", "ai-internet"),
     "ai-internet": ("latam-data-centers", "ai-desktop"),
     "ai-desktop": ("ai-skills", "latam-data-centers"),
     "ai-skills": ("ai-desktop", "deha"),

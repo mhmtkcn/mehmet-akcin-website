@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mehmet.akcin.net/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -13,7 +13,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/tr/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/es/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/pt/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/"/>
@@ -1058,7 +1058,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -1069,7 +1069,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/tr/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -1080,7 +1080,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/es/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -1091,7 +1091,7 @@
   </url>
   <url>
     <loc>https://mehmet.akcin.net/pt/blog/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/"/>
     <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/"/>
@@ -1099,6 +1099,50 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/blog/my-favorite-claude-skills/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/my-favorite-claude-skills/"/>
   </url>
   <url>
     <loc>https://mehmet.akcin.net/blog/ai-10x-internet/</loc>
