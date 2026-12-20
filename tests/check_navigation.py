@@ -47,7 +47,7 @@ def check_csp(context, base):
     pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
                    if not p.relative_to(ROOT).as_posix().startswith(("games/", "src/", "node_modules/", "pq/", "bekchi/")))
     redirects = {
-        "contact/": "#contact", "story/": "#work", "path/": "#path",
+        "contact/": "#contact", "path/": "#path",
         "pt/life/": "pt/#life", "pt/path/": "pt/#path",
     }
     for route, target in redirects.items():

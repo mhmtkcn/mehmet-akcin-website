@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk=' 'sha256-yrA2YVwyeJAjxP+rBoOi5i/JWazRiVS5Co4vab29RME='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9uSrQZls5bqhI2D/r+QkI6NjlcEQmAgOQTq/hx5d4tU=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -608,6 +608,7 @@
   .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
   .founder .why p:first-child { margin-top:0 }
   .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
+  .founder .why .more { margin-top:20px }
   .quick-tools { margin-top:0 }
   .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
@@ -652,7 +653,7 @@
       <a href="/tools/">Tools</a>
       <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
       <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
-      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
+      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/story/">Why I built EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
     </nav>
     <script>
@@ -744,6 +745,7 @@
           <p>I have keratoconus, an eye condition that thins and reshapes the cornea. Years ago I went to Colombia looking for a cure. While I was there searching for answers, I kept running into something else: the internet was painfully slow.</p>
           <p>I'm an engineer, so I started asking why. The answer was simple and frustrating. Businesses across Latin America were paying more for a worse internet than their peers in the rest of the world, and too few companies were building for them first.</p>
           <p class="quote">Everyone in Latin America deserves the same fast, secure internet as anywhere else in the world.</p>
+          <p class="more"><a href="/story/">Read the full story →</a></p>
         </div>
         <div class="card">
           <h3>EdgeUno</h3>
@@ -976,7 +978,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-20T17:35+00:00">2026-12-20 17:35 UTC</time> · v1.206</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
   </div>
 </footer>
 
@@ -1053,7 +1055,7 @@
   /* ---------- command palette: Cmd/Ctrl+K or "/" ---------- */
   var pal = document.getElementById('pal'), palq = document.getElementById('palq'), pall = document.getElementById('pall'), sel = 0, shown = [];
   var CMDS = [
-    {"t": "Teaching", "k": "teaching", "h": "/teaching/", "s": "/teaching"}, {"t": "Speaker kit", "k": "speaker", "h": "/speaker/", "s": "/speaker"}, {"t": "Open source impact", "k": "impact", "h": "/impact/", "s": "/impact"}, {"t": "Research notes", "k": "research", "h": "/research/", "s": "/research"}, {"t": "Behind the Internet", "k": "behind-the-internet", "h": "/behind-the-internet/", "s": "/behind-the-internet"},
+    {"t": "Teaching", "k": "teaching", "h": "/teaching/", "s": "/teaching"}, {"t": "Speaker kit", "k": "speaker", "h": "/speaker/", "s": "/speaker"}, {"t": "Open source impact", "k": "impact", "h": "/impact/", "s": "/impact"}, {"t": "Research notes", "k": "research", "h": "/research/", "s": "/research"}, {"t": "Behind the Internet", "k": "behind-the-internet", "h": "/behind-the-internet/", "s": "/behind-the-internet"}, {"t": "Why I built EdgeUno", "k": "story", "h": "/story/", "s": "/story"},
     { t: 'Check a domain with PQ Ready', k: 'post-quantum quantum pq tls mlkem crypto', h: 'https://pq.akcin.net/', s: 'pq.akcin.net' },
     { t: 'Trace a route with Menzil', k: 'traceroute mtr map hops route', h: 'https://miami.akcin.net/mtr/', s: 'menzil' },
     { t: 'Check routing with Derbent', k: 'bgp asn prefix rpki routing ris irr', h: 'https://bgp.akcin.net/', s: 'bgp.akcin.net' },
