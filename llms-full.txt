@@ -1173,6 +1173,10 @@ By Mehmet Akcin, December 11, 2026. URL: https://mehmet.akcin.net/blog/bekchi-ho
 
 Is that unfamiliar device your TV, a printer or a phone? DeviceHawk shows you what responded on your home network. Give it a name you’ll recognize and save the model and software version right on your Mac.
 
+Visit devicehawk.app
+
+Try the interactive demo. Explore a home with 24 devices and see which three need attention. The demo uses sample data, so you can try it without scanning your Wi-Fi.
+
 ## See how it works
 
 - Choose a device. Open a device in the dashboard and compare its model with the one in your TV’s settings.
