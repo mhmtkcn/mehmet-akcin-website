@@ -16,9 +16,8 @@ LABELS = {
 }
 CSS = """
 .profile{margin:auto;max-width:850px;padding-block:clamp(32px,6vw,78px);overflow-wrap:anywhere}
-.profile h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:1.08;margin:.35em 0}
+.profile h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:1.08;margin:0 0 .35em}
 .profile h2{font-size:1.45rem;line-height:1.22;margin:.2em 0 .5em}
-.profile .eyebrow{font:14px var(--mono);color:var(--cyan)}
 .profile .deck{font-size:1.2rem;max-width:64ch;margin:0 0 2rem;color:var(--muted)}
 .profile .entry{border-top:1px solid var(--line);padding:1.4rem 0}
 .profile .entry p{max-width:68ch;margin:.6em 0}
@@ -34,7 +33,8 @@ CSS = """
 .profile .pat .yr{margin-left:auto}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
 .profile summary{cursor:pointer;font-weight:700}
-.profile blockquote{margin:1.6rem 0 0;padding-left:18px;border-left:3px solid var(--signal);font-size:clamp(1.3rem,2.4vw,1.6rem);font-weight:600;line-height:1.35;text-wrap:balance}
+.profile blockquote{margin:0 0 2.4rem;padding:0;font-size:clamp(1.9rem,4.4vw,3rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:var(--ink);max-width:22ch;text-wrap:balance}
+.profile blockquote::before{content:"“";display:block;height:.55em;color:var(--signal);font-size:1.6em;line-height:1}
 @media(max-width:540px){.profile img{float:none;margin:0 0 16px}}
 """
 
@@ -167,7 +167,8 @@ def render(l, prefix, home, posts, root):
           "Gözlerim için Kolombiya’ya yaptığım bir yolculuk sonunda bir şirkete dönüştü. Hikâye şöyle başladı.",
           "Un viaje a Colombia por mis ojos terminó convirtiéndose en una empresa. Así pasó.",
           "Uma viagem à Colômbia por causa dos meus olhos acabou virando uma empresa. Foi assim."),
-        row(t("A trip for my eyes", "Gözlerim için bir yolculuk", "Un viaje por mis ojos", "Uma viagem pelos meus olhos"), trip)
+        f'<blockquote>{quote}</blockquote>'
+        + row(t("A trip for my eyes", "Gözlerim için bir yolculuk", "Un viaje por mis ojos", "Uma viagem pelos meus olhos"), trip)
         + row(t("Asking why", "Neden diye sormak", "Preguntarme por qué", "Perguntar por quê"), why)
         + row(t("Work I already knew", "Zaten bildiğim iş", "Un trabajo que ya conocía", "Um trabalho que eu já conhecia"),
               t("By then I had spent more than ten years on parts of the internet most people never see. At ICANN I helped bring anycast to L-root and ran the first DNS root key ceremony. At Microsoft I worked on DNS, and at Yahoo on interconnection strategy for its global network. I had also founded IX.PR, the first internet exchange point in the Caribbean. Slow, expensive connectivity was a problem I knew how to work on.",
@@ -184,8 +185,7 @@ def render(l, prefix, home, posts, root):
                 "Her şey gözlerimle başladı, bu yüzden bu kısım benim için çok önemli.",
                 "Todo empezó por mis ojos, así que esta parte me importa mucho.",
                 "Tudo começou pelos meus olhos, então essa parte é importante para mim.")
-              + " " + take(r'<div class="big">200\+</div><p>(.*?)</p>'))
-        + f'<blockquote>{quote}</blockquote>',
+              + " " + take(r'<div class="big">200\+</div><p>(.*?)</p>')),
         button(t("Visit EdgeUno", "EdgeUno’yu ziyaret et", "Visita EdgeUno", "Visite a EdgeUno"), "https://edgeuno.com/"))
     return pages
 

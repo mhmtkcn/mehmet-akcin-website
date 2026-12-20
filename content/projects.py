@@ -74,20 +74,15 @@ def links_html(t, lang):
         for a in t["links"])
 
 
-def card(t, lang):
-    """The full card, as on the /tools/ index (the date line is added by build.project_dates)."""
+def card(t, lang, prefix):
+    """A short card for the /tools/ index; dates, install and the full status live on the tool page."""
     paras = "".join(f"<p>{p}</p>" for p in t["about"][lang])
-    install = ""
-    if t.get("install"):
-        install = (f'<div class="install"><code tabindex="0">{esc(t["install"])}</code>'
-                   f'<button type="button" class="copy" data-done="{_t("copied", lang)}">{_t("copy", lang)}</button></div>')
     na = ' class="na"' if t["pq"]["state"] == "none" else ""
     return f"""        <article class="proj" id="p-{t['slug']}">
-          <div class="pname"><code>{esc(t['name'])}</code><small>{esc(t['origin'][lang])}</small></div>
+          <div class="pname"><a href="{tool_path(prefix, t['slug'])}"><code>{esc(t['name'])}</code></a></div>
           <div class="pbody">
+            <p class="pq"><b{na}>{esc(t['pq']['label'][lang])}</b></p>
             {paras}
-            <p class="pq"><b{na}>{esc(t['pq']['label'][lang])}</b><span>{t['pq']['detail'][lang]}</span></p>
-            {install}
           </div>
           <div class="plinks">{links_html(t, lang)}</div>
         </article>"""
@@ -112,7 +107,7 @@ def home_section(data, lang, prefix):
 def index_body(data, lang, prefix):
     parts = []
     for g in data["groups"]:
-        cards = "\n".join(card(t, lang) for t in data["tools"] if t["group"] == g["id"])
+        cards = "\n".join(card(t, lang, prefix) for t in data["tools"] if t["group"] == g["id"])
         note = f'\n        <p class="kitnote">{g["note"][lang]}</p>' if g.get("note") else ""
         parts.append(f"""      <div class="group">
         <div class="group-h"><h2>{esc(g['title'][lang])}</h2><p>{g['intro'][lang]}</p></div>
