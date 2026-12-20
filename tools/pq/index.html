@@ -98,6 +98,14 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How is PQ Ready different from other post-quantum checkers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many checkers only test the HTTPS handshake of one hostname. PQ Ready also checks the other servers behind the domain, its subdomains, email, third-party scripts and DNS, then scores the whole domain from 0 to 100 and gives a fix for each gap. It is free and open source."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What does PQ Ready actually test?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -256,7 +264,7 @@
       <a href="/tools/">Tools</a>
       <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
       <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
-      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
+      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/story/">Why I built EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
     </nav>
     <script>
@@ -327,6 +335,7 @@
   
 </section>
 <section class="tsec faq"><h2>Questions</h2>
+<details><summary>How is PQ Ready different from other post-quantum checkers?</summary><p>Many checkers only test the HTTPS handshake of one hostname. PQ Ready also checks the other servers behind the domain, its subdomains, email, third-party scripts and DNS, then scores the whole domain from 0 to 100 and gives a fix for each gap. It is free and open source.</p></details>
 <details><summary>What does PQ Ready actually test?</summary><p>It tests your website, sampled IP addresses, subdomains, email and DNS for post-quantum key exchange support, and gives each gap a fix. It is a guide, not a compliance scan: compare its results with your own server configuration before acting on them.</p></details>
 <details><summary>Is PQ Ready free?</summary><p>Yes. It runs in your browser at pq.akcin.net, and the command-line version is open source under Apache-2.0 on GitHub. No account, no fee.</p></details>
 <details><summary>How often should I run it?</summary><p>Run it whenever you change TLS termination, add a subdomain or move hosts. The score moves when key exchange, email or DNS configuration changes, so it is most useful right after infrastructure changes.</p></details>
@@ -354,7 +363,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
+    <span class="buildinfo">updated <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

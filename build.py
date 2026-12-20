@@ -304,7 +304,7 @@ def build_home(posts):
               .replace("%%FOOTLANGS%%", reader_links(l) + build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
         prefix = paths[l]
-        s = s.replace("%%TALKS%%", TALKS[l]).replace("%%PATENTS%%", prefix + "patents/")
+        s = s.replace("%%TALKS%%", TALKS[l]).replace("%%PATENTS%%", prefix + "patents/").replace("%%STORY%%", prefix + "story/")
         s = s.replace("%%SHARED_MENU%%", navigation.menu(l, prefix, UI[l], prefix))
         commands = [dict(t=profile.local(l, labels), k=slug, h=prefix + slug + "/", s="/" + slug)
                     for slug, labels in profile.LABELS.items() if slug != "patents"]

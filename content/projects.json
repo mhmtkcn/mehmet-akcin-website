@@ -153,6 +153,10 @@
    "faq": {
     "en": [
      [
+      "How is PQ Ready different from other post-quantum checkers?",
+      "Many checkers only test the HTTPS handshake of one hostname. PQ Ready also checks the other servers behind the domain, its subdomains, email, third-party scripts and DNS, then scores the whole domain from 0 to 100 and gives a fix for each gap. It is free and open source."
+     ],
+     [
       "What does PQ Ready actually test?",
       "It tests your website, sampled IP addresses, subdomains, email and DNS for post-quantum key exchange support, and gives each gap a fix. It is a guide, not a compliance scan: compare its results with your own server configuration before acting on them."
      ],
@@ -166,6 +170,10 @@
      ]
     ],
     "tr": [
+     [
+      "PQ Ready diğer kuantum sonrası denetleyicilerden nasıl ayrılıyor?",
+      "Birçok denetleyici yalnızca tek bir ana makinenin HTTPS el sıkışmasını sınar. PQ Ready ayrıca alan adının arkasındaki diğer sunucuları, alt alan adlarını, e-postayı, üçüncü taraf betikleri ve DNS’i de denetler, tüm alan adına 0 ile 100 arasında puan verir ve her eksik için çözüm sunar. Ücretsiz ve açık kaynaklıdır."
+     ],
      [
       "PQ Ready gerçekte neyi test eder?",
       "Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın."
@@ -181,6 +189,10 @@
     ],
     "es": [
      [
+      "¿En qué se diferencia PQ Ready de otros verificadores poscuánticos?",
+      "Muchos verificadores solo prueban el handshake HTTPS de un único host. PQ Ready también revisa los demás servidores detrás del dominio, sus subdominios, el correo, los scripts de terceros y el DNS, puntúa el dominio completo de 0 a 100 y da la solución para cada brecha. Es gratis y de código abierto."
+     ],
+     [
       "¿Qué prueba realmente PQ Ready?",
       "Prueba su sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compare los resultados con su propia configuración antes de actuar."
      ],
@@ -194,6 +206,10 @@
      ]
     ],
     "pt": [
+     [
+      "Em que o PQ Ready difere de outros verificadores pós-quânticos?",
+      "Muitos verificadores testam apenas o handshake HTTPS de um único host. O PQ Ready também verifica os outros servidores por trás do domínio, seus subdomínios, o e-mail, os scripts de terceiros e o DNS, dá ao domínio inteiro uma pontuação de 0 a 100 e indica a correção de cada lacuna. É gratuito e de código aberto."
+     ],
      [
       "O que o PQ Ready realmente testa?",
       "Testa seu site, endereços IP amostrados, subdomínios, e-mail e DNS para suporte a troca de chaves pós-quântica, e dá uma correção para cada lacuna. É um guia, não uma verificação de conformidade: compare os resultados com a sua própria configuração antes de agir."
@@ -289,6 +305,10 @@
    "faq": {
     "en": [
      [
+      "How is Menzil different from a normal traceroute?",
+      "A normal traceroute lists IP addresses and delays. Menzil runs mtr, places each hop on a map using exchange records, router names and RIPE measurements, rejects any location the round-trip time makes physically impossible, and shows the evidence for each placement. It does not log what you trace."
+     ],
+     [
       "How does Menzil place routers on the map?",
       "It estimates each hop's position from latency and public infrastructure data rather than trusting the IP registration address, and every hop shows which method placed it. Geolocation is an estimate with limits, not ground truth."
      ],
@@ -302,6 +322,10 @@
      ]
     ],
     "tr": [
+     [
+      "Menzil sıradan bir traceroute’tan nasıl ayrılıyor?",
+      "Sıradan bir traceroute IP adreslerini ve gecikmeleri listeler. Menzil mtr çalıştırır, her sıçramayı değişim noktası kayıtları, yönlendirici adları ve RIPE ölçümleriyle haritaya yerleştirir, gidiş-dönüş süresinin fiziksel olarak imkânsız kıldığı konumları eler ve her yerleştirmenin kanıtını gösterir. Neyi izlediğinizi kaydetmez."
+     ],
      [
       "Menzil yönlendiricileri haritada nasıl konumlandırır?",
       "Her geçidin konumunu, IP kayıt adresine güvenmek yerine gecikme ve kamu altyapı verilerinden tahmin eder; her geçit onu yerleştiren yöntemi gösterir. Coğrafi konumlandırma bir tahmindir, sınırları vardır; kesin gerçek değildir."
@@ -317,6 +341,10 @@
     ],
     "es": [
      [
+      "¿En qué se diferencia Menzil de un traceroute normal?",
+      "Un traceroute normal lista direcciones IP y retardos. Menzil ejecuta mtr, ubica cada salto en un mapa con registros de puntos de intercambio, nombres de routers y mediciones de RIPE, descarta cualquier ubicación que el tiempo de ida y vuelta haga físicamente imposible y muestra la evidencia de cada ubicación. No registra lo que usted traza."
+     ],
+     [
       "¿Cómo ubica Menzil a los routers en el mapa?",
       "Estima la posición de cada salto a partir de la latencia y datos públicos de infraestructura, en lugar de confiar en la dirección de registro de la IP, y cada salto muestra qué método lo ubicó. La geolocalización es una estimación con límites, no una verdad absoluta."
      ],
@@ -330,6 +358,10 @@
      ]
     ],
     "pt": [
+     [
+      "Em que o Menzil difere de um traceroute comum?",
+      "Um traceroute comum lista endereços IP e atrasos. O Menzil executa o mtr, posiciona cada salto no mapa usando registros de pontos de troca, nomes de roteadores e medições do RIPE, descarta qualquer local que o tempo de ida e volta torne fisicamente impossível e mostra a evidência de cada posição. Não registra o que você rastreia."
+     ],
      [
       "Como o Menzil posiciona os routers no mapa?",
       "Estima a posição de cada salto a partir da latência e dados públicos de infraestrutura, em vez de confiar no endereço de registro do IP, e cada salto mostra qual método o posicionou. A geolocalização é uma estimativa com limites, não uma verdade absoluta."
@@ -440,6 +472,10 @@
    "faq": {
     "en": [
      [
+      "Where does Derbent’s data come from?",
+      "From RIPE NCC’s RIPEstat and RIS. Derbent shows who announces a prefix, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, with each source and timestamp listed. It is free and open source under BSD-3-Clause."
+     ],
+     [
       "What can I check with Derbent?",
       "An ASN, an IP address or a prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation. It reads RIPE NCC RIS and RIPEstat data, so it covers the RIPE service region."
      ],
@@ -453,6 +489,10 @@
      ]
     ],
     "tr": [
+     [
+      "Derbent’in verisi nereden geliyor?",
+      "RIPE NCC’nin RIPEstat ve RIS hizmetlerinden. Derbent bir ön ekin kim tarafından duyurulduğunu, komşularını, gözlenen AS yollarını, yönlendirme kayıt defteri tutarlılığını ve RPKI köken doğrulamasını, her kaynak ve zaman damgasıyla birlikte gösterir. Ücretsizdir ve BSD-3-Clause ile açık kaynaklıdır."
+     ],
      [
       "Derbent ile ne kontrol edebilirim?",
       "Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu yüzden RIPE hizmet bölgesini kapsar."
@@ -468,6 +508,10 @@
     ],
     "es": [
      [
+      "¿De dónde salen los datos de Derbent?",
+      "De RIPEstat y RIS de RIPE NCC. Derbent muestra quién anuncia un prefijo, sus vecinos, los AS path observados, la coherencia de los registros de enrutamiento y la validación de origen RPKI, con cada fuente y marca de tiempo. Es gratis y de código abierto bajo BSD-3-Clause."
+     ],
+     [
       "¿Qué puedo verificar con Derbent?",
       "Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, así que cubre la región de servicio de RIPE."
      ],
@@ -481,6 +525,10 @@
      ]
     ],
     "pt": [
+     [
+      "De onde vêm os dados do Derbent?",
+      "Do RIPEstat e do RIS do RIPE NCC. O Derbent mostra quem anuncia um prefixo, seus vizinhos, os AS paths observados, a consistência dos registros de roteamento e a validação de origem RPKI, com cada fonte e carimbo de data e hora. É gratuito e de código aberto sob BSD-3-Clause."
+     ],
      [
       "O que posso verificar com o Derbent?",
       "Um ASN, um endereço IP ou um prefixo: quem o anuncia, seus vizinhos, caminhos AS observados, consistência dos registros de roteamento e validação de origem RPKI. Lê dados da RIPE NCC RIS e RIPEstat, então cobre a região de serviço da RIPE."
@@ -591,6 +639,10 @@
    "faq": {
     "en": [
      [
+      "How big is piri’s map?",
+      "As of December 2026 it covers 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence and lookups by network (ASN) or country. It is free, open source and post-quantum ready."
+     ],
+     [
       "What data does piri show?",
       "Subsea cables with ownership evidence, data centers, internet exchanges and terrestrial fibre, assembled from PeeringDB, TeleGeography, RIPE and other public sources, each with its own license and credits. Network presence reflects declared facilities, not inferred physical paths."
      ],
@@ -604,6 +656,10 @@
      ]
     ],
     "tr": [
+     [
+      "piri’nin haritası ne kadar büyük?",
+      "Aralık 2026 itibarıyla 715 denizaltı kablosunu, 144 Afrika karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını kapsar; kablo sahipliği kanıtları ile ağ (ASN) veya ülke aramaları sunar. Ücretsiz, açık kaynaklı ve kuantum sonrasına hazırdır."
+     ],
      [
       "piri hangi verileri gösteriyor?",
       "Sahiplik kanıtı olan denizaltı kablosunu, veri merkezlerini, internet noktalarını ve karasal fiberi; PeeringDB, TeleGeography, RIPE ve diğer kamu kaynaklarından derler; her birinin kendi lisansı ve künyesi vardır. Ağ varlığı, çıkarılmış fiziksel yollar değil, bildirilen tesisleri yansıtır."
@@ -619,6 +675,10 @@
     ],
     "es": [
      [
+      "¿Qué tan grande es el mapa de piri?",
+      "A diciembre de 2026 cubre 715 cables submarinos, 144 redes de fibra terrestre africanas, 5.305 centros de datos y 1.167 puntos de intercambio de internet, con evidencia de propiedad de los cables y búsquedas por red (ASN) o país. Es gratis, de código abierto y está lista para la era poscuántica."
+     ],
+     [
       "¿Qué datos muestra piri?",
       "Cables submarinos con evidencia de propiedad, centros de datos, puntos de intercambio de internet y fibra terrestre, ensamblados desde PeeringDB, TeleGeography, RIPE y otras fuentes públicas, cada uno con su licencia y créditos. La presencia de red refleja instalaciones declaradas, no rutas físicas inferidas."
      ],
@@ -632,6 +692,10 @@
      ]
     ],
     "pt": [
+     [
+      "Qual é o tamanho do mapa do piri?",
+      "Em dezembro de 2026 ele cobre 715 cabos submarinos, 144 redes de fibra terrestres africanas, 5.305 data centers e 1.167 pontos de troca de tráfego, com evidências de propriedade dos cabos e buscas por rede (ASN) ou país. É gratuito, de código aberto e pronto para a era pós-quântica."
+     ],
      [
       "Quais dados o piri mostra?",
       "Cabos submarinos com evidência de propriedade, centros de dados, pontos de troca de internet e fibra terrestre, montados a partir de PeeringDB, TeleGeography, RIPE e outras fontes públicas, cada um com sua licença e créditos. A presença de rede reflete instalações declaradas, não rotas físicas inferidas."
