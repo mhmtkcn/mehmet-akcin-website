@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Hekim",
-  "description": "Mantém servidores Linux atualizados contra CVEs críticos",
-  "url": "https://mehmet.akcin.net/pt/tools/hekim/",
-  "inLanguage": "pt-BR",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Hekim",
+      "description": "Mantém servidores Linux atualizados contra CVEs críticos",
+      "url": "https://mehmet.akcin.net/pt/tools/hekim/",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/hekim",
+      "sameAs": "https://github.com/mhmtkcn/hekim"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/hekim",
-  "sameAs": "https://github.com/mhmtkcn/hekim"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/pt/tools/hekim/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "O Hekim muda meu servidor ao instalar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Por padrão ele não muda nada: lê os feeds de CVE críticos e relata o que encontra. Os pacotes instalam em modo somente-notificação. Patching, reboots e mitigação automáticos ficam desligados até você ligá-los."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Com que frequência o Hekim verifica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Duas vezes ao dia, às 06:00 e 18:00, por um timer do systemd ou entrada de cron, lendo feeds de CVE críticos e ativamente explorados e dando uma nota ao host."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Hekim se encaixa na minha pilha de alertas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Reporta a Slack, Teams, Discord, PagerDuty e Prometheus, e cada release traz pacotes .deb, .rpm, .apk e Arch com somas de verificação, assinaturas Sigstore e procedência da compilação."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox"><b>Pronto para o pós-quântico</b><span>Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>O Hekim muda meu servidor ao instalar?</summary><p>Não. Por padrão ele não muda nada: lê os feeds de CVE críticos e relata o que encontra. Os pacotes instalam em modo somente-notificação. Patching, reboots e mitigação automáticos ficam desligados até você ligá-los.</p></details>
+<details><summary>Com que frequência o Hekim verifica?</summary><p>Duas vezes ao dia, às 06:00 e 18:00, por um timer do systemd ou entrada de cron, lendo feeds de CVE críticos e ativamente explorados e dando uma nota ao host.</p></details>
+<details><summary>O Hekim se encaixa na minha pilha de alertas?</summary><p>Sim. Reporta a Slack, Teams, Discord, PagerDuty e Prometheus, e cada release traz pacotes .deb, .rpm, .apk e Arch com somas de verificação, assinaturas Sigstore e procedência da compilação.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-10">10 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-17">17 de dezembro de 2026</time></small></p>
 <section class="tsec"><h2>Ferramentas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/pt/tools/kalkan/"><code>Kalkan</code><span>Hardening cuidadoso para servidores Linux e BSD</span></a><b class="led na" title="Sem criptografia própria"><span class="vh">Sem criptografia própria</span></b></li>
@@ -306,7 +353,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

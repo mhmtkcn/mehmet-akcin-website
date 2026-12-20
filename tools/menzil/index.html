@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Menzil",
-  "description": "A visual traceroute on a map",
-  "url": "https://mehmet.akcin.net/tools/menzil/",
-  "inLanguage": "en",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Web",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-18",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Menzil",
+      "description": "A visual traceroute on a map",
+      "url": "https://mehmet.akcin.net/tools/menzil/",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/menzil",
+      "sameAs": "https://github.com/mhmtkcn/menzil"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/menzil",
-  "sameAs": "https://github.com/mhmtkcn/menzil"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tools/menzil/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does Menzil place routers on the map?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It estimates each hop's position from latency and public infrastructure data rather than trusting the IP registration address, and every hop shows which method placed it. Geolocation is an estimate with limits, not ground truth."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my trace private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tracing your own IP is private by default: the trace is not saved as a public link. Public traces get a short id and a permanent link only when you choose to share them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the border-crossing time estimate mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It compares each hop's round-trip time with a speed-of-light estimate over the mapped distance, so a hop that answers far slower than physics suggests is flagged for a closer look. It is an inference from measurements, not a measurement of the cable itself."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox na"><b>No crypto of its own</b><span>Menzil does no cryptography itself. Its post-quantum status is whatever the web server in front of it offers.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Questions</h2>
+<details><summary>How does Menzil place routers on the map?</summary><p>It estimates each hop&#x27;s position from latency and public infrastructure data rather than trusting the IP registration address, and every hop shows which method placed it. Geolocation is an estimate with limits, not ground truth.</p></details>
+<details><summary>Is my trace private?</summary><p>Tracing your own IP is private by default: the trace is not saved as a public link. Public traces get a short id and a permanent link only when you choose to share them.</p></details>
+<details><summary>What does the border-crossing time estimate mean?</summary><p>It compares each hop&#x27;s round-trip time with a speed-of-light estimate over the mapped distance, so a hop that answers far slower than physics suggests is flagged for a closer look. It is an inference from measurements, not a measurement of the cable itself.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-18">December 18, 2026</time></small></p>
 <section class="tsec"><h2>Related tools</h2><ul class="tlist">
           <li class="trow" id="p-pq"><a href="/tools/pq/"><code>PQ Ready</code><span>Post-quantum readiness check for any domain</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
@@ -307,7 +354,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">updated <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

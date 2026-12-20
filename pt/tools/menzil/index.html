@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Menzil",
-  "description": "Um traceroute visual no mapa",
-  "url": "https://mehmet.akcin.net/pt/tools/menzil/",
-  "inLanguage": "pt-BR",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Web",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-18",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Menzil",
+      "description": "Um traceroute visual no mapa",
+      "url": "https://mehmet.akcin.net/pt/tools/menzil/",
+      "inLanguage": "pt-BR",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/menzil",
+      "sameAs": "https://github.com/mhmtkcn/menzil"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/menzil",
-  "sameAs": "https://github.com/mhmtkcn/menzil"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/pt/tools/menzil/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como o Menzil posiciona os routers no mapa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Estima a posição de cada salto a partir da latência e dados públicos de infraestrutura, em vez de confiar no endereço de registro do IP, e cada salto mostra qual método o posicionou. A geolocalização é uma estimativa com limites, não uma verdade absoluta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Minha trilha é privada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Traçar o seu próprio IP é privado por padrão: a trilha não é salva como link público. Trilhas públicas recebem um id curto e link permanente apenas quando você decide compartilhá-las."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que significa a estimativa de travessia de fronteira?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compara o tempo de ida e volta de cada salto com uma estimativa da velocidade da luz sobre a distância mapeada, e marca saltos que respondem muito mais devagar do que a física sugere. É uma inferência das medições, não uma medição do cabo em si."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox na"><b>Sem criptografia própria</b><span>O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Perguntas frequentes</h2>
+<details><summary>Como o Menzil posiciona os routers no mapa?</summary><p>Estima a posição de cada salto a partir da latência e dados públicos de infraestrutura, em vez de confiar no endereço de registro do IP, e cada salto mostra qual método o posicionou. A geolocalização é uma estimativa com limites, não uma verdade absoluta.</p></details>
+<details><summary>Minha trilha é privada?</summary><p>Traçar o seu próprio IP é privado por padrão: a trilha não é salva como link público. Trilhas públicas recebem um id curto e link permanente apenas quando você decide compartilhá-las.</p></details>
+<details><summary>O que significa a estimativa de travessia de fronteira?</summary><p>Compara o tempo de ida e volta de cada salto com uma estimativa da velocidade da luz sobre a distância mapeada, e marca saltos que respondem muito mais devagar do que a física sugere. É uma inferência das medições, não uma medição do cabo em si.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-18">18 de dezembro de 2026</time></small></p>
 <section class="tsec"><h2>Ferramentas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-pq"><a href="/pt/tools/pq/"><code>PQ Ready</code><span>Verificação pós-quântica para qualquer domínio</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
@@ -307,7 +354,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/pt/blog/">Blog</a> · <a href="/pt/tools/">Ferramentas</a> · <a href="/pt/speaker/">Convide-me para uma palestra</a> · <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">atualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

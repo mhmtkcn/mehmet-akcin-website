@@ -879,8 +879,10 @@ def build_tools(l):
         if repo:
             app["codeRepository"] = repo
             app["sameAs"] = repo
+        faq_ld = projects.faq_graph(t, l, url(paths[l]))
+        ld_out = {"@context": "https://schema.org", "@graph": [app, faq_ld]} if faq_ld else app
         page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc, paths[l], paths, "website",
-                    url("/og/default.png"), "Mehmet Akcin", app, page_css=css)
+                    url("/og/default.png"), "Mehmet Akcin", ld_out, page_css=css)
         write(paths[l] + "index.html", page + bar(l, paths, "tools") + projects.tool_body(PROJ, t, l, prefix, dates) + foot(l, paths))
 
 
