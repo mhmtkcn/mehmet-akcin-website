@@ -44,7 +44,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fe0'/%3E%3Cpath d='M16 22l12 10-12 10' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M34 44h14' stroke='%23ffffff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
 <script>document.documentElement.className += ' js';try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -391,7 +393,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.3acca1692d.css">
+<link rel="stylesheet" href="/assets/site.8820a15a69.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -404,7 +406,7 @@
   .portrait { grid-area: portrait; margin: 0; align-self: center; position: relative; max-width: 370px; justify-self: end; width: 100%; }
   .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; border: 1px solid var(--line); box-shadow: var(--shadow); }
   .intro { grid-area: intro; align-self: start; min-width: 0; }
-  .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(39px, 4.6vw, 62px); line-height: 1.02; letter-spacing: -.045em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
+  .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(39px, 4.6vw, 62px); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
   .lede { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
   .intro .cta .btn { min-height: 44px; padding: 10px 16px; }
   .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 44px 0 0; padding: 0; border-block: 1px solid var(--line); }
@@ -491,7 +493,7 @@
   .facts b { color: var(--ink); font-weight: 600; }
   .facts > a { padding: 2px 0; }
   .why p { font-size: 17px; }
-  .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
+  .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.35; text-wrap: balance; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
   .advisor { margin-top: 16px; }
   .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
   .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
@@ -599,7 +601,7 @@
   }
 
   /* Homepage reading order and featured projects */
-  .proof { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .proof { grid-template-columns:repeat(3,minmax(0,1fr)) }
   .proof a { justify-content:flex-start }
   #work { padding-top:56px }
   .founder { align-items:stretch }
@@ -628,11 +630,8 @@
   #contributions .card { padding:16px 20px }
   @media(max-width:920px) {
     .quick-tools .try { grid-template-columns:1fr }
-    .proof { grid-template-columns:repeat(2,minmax(0,1fr)) }
-    .proof li:nth-child(odd) { border-left:0 }
-    .proof li:nth-child(n+3) { border-top:1px solid var(--line) }
     .proof li a { display:flex; padding:14px; align-items:flex-start }
-    .proof li:nth-child(2) { border-top:0 }
+    .proof li + li { border-top:0; border-left:1px solid var(--line) }
     .founder .why { padding:0 }
     .invitation { grid-template-columns:1fr; gap:22px }
     .invite-links { padding:0; border:0 }
@@ -647,15 +646,13 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top">mehmet.akcin.net<span>:~$</span></a>
+    <a class="brand" href="#top"><span class="vh">Mehmet Akcin</span></a>
     <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menu</button>
     <nav id="section-links" class="nav" aria-label="Main">
-      <a href="/" aria-current="page">Home</a>
       <a href="/tools/">Tools</a>
-      <a href="/research/">Research</a>
-      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a></div></details>
+      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
       <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
-      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a><a href="/#contact">Contact</a></div></details>
+      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
     </nav>
     <script>
@@ -729,8 +726,7 @@
         <p class="lede">Why does a packet cross an ocean to reach a server across town? Questions like that have kept me curious for over 20 years, from the first DNS root key ceremony at ICANN to leading engineering teams at Microsoft and Yahoo. I still write code and share what I learn here.</p>
         <div class="cta">
           <a class="btn primary" href="#projects">Explore my tools</a>
-          <a class="btn" href="/blog/my-favorite-claude-skills/">Read my latest article</a>
-          <a class="btn" href="#speaking">Speaking &amp; teaching →</a>
+          <a class="btn" href="/speaker/">Invite me to speak</a>
         </div>
       </div>
     </div>
@@ -738,7 +734,6 @@
       <li><a href="#path"><strong>20+</strong><span>Years in internet infrastructure</span></a></li>
       <li><a href="/patents/"><strong>10</strong><span>Granted U.S. patents</span></a></li>
       <li><a href="#projects"><strong>13</strong><span>Tools and projects</span></a></li>
-      <li><a href="/blog/the-day-we-generated-the-dns-root-key/"><strong>2010</strong><span>First production DNS root key ceremony</span></a></li>
     </ul>
   </div>
   <div class="wrap">
@@ -781,17 +776,17 @@
     <div class="try">
       <form id="p-pq" action="https://pq.akcin.net/" method="get">
         <label for="try-pq">Is your domain ready for quantum computers?</label>
-        <p class="hint">PQ Ready checks your website, every server behind it, email and DNS, then tells you what to fix.</p>
-        <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required><button type="submit">Check</button></div>
+        <p class="hint" id="hint-pq">PQ Ready checks your website, every server behind it, email and DNS, then tells you what to fix.</p>
+        <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="hint-pq"><button type="submit">Check</button></div>
       </form>
       <form id="p-menzil" action="https://miami.akcin.net/mtr/" method="get">
         <label for="try-mtr">Where does your traffic go?</label>
-        <p class="hint">Menzil traces the route from Miami and puts every hop on a map, with the evidence for where it is.</p>
-        <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required><button type="submit">Trace</button></div>
+        <p class="hint" id="hint-mtr">Menzil, Turkish for a waystation, traces the route from Miami and puts every hop on a map, with the evidence for where it is.</p>
+        <div class="row"><input id="try-mtr" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="google.com" required aria-describedby="hint-mtr"><button type="submit">Trace</button></div>
       </form>
       <article class="card map-tool" id="p-piri">
         <h3>Where do the cables land?</h3>
-        <p class="hint">Explore piri’s map of submarine cables, data centers and internet exchanges. Start with a city you know.</p>
+        <p class="hint">piri, named for the Ottoman mapmaker Piri Reis, maps submarine cables, data centers and internet exchanges. Start with a city you know.</p>
         <a href="https://piri.akcin.net/" class="btn primary">Open piri ↗</a>
       </article>
     </div>
@@ -870,10 +865,10 @@
           <p>I give guest lectures at universities without a speaking fee. For conferences and podcasts, tell me who’s listening and one question they’d like answered.</p>
         </div>
         <div class="invite-links">
-          <a class="btn primary" href="https://mehmet.edgeuno.com">Invite me to speak →</a>
+          <a class="btn primary" href="/speaker/">Invite me to speak →</a>
           <a href="/teaching/">Explore five class topics →</a>
-          <a href="/speaker/">Speaker kit and headshot →</a>
           <a href="/talks/">Past talks and interviews →</a>
+          <a href="https://mehmet.edgeuno.com">Have a date in mind? Book a call ↗</a>
         </div>
       </div>
     </section>
@@ -981,7 +976,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-20T15:48+00:00">2026-12-20 15:48 UTC</time> · v1.199</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-20T15:50+00:00">2026-12-20 15:50 UTC</time> · v1.204</span>
   </div>
 </footer>
 
