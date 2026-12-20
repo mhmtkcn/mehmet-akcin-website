@@ -1608,5 +1608,115 @@
         ]
       ]
     }
+  },
+  "2026-12-20-claude-skills": {
+    "en": {
+      "type": "steps",
+      "title": "What I’d ask Claude",
+      "sequence": false,
+      "items": [
+        [
+          "Skill Creator",
+          "Can we turn this into a skill?"
+        ],
+        [
+          "Advisory board",
+          "Who would disagree with me, and why?"
+        ],
+        [
+          "First principles",
+          "Which assumption could change my decision?"
+        ],
+        [
+          "Web App Testing",
+          "What happens if the API takes 15 seconds?"
+        ],
+        [
+          "Website Security Check",
+          "How do I verify the fix?"
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Claude’a ne sorardım?",
+      "sequence": false,
+      "items": [
+        [
+          "Skill Creator",
+          "Bunu bir beceriye dönüştürebilir miyiz?"
+        ],
+        [
+          "Danışma kurulu",
+          "Kim bana karşı çıkardı, neden?"
+        ],
+        [
+          "İlk ilkeler",
+          "Hangi varsayım kararımı değiştirir?"
+        ],
+        [
+          "Web App Testing",
+          "API 15 saniyede yanıt verirse ne olur?"
+        ],
+        [
+          "Website Security Check",
+          "Düzeltmeyi nasıl doğrularım?"
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Qué le preguntaría a Claude",
+      "sequence": false,
+      "items": [
+        [
+          "Skill Creator",
+          "¿Podemos convertir esto en una skill?"
+        ],
+        [
+          "Consejo asesor",
+          "¿Quién discreparía conmigo y por qué?"
+        ],
+        [
+          "Primeros principios",
+          "¿Qué supuesto cambiaría mi decisión?"
+        ],
+        [
+          "Web App Testing",
+          "¿Qué pasa si la API tarda 15 segundos?"
+        ],
+        [
+          "Website Security Check",
+          "¿Cómo compruebo que funcionó la corrección?"
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "O que eu perguntaria ao Claude",
+      "sequence": false,
+      "items": [
+        [
+          "Skill Creator",
+          "Dá para transformar isso em uma skill?"
+        ],
+        [
+          "Conselho consultivo",
+          "Quem discordaria de mim e por quê?"
+        ],
+        [
+          "Primeiros princípios",
+          "Qual hipótese mudaria minha decisão?"
+        ],
+        [
+          "Web App Testing",
+          "E se a API demorar 15 segundos?"
+        ],
+        [
+          "Website Security Check",
+          "Como confirmo que a correção funcionou?"
+        ]
+      ]
+    }
   }
 }

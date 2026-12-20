@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-20",
+  "langs": {
+    "en": {
+      "slug": "my-favorite-claude-skills",
+      "title": "My Favorite Claude Skills as an Engineer and CEO",
+      "seo_title": "My Favorite Claude Skills as an Engineer and CEO | Mehmet Akcin",
+      "description": "From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.",
+      "subtitle": "From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.",
+      "card": "Five skills for Claude",
+      "keywords": [
+        "Claude",
+        "Skill Creator",
+        "Advisory board",
+        "First principles",
+        "Web App Testing",
+        "Website Security Check"
+      ]
+    },
+    "tr": {
+      "slug": "favori-claude-skillerim",
+      "title": "Bir mühendis ve CEO olarak en sevdiğim Claude becerileri",
+      "seo_title": "Bir mühendis ve CEO olarak en sevdiğim Claude becerileri | Mehmet Akcin",
+      "description": "GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş beceri var.",
+      "subtitle": "GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş beceri var.",
+      "card": "Claude için beş beceri",
+      "keywords": [
+        "Claude",
+        "Skill Creator",
+        "Danışma kurulu",
+        "İlk ilkeler",
+        "Web App Testing",
+        "Website Security Check"
+      ]
+    },
+    "es": {
+      "slug": "mis-skills-favoritas-de-claude",
+      "title": "Mis skills favoritas de Claude como ingeniero y CEO",
+      "seo_title": "Mis skills favoritas de Claude como ingeniero y CEO | Mehmet Akcin",
+      "description": "Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.",
+      "subtitle": "Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.",
+      "card": "Cinco skills para Claude",
+      "keywords": [
+        "Claude",
+        "Skill Creator",
+        "Consejo asesor",
+        "Primeros principios",
+        "Web App Testing",
+        "Website Security Check"
+      ]
+    },
+    "pt": {
+      "slug": "minhas-skills-favoritas-do-claude",
+      "title": "Minhas skills favoritas do Claude como engenheiro e CEO",
+      "seo_title": "Minhas skills favoritas do Claude como engenheiro e CEO | Mehmet Akcin",
+      "description": "Da escolha de uma cidade para instalar um cluster de GPUs à revisão de um site antes do lançamento, estas são as cinco skills que eu escolheria para o Claude.",
+      "subtitle": "Da escolha de uma cidade para instalar um cluster de GPUs à revisão de um site antes do lançamento, estas são as cinco skills que eu escolheria para o Claude.",
+      "card": "Cinco skills para o Claude",
+      "keywords": [
+        "Claude",
+        "Skill Creator",
+        "Conselho consultivo",
+        "Primeiros princípios",
+        "Web App Testing",
+        "Website Security Check"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "Skill Creator",
+      "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+    ],
+    [
+      "Web App Testing",
+      "https://github.com/anthropics/skills/tree/main/skills/webapp-testing"
+    ],
+    [
+      "Website Security Check",
+      "https://github.com/mhmtkcn/site-launch-check"
+    ]
+  ]
+}
