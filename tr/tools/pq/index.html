@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "PQ Ready",
-  "description": "Her alan adı için kuantum sonrası hazırlık testi",
-  "url": "https://mehmet.akcin.net/tr/tools/pq/",
-  "inLanguage": "tr",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Web",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-18",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PQ Ready",
+      "description": "Her alan adı için kuantum sonrası hazırlık testi",
+      "url": "https://mehmet.akcin.net/tr/tools/pq/",
+      "inLanguage": "tr",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/pq",
+      "sameAs": "https://github.com/mhmtkcn/pq"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/pq",
-  "sameAs": "https://github.com/mhmtkcn/pq"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tr/tools/pq/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "PQ Ready gerçekte neyi test eder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PQ Ready ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Tarayıcınızda pq.akcin.net üzerinde çalışır; komut satırı sürümü GitHub’da Apache-2.0 lisansıyla açık kaynaktır. Hesap, ücret yok."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ne sıklıkla çalıştırmalıyım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TLS sonlandırmayı değiştirdiğinizde, alt alan adı eklediğinizde veya sunucuları taşıdığınızda çalıştırın. Puan; anahtar değişimi, e-posta veya DNS yapılandırması değiştiğinde hareket eder; altyapı değişikliklerinden hemen sonra en faydalıdır."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -284,6 +326,11 @@
   <p class="pqbox"><b>Kuantum sonrasına hazır</b><span>TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.</span></p>
   
 </section>
+<section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>PQ Ready gerçekte neyi test eder?</summary><p>Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın.</p></details>
+<details><summary>PQ Ready ücretsiz mi?</summary><p>Evet. Tarayıcınızda pq.akcin.net üzerinde çalışır; komut satırı sürümü GitHub’da Apache-2.0 lisansıyla açık kaynaktır. Hesap, ücret yok.</p></details>
+<details><summary>Ne sıklıkla çalıştırmalıyım?</summary><p>TLS sonlandırmayı değiştirdiğinizde, alt alan adı eklediğinizde veya sunucuları taşıdığınızda çalıştırın. Puan; anahtar değişimi, e-posta veya DNS yapılandırması değiştiğinde hareket eder; altyapı değişikliklerinden hemen sonra en faydalıdır.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-18">18 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-menzil"><a href="/tr/tools/menzil/"><code>Menzil</code><span>Haritada görsel traceroute</span></a><b class="led na" title="Kendi şifrelemesi yok"><span class="vh">Kendi şifrelemesi yok</span></b></li>
@@ -307,7 +354,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

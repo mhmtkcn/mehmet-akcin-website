@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Sancak",
-  "description": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
-  "url": "https://mehmet.akcin.net/tr/tools/sancak/",
-  "inLanguage": "tr",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Sancak",
+      "description": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
+      "url": "https://mehmet.akcin.net/tr/tools/sancak/",
+      "inLanguage": "tr",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/sancak",
+      "sameAs": "https://github.com/mhmtkcn/sancak"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/sancak",
-  "sameAs": "https://github.com/mhmtkcn/sancak"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tr/tools/sancak/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Sancak ne için?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sancak neden yalnızca duyuru yapar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yapılandırmasını oturumları düşürmeden değiştirebilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Kuantum sonrasına hazır</b><span>Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.</span></p>
   <p class="kitnote">Dördü de BSD lisanslı; .deb, .rpm ve Homebrew paketleri olarak geliyor. Sürüm imzaları hâlâ ECDSA kullanıyor; ML-DSA ile imzalama planlanıyor.</p>
 </section>
+<section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>Sancak ne için?</summary><p>Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir.</p></details>
+<details><summary>Sancak neden yalnızca duyuru yapar?</summary><p>Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez.</p></details>
+<details><summary>Yapılandırmasını oturumları düşürmeden değiştirebilir miyim?</summary><p>Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/tr/tools/ferman/"><code>Ferman DNS</code><span>DNSSEC destekli yetkili DNS sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

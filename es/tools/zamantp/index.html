@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Zamantp",
-  "description": "Servidor NTP con Network Time Security",
-  "url": "https://mehmet.akcin.net/es/tools/zamantp/",
-  "inLanguage": "es-CO",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Zamantp",
+      "description": "Servidor NTP con Network Time Security",
+      "url": "https://mehmet.akcin.net/es/tools/zamantp/",
+      "inLanguage": "es-CO",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/zamantp",
+      "sameAs": "https://github.com/mhmtkcn/zamantp"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/zamantp",
-  "sameAs": "https://github.com/mhmtkcn/zamantp"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/es/tools/zamantp/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Para qué sirve Zamantp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Servir tiempo a clientes NTP desde el reloj de su host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úselo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Admite Network Time Security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qué tan pequeño es?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instale con un paquete de release o brew install mhmtkcn/tap/zamantp."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Lista para la era poscuántica</b><span>Las llaves de Network Time Security salen de X25519 + ML-KEM-768. Aún no: los clientes que usan NTP plano en vez de NTS.</span></p>
   <p class="kitnote">Los cuatro tienen licencia BSD y se distribuyen como paquetes .deb, .rpm y Homebrew. Las firmas de cada versión todavía usan ECDSA; está previsto firmar con ML-DSA.</p>
 </section>
+<section class="tsec faq"><h2>Preguntas frecuentes</h2>
+<details><summary>¿Para qué sirve Zamantp?</summary><p>Servir tiempo a clientes NTP desde el reloj de su host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úselo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto.</p></details>
+<details><summary>¿Admite Network Time Security?</summary><p>Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple.</p></details>
+<details><summary>Qué tan pequeño es?</summary><p>Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instale con un paquete de release o brew install mhmtkcn/tap/zamantp.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/es/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo con DNSSEC</span></a><b class="led ready" title="Lista para la era poscuántica"><span class="vh">Lista para la era poscuántica</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

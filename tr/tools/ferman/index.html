@@ -47,44 +47,80 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Ferman DNS",
-  "description": "DNSSEC destekli yetkili DNS sunucusu",
-  "url": "https://mehmet.akcin.net/tr/tools/ferman/",
-  "inLanguage": "tr",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux",
-  "isAccessibleForFree": true,
-  "dateModified": "2026-12-17",
-  "author": {
-    "@type": "Person",
-    "@id": "https://mehmet.akcin.net/#person",
-    "name": "Mehmet Akcin",
-    "url": "https://mehmet.akcin.net/",
-    "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
-    "jobTitle": "Founder & CEO",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "EdgeUno",
-      "url": "https://edgeuno.com/"
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ferman DNS",
+      "description": "DNSSEC destekli yetkili DNS sunucusu",
+      "url": "https://mehmet.akcin.net/tr/tools/ferman/",
+      "inLanguage": "tr",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Linux",
+      "isAccessibleForFree": true,
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "codeRepository": "https://github.com/mhmtkcn/ferman-dns",
+      "sameAs": "https://github.com/mhmtkcn/ferman-dns"
     },
-    "sameAs": [
-      "https://edgeuno.com/our_team/mehmet-akcin/",
-      "https://www.linkedin.com/in/mehmet",
-      "https://x.com/mhmdatx",
-      "https://github.com/mhmtkcn",
-      "https://patents.justia.com/inventor/mehmet-akcin",
-      "https://icannwiki.org/Mehmet_Akcin",
-      "https://www.wikidata.org/wiki/Q142825919"
-    ]
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "codeRepository": "https://github.com/mhmtkcn/ferman-dns",
-  "sameAs": "https://github.com/mhmtkcn/ferman-dns"
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "url": "https://mehmet.akcin.net/tr/tools/ferman/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ferman ne için?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Çalıştırmak ne kadar yer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Go standart kitaplığının dışındaki bağımlılığı olmayan, yaklaşık 2 MB’lık tek bir statik ikili. Boşta bellek yaklaşık 8 MB; bu yüzden küçük sunuculara ve konteynerlere sığar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nasıl kurarım?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En güncel GitHub sürümünden sisteminize uygun paketi indirin veya Homebrew tap’ını kullanın: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL ve ARM64 paketleri, sağlama toplamaları ve yapım kanıtıyla birlikte gelir."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="stylesheet" href="/assets/site.3acca1692d.css">
@@ -199,6 +235,12 @@
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
 .tdates {margin-top:28px;display:flex;gap:16px;flex-wrap:wrap}
+.tsec.faq details {border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;max-width:68ch;padding:0}
+.tsec.faq summary {cursor:pointer;font-weight:600;padding:14px 18px;list-style:none}
+.tsec.faq summary::-webkit-details-marker {display:none}
+.tsec.faq summary::before {content:"+";font-weight:400;margin-right:10px;color:var(--muted)}
+.tsec.faq details[open] summary::before {content:"2"}
+.tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
 .tools-page .group-h h2 {font-size:24px;margin:0}
 </style>
@@ -286,6 +328,11 @@
   <p class="pqbox"><b>Kuantum sonrasına hazır</b><span>Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.</span></p>
   <p class="kitnote">Dördü de BSD lisanslı; .deb, .rpm ve Homebrew paketleri olarak geliyor. Sürüm imzaları hâlâ ECDSA kullanıyor; ML-DSA ile imzalama planlanıyor.</p>
 </section>
+<section class="tsec faq"><h2>Sık sorulanlar</h2>
+<details><summary>Ferman ne için?</summary><p>Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir.</p></details>
+<details><summary>Çalıştırmak ne kadar yer?</summary><p>Go standart kitaplığının dışındaki bağımlılığı olmayan, yaklaşık 2 MB’lık tek bir statik ikili. Boşta bellek yaklaşık 8 MB; bu yüzden küçük sunuculara ve konteynerlere sığar.</p></details>
+<details><summary>Nasıl kurarım?</summary><p>En güncel GitHub sürümünden sisteminize uygun paketi indirin veya Homebrew tap’ını kullanın: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL ve ARM64 paketleri, sağlama toplamaları ve yapım kanıtıyla birlikte gelir.</p></details>
+</section>
 <p class="tdates"><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-peyk"><a href="/tr/tools/peyk/"><code>Peyk DNS</code><span>DNSSEC doğrulayan özyinelemeli DNS çözümleyici</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
@@ -308,7 +355,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:36+00:00">2026-12-19 21:36 UTC</time> · v1.198</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-19T21:38+00:00">2026-12-19 21:38 UTC</time> · v1.199</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

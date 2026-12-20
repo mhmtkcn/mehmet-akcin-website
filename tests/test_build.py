@@ -1,5 +1,6 @@
 """Offline checks of the generated multilingual website."""
 import hashlib
+import html
 import os
 from pathlib import Path
 import shutil
@@ -258,6 +259,39 @@ class SiteBuildTest(unittest.TestCase):
             for slug in TOOL_SLUGS:
                 with self.subTest(lang=l, tool=slug):
                     self.assertTrue((self.site / lang["prefix"].lstrip("/") / "tools" / slug / "index.html").is_file())
+
+    def test_tool_faq_sections(self):
+        import json
+        import re
+        data = json.loads((ROOT / "content" / "projects.json").read_text(encoding="utf-8"))
+        rows_by_slug = {t["slug"]: t.get("faq") for t in data["tools"]}
+        for l, lang in LANGS.items():
+            for slug, rows in rows_by_slug.items():
+                if not rows:
+                    continue
+                path = self.site / lang["prefix"].lstrip("/") / "tools" / slug / "index.html"
+                page = path.read_text(encoding="utf-8")
+                with self.subTest(lang=l, tool=slug):
+                    m = re.search(r'<section class="tsec faq">(.*?)</section>', page, re.S)
+                    self.assertIsNotNone(m, f"faq section missing on {slug}")
+                    faq_html = m.group(1)
+                    qs = re.findall(r"<summary>(.*?)</summary>", faq_html)
+                    lang_rows = rows[l]
+                    self.assertEqual(len(qs), len(lang_rows))
+                    for q, a in lang_rows:
+                        self.assertIn(html.escape(q), faq_html)
+                        self.assertIn(html.escape(a), faq_html)
+                    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+                    self.assertIsNotNone(ld)
+                    graph = json.loads(ld.group(1))["@graph"]
+                    faq_nodes = [g for g in graph if g.get("@type") == "FAQPage"]
+                    self.assertEqual(len(faq_nodes), 1)
+                    main = faq_nodes[0]["mainEntity"]
+                    self.assertEqual(len(main), len(lang_rows))
+                    for node, (q, a) in zip(main, lang_rows):
+                        self.assertEqual(node["name"], q)
+                        self.assertEqual(node["acceptedAnswer"]["text"], a)
+
 
     def test_local_assets_exist(self):
         """Every stylesheet, script, font and image a page asks for under /assets/ exists."""
