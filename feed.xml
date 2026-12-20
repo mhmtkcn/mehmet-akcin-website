@@ -6,7 +6,64 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 19 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>My Favorite Claude Skills as an Engineer and CEO</title>
+    <link>https://mehmet.akcin.net/blog/my-favorite-claude-skills/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/my-favorite-claude-skills/</guid>
+    <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.</description>
+    <content:encoded><![CDATA[<p><i>From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.</i></p><p>Like many of you, I find myself switching between Claude, ChatGPT, Gemini and Grok. Sometimes several times a day. I enjoy using all four. Every few weeks something changes that makes me reconsider how I use them.</p>
+<p>I’ve stopped trying to figure out which one is the best. I’m much more interested in figuring out how to get the best out of each one.</p>
+<p>Earlier this month I wrote about <a href="/blog/ai-skills-i-use/">The 5 AI Skills I Use Every Week</a>. I wanted to go a little further and share my favorites for each platform. I’ll start with Claude.</p>
+<h2>1. Skill Creator</h2>
+<p>If you’re going to install only one skill, start here.</p>
+<p>Whenever I find myself explaining the same thing to an AI assistant for the third time, I start wondering whether I should turn it into a skill. How I review a business proposal. How I want code reviewed. Even how I prefer my emails written.</p>
+<p><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Skill Creator</a> helps turn those instructions into something reusable. After more than two decades in engineering, I find it amusing that I’m essentially writing documentation for my own brain.</p>
+<h2>2. My personal board of advisors</h2>
+<p>I built this one for myself. Running a company can be lonely. People around you may have perfectly valid reasons for seeing things differently, but you don’t always get to hear every perspective before making a decision.</p>
+<p>So I created six virtual advisors, each with a different brief.</p>
+<ul>
+<li>Benjamin Graham challenges my financial assumptions.</li>
+<li>Mimar Sinan examines the engineering constraints.</li>
+<li>San Martín looks for opportunities to expand.</li>
+<li>Inca Garcilaso takes the customer’s side.</li>
+<li>Juscelino Kubitschek asks how we’ll get it done.</li>
+<li>Santander considers people, culture and trust.</li>
+</ul>
+<p>I deliberately chose people from different periods, disciplines and parts of the world. They disagree with each other. Occasionally, they all disagree with me. Those are usually the conversations I find most interesting.</p>
+<h2>3. First principles</h2>
+<p>I spend a lot of time thinking about networks, data centers and increasingly AI inference. Almost every infrastructure discussion comes with assumptions someone made years ago and everyone else inherited.</p>
+<blockquote>Where should we deploy our next GPU cluster in Latin America?</blockquote>
+<p>Before discussing cities, I want to understand where demand originates, what latency actually matters, how much power is available, what connectivity costs and who will pay for the capacity.</p>
+<p>This skill makes me separate what I know from what I believe. One of my favorite instructions is surprisingly simple.</p>
+<blockquote>If you can’t find evidence that something happened, tell me you couldn’t find the evidence. Don’t conclude that it never happened.</blockquote>
+<p>That distinction matters enormously when you’re running a business.</p>
+<h2>4. Web App Testing</h2>
+<p>I’ve been spending more time writing software again. Projects like <a href="https://piri.akcin.net/">Piri</a> and <a href="https://miami.akcin.net/mtr/">Menzil</a> have reminded me how much I enjoy building things. They’ve also reminded me how much I dislike discovering that something works perfectly on my computer and fails for someone else.</p>
+<p>For anyone building a web app, I’d recommend looking at Anthropic’s <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> skill. It uses Playwright to interact with a local application. Here’s what I’d ask it to check before a release.</p>
+<ul>
+<li>Does navigation work on a smaller screen?</li>
+<li>What happens when an API takes 15 seconds to respond?</li>
+<li>Can someone use the application without a mouse?</li>
+<li>What happens when there’s no data to display?</li>
+<li>Does the browser’s back button behave as expected?</li>
+</ul>
+<p>AI has made writing software considerably faster. I’m particularly interested in making testing just as fast.</p>
+<h2>5. Website Security Check</h2>
+<p>I’m slightly biased about this one because I built it.</p>
+<p>I’ve been watching people build and publish websites in an afternoon. It’s fantastic. Someone with an idea can now have a working product before dinner. But who’s checking the security before they go live?</p>
+<p>That question bothered me enough to build <a href="https://github.com/mhmtkcn/site-launch-check">Website Security Check</a>, a free, open-source skill. It helps review security headers, cookie settings, private pages and deployment practices.</p>
+<p>I wanted it to explain how to fix an issue, what the change might break and how to verify that the fix worked. Telling someone they have a problem is the easy part.</p>
+<p>I made it available for both Claude and OpenAI. The underlying header checker runs locally and requires no API keys. <a href="https://github.com/mhmtkcn/site-launch-check/raw/main/website-security-check-claude.zip">Download the Claude skill (ZIP)</a></p>
+<h2>One thing I’d encourage everyone to do</h2>
+<p>Build at least one skill yourself.</p>
+<p>Think about something you’ve spent ten or twenty years learning to do well. Something you can do almost instinctively today. Now try writing down exactly how you do it.</p>
+<p>You’ll probably discover that you know considerably more than you thought and that some of your own assumptions deserve another look.</p>
+<p>I started writing skills to teach an AI assistant how I think. In the process, I’ve learned quite a bit about how I think.</p>
+<p>I’ll share my favorite ChatGPT skills next. In the meantime, if you’ve built a Claude skill you genuinely use every day, I’d love to hear about it on <a href="https://x.com/mhmdatx">X</a> or <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
+  </item>
   <item>
     <title>If AI Accelerates 10x, What Happens to the Internet?</title>
     <link>https://mehmet.akcin.net/blog/ai-10x-internet/</link>
