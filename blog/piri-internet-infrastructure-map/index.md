@@ -93,6 +93,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+- **1.1.4, December 20, 2026.** piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.
+
 - **1.1.3, December 20, 2026.** piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.
 
 - **1.1.2, December 19, 2026.** Nobody can lock you out of your account any more. Eight wrong passwords for a username, sent from anywhere, used to block it for 15 minutes. A browser you have signed in from before now has its own limit. When many sign-ins arrive at once, the extra ones get a quick "busy, try again" answer.
