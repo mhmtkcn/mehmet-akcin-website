@@ -21,7 +21,10 @@ python3 build.py
 ```
 
 Homepage source: [src/home](src/home/README.md). Article source:
-`content/posts/<id>/meta.json` and the four language files. Privacy pages
+`content/posts/<id>/meta.json` and the four language files. The @kcin
+favicon set, web manifest and default share card live in `src/brand` and
+are copied to the site root on build; the header wordmark is in
+`assets/brand`. Privacy pages
 are retained as published unless the site owner supplies
 `SITE_CONTACT_EMAIL` at build time.
 

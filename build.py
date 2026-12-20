@@ -300,7 +300,6 @@ def build_home(posts):
               .replace("%%BLOGURL%%", LANGS[l]["prefix"] + "blog/")
               .replace("%%LANGSW%%", lang_switch(l, paths))
               .replace("%%WRITING%%", writing_block(l, posts))
-              .replace("%%LATEST_POST%%", posts[0]["langs"][l]["path"] if posts else paths[l] + "blog/")
               .replace("%%PROJECTS%%", projects.home_section(PROJ, l, LANGS[l]["prefix"]))
               .replace("%%FOOTLANGS%%", reader_links(l) + build_info(l))
               .replace("%%PROFILE_MODIFIED%%", PROFILE_MODIFIED))
@@ -316,8 +315,6 @@ def build_home(posts):
              .replace("%%TOOL_COUNT%%", str(len(PROJ["tools"])))
              .replace("%%TOOLS_URL%%", prefix + "tools/")
              .replace("%%ALL_TOOLS%%", projects.all_tools_label(PROJ, l)))
-        invite = profile.local(l, ("Speaking &amp; teaching", "Konuşmalar ve dersler", "Charlas y clases", "Palestras e aulas"))
-        s = s.replace("%%TEACH%%", f'<a class="btn" href="#speaking">{invite} →</a>')
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
@@ -532,8 +529,10 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
 <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}</script>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -550,7 +549,7 @@ def bar(l, paths, active="blog"):
 <a class="skip" href="#main">{skip}</a>
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="{LANGS[l]['prefix']}">mehmet.akcin.net<span>:~$</span></a>
+    <a class="brand" href="{LANGS[l]['prefix']}"><span class="vh">Mehmet Akcin</span></a>
     {navigation.menu(l, LANGS[l]['prefix'], u, paths[l] if active is not False else None)}
     {lang_switch(l, paths)}
     <button class="theme" id="theme" type="button" title="{u['theme_aria']}">
@@ -1171,6 +1170,7 @@ def build_404():
 
 # ---------------------------------------------------------------- images
 def build_images(posts):
+    """Draw the share card for each post; copy the @kcin icons and default card from src/brand."""
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
     F = "/usr/share/fonts/opentype/inter/"
@@ -1216,16 +1216,13 @@ def build_images(posts):
         d.text((228, H - 160), "Mehmet Akcin", font=font("Inter-Bold.otf", 34), fill="white")
         d.text((228, H - 115), "mehmet.akcin.net", font=font("Inter-Medium.otf", 26), fill=(220, 236, 255))
         im.save(os.path.join(ROOT, out.lstrip("/")), optimize=True)
-    card("Mehmet Akcin — Founder & CEO, EdgeUno", "mehmet.akcin.net", "/og/default.png")
     for p in posts:
         for l in ORDER:
             card(p["langs"][l]["card"], UI[l]["blog"].upper() + " · " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
-    # icons
-    ic = Image.new("RGB", (180, 180), "#1f5fe0"); d = ImageDraw.Draw(ic)
-    d.line([(52, 62), (90, 92), (52, 122)], fill="white", width=16, joint="curve"); d.line([(100, 128), (138, 128)], fill="white", width=16)
-    ic.save(os.path.join(ROOT, "apple-touch-icon.png"))
-    ic.save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
-    write("/favicon.svg", "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#1f5fe0'/><path d='M16 22l12 10-12 10' fill='none' stroke='#fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><path d='M34 44h14' stroke='#fff' stroke-width='6' stroke-linecap='round'/></svg>")
+    brand = os.path.join(ROOT, "src", "brand")
+    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".")):
+        out = "og/default.png" if name == "og-default.png" else name
+        shutil.copyfile(os.path.join(brand, name), os.path.join(ROOT, out))
 
 # ---------------------------------------------------------------- io
 def write(path, text):
