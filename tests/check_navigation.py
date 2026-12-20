@@ -46,8 +46,24 @@ def check_csp(context, base):
         document.addEventListener('securitypolicyviolation', e => window.__csp.push(e.violatedDirective + ' ' + (e.blockedURI || 'inline')));""")
     pages = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("index.html")
                    if not p.relative_to(ROOT).as_posix().startswith(("games/", "src/", "node_modules/", "pq/", "bekchi/")))
+    redirects = {
+        "contact/": "#contact", "story/": "#work", "path/": "#path",
+        "pt/life/": "pt/#life", "pt/path/": "pt/#path",
+    }
+    for route, target in redirects.items():
+        source = (ROOT / route / "index.html").read_text(encoding="utf-8")
+        assert "Content-Security-Policy" in source, ("no CSP", route)
+        assert f'http-equiv="refresh" content="0; url=/{target}"' in source, route
+        for variant in (route.rstrip("/"), route):
+            page.goto(base + variant, wait_until="commit")
+            page.wait_for_url(base + target, wait_until="load")
+            expect(page.locator("#" + target.split("#")[1])).to_be_visible()
+            assert not page.evaluate("window.__csp"), variant
     for rel in pages:
-        page.goto(base + rel[:-len("index.html")])
+        route = rel[:-len("index.html")]
+        if route in redirects:
+            continue  # Checked above, including the destination fragment.
+        page.goto(base + route)
         assert "Content-Security-Policy" in page.content(), ("no CSP", rel)
         page.mouse.wheel(0, 20000)
         page.wait_for_timeout(50)
