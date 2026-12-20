@@ -147,7 +147,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.8820a15a69.css">
+<link rel="stylesheet" href="/assets/site.d1640a46e5.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
@@ -170,7 +170,7 @@
   .prose pre code { background: none; padding: 0; font-size: 14.5px; }
   .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
   .toc { position: sticky; top: 84px; font-size: 14px; }
-  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc .k { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
   .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
@@ -192,36 +192,23 @@
 
   body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
   .post .crumbs { margin-top: 30px; }
-  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
-  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
   .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
   .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
-  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
-  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
-  .post .facts > div:first-child { border-left: 0; }
-  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
-  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
-  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
   .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
   .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
   .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
   .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
-  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
   .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
   .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
   .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
   .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
   .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
-  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 
 .archive {max-width:980px;margin:52px auto 84px}
 .archive .post-head {margin:0 0 26px}
@@ -343,47 +330,42 @@
         <div class="group-h"><h2>Web’de</h2><p>Tarayıcınızda kullanın. Kurulacak bir şey yok.</p></div>
         <div class="pgrid">
         <article class="proj" id="p-pq">
-          <div class="pname"><code>PQ Ready</code><small>pq.akcin.net</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-18">18 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/pq/"><code>PQ Ready</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="https://pq.akcin.net/">PQ Ready’yi aç</a><a class="btn" href="https://github.com/mhmtkcn/pq">Kaynak kodu<span class="vh"> (PQ Ready)</span></a></div>
         </article>
         <article class="proj" id="p-menzil">
-          <div class="pname"><code>Menzil</code><small>yolculuğun bir durağı, kervanın konakladığı yer</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-18">18 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/menzil/"><code>Menzil</code></a></div>
           <div class="pbody">
+            <p class="pq"><b class="na">Kendi şifrelemesi yok</b></p>
             <p>Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir.</p>
-            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="https://miami.akcin.net/mtr/">Menzil’i aç</a><a class="btn" href="https://github.com/mhmtkcn/menzil">Kaynak kodu<span class="vh"> (Menzil)</span></a></div>
         </article>
         <article class="proj" id="p-derbent">
-          <div class="pname"><code>Derbent</code><small>derbent: her kervanın geçmek zorunda olduğu, korunan geçit</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-13">13 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/derbent/"><code>Derbent</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="https://bgp.akcin.net/">Derbent’i aç</a><a class="btn" href="/tr/blog/derbent-bgp-kontrolu/">Devamını oku<span class="vh"> (Derbent)</span></a><a class="btn" href="https://github.com/mhmtkcn/derbent">Kaynak kodu<span class="vh"> (Derbent)</span></a></div>
         </article>
         <article class="proj" id="p-piri">
-          <div class="pname"><code>piri</code><small>dünyanın kıyılarını haritalayan Osmanlı amirali Piri Reis’ten</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-18">18 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/piri/"><code>piri</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor; güvenlik politikası da sayfanın yalnızca aynısını kullanan sunuculara bağlanmasına izin veriyor. Henüz değil: sertifika imzası, herkese açık sertifika otoriteleri kuantum sonrası sertifika verene kadar.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="https://piri.akcin.net/">piri’yi aç</a><a class="btn" href="/tr/blog/piri-internet-altyapisi-haritasi/">Devamını oku<span class="vh"> (piri)</span></a><a class="btn" href="https://github.com/mhmtkcn/piri">Kaynak kodu<span class="vh"> (piri)</span></a></div>
         </article>
         <article class="proj" id="p-deha">
-          <div class="pname"><code>DEHA</code><small>deha: üstün zekâ, parlak bir akıl</small><small class="project-date">Yayımlandı: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-12">12 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/deha/"><code>DEHA</code></a></div>
           <div class="pbody">
+            <p class="pq"><b class="na">Mantık oyunu</b></p>
             <p>Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme.</p>
-            <p class="pq"><b class="na">Mantık oyunu</b><span>Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="/games/deha/">DEHA’yı oyna</a><a class="btn" href="/tr/blog/deha-cocuklar-icin-mantik-oyunu/">Neden yaptım?<span class="vh"> (DEHA)</span></a></div>
         </article>
@@ -393,38 +375,34 @@
         <div class="group-h"><h2>Anycast seti</h2><p>Kendi DNS ve zaman servisinizi kendi IP alanınızda çalıştırın. Her biri bağımlılığı olmayan, tek ve küçük bir Linux programı.</p></div>
         <div class="pgrid">
         <article class="proj" id="p-ferman">
-          <div class="pname"><code>Ferman DNS</code><small>ferman: padişahın buyruğu, son söz</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/ferman/"><code>Ferman DNS</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı <a href="https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks">anahtar geçiş aracı</a> yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.</span></p>
-            <div class="install"><code tabindex="0">brew install mhmtkcn/tap/ferman</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/ferman-dns">Kaynak kodu<span class="vh"> (Ferman DNS)</span></a></div>
         </article>
         <article class="proj" id="p-peyk">
-          <div class="pname"><code>Peyk DNS</code><small>peyk: soruyla yola çıkan haberci</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-18">18 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/peyk/"><code>Peyk DNS</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.</span></p>
-            <div class="install"><code tabindex="0">brew install mhmtkcn/tap/peyk</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/peyk-dns">Kaynak kodu<span class="vh"> (Peyk DNS)</span></a></div>
         </article>
         <article class="proj" id="p-zamantp">
-          <div class="pname"><code>Zamantp</code><small>zaman + NTP</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/zamantp/"><code>Zamantp</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.</span></p>
-            <div class="install"><code tabindex="0">brew install mhmtkcn/tap/zamantp</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/zamantp">Kaynak kodu<span class="vh"> (Zamantp)</span></a></div>
         </article>
         <article class="proj" id="p-sancak">
-          <div class="pname"><code>Sancak</code><small>sancak: bir vilayetin üzerine dikilen bayrak</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/sancak/"><code>Sancak</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Kuantum sonrasına hazır</b></p>
             <p>Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.</p>
-            <p class="pq"><b>Kuantum sonrasına hazır</b><span>Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.</span></p>
-            <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
           </div>
           <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Kaynak kodu<span class="vh"> (Sancak)</span></a></div>
         </article>
@@ -435,38 +413,34 @@
         <div class="group-h"><h2>Sunucularınızda</h2><p>Her şeyin üzerinde çalıştığı makinelerin sağlığına bakar.</p></div>
         <div class="pgrid">
         <article class="proj" id="p-kalkan">
-          <div class="pname"><code>Kalkan</code><small>kalkan: ilk darbeyi karşılayan siper</small><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-12">12 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/kalkan/"><code>Kalkan</code></a></div>
           <div class="pbody">
+            <p class="pq"><b class="na">Kendi şifrelemesi yok</b></p>
             <p>Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. <code>kalkan audit</code> ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin.</p>
-            <p class="pq"><b class="na">Kendi şifrelemesi yok</b><span>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="/tr/blog/kalkan-sunucu-sertlestirme/">Devamını oku<span class="vh"> (Kalkan)</span></a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Kaynak kodu<span class="vh"> (Kalkan)</span></a></div>
         </article>
         <article class="proj" id="p-hekim">
-          <div class="pname"><code>Hekim</code><small>hekim: sarayın sağlığına her gün bakan hekim</small><small class="project-date">Yayımlandı: <time datetime="2026-12-10">10 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/hekim/"><code>Hekim</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Post-kuantuma hazır</b></p>
             <p>Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. <code>hekim scan</code> ile deneyin: root gerekmez, hiçbir şeyi değiştirmez.</p>
-            <p class="pq"><b>Post-kuantuma hazır</b><span>CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="https://mhmtkcn.github.io/hekim/exploited/">Bu hafta istismar edilenler<span class="vh"> (Hekim)</span></a><a class="btn" href="https://github.com/mhmtkcn/hekim">Kaynak kodu<span class="vh"> (Hekim)</span></a></div>
         </article>
         <article class="proj" id="p-nabiz">
-          <div class="pname"><code>Nabız</code><small>nabız: hekimin ilk baktığı şey</small><small class="project-date">Yayımlandı: <time datetime="2026-12-13">13 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-13">13 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/nabiz/"><code>Nabız</code></a></div>
           <div class="pbody">
+            <p class="pq"><b>Post-kuantuma hazır</b></p>
             <p>Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. <code>nabiz check</code> salt okunurdur, bildirim göndermez. Deneysel yazılım.</p>
-            <p class="pq"><b>Post-kuantuma hazır</b><span>HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn primary" href="/tr/blog/nabiz-linux-saglik-bekcisi/">Devamını oku<span class="vh"> (Nabız)</span></a><a class="btn" href="https://github.com/mhmtkcn/nabiz">Kaynak kodu<span class="vh"> (Nabız)</span></a></div>
         </article>
         <article class="proj" id="p-bekchi">
-          <div class="pname"><code>DeviceHawk</code><small>Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı.</small><small class="project-date">Yayımlandı: <time datetime="2026-12-11">11 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-19">19 Aralık 2026</time></small></div>
+          <div class="pname"><a href="/tr/tools/bekchi/"><code>DeviceHawk</code></a></div>
           <div class="pbody">
+            <p class="pq"><b class="na">Kapalı test</b></p>
             <p>Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.</p><p>Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.</p><p>DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez.</p>
-            <p class="pq"><b class="na">Kapalı test</b><span>DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.</span></p>
-            
           </div>
           <div class="plinks"><a class="btn" href="/tr/blog/bekchi-ev-agi-guvenligi/">Projenin geçmişi<span class="vh"> (DeviceHawk)</span></a></div>
         </article>
@@ -478,7 +452,7 @@
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-20T17:49+00:00">2026-12-20 17:49 UTC</time> · v1.209</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

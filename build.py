@@ -252,20 +252,6 @@ def project_date_tags(key, l):
     return out, record["updated"]
 
 
-def project_dates(page, l):
-    seen = set()
-    def render(m):
-        key = m.group(2)
-        if key in seen or key not in PROJECT_DATES:
-            raise ValueError(f"Missing or duplicate project date: {key}")
-        seen.add(key)
-        return m.group(1) + project_date_tags(key, l)[0] + m.group(3)
-    page = re.sub(r'(<article class="proj" id="p-([a-z0-9-]+)">\s*<div class="pname">.*?)(</div>)',
-                  render, page, flags=re.S)
-    if seen != set(PROJECT_DATES):
-        raise ValueError(f"Unused project date records: {set(PROJECT_DATES) - seen}")
-    return page
-
 # ---------------------------------------------------------------- homepage
 def _asset_version(path):
     """Short content hash, so browsers fetch a changed script instead of a cached old copy."""
@@ -312,7 +298,6 @@ def build_home(posts):
         story = next(p for p in posts if p["id"] == journal.FEATURE)
         s = (s.replace("%%PREFIX%%", prefix)
              .replace("%%CEREMONY%%", story["langs"][l]["path"])
-             .replace("%%TOOL_COUNT%%", str(len(PROJ["tools"])))
              .replace("%%TOOLS_URL%%", prefix + "tools/")
              .replace("%%ALL_TOOLS%%", projects.all_tools_label(PROJ, l)))
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
@@ -360,7 +345,7 @@ ARTICLE_CSS = """
   .prose pre code { background: none; padding: 0; font-size: 14.5px; }
   .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
   .toc { position: sticky; top: 84px; font-size: 14px; }
-  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc .k { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
   .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
@@ -381,48 +366,35 @@ ARTICLE_CSS = """
   @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
 """
 
-# Post page (hero facts strip and share toolbar)
+# Post page (share toolbar)
 for _l, _x in {
-    "en": dict(copy_summary="Copy summary", summary_copied="Summary copied", sections="Sections", languages="Languages", reading="Reading time", link_copied="Link copied"),
-    "tr": dict(copy_summary="Özeti kopyala", summary_copied="Özet kopyalandı", sections="Bölüm", languages="Dil", reading="Okuma süresi", link_copied="Bağlantı kopyalandı"),
-    "es": dict(copy_summary="Copiar resumen", summary_copied="Resumen copiado", sections="Secciones", languages="Idiomas", reading="Lectura", link_copied="Enlace copiado"),
-    "pt": dict(copy_summary="Copiar resumo", summary_copied="Resumo copiado", sections="Seções", languages="Idiomas", reading="Leitura", link_copied="Link copiado"),
+    "en": dict(copy_summary="Copy summary", summary_copied="Summary copied", link_copied="Link copied"),
+    "tr": dict(copy_summary="Özeti kopyala", summary_copied="Özet kopyalandı", link_copied="Bağlantı kopyalandı"),
+    "es": dict(copy_summary="Copiar resumen", summary_copied="Resumen copiado", link_copied="Enlace copiado"),
+    "pt": dict(copy_summary="Copiar resumo", summary_copied="Resumo copiado", link_copied="Link copiado"),
 }.items():
     UI[_l].update(_x)
 
 POST_CSS = """
   body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
   .post .crumbs { margin-top: 30px; }
-  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
-  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
   .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
   .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
-  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
-  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
-  .post .facts > div:first-child { border-left: 0; }
-  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
-  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
-  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
   .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
   .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
   .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
   .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
-  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
   .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
   .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
   .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
   .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
   .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
-  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 """
 
 POST_JS = """
@@ -747,19 +719,11 @@ def build_post(p, l, posts):
   <article class="post">
     <div class="crumbs"><a href="{LANGS[l]['prefix']}">mehmet.akcin.net</a> / <a href="{LANGS[l]['prefix']}blog/">blog</a></div>
     <header class="post-head">
-      <span class="eyebrow"><i></i>{u['blog']} · {esc(P['keywords'][0]) if P['keywords'] else ''}</span>
       <h1>{h1}</h1>
       <p class="dek">{esc(P['subtitle'])}</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="{LANGS[l]['prefix']}"><b>Mehmet Akcin</b></a><br>
         <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
     </header>
-    <div class="facts">
-      <div><div class="k">{u['published']}</div><div class="v date">{fdate(p['date'], l)}</div></div>
-      <div><div class="k">{u['reading']}</div><div class="v">{P['minutes']} <small>min</small></div></div>
-      <div><div class="k">{u['sections']}</div><div class="v">{len(toc)}</div></div>
-      <div><div class="k">{u['sources']}</div><div class="v">{len(p['sources'])}</div></div>
-      <div><div class="k">{u['languages']}</div><div class="v">{len(ORDER)} <small>EN · TR · ES · PT</small></div></div>
-    </div>
     <div class="ptools">
       <span class="label">{u['share']}:</span>
       <button class="pbtn primary" type="button" data-pact="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>{u['copy']}</button>
@@ -777,8 +741,7 @@ def build_post(p, l, posts):
           <div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">{u['copy']}</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="{u['toc']}"><div class="k">// {u['toc'].lower()}</div><ol>{tocl}</ol>
-        <div class="k">// {u['share'].lower()}</div><div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn</a></div></aside>
+      <aside class="toc" aria-label="{u['toc']}"><div class="k">{u['toc']}</div><ol>{tocl}</ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -839,7 +802,6 @@ def build_profile(l, home, posts):
                      url("/og/default.png"), "Mehmet Akcin", ld, page_css=profile.CSS)
         related = "".join(profile.link(prefix, l, other) for other in profile.LABELS if other != slug)
         content = f"""<div class="profile">
-        <div class="eyebrow">Mehmet Akcin / {slug}</div>
         <h1>{title}</h1><p class="deck">{description}</p>{body}
         <div class="cta">{actions}</div>
         <nav aria-label="Mehmet Akcin">{related}</nav></div>"""
@@ -855,7 +817,7 @@ def build_tools(l):
           "name": title, "url": url(TOOLS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON,
           "hasPart": [{"@type": "SoftwareApplication", "name": t["name"], "url": url(projects.tool_path(prefix, t["slug"]))}
                       for t in PROJ["tools"]]}
-    body = project_dates(projects.index_body(PROJ, l, prefix), l)
+    body = projects.index_body(PROJ, l, prefix)
     page = head(l, title, intro, TOOLS[l], TOOLS, "website", url("/og/default.png"), "Mehmet Akcin", ld, page_css=css)
     write(TOOLS[l] + "index.html", page + bar(l, TOOLS, "tools") + body + foot(l, TOOLS))
     for t in PROJ["tools"]:

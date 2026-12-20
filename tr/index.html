@@ -393,7 +393,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.8820a15a69.css">
+<link rel="stylesheet" href="/assets/site.d1640a46e5.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -409,13 +409,12 @@
   .headline { font-family: var(--display); color: var(--ink); font-weight: 600; font-size: clamp(39px, 4.6vw, 62px); line-height: 1.08; letter-spacing: -.045em; margin: 0 0 18px; max-width: 19ch; text-wrap: balance; }
   .lede { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
   .intro .cta .btn { min-height: 44px; padding: 10px 16px; }
-  .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 44px 0 0; padding: 0; border-block: 1px solid var(--line); }
-  .proof li { min-width: 0; }
-  .proof li + li { border-left: 1px solid var(--line); }
-  .proof a { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px 22px; min-height: 100%; color: var(--ink); text-decoration: none; }
-  .proof a:hover, .proof a:focus-visible { background: var(--signal-soft); }
-  .proof strong { font-size: clamp(22px, 2.5vw, 30px); font-weight: 600; line-height: 1.16; letter-spacing: -.025em; color: var(--ink); }
-  .proof span { font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+  .hero-check { display: block; max-width: 600px; margin: 0 0 22px; }
+  .hero-check label { font-size: 17px; margin-bottom: 10px; }
+  .hero-check .row { padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); }
+  .hero-check input { font-size: 17px; padding: 12px; border: 0; background: transparent; }
+  .hero-check button { min-height: 46px; padding: 0 22px; font-size: 16px; }
+  .hero-check .hint { margin: 10px 0 0; font-size: 14px; }
   .quick-tools { margin-top: 36px; }
   .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
@@ -461,7 +460,7 @@
   .try label { display: block; font-weight: 600; font-size: 18px; margin-bottom: 4px; letter-spacing: -.2px; }
   .try .hint { font-size: 14.5px; color: var(--muted); margin: 0 0 14px; }
   .try .row { display: flex; gap: 8px; }
-  .try input { flex: 1; min-width: 0; width: 100%; font-family: var(--mono); font-size: 15px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .try input { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 15px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
   .try input:focus { outline: 2px solid var(--signal); outline-offset: 1px; border-color: transparent; }
   .try button { font-family: var(--body); font-size: 15px; font-weight: 600; padding: 0 16px; border-radius: 10px; border: 0; background: var(--signal); color: var(--on-signal); cursor: pointer; white-space: nowrap; }
   .try button:hover { filter: brightness(1.08); }
@@ -553,8 +552,6 @@
     .hello { align-self: center; }
     .headline { max-width: 22ch; }
     .portrait img { border-radius: 14px; }
-    .proof { margin-top: 30px; }
-    .proof a { padding: 14px 12px; }
     .quick-tools { margin-top: 30px; }
     .quick-tools .try { grid-template-columns: minmax(0, 1fr); }
     #contributions .card, #contributions .lines { grid-template-columns: minmax(0,1fr); }
@@ -584,11 +581,6 @@
     .role { font-size: 14px; }
     .headline { font-size: clamp(34px, 9vw, 42px); }
     .lede { margin-bottom: 18px; }
-    .proof { grid-template-columns: minmax(0,1fr); }
-    .proof li + li { border-left: 0; border-top: 1px solid var(--line); }
-    .proof a { display: grid; grid-template-columns: minmax(94px,.7fr) minmax(0,1fr); align-items: center; gap: 8px 12px; padding: 12px 4px; }
-    .proof strong { font-size: 21px; }
-    .proof span { font-size: 14px; }
     .quick-tools .try form { padding: 18px; }
     .try .row { flex-direction: column; } .try button { padding: 11px 16px; }
     .pq { flex-direction: column; gap: 6px; }
@@ -601,8 +593,6 @@
   }
 
   /* Homepage reading order and featured projects */
-  .proof { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .proof a { justify-content:flex-start }
   #work { padding-top:56px }
   .founder { align-items:stretch }
   .founder .why { padding:0 28px 0 0; border:0; background:transparent; box-shadow:none }
@@ -610,7 +600,7 @@
   .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
   .founder .why .more { margin-top:20px }
   .quick-tools { margin-top:0 }
-  .quick-tools .try { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .quick-tools .try { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
   .quick-tools .map-tool h3 { font-size:18px; margin:0 0 4px }
   .map-tool .btn { margin-top:auto }
@@ -629,10 +619,13 @@
   #contributions { padding-top:44px }
   #contributions .lines { grid-template-columns:1fr }
   #contributions .card { padding:16px 20px }
+  /* cards are kept for the tools; everything else reads as plain rows */
+  #contributions .card, #aib, #about .card, #contact .card, .earlier .card, .posts .card { background:none; border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; padding:18px 0 0 }
+  #contact .card:hover, .posts .card:hover { border-top-color:var(--signal) }
+  .inreview { padding:0; border:0; background:none }
+  .invitation { padding:28px 0; background:none; border:0; border-block:1px solid var(--line); border-radius:0 }
   @media(max-width:920px) {
     .quick-tools .try { grid-template-columns:1fr }
-    .proof li a { display:flex; padding:14px; align-items:flex-start }
-    .proof li + li { border-top:0; border-left:1px solid var(--line) }
     .founder .why { padding:0 }
     .invitation { grid-template-columns:1fr; gap:22px }
     .invite-links { padding:0; border:0 }
@@ -716,26 +709,26 @@
     <div class="hero-grid">
       <div class="hello">
         <h1 class="name">Mehmet Akcin</h1>
-        <p class="role"><a href="#work">EdgeUno</a>’nun kurucusu ve CEO’su · İnternet altyapı mühendisi</p>
-        <p class="location">Miami · İstanbul</p>
+        <p class="role"><a href="#work">EdgeUno</a>’nun kurucusu ve CEO’su, internet altyapı mühendisi</p>
+        <p class="location">Miami ve İstanbul</p>
       </div>
       <figure class="portrait">
         <img src="/mehmet-akcin.jpg" alt="Mehmet Akcin’in portresi" width="600" height="600" fetchpriority="high">
       </figure>
       <div class="intro">
         <p class="headline">Ağlar kuruyor, internetin nasıl çalıştığını gösteren araçlar geliştiriyorum.</p>
-        <p class="lede">Bir paket aynı şehirdeki bir sunucuya ulaşmak için neden okyanusu geçer? ICANN’deki ilk DNS kök anahtarı töreninden Microsoft ve Yahoo’da mühendislik ekiplerini yönettiğim günlere kadar, 20 yılı aşkın süredir böyle soruların peşindeyim. Hâlâ kod yazıyor ve öğrendiklerimi burada paylaşıyorum.</p>
+        <p class="lede">Bir paket aynı şehirdeki bir sunucuya ulaşmak için neden okyanusu geçer? ICANN’deki ilk DNS kök anahtarı töreninden Microsoft ve Yahoo’da mühendislik ekiplerini yönettiğim günlere kadar, 20 yılı aşkın süredir böyle soruların peşindeyim. <a href="/tr/patents/">10 tescilli ABD patentim</a> var, hâlâ kod yazıyorum ve öğrendiklerimi burada paylaşıyorum.</p>
+        <form class="try hero-check" id="p-pq" action="https://pq.akcin.net/" method="get">
+          <label for="try-pq">Alan adınız kuantum bilgisayarlara hazır mı?</label>
+          <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="hint-pq"><button type="submit">Kontrol et</button></div>
+          <p class="hint" id="hint-pq">PQ Ready web sitenizi, arkasındaki her sunucuyu, e-postanızı ve DNS’inizi kontrol eder, sonra neyi düzeltmeniz gerektiğini söyler.</p>
+        </form>
         <div class="cta">
-          <a class="btn primary" href="#projects">Araçlarımı keşfedin</a>
+          <a class="btn" href="#projects">Araçlarımı keşfedin</a>
           <a class="btn" href="/tr/speaker/">Konuşmaya davet et</a>
         </div>
       </div>
     </div>
-    <ul class="proof">
-      <li><a href="#path"><strong>20+</strong><span>Yılı aşkın internet altyapısı deneyimi</span></a></li>
-      <li><a href="/tr/patents/"><strong>10</strong><span>Tescilli ABD patenti</span></a></li>
-      <li><a href="#projects"><strong>13</strong><span>Araç ve proje</span></a></li>
-    </ul>
   </div>
   <div class="wrap">
     <section id="work">
@@ -776,11 +769,6 @@
     <section id="projects" class="quick-tools">
       <div class="sh"><h2>Araçlarımı deneyin</h2></div>
     <div class="try">
-      <form id="p-pq" action="https://pq.akcin.net/" method="get">
-        <label for="try-pq">Alan adınız kuantum bilgisayarlara hazır mı?</label>
-        <p class="hint" id="hint-pq">PQ Ready web sitenizi, arkasındaki her sunucuyu, e-postanızı ve DNS’inizi kontrol eder, sonra neyi düzeltmeniz gerektiğini söyler.</p>
-        <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="hint-pq"><button type="submit">Kontrol et</button></div>
-      </form>
       <form id="p-menzil" action="https://miami.akcin.net/mtr/" method="get">
         <label for="try-mtr">Trafiğiniz nereden geçiyor?</label>
         <p class="hint" id="hint-mtr">Menzil rotayı Miami’den izler ve her atlamayı, nerede olduğunun kanıtıyla birlikte haritaya koyar.</p>
@@ -978,7 +966,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span><span class="buildinfo">güncellendi <time datetime="2026-12-20T17:42+00:00">2026-12-20 17:42 UTC</time> · v1.207</span>
+    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span><span class="buildinfo">güncellendi <time datetime="2026-12-20T17:49+00:00">2026-12-20 17:49 UTC</time> · v1.209</span>
   </div>
 </footer>
 

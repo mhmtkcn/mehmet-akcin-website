@@ -159,11 +159,12 @@ class SiteBuildTest(unittest.TestCase):
         records = json.loads((ROOT / "content" / "project-dates.json").read_text(encoding="utf-8"))
         for l, lang in LANGS.items():
             page = (self.site / lang["prefix"].lstrip("/") / "tools" / "index.html").read_text(encoding="utf-8")
-            cards = dict(re.findall(r'<article class="proj" id="p-([a-z0-9-]+)">(.*?)</article>', page, re.S))
+            cards = re.findall(r'<article class="proj" id="p-([a-z0-9-]+)">', page)
             self.assertEqual(set(cards), set(records))
             for key, record in records.items():
                 with self.subTest(lang=l, project=key):
-                    dates = re.findall(r'<small class="project-date">[^<]+<time datetime="([^"]+)">', cards[key])
+                    tool = (self.site / lang["prefix"].lstrip("/") / "tools" / key / "index.html").read_text(encoding="utf-8")
+                    dates = re.findall(r'<small class="project-date">[^<]+<time datetime="([^"]+)">', tool)
                     self.assertEqual(dates, [record.get("published", record.get("repository_created")), record["updated"]])
 
     def test_analytics_markup(self):
