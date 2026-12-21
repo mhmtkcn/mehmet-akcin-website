@@ -4,6 +4,8 @@ import re
 import unittest
 from pathlib import Path
 
+from content.profile import downstream_adoption
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -29,3 +31,16 @@ class ContributionTests(unittest.TestCase):
                 self.assertEqual(len({link.split("/pull/")[0] for link in highlights}), 3)
                 full = (ROOT / language / "impact/index.html").read_text(encoding="utf-8")
                 self.assertEqual(re.findall(pattern, full), links)
+
+
+    def test_downstream_adoption_is_separate(self):
+        for lang, folder in (("en", ""), ("tr", "tr"), ("es", "es"), ("pt", "pt")):
+            with self.subTest(lang=lang):
+                impact = (ROOT / folder / "impact/index.html").read_text(encoding="utf-8")
+                home = (ROOT / folder / "index.html").read_text(encoding="utf-8")
+                section = downstream_adoption(lang)
+                self.assertEqual(impact.count(section), 1)
+                self.assertIn("https://github.com/opengeoip/geoip-builder/pull/117", section)
+                self.assertIn("https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2", section)
+                self.assertNotIn('id="downstream-adoption"', home)
+                self.assertNotIn("<li>", section)
