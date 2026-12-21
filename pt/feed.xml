@@ -520,6 +520,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>O que mudou</h2>
 <ul>
+<li><b>1.1.5, 21 de dezembro de 2026.</b> O piri continua funcionando quando algo de que depende falha. Se o mapa base não carrega, os cabos, os locais e a busca aparecem sobre um fundo liso com um aviso. Sem WebGL, o menu explica por que o mapa não inicia. Valores de link que não servem são retirados do endereço.</li>
 <li><b>1.1.4, 20 de dezembro de 2026.</b> O piri agora abre no tema Dia e no mapa plano, ajustado para o mundo inteiro caber na janela. O tema ou a vista que você escolheu antes continua valendo.</li>
 <li><b>1.1.3, 20 de dezembro de 2026.</b> O piri tem um novo logo: um «p» cujo aro é o núcleo de um cabo. Os botões selecionados (Dia e Noite, as vistas do mapa e as abas da lista) agora têm a mesma aparência. No celular o botão de minimizar aponta para baixo, e as caixas de seleção e o cursor de texto usam o verde-azulado do piri.</li>
 <li><b>1.1.2, 19 de dezembro de 2026.</b> Ninguém mais consegue bloquear o acesso à sua conta. Antes, oito senhas erradas para um mesmo usuário, vindas de qualquer lugar, bloqueavam o acesso por 15 minutos. Agora o navegador em que você já entrou tem um limite próprio. Quando chegam muitas tentativas ao mesmo tempo, as que excedem recebem logo um aviso de que o serviço está ocupado.</li>

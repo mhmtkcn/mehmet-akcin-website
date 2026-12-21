@@ -93,6 +93,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 ## Neler değişti?
 
+- **1.1.5, 21 Aralık 2026.** piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.
+
 - **1.1.4, 20 Aralık 2026.** piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.
 
 - **1.1.3, 20 Aralık 2026.** piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.
