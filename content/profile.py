@@ -47,6 +47,18 @@ def link(prefix, l, slug):
     return f'<a href="{prefix}{slug}/">{local(l, LABELS[slug])}</a>'
 
 
+def downstream_adoption(lang):
+    """Verified dependency adoption, kept separate from authored contributions."""
+    heading = local(lang, ("Downstream adoption", "Diğer projelerde kullanım", "Adopción en otros proyectos", "Adoção em outros projetos"))
+    message = local(lang, (
+        "On December 21, 2026, <a href=\"https://github.com/opengeoip/geoip-builder/pull/117\">OpenGeoIP #117</a> merged a dependency upgrade to <a href=\"https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2\">BGPKIT Parser v0.25.2</a>. The release notes include all three of my BGP/MRT encoding fixes (#393, #394 and #395).",
+        "21 Aralık 2026 tarihinde <a href=\"https://github.com/opengeoip/geoip-builder/pull/117\">OpenGeoIP #117</a>, bağımlılığını <a href=\"https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2\">BGPKIT Parser v0.25.2</a> sürümüne yükselten değişikliği birleştirdi. Sürüm notlarında üç BGP/MRT kodlama düzeltmemin tamamı (#393, #394 ve #395) yer alıyor.",
+        "El 21 de diciembre de 2026, <a href=\"https://github.com/opengeoip/geoip-builder/pull/117\">OpenGeoIP #117</a> integró una actualización de su dependencia a <a href=\"https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2\">BGPKIT Parser v0.25.2</a>. Las notas de la versión incluyen mis tres correcciones de codificación BGP/MRT (#393, #394 y #395).",
+        "Em 21 de dezembro de 2026, <a href=\"https://github.com/opengeoip/geoip-builder/pull/117\">OpenGeoIP #117</a> integrou uma atualização de sua dependência para <a href=\"https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2\">BGPKIT Parser v0.25.2</a>. As notas da versão incluem minhas três correções de codificação BGP/MRT (#393, #394 e #395).",
+    ))
+    return f'<section id="downstream-adoption" class="entry"><h2>{heading}</h2><p>{message}</p></section>'
+
+
 def render(l, prefix, home, posts, root):
     def t(*values):
         return local(l, values)
@@ -141,7 +153,8 @@ def render(l, prefix, home, posts, root):
           "Las cifras provienen de los registros públicos enlazados. Cada aporte muestra la decisión del proyecto.",
           "Os números vêm dos registros públicos abaixo. Cada contribuição mostra a decisão do projeto."),
         ''.join(row(f'<a href="{prefix}{path if path.endswith("/") else "#" + path}">{n} · {label} ↗</a>', '') for n,path,label in stats)
-        + take(r'<section id="contributions">.*?(<div class="job">.*?)</section>'), "")
+        + take(r'<section id="contributions">.*?(<div class="job">.*?)</section>')
+        + downstream_adoption(l), "")
     pages["research"] = (
         t("Notes from experiments with routing, infrastructure and hardware. Each starts with something you can check for yourself.",
           "Yönlendirme, altyapı ve donanım üzerine deneyler. Her yazı kendi başınıza doğrulayabileceğiniz bir soruyla başlıyor.",
