@@ -93,6 +93,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+- **1.1.5, December 21, 2026.** piri keeps working when something it depends on fails. If the base map can't load, cables, sites and search appear on a plain background with a note. Without WebGL, the menu says why the map can't start. Link values that can't be used are dropped from the address.
+
 - **1.1.4, December 20, 2026.** piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.
 
 - **1.1.3, December 20, 2026.** piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.
