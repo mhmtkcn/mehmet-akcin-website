@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-19",
+  "as_of": "2026-12-22",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
@@ -9,6 +9,27 @@
     },
     {
       "url": "https://github.com/apache/trafficserver/pull/14365"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/54"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/55"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/56"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/57"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/58"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/59"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/60"
     },
     {
       "url": "https://github.com/bgp/bgpq4/pull/145"
@@ -78,6 +99,9 @@
     },
     {
       "url": "https://github.com/RIPE-NCC/ripe-atlas-tools/pull/261"
+    },
+    {
+      "url": "https://github.com/RIPE-NCC/ripe-atlas-tools/pull/262"
     },
     {
       "url": "https://github.com/rsyslog/rsyslog/pull/8308"
