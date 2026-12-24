@@ -4,6 +4,7 @@ import re
 import unittest
 from pathlib import Path
 
+from content import upstream
 from content.profile import downstream_adoption
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +20,8 @@ class ContributionTests(unittest.TestCase):
         self.assertEqual(len(links), source.count("<li>"))
         for link in links:
             self.assertNotEqual(link.split("/")[3].lower(), "mhmtkcn")
+        merged_links = [record["url"] for record in upstream.load()["merged"]]
+        self.assertTrue(set(links).issubset(merged_links))
         for language in ("", "tr", "es", "pt"):
             with self.subTest(language=language):
                 page = (ROOT / language / "index.html").read_text(encoding="utf-8")
@@ -30,7 +33,11 @@ class ContributionTests(unittest.TestCase):
                 self.assertTrue(set(highlights).issubset(links))
                 self.assertEqual(len({link.split("/pull/")[0] for link in highlights}), 3)
                 full = (ROOT / language / "impact/index.html").read_text(encoding="utf-8")
-                self.assertEqual(re.findall(pattern, full), links)
+                full_links = re.findall(pattern, full)
+                # Keep curated records in order, then require every merged
+                # snapshot record exactly once, including newly fetched PRs.
+                self.assertEqual(full_links[:len(links)], links)
+                self.assertCountEqual(full_links, merged_links)
 
 
     def test_downstream_adoption_is_separate(self):
