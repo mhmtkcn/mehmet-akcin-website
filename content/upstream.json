@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-25",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
@@ -47,13 +47,7 @@
       "url": "https://github.com/hickory-dns/hickory-dns/pull/4311"
     },
     {
-      "url": "https://github.com/hyperglass-community/hyperglass/pull/829"
-    },
-    {
       "url": "https://github.com/hyperglass-community/hyperglass/pull/830"
-    },
-    {
-      "url": "https://github.com/hyperglass-community/hyperglass/pull/831"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21726"
@@ -124,6 +118,14 @@
     {
       "url": "https://github.com/bgpkit/bgpkit-parser/pull/395",
       "title": "fix(encoder): size MRT attributes and scope NEXT_HOP to IPv4"
+    },
+    {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/829",
+      "title": "fix(rpki): expire external validation results per prefix and origin"
+    },
+    {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/831",
+      "title": "fix(traceroute): separate standard responders and count every probe"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21725",
