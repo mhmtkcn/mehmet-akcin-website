@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-25",
+  "as_of": "2026-12-26",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
@@ -9,12 +9,6 @@
     },
     {
       "url": "https://github.com/apache/trafficserver/pull/14365"
-    },
-    {
-      "url": "https://github.com/atoonk/teraplane/pull/59"
-    },
-    {
-      "url": "https://github.com/atoonk/teraplane/pull/60"
     },
     {
       "url": "https://github.com/bgp/bgpq4/pull/145"
@@ -54,6 +48,12 @@
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21727"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21852"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21853"
     },
     {
       "url": "https://github.com/m3047/shodohflo/pull/18"
@@ -106,6 +106,14 @@
     {
       "url": "https://github.com/atoonk/teraplane/pull/58",
       "title": "dataplane: distinguish ingress observation from egress admission"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/59",
+      "title": "memif, vhostuser: require stable shared memory sizes"
+    },
+    {
+      "url": "https://github.com/atoonk/teraplane/pull/60",
+      "title": "dataplane: bound DNAT and policy session tables"
     },
     {
       "url": "https://github.com/bgpkit/bgpkit-parser/pull/393",
