@@ -639,6 +639,7 @@ def visual_panel(p, l):
     return "".join(out)
 
 RELATED = {
+    "istanbul-local-guide": ("piri", "ai-engineering-accountability"),
     "ai-engineering-accountability": ("claude-skills", "ai-skills"),
     "claude-skills": ("ai-skills", "ai-internet"),
     "ai-internet": ("latam-data-centers", "ai-desktop"),
@@ -691,6 +692,22 @@ def build_post(p, l, posts):
             {"@type": "ListItem", "position": 1, "name": "Mehmet Akcin", "item": url(LANGS[l]["prefix"])},
             {"@type": "ListItem", "position": 2, "name": u["blog"], "item": url(LANGS[l]["prefix"] + "blog/")},
             {"@type": "ListItem", "position": 3, "name": P["title"], "item": url(P["path"])}]}]}
+    # Editorial travel recommendations are a category list, not a ranking of venues.
+    if P.get("guide_items"):
+        items = []
+        for i, (pick, (anchor, _)) in enumerate(zip(P["guide_items"], toc), 1):
+            item = {"@type": "Place" if pick.get("official") else "Thing", "name": pick["name"],
+                    "description": pick["category"] + " — " + pick["area"]}
+            if pick.get("official"):
+                item["url"] = pick["official"]
+                item["hasMap"] = pick["map"]
+            items.append({"@type": "ListItem", "position": i, "url": url(P["path"]) + "#" + anchor, "item": item})
+        ld["@graph"].append({"@type": "ItemList", "@id": url(P["path"]) + "#recommendations",
+                            "name": P["title"], "itemListOrder": "https://schema.org/ItemListOrderUnordered",
+                            "numberOfItems": len(items), "itemListElement": items})
+        ld["@graph"][0]["mainEntity"] = {"@id": url(P["path"]) + "#recommendations"}
+    if P.get("hero_image"):
+        ld["@graph"][0]["image"] = [url(P["hero_image"]), img]
     meta_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n'
                   f'<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n'
                   f'<meta property="article:author" content="{SITE}/">\n'
