@@ -156,6 +156,8 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt . Every post also has a Markdown copy at the same address plus index.md, in every language.
 
+- [AI Can Write Code. It Cannot Own the Consequences.](https://mehmet.akcin.net/blog/ai-engineering-accountability/) (2026-12-28; Markdown: https://mehmet.akcin.net/blog/ai-engineering-accountability/index.md): What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/, Español https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/, Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
 - [My Favorite Claude Skills as an Engineer and CEO](https://mehmet.akcin.net/blog/my-favorite-claude-skills/) (2026-12-20; Markdown: https://mehmet.akcin.net/blog/my-favorite-claude-skills/index.md): From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/, Español https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/, Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
 - [If AI Accelerates 10x, What Happens to the Internet?](https://mehmet.akcin.net/blog/ai-10x-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/blog/ai-10x-internet/index.md): Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.
