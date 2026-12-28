@@ -6,7 +6,37 @@
   <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
   <language>pt-br</language>
-  <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>A IA pode escrever código. Não pode assumir as consequências.</title>
+    <link>https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.</description>
+    <content:encoded><![CDATA[<p><i>O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.</i></p><p>Nas últimas semanas, tenho usado inteligência artificial para acelerar meu trabalho com software de código aberto. A principal lição não foi quanto código a IA consegue escrever. Foi perceber o quanto o discernimento de engenharia se torna importante quando escrever código deixa de ser o gargalo.</p>
+<p>Comecei minha carreira como engenheiro e, com o tempo, me tornei CEO. Voltar a dedicar mais tempo ao desenvolvimento de software me lembrou de algo que aprendi há muitos anos: a internet não se importa com o quanto sua implementação parece impressionante. Ela se importa com o fato de funcionar quando algo dá errado.</p>
+<h2>Quinze pull requests e um teste mais interessante</h2>
+<p>Em uma revisão recente de manutenção assistida por IA, fizemos um inventário de 44 repositórios da minha conta do GitHub, incluindo forks. Quinze pull requests de segurança e fortalecimento foram integrados. Esse é o número de mudanças, não de vulnerabilidades distintas nem uma afirmação de que todos os repositórios agora estão seguros.</p>
+<p>Um dos trabalhos mais interessantes foi um teste separado de interoperabilidade para o <a href="https://github.com/mhmtkcn/sancak">Sancak</a>, meu software de roteamento de código aberto. Eu queria mais do que um teste unitário indicando que uma função retornava o valor esperado. Queria saber se um roteador BIRD real conseguia estabelecer uma sessão BGP IPv6 autenticada, aprender o prefixo anunciado e o next hop, e detectar uma falha via BFD antes que o hold timer do BGP expirasse. Depois, queria ver a sessão se recuperar.</p>
+<p>O primeiro teste de laboratório falhou. O registro esperado da detecção da falha apareceu exatamente no limite do tempo de verificação. Ajustamos esse intervalo, mantendo-o bem abaixo do hold timer, e repetimos todo o teste de falha e recuperação. O laboratório isolado com BIRD, os testes de Go, a detecção de condições de corrida, o vet e a auditoria de dependências passaram antes de <a href="https://github.com/mhmtkcn/sancak/pull/12">integrarmos o pull request</a>. Foi um ambiente descartável de CI, não uma validação de roteamento em produção.</p>
+<p>Considero esse exemplo mais valioso do que cem testes unitários bem-sucedidos se nenhum deles verifica o comportamento que realmente importa.</p>
+<h2>O que espero da engenharia assistida por IA</h2>
+<p>Há quatro perguntas que faço cada vez mais antes de aceitar uma mudança:</p>
+<ul>
+<li><strong>O que estamos corrigindo?</strong> Descreva um problema real e o comportamento esperado antes de escrever a solução.</li>
+<li><strong>O que pode parar de funcionar?</strong> Entenda as dependências, os modos de falha e o escopo da mudança. Faça a menor correção que resolva o problema.</li>
+<li><strong>Como sabemos que funciona?</strong> Examine as evidências dos testes da revisão exata que será integrada. Sempre que possível, teste componentes reais e cenários de falha, não apenas as condições ideais.</li>
+<li><strong>Quem assume as consequências?</strong> Respeite as regras de contribuição do projeto, declare a assistência quando exigido e esteja preparado para manter, reverter ou reparar a mudança.</li>
+</ul>
+<p>Às vezes, a decisão correta é não integrar uma mudança. Se uma dependência ainda não tem uma correção publicada ou um teste essencial de plataforma não terminou, prefiro manter o pull request aberto a fingir que o trabalho está concluído. Um CI bem-sucedido, por si só, não certifica que algo está pronto para produção.</p>
+<h2>Da engenharia à liderança</h2>
+<p>Acredito que isso também se aplica à forma como administramos empresas. A IA reduz o custo de produzir uma proposta, uma análise, uma mudança em um sistema ou um documento de decisão. Ela não elimina a necessidade de entender as premissas, questionar as evidências ou definir claramente quem é responsável.</p>
+<p>Em uma empresa de infraestrutura, o custo de uma decisão errada costuma aparecer em outro lugar: um cliente que não consegue se conectar, um engenheiro de plantão às três da manhã ou uma rede que demora mais do que deveria para se recuperar.</p>
+<p>Quero que usemos a IA com intensidade onde ela nos torna melhores. Mas também quero que as pessoas responsáveis pelos sistemas tenham mais tempo para pensar, não menos.</p>
+<p>Minha meta para 2027 não é produzir a maior quantidade de código. É construir coisas úteis, torná-las mais confiáveis e conquistar a confiança de quem depende delas.</p>
+<p>A IA pode escrever código. A responsabilidade pelo que entregamos continua sendo nossa.</p>]]></content:encoded>
+  </item>
   <item>
     <title>Minhas skills favoritas do Claude como engenheiro e CEO</title>
     <link>https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/</link>

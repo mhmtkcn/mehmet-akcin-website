@@ -1718,5 +1718,99 @@
         ]
       ]
     }
+  },
+  "2026-12-28-ai-engineering-accountability": {
+    "en": {
+      "type": "steps",
+      "title": "Four questions before accepting a change",
+      "sequence": false,
+      "items": [
+        [
+          "Problem",
+          "What are we fixing?"
+        ],
+        [
+          "Risk",
+          "What could break?"
+        ],
+        [
+          "Evidence",
+          "How do we know it works?"
+        ],
+        [
+          "Ownership",
+          "Who owns the consequences?"
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Bir değişikliği kabul etmeden önce dört soru",
+      "sequence": false,
+      "items": [
+        [
+          "Problem",
+          "Neyi düzeltiyoruz?"
+        ],
+        [
+          "Risk",
+          "Ne bozulabilir?"
+        ],
+        [
+          "Kanıt",
+          "Çalıştığını nereden biliyoruz?"
+        ],
+        [
+          "Sorumluluk",
+          "Sonuçların sorumluluğu kime ait?"
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Cuatro preguntas antes de aceptar un cambio",
+      "sequence": false,
+      "items": [
+        [
+          "Problema",
+          "¿Qué estamos corrigiendo?"
+        ],
+        [
+          "Riesgo",
+          "¿Qué podría dejar de funcionar?"
+        ],
+        [
+          "Evidencia",
+          "¿Cómo sabemos que funciona?"
+        ],
+        [
+          "Responsabilidad",
+          "¿Quién asume las consecuencias?"
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Quatro perguntas antes de aceitar uma mudança",
+      "sequence": false,
+      "items": [
+        [
+          "Problema",
+          "O que estamos corrigindo?"
+        ],
+        [
+          "Risco",
+          "O que pode parar de funcionar?"
+        ],
+        [
+          "Evidência",
+          "Como sabemos que funciona?"
+        ],
+        [
+          "Responsabilidade",
+          "Quem assume as consequências?"
+        ]
+      ]
+    }
   }
 }
