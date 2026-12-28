@@ -60,7 +60,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "isAccessibleForFree": true,
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-28",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -307,7 +307,7 @@
   <p class="origin"><span>O nome:</span> sancak: o estandarte erguido sobre uma província</p>
   <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Código-fonte<span class="vh"> (Sancak)</span></a></div>
 </header>
-<section class="tsec about"><p>Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.</p></section>
+<section class="tsec about"><p>Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.</p><p>Um laboratório automatizado agora verifica sessões BGP sobre IPv6 com o BIRD 2, incluindo o próximo salto anunciado, a detecção de falhas por BFD multissalto e a recuperação. O teste é executado em um namespace de rede Linux isolado.</p></section>
 <section class="tsec"><h2>Instalação</h2>
   <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Copiado">Copiar</button></div>
 </section>
@@ -320,7 +320,7 @@
 <details><summary>Por que o Sancak só anuncia?</summary><p>Para manter o código pequeno e os modos de falha simples: é uma bandeira, não um roteador. Abre sessões para seus routers e retira rotas; não executa as decisões de roteamento da sua rede.</p></details>
 <details><summary>Posso mudar a configuração sem derrubar sessões?</summary><p>Sim. systemctl reload sancak (SIGHUP) recarrega prefixos, verificações, comunidades e vizinhos ao vivo, drenando os removidos primeiro, e o restart gracioso (RFC 4724) permite atualizar enquanto os routers seguem encaminhando.</p></details>
 </section>
-<p class="tdates"><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-17">17 de dezembro de 2026</time></small></p>
+<p class="tdates"><small class="project-date">Repositório criado: <time datetime="2026-12-05">5 de dezembro de 2026</time></small><small class="project-date">Última atualização: <time datetime="2026-12-28">28 de dezembro de 2026</time></small></p>
 <section class="tsec"><h2>Ferramentas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/pt/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo com DNSSEC</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
           <li class="trow" id="p-peyk"><a href="/pt/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo com validação DNSSEC</span></a><b class="led ready" title="Pronta para a era pós-quântica"><span class="vh">Pronta para a era pós-quântica</span></b></li>
