@@ -692,6 +692,8 @@ def build_post(p, l, posts):
             {"@type": "ListItem", "position": 1, "name": "Mehmet Akcin", "item": url(LANGS[l]["prefix"])},
             {"@type": "ListItem", "position": 2, "name": u["blog"], "item": url(LANGS[l]["prefix"] + "blog/")},
             {"@type": "ListItem", "position": 3, "name": P["title"], "item": url(P["path"])}]}]}
+    if not p["sources"]:
+        ld["@graph"][0].pop("citation", None)
     # Editorial travel recommendations are a category list, not a ranking of venues.
     if P.get("guide_items"):
         items = []
@@ -726,6 +728,7 @@ def build_post(p, l, posts):
     from urllib.parse import quote
     others = "".join(f'<a href="{p["langs"][o]["path"]}" hreflang="{LANGS[o]["html"]}" lang="{LANGS[o]["html"]}" data-l="{o}"><span class="fl">{flag(LANGS[o]["flag"])}</span>{LANGS[o]["name"]}</a>' for o in ORDER if o != l)
     srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
+    source_section = f'<section class="srcs"><h2 id="sources">{u["sources"]}</h2><ol>{srcs}</ol></section>' if srcs else ""
     tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
@@ -760,7 +763,7 @@ def build_post(p, l, posts):
     <div class="post-wrap">
       <div class="prose">
 {body}
-        <section class="srcs"><h2 id="sources">{u['sources']}</h2><ol>{srcs}</ol></section>
+        {source_section}
         {related_links(p, l, posts)}
         <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
         <div class="cta-end"><a class="btn primary" href="{LANGS[l]['prefix']}blog/">{follow} →</a>
@@ -1005,7 +1008,7 @@ def build_post_markdown(p, l):
     text = (f"---\ntitle: {json.dumps(P['title'], ensure_ascii=False)}\nauthor: Mehmet Akcin\nlanguage: {LANGS[l]['html']}\n"
             f"published: {p['date'].isoformat()}\nupdated: {p['updated'].isoformat()}\ncanonical: {url(P['path'])}\n---\n\n"
             f"# {P['title']}\n\n{P['subtitle']}\n\nBy [Mehmet Akcin]({SITE}/), {p['date'].isoformat()}\n\n"
-            f"{to_markdown(P['body'])}\n\n## {UI[l]['sources']}\n\n{srcs}")
+            f"{to_markdown(P['body'])}\n" + (f"\n## {UI[l]['sources']}\n\n{srcs}" if srcs else ""))
     write(P["path"] + "index.md", text)
 
 def build_llms(posts):
@@ -1118,7 +1121,7 @@ He is not the actor or cinematographer with a similar name listed on film databa
     full = facts
     for p in posts:
         P = p["langs"]["en"]
-        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
+        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n" + ("\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n" if p["sources"] else "")
     write("/llms-full.txt", full)
 
 def build_privacy(l):
