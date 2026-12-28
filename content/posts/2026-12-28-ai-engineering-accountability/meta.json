@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-28",
+  "langs": {
+    "en": {
+      "slug": "ai-engineering-accountability",
+      "title": "AI Can Write Code. It Cannot Own the Consequences.",
+      "seo_title": "AI Can Write Code. It Cannot Own the Consequences. | Mehmet Akcin",
+      "description": "What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.",
+      "subtitle": "What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.",
+      "card": "Evidence before merge",
+      "keywords": [
+        "AI-assisted engineering",
+        "Open source",
+        "BGP",
+        "BFD",
+        "Software reliability",
+        "Accountability"
+      ]
+    },
+    "tr": {
+      "slug": "yapay-zeka-muhendislik-sorumlulugu",
+      "title": "Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez.",
+      "seo_title": "Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez. | Mehmet Akcin",
+      "description": "Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.",
+      "subtitle": "Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.",
+      "card": "Önce kanıt",
+      "keywords": [
+        "Yapay zekâ",
+        "Açık kaynak",
+        "BGP",
+        "BFD",
+        "Mühendislik",
+        "Sorumluluk"
+      ]
+    },
+    "es": {
+      "slug": "ia-responsabilidad-ingenieria",
+      "title": "La IA puede escribir código. No puede asumir las consecuencias.",
+      "seo_title": "La IA puede escribir código. No puede asumir las consecuencias. | Mehmet Akcin",
+      "description": "Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.",
+      "subtitle": "Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.",
+      "card": "Evidencia antes de integrar",
+      "keywords": [
+        "Ingeniería asistida por IA",
+        "Código abierto",
+        "BGP",
+        "BFD",
+        "Confiabilidad",
+        "Responsabilidad"
+      ]
+    },
+    "pt": {
+      "slug": "ia-responsabilidade-engenharia",
+      "title": "A IA pode escrever código. Não pode assumir as consequências.",
+      "seo_title": "A IA pode escrever código. Não pode assumir as consequências. | Mehmet Akcin",
+      "description": "O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.",
+      "subtitle": "O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.",
+      "card": "Evidências antes de integrar",
+      "keywords": [
+        "Engenharia assistida por IA",
+        "Código aberto",
+        "BGP",
+        "BFD",
+        "Confiabilidade",
+        "Responsabilidade"
+      ]
+    }
+  },
+  "sources": [
+    [
+      "Sancak",
+      "https://github.com/mhmtkcn/sancak"
+    ],
+    [
+      "BIRD interoperability lab and CI evidence",
+      "https://github.com/mhmtkcn/sancak/pull/12"
+    ]
+  ]
+}
