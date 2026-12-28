@@ -9,7 +9,7 @@ canonical: https://mehmet.akcin.net/blog/istanbul-local-guide/
 
 # Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel
 
-Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebab, pide, lahmacun, ciğer, köfte, fish, fine dining and baklava, plus his favorite hotel.
+Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
@@ -21,23 +21,23 @@ Ten places to eat in Istanbul
 
 - **Best döner:** Bayramoğlu Döner · [Google Maps](https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye)
 
-- **Best mantı:** Nişantaşı Mantıcısı · [Google Maps](https://www.google.com/maps/search/?api=1&query=Ni%C5%9Fanta%C5%9F%C4%B1%20Mant%C4%B1c%C4%B1s%C4%B1%20Poyrac%C4%B1k%20Sok%2061%20B%20%C5%9Ei%C5%9Fli%20Istanbul%20T%C3%BCrkiye)
+- **Best mantı:** Sinop Mantı · [Google Maps](https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye)
 
 - **Best kebab with family:** Günaydın Kebap Etiler · [Google Maps](https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye)
 
-- **Best Black Sea pide:** Kuzina Pide · [Google Maps](https://www.google.com/maps/search/?api=1&query=Kuzina%20Pide%20Fahri%20Korut%C3%BCrk%20Cd%2067%20Ey%C3%BCpsultan%20Istanbul%20T%C3%BCrkiye)
+- **Best Black Sea pide:** Haçapuri Karadeniz Pidesi · [Google Maps](https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye)
 
-- **Best special-occasion fine dining:** TURK Fatih Tutak · [Google Maps](https://www.google.com/maps/search/?api=1&query=TURK%20Fatih%20Tutak%20Yeniyol%20Sok%202%20Bomonti%20Istanbul%20T%C3%BCrkiye)
+- **Best cağ kebab:** Şehzade Cağ Kebap · [Google Maps](https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye)
 
 - **Best seafood:** Balıkçı Kahraman · [Google Maps](https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye)
 
-- **Best lahmacun:** Mustafalar Lahmacun-Pide Fırını · [Google Maps](https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye)
+- **Best simit:** Tarihi Karagümrük Simit Fırını · [Google Maps](https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye)
 
-- **Best ciğer (liver):** Canım Ciğerim · [Google Maps](https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye)
+- **Best ciğer (liver):** Ciğerci Bahattin Levent · [Google Maps](https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye)
 
-- **Best köfte:** Namlı Rumeli Köftecisi · [Google Maps](https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye)
+- **Best köfte:** Tarihi Merkezefendi Köftecisi · [Google Maps](https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye)
 
-- **Best baklava:** Karaköy Güllüoğlu – Nadir Güllü · [Google Maps](https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye)
+- **Best desserts and cakes:** Pelit Pastanesi Etiler · [Google Maps](https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye)
 
 ## 1. Best döner: Bayramoğlu Döner
 
@@ -49,15 +49,15 @@ I would make the trip to the Asian side solely for this lunch. Crisp edges, thin
 
 [Google Maps](https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.instagram.com/bayramogludonerkavacik/)
 
-## 2. Best mantı: Nişantaşı Mantıcısı
+## 2. Best mantı: Sinop Mantı
 
-**Teşvikiye, Nişantaşı**
+**Çiftehavuzlar, Kadıköy**
 
-**What to order:** Classic handmade minced-meat mantı with garlic yogurt and chili butter.
+**What to order:** Karışık mantı: Sinop-style dumplings with walnuts, yogurt and butter.
 
-A small neighborhood restaurant rather than a glamorous dining room. Yemek.com also recommends it; delivery feedback is more mixed on consistency and portion size. I recommend eating in and ordering the classic, not imposing a universal ranking on a very personal dish.
+My pick is the Çiftehavuzlar branch on Bağdat Avenue. Order the mixed version to taste the walnut and yogurt preparations together; both are listed on the restaurant’s own menu. A comforting Black Sea classic.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Ni%C5%9Fanta%C5%9F%C4%B1%20Mant%C4%B1c%C4%B1s%C4%B1%20Poyrac%C4%B1k%20Sok%2061%20B%20%C5%9Ei%C5%9Fli%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.instagram.com/nisantasimanticisi/)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://sinopmantikadikoy.com/lezzetlerimiz/)
 
 ## 3. Best kebab with family: Günaydın Kebap Etiler
 
@@ -69,25 +69,25 @@ This is the right kind of table for multiple generations. The separate Etiler lo
 
 [Google Maps](https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://gunaydinet.com/kebap-steak-menu/)
 
-## 4. Best Black Sea pide: Kuzina Pide
+## 4. Best Black Sea pide: Haçapuri Karadeniz Pidesi
 
-**Eyüpsultan**
+**Hasanpaşa, Kadıköy**
 
-**What to order:** Kavurmalı Sürmene pide (roasted meat), with ayran.
+**What to order:** Round cheese-and-egg pide (yuvarlak peynirli yumurtalı pide).
 
-This is the category where I'd leave the familiar tourist route entirely. Harbi Yiyorum includes Kuzina among the European side's Black Sea pide destinations; Yemek.com singles out the kavurmalı Sürmene pide. A good reason to make time for Eyüpsultan.
+This is my choice for Black Sea pide. Eat it hot, tearing the crisp edges into the cheese and egg. Vedat Milor also highlights Haçapuri’s dough and traditional fillings, and Yemek.com includes it among Istanbul’s notable Black Sea pide specialists.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Kuzina%20Pide%20Fahri%20Korut%C3%BCrk%20Cd%2067%20Ey%C3%BCpsultan%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.instagram.com/kuzinapide/)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.instagram.com/hacapuripide/)
 
-## 5. Best special-occasion fine dining: TURK Fatih Tutak
+## 5. Best cağ kebab: Şehzade Cağ Kebap
 
-**Bomonti, Şişli**
+**Hocapaşa, Sirkeci**
 
-**What to order:** The seasonal tasting menu; ask about restrictions before booking.
+**What to order:** Erzurum-style lamb cağ kebabı, sliced onto skewers, with lavaş and onions.
 
-This is not the place for a quick kebab dinner. Michelin's 2027 Türkiye guide confirms TURK retained two stars. The restaurant describes its current experience as a 14-course micro-seasonal tasting menu, so there is no single permanent main dish to promise. Allow an entire evening.
+This is a different dish from döner or Adana kebab: the lamb cooks on a horizontal spit and is carved onto individual skewers. Culinary Backstreets and TasteAtlas independently recommend Şehzade. Order the skewers as they come off the fire; check the price of any extras.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=TURK%20Fatih%20Tutak%20Yeniyol%20Sok%202%20Bomonti%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.turkft.com/index?section=gallery)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.instagram.com/sehzadecagkebap/)
 
 ## 6. Best seafood: Balıkçı Kahraman
 
@@ -99,45 +99,45 @@ This is the seafood restaurant I would recommend for a long lunch. Michelin high
 
 [Google Maps](https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.balikcikahraman.com/)
 
-## 7. Best lahmacun: Mustafalar Lahmacun-Pide Fırını
+## 7. Best simit: Tarihi Karagümrük Simit Fırını
 
-**Kartaltepe, Bakırköy**
+**Karagümrük, Fatih**
 
-**What to order:** Soğanlı lahmacun (onion-style), with lemon and greens.
+**What to order:** Fresh stone-oven simit, with Turkish tea.
 
-A tiny bakery, not a formal dining room. Vedat Milor recommends the onion version for its thin dough and balanced filling, while acknowledging Istanbul still falls short of his favorite lahmacun in Gaziantep. I would choose this specialist for the dish, not the ambience.
+This is a research-based addition to my shortlist, a traditional neighborhood bakery rather than a tourist-oriented café. Local listings and customer reviews emphasize freshly baked, crisp simit and the stone oven. Go early for a warm simit.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://mustafalarlahmacunpide.eatbu.com/?lang=tr)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye)
 
-## 8. Best ciğer (liver): Canım Ciğerim
+## 8. Best ciğer (liver): Ciğerci Bahattin Levent
 
-**Asmalı Mescit, Beyoğlu**
+**Levent, Beşiktaş**
 
-**What to order:** Charcoal-grilled liver skewers, lavaş and sumac onions.
+**What to order:** Kuzu ciğer şiş (lamb liver skewers), with lavaş, herbs and onions.
 
-A specialist in Mersin-style liver skewers, featured by Time Out. This is a casual spot to order the skewers hot from the grill, wrap them in bread and add the herbs and onions yourself.
+My choice is specifically the Levent branch, next to the metro on Büyükdere Avenue. The skewers and generous accompaniments are the focus. Local listings and diner feedback confirm the specialty; go for the hot ciğer şiş.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye)
 
-## 9. Best köfte: Namlı Rumeli Köftecisi
+## 9. Best köfte: Tarihi Merkezefendi Köftecisi
 
-**Hocapaşa, Sirkeci**
+**Merkezefendi, Zeytinburnu**
 
-**What to order:** Rumeli-style grilled köfte and piyaz (white-bean salad).
+**What to order:** Grilled Merkezefendi köfte, piyaz and ayran.
 
-An old-school lunch spot where the food matters more than the furniture. Vedat Milor specifically praises the beef used for the köfte. Go for a straightforward plate of meatballs and beans rather than a long meal.
+For me, köfte is about the traditional combination of meatballs, bean salad and ayran. Time Out recognizes the historic Merkezefendi köfte tradition and its simple menu. Recent customer feedback on the Dere Sokak restaurant is mixed, but this is my personal pick rather than a rating-based ranking.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://tarihimerkezefendikoftecisi.com.tr/tr/)
 
-## 10. Best baklava: Karaköy Güllüoğlu – Nadir Güllü
+## 10. Best desserts and cakes: Pelit Pastanesi Etiler
 
-**Karaköy, Beyoğlu**
+**Etiler, Beşiktaş**
 
-**What to order:** Fıstıklı baklava (pistachio), with Turkish tea.
+**What to order:** Roz Çilekli (classic strawberry cream cake), with tea or coffee.
 
-This is a famous address, but fame alone is not the reason to go. Culinary Backstreets and Time Out recognize its baklava tradition. Order a few classic pieces at the Karaköy shop rather than a large assortment.
+Pelit is my pick for desserts and cakes. Its official menu describes Roz Çilekli as a longstanding signature cake with strawberry and milk cream. Choose the Etiler patisserie and ask which cakes are available that day.
 
-[Google Maps](https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.karakoygulluoglu.com/)
+[Google Maps](https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye) [Official website / photos](https://www.pelit.com.tr/pelit-subesi/etiler/)
 
 ## Best luxury hotel: Four Seasons Hotel Istanbul at the Bosphorus
 
@@ -152,19 +152,22 @@ If I had to recommend just one luxury hotel for a first Istanbul visit, I'd choo
 1. [Vedat Milor on KAFA TV — Istanbul döner ranking (April 2026)](https://www.youtube.com/watch?v=NMJAbAg0kvA)
 2. [The Obur — summary of Milor's five döner choices](https://www.theoburist.com/vedat-milor-acikladi-istanbulun-en-iyi-5-doner-adresi/)
 3. [Oggusto — Istanbul döner guide](https://www.oggusto.com/gastronomi/istanbul/en-iyi-donerciler)
-4. [Yemek.com — Istanbul mantı guide](https://yemek.com/istanbulun-en-iyi-manticilari/)
-5. [Yemeksepeti — Nişantaşı Mantıcısı customer feedback](https://www.yemeksepeti.com/restaurant/gwlp/nisantasi-manticisi/reviews)
-6. [Gault&Millau Türkiye — Günaydın Etiler](https://www.gault-millau.com.tr/gunaydin-kebap-restoran/)
-7. [Günaydın — official kebap menu](https://gunaydinet.com/kebap-steak-menu/)
-8. [Harbi Yiyorum — Black Sea pide in Istanbul](https://harbiyiyorum.com/avrupa-yakasi-en-iyi-pideciler/)
-9. [Yemek.com — Kuzina Pide](https://yemek.com/alibeykoy-iftar-mekanlari/)
-10. [MICHELIN Guide Türkiye 2027](https://www.michelin.com/en/publications/products-and-services/the-michelin-guide-t%C3%BCrkiye-2027)
-11. [TURK Fatih Tutak — official tasting menu and booking](https://www.turkft.com/)
-12. [Forbes Travel Guide — Four Seasons Bosphorus](https://www.forbestravelguide.com/hotels/istanbul-turkey/four-seasons-hotel-istanbul-at-the-bosphorus)
-13. [MICHELIN Guide — Balıkçı Kahraman](https://guide.michelin.com/tr/en/istanbul-province/istanbul/restaurant/bal%C4%B1kc%C4%B1-kahraman)
-14. [Vedat Milor, Gurman Atlas — Balıkçı Kahraman](https://www.gurmanatlas.com/isletme/balikci-kahraman/)
-15. [Vedat Milor, Gurman Atlas — Mustafalar Lahmacun-Pide Fırını](https://www.gurmanatlas.com/isletme/mustafalar-lahmacun-pide-firini-2/)
-16. [Time Out — Asmalı Canım Ciğerim İlhan Usta](https://www.timeout.com/istanbul/restaurants/asmali-canim-cigerim-ilhan-usta)
-17. [Vedat Milor, Gurman Atlas — Namlı Rumeli Köftecisi](https://www.gurmanatlas.com/isletme/namli-rumeli-koftecisi/)
-18. [Culinary Backstreets — Baklava in Istanbul and Gaziantep](https://culinarybackstreets.com/stories/istanbul/baklava-istanbul-gaziantep)
-19. [Time Out — Heritage Restaurants](https://www.timeout.com/istanbul/restaurants/heritage-restaurants)
+4. [Gault&Millau Türkiye — Günaydın Etiler](https://www.gault-millau.com.tr/gunaydin-kebap-restoran/)
+5. [Günaydın — official kebap menu](https://gunaydinet.com/kebap-steak-menu/)
+6. [Forbes Travel Guide — Four Seasons Bosphorus](https://www.forbestravelguide.com/hotels/istanbul-turkey/four-seasons-hotel-istanbul-at-the-bosphorus)
+7. [MICHELIN Guide — Balıkçı Kahraman](https://guide.michelin.com/tr/en/istanbul-province/istanbul/restaurant/bal%C4%B1kc%C4%B1-kahraman)
+8. [Vedat Milor, Gurman Atlas — Balıkçı Kahraman](https://www.gurmanatlas.com/isletme/balikci-kahraman/)
+9. [Sinop Mantı — official branch addresses](https://sinopmantikadikoy.com/iletisim/)
+10. [Sinop Mantı — official menu](https://sinopmantikadikoy.com/lezzetlerimiz/)
+11. [Vedat Milor, Gurman Atlas — Haçapuri](https://www.gurmanatlas.com/isletme/hacapuri/)
+12. [Yemek.com — Black Sea pide in Istanbul](https://yemek.com/karadeniz-pidesi-mekanlari/)
+13. [Culinary Backstreets — Şehzade Erzurum Cağ Kebabı](https://culinarybackstreets.com/stories/istanbul/sehzade-erzurum-cag-kebabi)
+14. [TasteAtlas — Şehzade Cağ Kebap](https://www.tasteatlas.com/sehzade-cag-kebap)
+15. [Tarihi Merkezefendi Köftecisi — official address](https://tarihimerkezefendikoftecisi.com.tr/tr/)
+16. [Time Out — Tarihi Merkezefendi Köftecisi](https://www.timeout.com/istanbul/tr/restoranlar/tarihi-merkezefendi-koeftecisi)
+17. [Tripadvisor — Tarihi Merkezefendi Köftecisi (Dere Sokak)](https://www.tripadvisor.com.tr/Restaurant_Review-g293974-d12697707-Reviews-Tarihi_Merkezefendi_Koftecisi-Istanbul.html)
+18. [Tarihi Karagümrük Simit Fırını — local listing and customer feedback](https://restoranim.net/istanbul/fatih/firin/tarihi-karagumruk-simit-firini)
+19. [Yandex Maps — Tarihi Karagümrük Simit Fırını address and reviews](https://yandex.com.tr/maps/org/tarihi_karagumruk_simit_firini/52193443799/)
+20. [Ciğerci Bahattin Levent — branch details and menu](https://restoranim.net/istanbul/besiktas/kebapci/cigerci-bahattin-levent)
+21. [Pelit — Etiler branch](https://www.pelit.com.tr/pelit-subesi/etiler/)
+22. [Pelit — Roz Çilekli cake](https://www.pelit.com.tr/roz-cilekli/)

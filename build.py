@@ -696,7 +696,7 @@ def build_post(p, l, posts):
     if P.get("guide_items"):
         items = []
         for i, (pick, (anchor, _)) in enumerate(zip(P["guide_items"], toc), 1):
-            item = {"@type": "Restaurant" if P.get("hotel") else ("Place" if pick.get("official") else "Thing"), "name": pick["name"],
+            item = {"@type": pick.get("type", "Restaurant") if P.get("hotel") else ("Place" if pick.get("official") else "Thing"), "name": pick["name"],
                     "description": pick["category"] + " — " + pick["area"]}
             if pick.get("official"):
                 item["url"] = pick["official"]
