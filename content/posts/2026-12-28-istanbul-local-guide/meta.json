@@ -3,20 +3,25 @@
   "langs": {
     "en": {
       "slug": "istanbul-local-guide",
-      "title": "Istanbul, From Someone Who Grew Up Here: My 10 Essential Recommendations",
-      "seo_title": "Istanbul Travel Guide 2027: 10 Local Picks | Mehmet Akcin",
-      "description": "Born and raised in Istanbul, based in Miami for over 25 years: Mehmet Akcin’s 10 personal picks for döner, kebab, hotels, hammams and family experiences.",
-      "subtitle": "Born and raised in Istanbul, based in Miami for over 25 years: Mehmet Akcin’s 10 personal picks for döner, kebab, hotels, hammams and family experiences.",
-      "card": "Istanbul: 10 local favorites",
+      "title": "Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel",
+      "seo_title": "10 Best Istanbul Restaurants & One Hotel | Mehmet Akcin",
+      "description": "Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebab, pide, lahmacun, ciğer, köfte, fish, fine dining and baklava, plus his favorite hotel.",
+      "subtitle": "Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebab, pide, lahmacun, ciğer, köfte, fish, fine dining and baklava, plus his favorite hotel.",
+      "card": "Istanbul: 10 food favorites",
       "keywords": [
-        "Istanbul travel guide",
         "best restaurants Istanbul",
+        "Istanbul food guide",
         "best döner Istanbul",
-        "Istanbul local recommendations",
-        "Istanbul luxury hotels",
-        "things to do in Istanbul"
+        "best lahmacun Istanbul",
+        "best fish restaurant Istanbul",
+        "best hotel Istanbul Bosphorus",
+        "best mantı Istanbul",
+        "best kebab Istanbul",
+        "best pide Istanbul",
+        "best köfte Istanbul",
+        "best baklava Istanbul",
+        "best ciğer Istanbul"
       ],
-      "hero_image": "/assets/istanbul-guide/bosphorus.jpg",
       "guide_items": [
         {
           "name": "Bayramoğlu Döner",
@@ -54,58 +59,70 @@
           "official": "https://www.turkft.com/index?section=gallery"
         },
         {
-          "name": "Four Seasons Hotel Istanbul at the Bosphorus",
-          "category": "Best luxury hotel",
-          "area": "Beşiktaş, Bosphorus waterfront",
-          "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.fourseasons.com/bosphorus/"
+          "name": "Balıkçı Kahraman",
+          "category": "Best seafood",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
         },
         {
-          "name": "Kılıç Ali Paşa Hamamı",
-          "category": "Best traditional hammam",
-          "area": "Tophane, Beyoğlu",
-          "map": "https://www.google.com/maps/search/?api=1&query=K%C4%B1l%C4%B1%C3%A7%20Ali%20Pa%C5%9Fa%20Hamam%C4%B1%20Tophane%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.kilicalipasahamami.com/en/reservation"
+          "name": "Mustafalar Lahmacun-Pide Fırını",
+          "category": "Best lahmacun",
+          "area": "Kartaltepe, Bakırköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://mustafalarlahmacunpide.eatbu.com/?lang=tr"
         },
         {
-          "name": "Private Bosphorus cruise",
-          "category": "Best Bosphorus experience",
-          "area": "Bosphorus, departure agreed with operator",
-          "map": "https://www.google.com/maps/search/?api=1&query=Bosphorus%20private%20boat%20charter%20Bebek%20Istanbul%20T%C3%BCrkiye",
+          "name": "Canım Ciğerim",
+          "category": "Best ciğer (liver)",
+          "area": "Asmalı Mescit, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
           "official": null
         },
         {
-          "name": "Topkapı Palace & Harem",
-          "category": "Best historic visit",
-          "area": "Sultanahmet, Fatih",
-          "map": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Palace%20Harem%20Fatih%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
+          "name": "Namlı Rumeli Köftecisi",
+          "category": "Best köfte",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null
         },
         {
-          "name": "Rahmi M. Koç Museum",
-          "category": "Best museum with children",
-          "area": "Hasköy, Golden Horn",
-          "map": "https://www.google.com/maps/search/?api=1&query=Rahmi%20M%20Ko%C3%A7%20Museum%20Hask%C3%B6y%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.rmk-museum.org.tr/istanbul/en/"
+          "name": "Karaköy Güllüoğlu – Nadir Güllü",
+          "category": "Best baklava",
+          "area": "Karaköy, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.karakoygulluoglu.com/"
         }
-      ]
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Best luxury hotel",
+        "area": "Beşiktaş, Bosphorus waterfront",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
     },
     "tr": {
       "slug": "istanbul-yerel-gezi-rehberi",
-      "title": "İstanbul’u Burada Büyüyen Birinden Dinleyin: Benim 10 Tavsiyem",
-      "seo_title": "İstanbul Gezi Rehberi 2027: 10 Yerel Tavsiye | Mehmet Akcin",
-      "description": "İstanbul doğumlu, 25 yılı aşkın süredir Miami’de yaşayan Mehmet Akcin’den döner, kebap, mantı, otel, hamam ve aile gezileri için 10 kişisel öneri.",
-      "subtitle": "İstanbul doğumlu, 25 yılı aşkın süredir Miami’de yaşayan Mehmet Akcin’den döner, kebap, mantı, otel, hamam ve aile gezileri için 10 kişisel öneri.",
-      "card": "İstanbul: 10 yerel tavsiye",
+      "title": "İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel",
+      "seo_title": "İstanbul’un En İyi 10 Restoranı ve Bir Otel | Mehmet Akcin",
+      "description": "İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, lahmacun, ciğer, köfte, balık, fine dining, baklava ve tek otel tavsiyesi.",
+      "subtitle": "İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, lahmacun, ciğer, köfte, balık, fine dining, baklava ve tek otel tavsiyesi.",
+      "card": "İstanbul: 10 lezzet durağı",
       "keywords": [
-        "İstanbul gezi rehberi",
+        "İstanbul en iyi restoranlar",
+        "İstanbul yemek rehberi",
         "İstanbul en iyi döner",
-        "İstanbul restoran tavsiyeleri",
-        "İstanbul lüks otel",
-        "İstanbul hamam",
-        "İstanbul aile gezisi"
+        "İstanbul en iyi lahmacun",
+        "İstanbul en iyi balıkçı",
+        "İstanbul Boğaz otel",
+        "İstanbul en iyi mantı",
+        "İstanbul en iyi kebap",
+        "İstanbul en iyi pide",
+        "İstanbul en iyi köfte",
+        "İstanbul en iyi baklava",
+        "İstanbul en iyi ciğer"
       ],
-      "hero_image": "/assets/istanbul-guide/bosphorus.jpg",
       "guide_items": [
         {
           "name": "Bayramoğlu Döner",
@@ -143,58 +160,70 @@
           "official": "https://www.turkft.com/index?section=gallery"
         },
         {
-          "name": "Four Seasons Hotel Istanbul at the Bosphorus",
-          "category": "En iyi lüks otel",
-          "area": "Beşiktaş, Boğaz kıyısı",
-          "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.fourseasons.com/bosphorus/"
+          "name": "Balıkçı Kahraman",
+          "category": "En iyi balık",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
         },
         {
-          "name": "Kılıç Ali Paşa Hamamı",
-          "category": "En iyi geleneksel hamam",
-          "area": "Tophane, Beyoğlu",
-          "map": "https://www.google.com/maps/search/?api=1&query=K%C4%B1l%C4%B1%C3%A7%20Ali%20Pa%C5%9Fa%20Hamam%C4%B1%20Tophane%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.kilicalipasahamami.com/en/reservation"
+          "name": "Mustafalar Lahmacun-Pide Fırını",
+          "category": "En iyi lahmacun",
+          "area": "Kartaltepe, Bakırköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://mustafalarlahmacunpide.eatbu.com/?lang=tr"
         },
         {
-          "name": "Özel Boğaz turu",
-          "category": "En iyi Boğaz deneyimi",
-          "area": "Boğaz, kalkış noktası işletmeyle belirlenir",
-          "map": "https://www.google.com/maps/search/?api=1&query=Bosphorus%20private%20boat%20charter%20Bebek%20Istanbul%20T%C3%BCrkiye",
+          "name": "Canım Ciğerim",
+          "category": "En iyi ciğer",
+          "area": "Asmalı Mescit, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
           "official": null
         },
         {
-          "name": "Topkapı Sarayı ve Harem",
-          "category": "En iyi tarihî ziyaret",
-          "area": "Sultanahmet, Fatih",
-          "map": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Palace%20Harem%20Fatih%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
+          "name": "Namlı Rumeli Köftecisi",
+          "category": "En iyi köfte",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null
         },
         {
-          "name": "Rahmi M. Koç Müzesi",
-          "category": "Çocuklarla en iyi müze",
-          "area": "Hasköy, Haliç",
-          "map": "https://www.google.com/maps/search/?api=1&query=Rahmi%20M%20Ko%C3%A7%20Museum%20Hask%C3%B6y%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.rmk-museum.org.tr/istanbul/en/"
+          "name": "Karaköy Güllüoğlu – Nadir Güllü",
+          "category": "En iyi baklava",
+          "area": "Karaköy, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.karakoygulluoglu.com/"
         }
-      ]
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "En iyi lüks otel",
+        "area": "Beşiktaş, Boğaz kıyısı",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
     },
     "es": {
       "slug": "guia-local-estambul",
-      "title": "Estambul, contado por alguien que creció aquí: mis 10 recomendaciones",
-      "seo_title": "Guía de Estambul 2027: 10 recomendaciones locales | Mehmet Akcin",
-      "description": "Mehmet Akcin, nacido en Estambul y residente en Miami desde hace más de 25 años, comparte 10 recomendaciones de comida, hoteles, hamam y planes en familia.",
-      "subtitle": "Mehmet Akcin, nacido en Estambul y residente en Miami desde hace más de 25 años, comparte 10 recomendaciones de comida, hoteles, hamam y planes en familia.",
-      "card": "Estambul: 10 favoritos locales",
+      "title": "Guía gastronómica de Estambul: mis 10 restaurantes y un hotel",
+      "seo_title": "10 mejores restaurantes de Estambul y un hotel | Mehmet Akcin",
+      "description": "Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.",
+      "subtitle": "Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.",
+      "card": "Estambul: 10 favoritos gastronómicos",
       "keywords": [
-        "guía de Estambul",
-        "restaurantes en Estambul",
+        "mejores restaurantes Estambul",
+        "guía gastronómica Estambul",
         "mejor döner Estambul",
-        "hoteles de lujo Estambul",
-        "qué hacer en Estambul",
-        "hamam Estambul"
+        "mejor lahmacun Estambul",
+        "pescado Estambul",
+        "hotel de lujo Bósforo",
+        "mantı Estambul",
+        "kebab Estambul",
+        "pide Estambul",
+        "köfte Estambul",
+        "baklava Estambul",
+        "ciğer Estambul"
       ],
-      "hero_image": "/assets/istanbul-guide/bosphorus.jpg",
       "guide_items": [
         {
           "name": "Bayramoğlu Döner",
@@ -232,58 +261,70 @@
           "official": "https://www.turkft.com/index?section=gallery"
         },
         {
-          "name": "Four Seasons Hotel Istanbul at the Bosphorus",
-          "category": "Mejor hotel de lujo",
-          "area": "Beşiktaş, a orillas del Bósforo",
-          "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.fourseasons.com/bosphorus/"
+          "name": "Balıkçı Kahraman",
+          "category": "Mejor pescado y mariscos",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
         },
         {
-          "name": "Kılıç Ali Paşa Hamamı",
-          "category": "Mejor hamam tradicional",
-          "area": "Tophane, Beyoğlu",
-          "map": "https://www.google.com/maps/search/?api=1&query=K%C4%B1l%C4%B1%C3%A7%20Ali%20Pa%C5%9Fa%20Hamam%C4%B1%20Tophane%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.kilicalipasahamami.com/en/reservation"
+          "name": "Mustafalar Lahmacun-Pide Fırını",
+          "category": "Mejor lahmacun",
+          "area": "Kartaltepe, Bakırköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://mustafalarlahmacunpide.eatbu.com/?lang=tr"
         },
         {
-          "name": "Paseo privado por el Bósforo",
-          "category": "Mejor experiencia en el Bósforo",
-          "area": "Bósforo, punto de salida acordado con el operador",
-          "map": "https://www.google.com/maps/search/?api=1&query=Bosphorus%20private%20boat%20charter%20Bebek%20Istanbul%20T%C3%BCrkiye",
+          "name": "Canım Ciğerim",
+          "category": "Mejor ciğer (hígado)",
+          "area": "Asmalı Mescit, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
           "official": null
         },
         {
-          "name": "Palacio Topkapı y Harén",
-          "category": "Mejor visita histórica",
-          "area": "Sultanahmet, Fatih",
-          "map": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Palace%20Harem%20Fatih%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
+          "name": "Namlı Rumeli Köftecisi",
+          "category": "Mejor köfte",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null
         },
         {
-          "name": "Museo Rahmi M. Koç",
-          "category": "Mejor museo con niños",
-          "area": "Hasköy, Cuerno de Oro",
-          "map": "https://www.google.com/maps/search/?api=1&query=Rahmi%20M%20Ko%C3%A7%20Museum%20Hask%C3%B6y%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.rmk-museum.org.tr/istanbul/en/"
+          "name": "Karaköy Güllüoğlu – Nadir Güllü",
+          "category": "Mejor baklava",
+          "area": "Karaköy, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.karakoygulluoglu.com/"
         }
-      ]
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Mejor hotel de lujo",
+        "area": "Beşiktaş, a orillas del Bósforo",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
     },
     "pt": {
       "slug": "guia-local-istambul",
-      "title": "Istambul, por quem cresceu aqui: minhas 10 recomendações",
-      "seo_title": "Guia de Istambul 2027: 10 dicas locais | Mehmet Akcin",
-      "description": "Mehmet Akcin, nascido em Istambul e morador de Miami há mais de 25 anos, compartilha 10 dicas de comida, hotéis, hamam e programas em família.",
-      "subtitle": "Mehmet Akcin, nascido em Istambul e morador de Miami há mais de 25 anos, compartilha 10 dicas de comida, hotéis, hamam e programas em família.",
-      "card": "Istambul: 10 favoritos locais",
+      "title": "Guia gastronômico de Istambul: meus 10 restaurantes e um hotel",
+      "seo_title": "10 melhores restaurantes de Istambul e um hotel | Mehmet Akcin",
+      "description": "Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.",
+      "subtitle": "Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.",
+      "card": "Istambul: 10 favoritos gastronômicos",
       "keywords": [
-        "guia de Istambul",
         "melhores restaurantes Istambul",
+        "guia gastronômico Istambul",
         "melhor döner Istambul",
-        "hotel de luxo Istambul",
-        "o que fazer em Istambul",
-        "hamam Istambul"
+        "melhor lahmacun Istambul",
+        "peixe Istambul",
+        "hotel de luxo Bósforo",
+        "mantı Istambul",
+        "kebab Istambul",
+        "pide Istambul",
+        "köfte Istambul",
+        "baklava Istambul",
+        "ciğer Istambul"
       ],
-      "hero_image": "/assets/istanbul-guide/bosphorus.jpg",
       "guide_items": [
         {
           "name": "Bayramoğlu Döner",
@@ -321,41 +362,48 @@
           "official": "https://www.turkft.com/index?section=gallery"
         },
         {
-          "name": "Four Seasons Hotel Istanbul at the Bosphorus",
-          "category": "Melhor hotel de luxo",
-          "area": "Beşiktaş, à beira do Bósforo",
-          "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.fourseasons.com/bosphorus/"
+          "name": "Balıkçı Kahraman",
+          "category": "Melhores peixes e frutos do mar",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
         },
         {
-          "name": "Kılıç Ali Paşa Hamamı",
-          "category": "Melhor hamam tradicional",
-          "area": "Tophane, Beyoğlu",
-          "map": "https://www.google.com/maps/search/?api=1&query=K%C4%B1l%C4%B1%C3%A7%20Ali%20Pa%C5%9Fa%20Hamam%C4%B1%20Tophane%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.kilicalipasahamami.com/en/reservation"
+          "name": "Mustafalar Lahmacun-Pide Fırını",
+          "category": "Melhor lahmacun",
+          "area": "Kartaltepe, Bakırköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Mustafalar%20Lahmacun%20Pide%20F%C4%B1r%C4%B1n%C4%B1%20%C4%B0ncirli%20Caddesi%2038%20Bak%C4%B1rk%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://mustafalarlahmacunpide.eatbu.com/?lang=tr"
         },
         {
-          "name": "Passeio privativo pelo Bósforo",
-          "category": "Melhor experiência no Bósforo",
-          "area": "Bósforo, ponto de embarque combinado com o operador",
-          "map": "https://www.google.com/maps/search/?api=1&query=Bosphorus%20private%20boat%20charter%20Bebek%20Istanbul%20T%C3%BCrkiye",
+          "name": "Canım Ciğerim",
+          "category": "Melhor ciğer (fígado)",
+          "area": "Asmalı Mescit, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Can%C4%B1m%20Ci%C4%9Ferim%20Oteller%20Sokak%208%20Asmal%C4%B1%20Mescit%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
           "official": null
         },
         {
-          "name": "Palácio Topkapı e Harém",
-          "category": "Melhor visita histórica",
-          "area": "Sultanahmet, Fatih",
-          "map": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Palace%20Harem%20Fatih%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
+          "name": "Namlı Rumeli Köftecisi",
+          "category": "Melhor köfte",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=Naml%C4%B1%20Rumeli%20K%C3%B6ftecisi%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%209%20Sirkeci%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null
         },
         {
-          "name": "Museu Rahmi M. Koç",
-          "category": "Melhor museu com crianças",
-          "area": "Hasköy, Chifre de Ouro",
-          "map": "https://www.google.com/maps/search/?api=1&query=Rahmi%20M%20Ko%C3%A7%20Museum%20Hask%C3%B6y%20Istanbul%20T%C3%BCrkiye",
-          "official": "https://www.rmk-museum.org.tr/istanbul/en/"
+          "name": "Karaköy Güllüoğlu – Nadir Güllü",
+          "category": "Melhor baklava",
+          "area": "Karaköy, Beyoğlu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%20G%C3%BCll%C3%BCo%C4%9Flu%20Nadir%20G%C3%BCll%C3%BC%20Kemanke%C5%9F%20Caddesi%2067%20Beyo%C4%9Flu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.karakoygulluoglu.com/"
         }
-      ]
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Melhor hotel de luxo",
+        "area": "Beşiktaş, à beira do Bósforo",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
     }
   },
   "sources": [
@@ -408,24 +456,32 @@
       "https://www.forbestravelguide.com/hotels/istanbul-turkey/four-seasons-hotel-istanbul-at-the-bosphorus"
     ],
     [
-      "Kılıç Ali Paşa Hamamı — official reservations",
-      "https://www.kilicalipasahamami.com/en/reservation"
+      "MICHELIN Guide — Balıkçı Kahraman",
+      "https://guide.michelin.com/tr/en/istanbul-province/istanbul/restaurant/bal%C4%B1kc%C4%B1-kahraman"
     ],
     [
-      "Financial Times — Istanbul hammams",
-      "https://www.ft.com/content/78458593-5af9-4605-9b8e-946f88bcd543"
+      "Vedat Milor, Gurman Atlas — Balıkçı Kahraman",
+      "https://www.gurmanatlas.com/isletme/balikci-kahraman/"
     ],
     [
-      "Lonely Planet — Istanbul experiences",
-      "https://www.lonelyplanet.com/articles/top-things-to-do-istanbul"
+      "Vedat Milor, Gurman Atlas — Mustafalar Lahmacun-Pide Fırını",
+      "https://www.gurmanatlas.com/isletme/mustafalar-lahmacun-pide-firini-2/"
     ],
     [
-      "National Palaces — Topkapı Palace and Harem visitor information",
-      "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en"
+      "Time Out — Asmalı Canım Ciğerim İlhan Usta",
+      "https://www.timeout.com/istanbul/restaurants/asmali-canim-cigerim-ilhan-usta"
     ],
     [
-      "Rahmi M. Koç Museum — collections and visitor information",
-      "https://rmk-museum.org.tr/istanbul/en/about-us/museums-of-rahmi-m-koc"
+      "Vedat Milor, Gurman Atlas — Namlı Rumeli Köftecisi",
+      "https://www.gurmanatlas.com/isletme/namli-rumeli-koftecisi/"
+    ],
+    [
+      "Culinary Backstreets — Baklava in Istanbul and Gaziantep",
+      "https://culinarybackstreets.com/stories/istanbul/baklava-istanbul-gaziantep"
+    ],
+    [
+      "Time Out — Heritage Restaurants",
+      "https://www.timeout.com/istanbul/restaurants/heritage-restaurants"
     ]
   ]
 }
