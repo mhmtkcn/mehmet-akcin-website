@@ -238,14 +238,20 @@ class SiteBuildTest(unittest.TestCase):
             page = (self.site / data["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
             with self.subTest(lang=lang):
                 links = set(re.findall(r'https://www.google.com/maps/search/\?api=1&amp;query=[^"]+', page))
-                self.assertEqual(len(links), 10)
+                self.assertEqual(len(links), 11)
                 self.assertEqual(len(re.findall(r'<h2 id="[^"]+">[0-9]+\.', page)), 10)
                 self.assertNotRegex(page, r"\bYPO\b")
                 blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
                 items = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "ItemList")
                 self.assertEqual(items["numberOfItems"], 10)
                 self.assertEqual(len({x["url"] for x in items["itemListElement"]}), 10)
-                self.assertIn('src="/assets/istanbul-guide/bosphorus.jpg"', page)
+                self.assertTrue(all(x["item"]["@type"] == "Restaurant" and x["item"]["hasMap"] for x in items["itemListElement"]))
+                hotels = [x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "Hotel"]
+                self.assertEqual(len(hotels), 1)
+                self.assertEqual(hotels[0]["name"], "Four Seasons Hotel Istanbul at the Bosphorus")
+                self.assertNotIn('src="/assets/istanbul-guide/bosphorus.jpg"', page)
+                self.assertNotIn("Kılıç Ali Paşa", page)
+                self.assertNotIn("Rahmi M.", page)
 
     def test_no_third_party_assets(self):
         """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
