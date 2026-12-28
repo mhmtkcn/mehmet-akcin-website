@@ -245,7 +245,10 @@ class SiteBuildTest(unittest.TestCase):
                 items = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "ItemList")
                 self.assertEqual(items["numberOfItems"], 10)
                 self.assertEqual(len({x["url"] for x in items["itemListElement"]}), 10)
-                self.assertTrue(all(x["item"]["@type"] == "Restaurant" and x["item"]["hasMap"] for x in items["itemListElement"]))
+                self.assertTrue(all(x["item"]["@type"] in {"Restaurant", "Bakery"} and x["item"]["hasMap"] for x in items["itemListElement"]))
+                self.assertEqual(sum(x["item"]["@type"] == "Bakery" for x in items["itemListElement"]), 2)
+                selected = {x["item"]["name"] for x in items["itemListElement"]}
+                self.assertTrue({"Pelit Pastanesi Etiler", "Tarihi Karagümrük Simit Fırını", "Ciğerci Bahattin Levent", "Sinop Mantı", "Şehzade Cağ Kebap", "Haçapuri Karadeniz Pidesi", "Tarihi Merkezefendi Köftecisi"} <= selected)
                 hotels = [x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "Hotel"]
                 self.assertEqual(len(hotels), 1)
                 self.assertEqual(hotels[0]["name"], "Four Seasons Hotel Istanbul at the Bosphorus")
