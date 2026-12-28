@@ -696,16 +696,24 @@ def build_post(p, l, posts):
     if P.get("guide_items"):
         items = []
         for i, (pick, (anchor, _)) in enumerate(zip(P["guide_items"], toc), 1):
-            item = {"@type": "Place" if pick.get("official") else "Thing", "name": pick["name"],
+            item = {"@type": "Restaurant" if P.get("hotel") else ("Place" if pick.get("official") else "Thing"), "name": pick["name"],
                     "description": pick["category"] + " — " + pick["area"]}
             if pick.get("official"):
                 item["url"] = pick["official"]
+            if pick.get("map"):
                 item["hasMap"] = pick["map"]
             items.append({"@type": "ListItem", "position": i, "url": url(P["path"]) + "#" + anchor, "item": item})
         ld["@graph"].append({"@type": "ItemList", "@id": url(P["path"]) + "#recommendations",
                             "name": P["title"], "itemListOrder": "https://schema.org/ItemListOrderUnordered",
                             "numberOfItems": len(items), "itemListElement": items})
         ld["@graph"][0]["mainEntity"] = {"@id": url(P["path"]) + "#recommendations"}
+    if P.get("hotel"):
+        hotel = P["hotel"]
+        hotel_id = url(P["path"]) + "#hotel"
+        ld["@graph"].append({"@type": "Hotel", "@id": hotel_id, "name": hotel["name"],
+                            "description": hotel["category"] + " — " + hotel["area"],
+                            "url": hotel["official"], "hasMap": hotel["map"]})
+        ld["@graph"][0]["mentions"] = {"@id": hotel_id}
     if P.get("hero_image"):
         ld["@graph"][0]["image"] = [url(P["hero_image"]), img]
     meta_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n'
