@@ -255,6 +255,14 @@ class SiteBuildTest(unittest.TestCase):
                 self.assertNotIn('src="/assets/istanbul-guide/bosphorus.jpg"', page)
                 self.assertNotIn("Kılıç Ali Paşa", page)
                 self.assertNotIn("Rahmi M.", page)
+                self.assertNotIn('id="sources"', page)
+                article = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "BlogPosting")
+                self.assertNotIn("citation", article)
+                self.assertNotIn("Vedat Milor", page)
+                self.assertNotIn("Michelin", page)
+                md = (self.site / data["path"].lstrip("/") / "index.md").read_text(encoding="utf-8")
+                self.assertNotIn("Vedat Milor", md)
+                self.assertNotIn("## " + {"en":"Sources", "tr":"Kaynaklar", "es":"Fuentes", "pt":"Fontes"}[lang], md)
 
     def test_no_third_party_assets(self):
         """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
