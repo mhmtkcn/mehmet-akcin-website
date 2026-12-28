@@ -228,6 +228,25 @@ class SiteBuildTest(unittest.TestCase):
         self.assertNotIn(".cmap{width:", text)
         self.assertIn("User-agent: *\nAllow: /", (self.site / "robots.txt").read_text())
 
+    def test_istanbul_guide_recommendations(self):
+        """Ten distinct categories, direct Maps links and machine-readable picks in all languages."""
+        import json
+        import re
+        guide = next(p for p in self.posts if p["id"] == "2026-12-28-istanbul-local-guide")
+        for lang in LANGS:
+            data = guide["langs"][lang]
+            page = (self.site / data["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            with self.subTest(lang=lang):
+                links = set(re.findall(r'https://www.google.com/maps/search/\?api=1&amp;query=[^"]+', page))
+                self.assertEqual(len(links), 10)
+                self.assertEqual(len(re.findall(r'<h2 id="[^"]+">[0-9]+\.', page)), 10)
+                self.assertNotRegex(page, r"\bYPO\b")
+                blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+                items = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "ItemList")
+                self.assertEqual(items["numberOfItems"], 10)
+                self.assertEqual(len({x["url"] for x in items["itemListElement"]}), 10)
+                self.assertIn('src="/assets/istanbul-guide/bosphorus.jpg"', page)
+
     def test_no_third_party_assets(self):
         """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
         import re
