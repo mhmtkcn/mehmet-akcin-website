@@ -103,11 +103,13 @@ Only pull requests already merged by upstream maintainers are listed here. See h
 - [atoonk/teraplane #59](https://github.com/atoonk/teraplane/pull/59): memif, vhostuser: require stable shared memory sizes
 - [atoonk/teraplane #60](https://github.com/atoonk/teraplane/pull/60): dataplane: bound DNAT and policy session tables
 - [hyperglass-community/hyperglass #829](https://github.com/hyperglass-community/hyperglass/pull/829): fix(rpki): expire external validation results per prefix and origin
+- [hyperglass-community/hyperglass #830](https://github.com/hyperglass-community/hyperglass/pull/830): feat(api): make query cache renewal on hit configurable
 - [hyperglass-community/hyperglass #831](https://github.com/hyperglass-community/hyperglass/pull/831): fix(traceroute): separate standard responders and count every probe
+- [librenms/librenms #21852](https://github.com/librenms/librenms/pull/21852): Add an index for port MAC address lookups
 
-Public GitHub snapshot (2026-12-26): 21 merged contributions across 5 upstream projects. Each record links to the original pull request.
+Public GitHub snapshot (2026-12-28): 23 merged contributions across 5 upstream projects. Each record links to the original pull request.
 
-As of 2026-12-26: 28 open pull requests across 19 upstream repositories, including drafts. These are proposals, not merged contributions.
+As of 2026-12-28: 26 open pull requests across 18 upstream repositories, including drafts. These are proposals, not merged contributions.
 
 Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
 

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
@@ -41,16 +41,10 @@
       "url": "https://github.com/hickory-dns/hickory-dns/pull/4311"
     },
     {
-      "url": "https://github.com/hyperglass-community/hyperglass/pull/830"
-    },
-    {
       "url": "https://github.com/librenms/librenms/pull/21726"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21727"
-    },
-    {
-      "url": "https://github.com/librenms/librenms/pull/21852"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21853"
@@ -132,6 +126,10 @@
       "title": "fix(rpki): expire external validation results per prefix and origin"
     },
     {
+      "url": "https://github.com/hyperglass-community/hyperglass/pull/830",
+      "title": "feat(api): make query cache renewal on hit configurable"
+    },
+    {
       "url": "https://github.com/hyperglass-community/hyperglass/pull/831",
       "title": "fix(traceroute): separate standard responders and count every probe"
     },
@@ -142,6 +140,10 @@
     {
       "url": "https://github.com/librenms/librenms/pull/21728",
       "title": "Honor zero customer IDs and references in the billing API v0"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21852",
+      "title": "Add an index for port MAC address lookups"
     },
     {
       "url": "https://github.com/nkglfr/smokestack/pull/148",
