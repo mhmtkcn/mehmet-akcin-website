@@ -1,12 +1,12 @@
 {
   "pq": {
     "repository_created": "2026-12-05",
-    "updated": "2026-12-18",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/pq"
   },
   "menzil": {
     "repository_created": "2026-12-05",
-    "updated": "2026-12-18",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/menzil"
   },
   "deha": {
@@ -16,7 +16,7 @@
   },
   "ferman": {
     "repository_created": "2026-12-05",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/ferman-dns"
   },
   "peyk": {
@@ -26,23 +26,23 @@
   },
   "zamantp": {
     "repository_created": "2026-12-05",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/zamantp"
   },
   "sancak": {
     "repository_created": "2026-12-05",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/sancak"
   },
   "kalkan": {
     "repository_created": "2026-12-12",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/kalkan"
   },
   "hekim": {
     "published": "2026-12-10",
     "repository_created": "2026-12-11",
-    "updated": "2026-12-17",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/hekim"
   },
   "bekchi": {
@@ -52,7 +52,7 @@
   },
   "derbent": {
     "repository_created": "2026-12-12",
-    "updated": "2026-12-13",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/derbent"
   },
   "piri": {
@@ -63,7 +63,7 @@
   "nabiz": {
     "published": "2026-12-13",
     "repository_created": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-28",
     "source": "https://github.com/mhmtkcn/nabiz"
   }
 }

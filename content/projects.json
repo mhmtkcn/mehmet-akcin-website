@@ -1231,16 +1231,20 @@
    },
    "about": {
     "en": [
-     "An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t."
+     "An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.",
+     "An automated lab now verifies IPv6 BGP sessions against BIRD 2, including the advertised next hop and multihop BFD failure detection and recovery. The test runs in an isolated Linux network namespace."
     ],
     "tr": [
-     "Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker."
+     "Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.",
+     "Otomatik bir laboratuvar testi artık BIRD 2 ile IPv6 BGP oturumlarını, duyurulan sonraki atlamayı ve çok atlamalı BFD ile arıza algılama ve toparlanmayı doğruluyor. Test, yalıtılmış bir Linux ağ ad alanında çalışıyor."
     ],
     "es": [
-     "Un BGP speaker que solo anuncia. Anuncia sus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa."
+     "Un BGP speaker que solo anuncia. Anuncia sus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa.",
+     "Un laboratorio automatizado ahora verifica sesiones BGP sobre IPv6 con BIRD 2, incluido el siguiente salto anunciado, la detección de fallas mediante BFD multisalto y la recuperación. La prueba se ejecuta en un espacio de nombres de red aislado de Linux."
     ],
     "pt": [
-     "Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa."
+     "Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.",
+     "Um laboratório automatizado agora verifica sessões BGP sobre IPv6 com o BIRD 2, incluindo o próximo salto anunciado, a detecção de falhas por BFD multissalto e a recuperação. O teste é executado em um namespace de rede Linux isolado."
     ]
    },
    "pq": {
