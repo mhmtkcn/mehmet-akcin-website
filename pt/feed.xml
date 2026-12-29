@@ -13,7 +13,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/</guid>
     <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.</description>
+    <description>Por que o SSH usa a porta 22? Conheça as histórias por trás dos números de porta de SSH, HTTP, BGP e outros protocolos da internet.</description>
     <content:encoded><![CDATA[<p><i>O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.</i></p><p>Em julho de 1995, um programador finlandês chamado Tatu Ylonen precisava de um número. Ele tinha escrito um programa para substituir o Telnet e o FTP e estava prestes a lançá-lo. O Telnet usava a porta 23. O FTP, a 21. Ele <a href="https://ssh.com/ssh/port">mandou um e-mail para a IANA</a> e pediu a 22.</p>
 
 <p>Pelo horário das mensagens, a resposta veio em menos de 14 horas. Não teve comitê nem taxa. Joyce Reynolds respondeu que a 22 era dele.</p>
@@ -335,7 +335,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O Derbent é um check-up de BGP gratuito e open source em bgp.akcin.net: visibilidade de prefixos, vizinhos, caminhos AS observados, consistência IRR e validação de origem RPKI com dados do RIPE RIS, sobre TLS pós-quântico.</description>
+    <description>Veja como o Derbent consulta visibilidade BGP, caminhos AS, vizinhos, consistência IRR e validação RPKI com evidências do RIPE RIS.</description>
     <content:encoded><![CDATA[<p><i>Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, com quem se conecta, quais caminhos chegam até ele, se os registros batem e se o RPKI o autoriza. Cada resposta vem com a fonte.</i></p><h2>Em resumo</h2>
 <ul>
 <li><b>O Derbent é um check-up gratuito de BGP</b> em <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia.</li>
@@ -398,7 +398,7 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O Nabız é um vigia de saúde pequeno e open source para servidores Linux: CPU, memória, swap, discos, banda e serviços do systemd, com alertas no Slack ou em webhook enviados por TLS pós-quântico.</description>
+    <description>Conheça o Nabız, vigia de saúde Linux open source: verificações somente leitura, alertas, previsão de disco e heartbeat.</description>
     <content:encoded><![CDATA[<p><i>O Hekim mantém meus servidores atualizados. O Nabız é a mão que mede o pulso: um vigia pequeno que acompanha CPU, memória, discos, banda e serviços, e avisa no Slack quando algo dá errado, e quando volta ao normal.</i></p><h2>Em resumo</h2>
 <ul>
 <li><b>O que é.</b> O Nabız é um vigia pequeno e open source para servidores Linux. Um único binário em Go, só com a biblioteca padrão, sem servidor central e sem telemetria.</li>
@@ -573,7 +573,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>DEHA é um jogo de lógica gratuito para crianças no navegador: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas, sem relógio nem rastreamento.</description>
+    <description>DEHA é um jogo de lógica gratuito para crianças: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas e sem rastreamento.</description>
     <content:encoded><![CDATA[<p><i>Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem rastreamento. Fiz para os meus filhos, e ele trava adulto também.</i></p><p>Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal. Ele não pede nada além da conta do dia a dia, e cada enigma tem duas dicas e um botão de pular.</p>
 
 <p><a class="btn primary" href="/games/deha/">Jogar DEHA</a></p>
@@ -615,7 +615,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O Kalkan é uma ferramenta open source de hardening para servidores Linux e BSD: auditoria de SSH e firewall, plano revisável e mudanças só pelo console, com backup e rollback.</description>
+    <description>Kalkan é uma ferramenta de hardening Linux e BSD: auditoria de SSH e firewall, plano revisável e mudanças por console com backup e rollback.</description>
     <content:encoded><![CDATA[<p><i>Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus próprios servidores. A mais nova é o Kalkan, uma ferramenta cuidadosa que verifica o SSH e o firewall, monta um plano e não muda nada até você aprovar pelo console.</i></p><p>Todo mundo que administra servidores há algum tempo tem essa pasta: os scripts que você copia para cada máquina nova antes de confiar nela. A minha cresceu ao longo de muitos anos operando redes e servidores. Uma parte é engenhosa, quase tudo é sem graça, e cada pedaço existe porque alguma coisa quebrou um dia.</p>
 
 <p>Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova. Na minha <a href="/pt/">página inicial</a> dá para ver onde cada uma fica no caminho de uma requisição.</p>
@@ -650,7 +650,7 @@ sudo ./kalkan audit</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>O piri é um mapa aberto, gratuito e pronto para a era pós-quântica com 715 cabos submarinos, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, feito com dados do PeeringDB, da TeleGeography e do AfTerFibre.</description>
+    <description>piri é um mapa aberto de 715 cabos submarinos, 5.305 data centers, 1.167 pontos de troca de tráfego e 144 redes terrestres africanas.</description>
     <content:encoded><![CDATA[<p><i>Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem exigir conta, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.</i></p><h2>Em resumo</h2>
 <ul>
 <li><b>O que é.</b> O piri é um mapa aberto e gratuito da camada física da internet: 715 cabos submarinos, 1.930 estações de ancoragem, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, tudo num só mapa em que dá para buscar.</li>
@@ -917,7 +917,7 @@ sudo hekim -dry-run run</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>As cinco skills de IA que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, assistente no navegador e o criador de skills.</description>
+    <description>As cinco skills de IA que mais uso: conselho consultivo, primeiros princípios, humanizer, assistente de navegador e criador de skills.</description>
     <content:encoded><![CDATA[<p><i>Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.</i></p><p>Quando conto que uso o assistente de IA todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
 
 <p>Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o assistente de IA lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.</p>

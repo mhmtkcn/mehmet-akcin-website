@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü</title>
-<meta name="description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR…">
+<meta name="description" content="Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/">
@@ -18,11 +18,11 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
-<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/tr/llms.txt">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü | Mehmet Akcin">
-<meta property="og:description" content="Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.">
+<meta property="og:description" content="Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -65,7 +65,7 @@
       "@id": "https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/#post",
       "headline": "Derbent: Kanıtını Gösteren Bir BGP Check-up’ı",
       "alternativeHeadline": "Derbent: Ücretsiz, Açık Kaynak BGP ve RPKI Kontrolü | Mehmet Akcin",
-      "description": "Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.",
+      "description": "Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.",
       "inLanguage": "tr",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -238,7 +238,7 @@
     <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menü</button>
     <nav id="section-links" class="nav" aria-label="Ana menü">
       <a href="/tr/tools/">Araçlar</a>
-      <details class="submenu"><summary>Blog</summary><div><a href="/tr/blog/">Yazılar</a><a href="/tr/behind-the-internet/">Behind the Internet</a><a href="/tr/research/">Araştırma</a></div></details>
+      <details class="submenu"><summary>Blog</summary><div><a href="/tr/blog/">Yazılar</a><a href="/tr/topics/">Teknik konular</a><a href="/tr/behind-the-internet/">Behind the Internet</a><a href="/tr/research/">Araştırma</a></div></details>
       <details class="submenu"><summary>Konuşmalar ve Dersler</summary><div><a href="/tr/teaching/">Dersler</a><a href="/tr/speaker/">Konuşmacı dosyası</a><a href="/tr/talks/">Konuşmalar ve röportajlar</a><a href="/tr/press/">Basın</a></div></details>
       <details class="submenu"><summary>Hakkımda</summary><div><a href="/tr/#about">Biyografi</a><a href="/tr/#path">Kariyer</a><a href="/tr/#work">EdgeUno’daki çalışmalarım</a><a href="/tr/story/">EdgeUno’yu neden kurdum</a><a href="/tr/patents/">Patentler</a><a href="/tr/impact/">Açık kaynak katkıları</a><a href="/tr/#contributions">Katkılar</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Randevu al</a>
@@ -370,7 +370,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 <h2 id="veri-kaynaklar-ve-teekkr">Veri kaynakları ve teşekkür</h2>
 <p>Derbent’teki her yönlendirme, kayıt ve RPKI sonucu RIPE NCC’nin işlettiği <a href="https://stat.ripe.net/">RIPEstat</a>’ten gelir; arkasındaki rota toplayıcı verisi de RIPE NCC’nin <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a> hizmetinden. Bu hizmet, dünyanın dört bir yanından yüzlerce ağın BGP akışlarını onunla paylaşması sayesinde var. Derbent bu veriyi <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat kullanım koşulları</a> çerçevesinde, ticari olmayan amaçla kullanıyor ve her rapor, her sayıyı kaynağına ve alındığı zamana bağlıyor. RIPE NCC’ye ve RIS ile eşleşen her ağa teşekkürler.</p>
         <section class="srcs"><h2 id="sources">Kaynaklar</h2><ol><li><a href="https://bgp.akcin.net/" rel="noopener">Derbent, live at bgp.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/derbent" rel="noopener">Derbent on GitHub</a></li><li><a href="https://stat.ripe.net/docs/data-api/ripestat-data-api" rel="noopener">RIPEstat Data API, the source of Derbent’s routing data</a></li><li><a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/" rel="noopener">RIPE NCC Routing Information Service (RIS)</a></li><li><a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/" rel="noopener">RIPEstat service terms and conditions</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6811" rel="noopener">RFC 6811: BGP prefix origin validation with RPKI</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
-        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</a></li><li><a href="/tr/blog/kalkan-sunucu-sertlestirme/">Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</a></li></ul></nav>
+        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/">NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.</a></li><li><a href="/tr/blog/kalkan-sunucu-sertlestirme/">Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</a></li></ul></nav><nav class="topic-links" aria-label="Konuları keşfedin"><h2>Konuları keşfedin</h2><ul><li><a href="/tr/topics/bgp/">BGP, yönlendirme ve bağlantı</a></li></ul></nav>
         <div class="alsoin"><span>Diğer diller:</span><a href="/blog/derbent-bgp-checkup/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/es/blog/derbent-chequeo-bgp/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/derbent-check-up-bgp/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="/tr/blog/">Diğer yazılar →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/&text=Derbent%3A%20Kan%C4%B1t%C4%B1n%C4%B1%20G%C3%B6steren%20Bir%20BGP%20Check-up%E2%80%99%C4%B1" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
@@ -407,9 +407,9 @@ cd derbent &amp;&amp; go run .</code></pre>
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
-    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
+    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/topics/">Teknik konular</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T19:50+00:00">2026-12-29 19:50 UTC</time> · v1.233</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

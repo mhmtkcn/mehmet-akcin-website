@@ -8,6 +8,7 @@ TEXT = {
     'speaking': ('Speaking & Teaching', 'Konuşmalar ve Dersler', 'Charlas y clases', 'Palestras e aulas'),
     'talks': ('Talks & interviews', 'Konuşmalar ve röportajlar', 'Charlas y entrevistas', 'Palestras e entrevistas'),
     'press': ('Press', 'Basın', 'Prensa', 'Imprensa'),
+    'topics': ('Technical topics', 'Teknik konular', 'Temas técnicos', 'Tópicos técnicos'),
     'articles': ('Articles', 'Yazılar', 'Artículos', 'Artigos'),
     'about': ('About', 'Hakkımda', 'Acerca de mí', 'Sobre mim'),
     'bio': ('Biography', 'Biyografi', 'Biografía', 'Biografia'),
@@ -30,7 +31,7 @@ def menu(lang, prefix, ui, current):
         links = ''.join(link(path, label(key)) for path, key in items)
         return f'<details class="submenu"><summary>{name}</summary><div>{links}</div></details>'
 
-    blog = group(ui['blog'], [('blog/', 'articles'), ('behind-the-internet/', 'behind-the-internet'),
+    blog = group(ui['blog'], [('blog/', 'articles'), ('topics/', 'topics'), ('behind-the-internet/', 'behind-the-internet'),
                               ('research/', 'research')])
     events = group(label('speaking'), [('teaching/', 'teaching'), ('speaker/', 'speaker'),
                                        ('talks/', 'talks'), ('press/', 'press')])

@@ -91,8 +91,8 @@
     "en": {
       "slug": "why-ssh-is-port-22",
       "title": "Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers",
-      "seo_title": "Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers | Mehmet Akcin",
-      "description": "SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.",
+      "seo_title": "Why SSH Uses Port 22: Stories Behind Internet Ports",
+      "description": "Why does SSH use port 22? From emails to napkins, discover how SSH, HTTP, BGP and other familiar internet protocols got their port numbers.",
       "subtitle": "SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.",
       "card": "How ports got their numbers",
       "keywords": [
@@ -107,8 +107,8 @@
     "tr": {
       "slug": "ssh-neden-22-port-hikayeleri",
       "title": "SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi",
-      "seo_title": "SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi | Mehmet Akcin",
-      "description": "SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.",
+      "seo_title": "SSH neden 22? İnternet portlarının hikâyeleri",
+      "description": "SSH neden 22 numaralı portu kullanıyor? SSH, HTTP, BGP ve internetin diğer bilinen protokollerinin port numaralarının ardındaki hikâyeler.",
       "subtitle": "SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.",
       "card": "Portlar numarasını nasıl aldı?",
       "keywords": [
@@ -123,8 +123,8 @@
     "es": {
       "slug": "por-que-ssh-usa-el-puerto-22",
       "title": "¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet",
-      "seo_title": "¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet | Mehmet Akcin",
-      "description": "SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.",
+      "seo_title": "¿Por qué SSH usa el puerto 22? Historias de internet",
+      "description": "¿Por qué SSH usa el puerto 22? Descubre las historias de cómo SSH, HTTP, BGP y otros protocolos de internet recibieron sus puertos.",
       "subtitle": "SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.",
       "card": "La historia de los puertos",
       "keywords": [
@@ -139,8 +139,8 @@
     "pt": {
       "slug": "por-que-o-ssh-usa-a-porta-22",
       "title": "Por que o SSH usa a porta 22? As histórias por trás das portas da internet",
-      "seo_title": "Por que o SSH usa a porta 22? As histórias por trás das portas da internet | Mehmet Akcin",
-      "description": "O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.",
+      "seo_title": "Por que o SSH usa a porta 22? Histórias das portas",
+      "description": "Por que o SSH usa a porta 22? Conheça as histórias por trás dos números de porta de SSH, HTTP, BGP e outros protocolos da internet.",
       "subtitle": "O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.",
       "card": "A história das portas",
       "keywords": [

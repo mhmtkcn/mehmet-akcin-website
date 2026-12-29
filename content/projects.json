@@ -9,7 +9,7 @@
   },
   "intro": {
    "en": "Trace a route, find a cable landing or check your DNS. Start with the browser tools, then explore the software I run on my own servers.",
-   "tr": "Bir rotayı izleyin, denizaltı kablolarının karaya çıktığı yerleri bulun veya DNS ayarlarınızı kontrol edin. Tarayıcı araçlarından sonra kendi sunucularımda kullandığım yazılımları keşfedin.",
+   "tr": "Bir rotayı izleyin, denizaltı kablolarını bulun veya DNS ayarlarını kontrol edin. Tarayıcı araçlarımı ve sunucu yazılımlarımı keşfedin.",
    "es": "Sigue una ruta, ubica un cable submarino o revisa tu DNS. Empieza en el navegador y explora el software que uso en mis servidores.",
    "pt": "Siga uma rota, localize a chegada de um cabo submarino ou confira seu DNS. Comece pelo navegador e conheça os programas que uso nos meus servidores."
   }
@@ -223,6 +223,12 @@
       "Execute-o sempre que mudar a terminação TLS, adicionar um subdomínio ou mover hosts. A pontuação muda quando a troca de chaves, o e-mail ou o DNS mudam, então é mais útil logo após mudanças de infraestrutura."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Check a domain for post-quantum key exchange across HTTPS, sampled servers, subdomains, email and DNS. Get a readiness score and practical fixes.",
+    "tr": "Bir alan adının HTTPS, örneklenen sunucular, alt alan adları, e-posta ve DNS için kuantum sonrası hazırlığını ölçün. Puan ve çözüm önerileri alın.",
+    "es": "Revisa el intercambio de claves poscuántico de HTTPS, servidores, subdominios, correo y DNS. Obtén un puntaje de preparación y soluciones.",
+    "pt": "Verifique a troca de chaves pós-quântica em HTTPS, servidores, subdomínios, e-mail e DNS. Veja a pontuação e o que corrigir."
    }
   },
   {
@@ -375,6 +381,12 @@
       "Compara o tempo de ida e volta de cada salto com uma estimativa da velocidade da luz sobre a distância mapeada, e marca saltos que respondem muito mais devagar do que a física sugere. É uma inferência das medições, não uma medição do cabo em si."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Trace a hostname on a map with Menzil. Compare router hops, RIPE measurements and exchange records with estimated locations.",
+    "tr": "Menzil ile bir alan adına giden rotayı haritada inceleyin. Yönlendirici atlamalarını, RIPE ölçümlerini ve tahmini konumları karşılaştırın.",
+    "es": "Traza una ruta con Menzil. Compara los saltos de red, mediciones de RIPE y registros de intercambio con sus ubicaciones estimadas.",
+    "pt": "Trace uma rota com o Menzil. Compare os saltos da rede, medições do RIPE e registros de pontos de troca com as localizações estimadas."
    }
   },
   {
@@ -542,6 +554,12 @@
       "Não. Mostra o estado BGP observado pela plataforma RIPE RIS, que é uma amostra do roteamento da internet, não o caminho exato dos seus pacotes. Trate como evidência para investigar, não como uma captura do seu tráfego."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Check an ASN, IP address or prefix with Derbent. Inspect BGP visibility, neighbors, AS paths, IRR consistency and RPKI origin validation.",
+    "tr": "Derbent ile ASN, IP adresi veya ağ önekini inceleyin. BGP görünürlüğünü, komşuları, AS yollarını, IRR tutarlılığını ve RPKI doğrulamasını görün.",
+    "es": "Consulta un ASN, una IP o un prefijo con Derbent. Revisa visibilidad BGP, vecinos, caminos AS, consistencia IRR y validación RPKI.",
+    "pt": "Consulte um ASN, IP ou prefixo com o Derbent. Veja a visibilidade BGP, vizinhos, caminhos AS, consistência IRR e validação RPKI."
    }
   },
   {
@@ -709,6 +727,12 @@
       "O conjunto é atualizado conforme um calendário a partir de suas fontes; cada versão anota o que mudou. Para campos sensíveis a licenças, verifique os termos da fonte na página de créditos antes de republicar."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Explore piri, an open map of subsea cables, landing stations, African terrestrial fibre, data centers and internet exchanges. Browse source and credits.",
+    "tr": "piri ile denizaltı kablolarını, karaya çıkış noktalarını, Afrika fiber ağlarını, veri merkezlerini ve internet değişim noktalarını keşfedin.",
+    "es": "Explora piri, un mapa abierto de cables submarinos, estaciones de aterrizaje, fibra africana, centros de datos y puntos de intercambio.",
+    "pt": "Explore o piri, mapa aberto de cabos submarinos, estações de ancoragem, fibra africana, data centers e pontos de troca de tráfego."
    }
   },
   {
@@ -845,6 +869,12 @@
       "Sim, totalmente gratuito e sem paywall. Roda no navegador em mehmet.akcin.net/games/deha/ em qualquer dispositivo."
      ]
     ]
+   },
+   "search_description": {
+    "en": "DEHA is a free browser logic game with 20 puzzles, hints, no timer and no tracking. Play or read the story of how it was built.",
+    "tr": "DEHA ücretsiz bir tarayıcı mantık oyunu: 20 bulmaca, ipuçları, süre sınırı ve takip yok. Oynayın veya oyunun yapılışını okuyun.",
+    "es": "DEHA es un juego de lógica gratuito para el navegador con 20 acertijos, pistas, sin reloj ni rastreo. Juega o lee cómo nació.",
+    "pt": "DEHA é um jogo de lógica gratuito para navegador com 20 enigmas, dicas, sem cronômetro nem rastreamento. Jogue ou leia como nasceu."
    }
   },
   {
@@ -967,6 +997,12 @@
       "Baixe o pacote para o seu sistema no release mais recente no GitHub, ou use o tap do Homebrew: brew install mhmtkcn/tap/ferman. Há pacotes para Debian, Ubuntu, Fedora, RHEL e ARM64, com somas de verificação e procedência da compilação."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Ferman DNS is an authoritative-only server for signed zones, with an optional checker for DNSSEC signatures, parent DS records and rollover timing.",
+    "tr": "Ferman DNS, imzalı bölgeler için yetkili DNS sunucusudur. İsteğe bağlı araç DNSSEC imzalarını, üst DS kayıtlarını ve anahtar değişimini denetler.",
+    "es": "Ferman DNS sirve zonas firmadas como servidor autoritativo. Su verificador opcional revisa firmas DNSSEC, registros DS y la rotación de claves.",
+    "pt": "Ferman DNS é um servidor autoritativo para zonas assinadas. O verificador opcional confere assinaturas DNSSEC, registros DS e a rotação de chaves."
    }
   },
   {
@@ -1089,6 +1125,12 @@
       "Sim. DNS sobre TLS na porta 853 e DNS sobre HTTPS em /dns-query, apenas TLS 1.3, com a troca pós-quântica X25519+ML-KEM-768 preferida, ou exigida com -pq-only."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Peyk DNS is a recursive DNS resolver that follows delegations from root servers, validates DNSSEC and answers only authorized clients.",
+    "tr": "Peyk DNS, kök sunuculardan başlayan yetki devirlerini izleyen, DNSSEC doğrulayan ve yalnızca izinli istemcilere yanıt veren özyinelemeli çözümleyicidir.",
+    "es": "Peyk DNS es un resolvedor recursivo que sigue delegaciones desde la raíz, valida DNSSEC y responde solo a clientes autorizados.",
+    "pt": "Peyk DNS é um resolvedor recursivo que segue delegações desde a raiz, valida DNSSEC e responde apenas a clientes autorizados."
    }
   },
   {
@@ -1211,6 +1253,12 @@
       "Um binário estático de cerca de 2.5 MB, um arquivo de origem, sem dependências fora da biblioteca padrão do Go, usando cerca de 3 MB de memória. Instale com um pacote de release ou brew install mhmtkcn/tap/zamantp."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Zamantp is a Linux NTP server with Network Time Security. It serves the host clock and signals when that clock should not be trusted.",
+    "tr": "Zamantp, Network Time Security destekli bir Linux NTP sunucusudur. Sunucunun saatini dağıtır ve saat güvenilir değilse istemcileri uyarır.",
+    "es": "Zamantp es un servidor NTP para Linux con Network Time Security. Entrega la hora del equipo y señala cuando no se debe confiar en ella.",
+    "pt": "Zamantp é um servidor NTP para Linux com Network Time Security. Fornece a hora do host e sinaliza quando ela não é confiável."
    }
   },
   {
@@ -1333,6 +1381,12 @@
       "Sim. systemctl reload sancak (SIGHUP) recarrega prefixos, verificações, comunidades e vizinhos ao vivo, drenando os removidos primeiro, e o restart gracioso (RFC 4724) permite atualizar enquanto os routers seguem encaminhando."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Sancak is an announce-only BGP speaker for anycast services. It advertises healthy prefixes and withdraws them when service health fails.",
+    "tr": "Sancak, anycast hizmetleri için yalnızca duyuru yapan BGP yazılımıdır. Sağlıklı ağ öneklerini duyurur, hizmet bozulduğunda duyuruyu geri çeker.",
+    "es": "Sancak anuncia prefijos BGP para servicios anycast y retira los anuncios cuando falla la comprobación de salud del servicio.",
+    "pt": "Sancak anuncia prefixos BGP para serviços anycast e retira os anúncios quando a verificação de saúde do serviço falha."
    }
   },
   {
@@ -1469,6 +1523,12 @@
       "Não por padrão. É interativo e cauteloso: produz um plano que você revisa, e a automação existe mas fica desligada até você ligá-la. Leia o guia do próprio projeto antes de ativar algo em produção."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Audit SSH and firewall settings on Linux or BSD with Kalkan. Review a hardening plan before console-only changes, with backups and rollback.",
+    "tr": "Kalkan ile Linux ve BSD’de SSH ve güvenlik duvarını denetleyin. Yedekli ve geri alınabilir konsol değişikliklerinden önce planı inceleyin.",
+    "es": "Audita SSH y firewall en Linux o BSD con Kalkan. Revisa el plan de seguridad antes de aplicar cambios por consola, con respaldo y reversión.",
+    "pt": "Audite SSH e firewall no Linux ou BSD com o Kalkan. Revise o plano de hardening antes de mudar pelo console, com backup e rollback."
    }
   },
   {
@@ -1605,6 +1665,12 @@
       "Sim. Reporta a Slack, Teams, Discord, PagerDuty e Prometheus, e cada release traz pacotes .deb, .rpm, .apk e Arch com somas de verificação, assinaturas Sigstore e procedência da compilação."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Hekim checks critical CVE feeds and installs Linux distribution security updates, or reports them in notify-only mode. Review alerts and patch status.",
+    "tr": "Hekim kritik CVE kaynaklarını izler. Linux dağıtımının güvenlik güncellemelerini kurar veya yalnızca bildirim modunda bekleyen yamaları raporlar.",
+    "es": "Hekim revisa fuentes de CVE críticas e instala actualizaciones de seguridad de Linux, o informa las pendientes en modo de solo notificación.",
+    "pt": "Hekim consulta fontes de CVEs críticas e instala atualizações de segurança do Linux, ou informa as pendentes no modo somente notificação."
    }
   },
   {
@@ -1741,6 +1807,12 @@
       "Tem ações de remediação restritas que você configura de propósito, mais um heartbeat externo para que um vigilante morto seja notado. Não substitui a monitorização externa; teste a recuperação com falhas simuladas primeiro."
      ]
     ]
+   },
+   "search_description": {
+    "en": "Monitor Linux server health with Nabız: predictive disk and inode alerts, optional hardware checks, heartbeat and restricted remediation.",
+    "tr": "Nabız ile Linux sunucularını izleyin: disk ve inode tahmini, donanım kontrolleri, harici heartbeat ve sınırlı bakım.",
+    "es": "Monitorea servidores Linux con Nabız: predicción de disco e inodos, chequeos de hardware, heartbeat externo y remediación restringida.",
+    "pt": "Monitore servidores Linux com o Nabız: previsão de disco e inodes, verificações de hardware, heartbeat externo e remediação restrita."
    }
   },
   {
@@ -1870,6 +1942,18 @@
       "O registro público do projeto é o post do blog e esta página. O DeviceHawk é distribuído em privado durante os testes; o build aposentado do Bekchi não está mais disponível."
      ]
     ]
+   },
+   "search_description": {
+    "en": "DeviceHawk, formerly Bekchi, identifies devices on your home Wi-Fi and checks software versions. Private testing for Apple silicon Macs.",
+    "tr": "DeviceHawk (eski Bekchi), ev ağındaki cihazları tanımanıza ve yazılım sürümlerini kontrol etmenize yardımcı olur. Apple çipli Mac için kapalı test.",
+    "es": "DeviceHawk, antes Bekchi, identifica dispositivos de tu Wi-Fi y revisa versiones de software. Pruebas privadas para Mac con chip de Apple.",
+    "pt": "DeviceHawk, antes Bekchi, identifica aparelhos no Wi-Fi e verifica versões de software. Teste fechado para Macs com chip da Apple."
+   },
+   "search_title": {
+    "en": "DeviceHawk: Home Wi-Fi device discovery for Mac",
+    "tr": "DeviceHawk: Mac için Wi-Fi cihazlarını tanıma",
+    "es": "DeviceHawk: Detecta dispositivos Wi-Fi en Mac",
+    "pt": "DeviceHawk: Identifique dispositivos Wi-Fi no Mac"
    }
   }
  ]

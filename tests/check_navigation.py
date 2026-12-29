@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 AXE = Path(os.environ.get("AXE_JS", ROOT / "node_modules" / "axe-core" / "axe.min.js"))
-QUALITY_PAGES = ["teaching/", "tr/speaker/", "es/impact/", "pt/patents/", "research/", "behind-the-internet/", "", "tr/", "es/", "pt/", "press/", "talks/", "blog/", "tools/", "tools/pq/", "tr/tools/ferman/"]
+QUALITY_PAGES = ["teaching/", "tr/speaker/", "es/impact/", "pt/patents/", "research/", "behind-the-internet/", "", "tr/", "es/", "pt/", "press/", "talks/", "blog/", "tools/", "tools/pq/", "tr/tools/ferman/", "topics/", "tr/topics/dns/", "es/topics/bgp/", "pt/topics/post-quantum/", "topics/latin-america/", "topics/ai-infrastructure/"]
 
 
 def serve():
@@ -125,7 +125,9 @@ def check_home(page, directory, width):
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel=os.environ.get("CHROME_CHANNEL", "chrome") or None)
+        executable = os.environ.get("CHROME_EXECUTABLE")
+        browser = playwright.chromium.launch(**({"executable_path": executable} if executable else
+                                                {"channel": os.environ.get("CHROME_CHANNEL", "chrome") or None}))
         server, base = serve()
         print("CSP clean on", check_csp(browser.new_context(), base), "pages")
         # The accessibility checker is injected as an inline script, which the pages' own policy correctly blocks.

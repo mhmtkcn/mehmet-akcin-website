@@ -5,7 +5,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "node build.mjs",
-    "test": "python3 playtest.py ../../../games/deha/index.html"
+    "test": "python3 playtest.py ../../../games/deha/classic/index.html"
   },
   "devDependencies": {
     "clean-css": "^5.3.3",

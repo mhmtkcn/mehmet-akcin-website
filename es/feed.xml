@@ -13,7 +13,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/</guid>
     <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.</description>
+    <description>¿Por qué SSH usa el puerto 22? Descubre las historias de cómo SSH, HTTP, BGP y otros protocolos de internet recibieron sus puertos.</description>
     <content:encoded><![CDATA[<p><i>SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.</i></p><p>En julio de 1995, un programador finlandés llamado Tatu Ylonen necesitaba un número. Había escrito un programa para reemplazar a Telnet y FTP, y estaba a punto de publicarlo. Telnet usaba el puerto 23. FTP, el 21. Así que <a href="https://ssh.com/ssh/port">le escribió a IANA</a> y pidió el 22.</p>
 
 <p>Según la hora de los correos, le respondieron en menos de 14 horas. No hubo comité ni tarifa. Joyce Reynolds le contestó que el 22 era suyo.</p>
@@ -279,7 +279,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/ia-10x-internet/</guid>
     <pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Las predicciones de Elad Gil para 2027 me hicieron pensar en la fibra, la energía, dónde ejecutar la inferencia y el cliente que quizá nunca visite tu sitio web.</description>
+    <description>Las predicciones de Elad Gil para 2027 me hicieron pensar en la fibra, la energía, la inferencia y el cliente que quizá nunca visite tu sitio web.</description>
     <content:encoded><![CDATA[<p><i>¿Qué cambia para las redes y los centros de datos cuando el próximo cliente es un agente de IA? Diez reflexiones tras más de dos décadas construyendo internet.</i></p><p>Muéstrame el plano de un futuro centro de datos y dime que tiene dos proveedores de fibra. Mi primera pregunta suele ser «¿Los dos cruzan el mismo puente?».</p>
 <p>Pensé en ese puente mientras leía <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a>, de Elad Gil. Un modelo puede mejorar en unas semanas. Abrir una segunda ruta de fibra puede tomar años. Si Elad se acerca siquiera a la realidad, ¿con qué frecuencia vamos a tropezar con esa diferencia de tiempos?</p>
 <p>Llevo más de dos décadas trabajando en DNS, anycast, distribución de contenidos y redes globales. Estas son diez cosas en las que pienso de cara a 2027.</p>
@@ -335,7 +335,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Derbent es un chequeo de BGP gratuito y de código abierto en bgp.akcin.net: visibilidad de prefijos, vecinos, caminos AS observados, consistencia IRR y validación de origen RPKI con datos de RIPE RIS, sobre TLS poscuántico.</description>
+    <description>Descubre cómo Derbent consulta visibilidad BGP, caminos AS, vecinos, consistencia IRR y validación RPKI con evidencia de RIPE RIS.</description>
     <content:encoded><![CDATA[<p><i>Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.</i></p><h2>En resumen</h2>
 <ul>
 <li><b>Derbent es un chequeo gratuito de BGP</b> en <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet.</li>
@@ -398,7 +398,7 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS poscuántico.</description>
+    <description>Conoce Nabız, un vigilante de salud Linux de código abierto: chequeos de solo lectura, alertas, predicción de disco y heartbeat.</description>
     <content:encoded><![CDATA[<p><i>Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.</i></p><h2>En corto</h2>
 <ul>
 <li><b>Qué es.</b> Nabız es un vigilante pequeño y de código abierto para servidores Linux. Un solo binario en Go, solo con la biblioteca estándar, sin servidor central y sin telemetría.</li>
@@ -573,7 +573,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>DEHA es un juego de lógica gratuito para niños en el navegador: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas, sin reloj ni rastreo.</description>
+    <description>DEHA es un juego de lógica gratuito para niños: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas y sin rastreo.</description>
     <content:encoded><![CDATA[<p><i>Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.</i></p><p>Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego que trata justo de eso. No pide nada más allá de las cuentas de todos los días, y cada acertijo tiene dos pistas y un botón para saltarlo.</p>
 
 <p><a class="btn primary" href="/games/deha/">Jugar DEHA</a></p>
@@ -615,7 +615,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Kalkan es una herramienta de código abierto para endurecer servidores Linux y BSD: auditoría de SSH y firewall, un plan revisable y cambios solo desde la consola, con respaldo y reversión.</description>
+    <description>Kalkan es una herramienta de seguridad Linux y BSD: auditoría de SSH y firewall, plan revisable y cambios por consola con respaldo y reversión.</description>
     <content:encoded><![CDATA[<p><i>Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.</i></p><p>Todo el que ha administrado servidores por un tiempo tiene esa carpeta: los scripts que copias en cada máquina nueva antes de confiar en ella. La mía ha crecido durante muchos años de operar redes y servidores. Algo es ingenioso, casi todo es aburrido, y cada pieza existe porque algo se dañó alguna vez.</p>
 
 <p>Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva. En mi <a href="/es/">página principal</a> puedes ver dónde va cada una en el camino de una solicitud.</p>
@@ -650,7 +650,7 @@ sudo ./kalkan audit</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>piri es un mapa abierto, gratuito y listo para la era poscuántica con 715 cables submarinos, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, hecho con datos de PeeringDB, TeleGeography y AfTerFibre.</description>
+    <description>piri es un mapa abierto de 715 cables submarinos, 5.305 centros de datos, 1.167 puntos de intercambio y 144 redes terrestres africanas.</description>
     <content:encoded><![CDATA[<p><i>Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.</i></p><h2>En pocas palabras</h2>
 <ul>
 <li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
@@ -917,7 +917,7 @@ sudo hekim -dry-run run</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Las cinco skills de IA que más uso: una junta asesora de IA, primeros principios, humanizer, asistente en el navegador y el creador de skills. Cómo uso cada una.</description>
+    <description>Las cinco skills de IA que más uso: una junta asesora, primeros principios, humanizer, asistente de navegador y creador de skills.</description>
     <content:encoded><![CDATA[<p><i>Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y la skill que escribe skills. Qué hace cada una y la regla que no negocio: la IA discute, yo decido.</i></p><p>Cuando cuento que uso un asistente de IA todos los días, la pregunta siempre es la misma: ¿y para qué lo usas exactamente? La respuesta honesta es: skills. El modelo es el motor. Las skills son los hábitos que le he enseñado.</p>
 
 <p>Una skill es simplemente una carpeta con instrucciones por escrito, a veces acompañadas de scripts o plantillas. Cuando una solicitud coincide con aquello para lo que sirve la skill, el asistente la lee y la sigue. Cuando no, la skill no estorba. Eso último importa más de lo que parece: puedo tener decenas instaladas sin que las conversaciones se vuelvan más lentas o más enredadas.</p>

@@ -1,0 +1,2012 @@
+# Mehmet Akcin
+
+> Mehmet Akcin, fundador y CEO de EdgeUno, comparte herramientas, artículos y charlas sobre DNS, redes, centros de datos e infraestructura de IA.
+
+- Por qué fundé EdgeUno: https://mehmet.akcin.net/es/story/
+- Kit para eventos: https://mehmet.akcin.net/es/speaker/
+- Impacto del código abierto: https://mehmet.akcin.net/es/impact/
+- Patentes: https://mehmet.akcin.net/es/patents/
+- Herramientas: https://mehmet.akcin.net/es/tools/
+- Blog: https://mehmet.akcin.net/es/blog/
+- Feed RSS: https://mehmet.akcin.net/es/feed.xml
+
+## Directorio de proyectos
+
+### PQ Ready
+
+https://mehmet.akcin.net/es/tools/pq/
+Escribe un dominio y mira si tu sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha.
+Estado poscuántico: Listo para la era poscuántica. Se sirve sobre TLS 1.3 con X25519 + ML-KEM-768 y se aplica su propia prueba. Aún no: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.
+Última actualización: 2026-12-18
+- Abrir PQ Ready: https://pq.akcin.net/
+- Código fuente: https://github.com/mhmtkcn/pq
+- ¿En qué se diferencia PQ Ready de otros verificadores poscuánticos? — Muchos verificadores solo prueban el handshake HTTPS de un único host. PQ Ready también revisa los demás servidores detrás del dominio, sus subdominios, el correo, los scripts de terceros y el DNS, puntúa el dominio completo de 0 a 100 y da la solución para cada brecha. Es gratis y de código abierto.
+- ¿Qué prueba realmente PQ Ready? — Prueba tu sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compara los resultados con tu propia configuración antes de actuar.
+- ¿PQ Ready es gratuito? — Sí. Funciona en tu navegador en pq.akcin.net, y la versión de línea de comandos es de código abierto bajo Apache-2.0 en GitHub. Sin cuenta, sin costo.
+- ¿Con qué frecuencia debería ejecutarlo? — Ejecútalo cuando cambies la terminación TLS, agregues un subdominio o muevas hosts. La puntuación cambia cuando cambia el intercambio de claves, el correo o el DNS, así que es más útil justo después de cambios de infraestructura.
+
+### Menzil
+
+https://mehmet.akcin.net/es/tools/menzil/
+Un traceroute visual. Escribe un nombre de host y mira cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz.
+Estado poscuántico: Sin criptografía propia. Menzil no hace criptografía por sí mismo. Su estado poscuántico es el que ofrezca el servidor web que tiene adelante.
+Última actualización: 2026-12-18
+- Abrir Menzil: https://miami.akcin.net/mtr/
+- Código fuente: https://github.com/mhmtkcn/menzil
+- ¿En qué se diferencia Menzil de un traceroute normal? — Un traceroute normal lista direcciones IP y retardos. Menzil ejecuta mtr, ubica cada salto en un mapa con registros de puntos de intercambio, nombres de routers y mediciones de RIPE, descarta cualquier ubicación que el tiempo de ida y vuelta haga físicamente imposible y muestra la evidencia de cada ubicación. No registra lo que trazas.
+- ¿Cómo ubica Menzil a los routers en el mapa? — Estima la posición de cada salto a partir de la latencia y datos públicos de infraestructura, en lugar de confiar en la dirección de registro de la IP, y cada salto muestra qué método lo ubicó. La geolocalización es una estimación con límites, no una verdad absoluta.
+- ¿Mi trazado es privado? — Trazar tu propia IP es privado de forma predeterminada: el trazado no se guarda como enlace público. Los trazados públicos reciben un id corto y un enlace permanente solo cuando decides compartirlos.
+- ¿Qué significa la estimación de cruce de frontera? — Compara el tiempo de ida y vuelta de cada salto con una estimación de la velocidad de la luz sobre la distancia mapeada, y marca los saltos que responden mucho más lento de lo que sugiere la física. Es una inferencia de mediciones, no una medición del cable en sí.
+
+### Derbent
+
+https://mehmet.akcin.net/es/tools/derbent/
+Un chequeo de BGP. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista.
+Estado poscuántico: Listo para la era poscuántica. Se sirve solo por TLS 1.3, con X25519 + ML-KEM-768 en HTTP/2 y HTTP/3. Todavía no: la firma del certificado y sus propias consultas a RIPE, que aún no ofrece intercambio de claves poscuántico.
+Última actualización: 2026-12-13
+- Abrir Derbent: https://bgp.akcin.net/
+- Leer más: https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/
+- Código fuente: https://github.com/mhmtkcn/derbent
+- ¿De dónde salen los datos de Derbent? — De RIPEstat y RIS de RIPE NCC. Derbent muestra quién anuncia un prefijo, sus vecinos, los AS path observados, la coherencia de los registros de enrutamiento y la validación de origen RPKI, con cada fuente y marca de tiempo. Es gratis y de código abierto bajo BSD-3-Clause.
+- ¿Qué puedo verificar con Derbent? — Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, que cubren redes de todo el mundo, no solo las de la región de RIPE.
+- ¿Necesito cuenta o clave de API? — No. El sitio en vivo en bgp.akcin.net es gratuito, y el código es abierto bajo BSD-3-Clause. También hay una pequeña API JSON para scripts.
+- ¿Derbent muestra todas las rutas que toma mi tráfico? — No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de tus paquetes. Trátalo como evidencia para investigar, no como una captura de tu tráfico.
+
+### piri
+
+https://mehmet.akcin.net/es/tools/piri/
+Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin el mantenimiento.
+Estado poscuántico: Listo para la era poscuántica. Se sirve por TLS 1.3 con X25519 + ML-KEM-768, y su política de seguridad solo deja que la página se conecte a servidores que también lo usan. Pendiente: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.
+Última actualización: 2026-12-21
+- Abrir piri: https://piri.akcin.net/
+- Leer más: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/
+- Código fuente: https://github.com/mhmtkcn/piri
+- ¿Qué tan grande es el mapa de piri? — A diciembre de 2026 cubre 715 cables submarinos, 144 redes de fibra terrestre africanas, 5.305 centros de datos y 1.167 puntos de intercambio de internet, con evidencia de propiedad de los cables y búsquedas por red (ASN) o país. Es gratis, de código abierto y está lista para la era poscuántica.
+- ¿Qué datos muestra piri? — Cables submarinos con evidencia de propiedad, centros de datos, puntos de intercambio de internet y fibra terrestre, ensamblados desde PeeringDB, TeleGeography, RIPE y otras fuentes públicas, cada uno con su licencia y créditos. La presencia de red refleja instalaciones declaradas, no rutas físicas inferidas.
+- ¿Puedo usar piri en trabajo comercial? — Lee primero los créditos. Algunas capas, como las rutas de cables de TeleGeography, tienen licencia de uso no comercial, así que la reutilización comercial requiere una fuente licenciada. El código del mapa en sí es MIT.
+- ¿Qué tan actualizados están los datos? — El conjunto se refresca según un calendario desde sus fuentes; cada versión anota qué cambió. Para campos sensibles a licencias, revisa los términos de la fuente en la página de créditos antes de republicar.
+
+### DEHA
+
+https://mehmet.akcin.net/es/tools/deha/
+Un juego de lógica que hice para poner a pensar a mis hijos. Veinte acertijos dentro de una historia de rescate, con pistas y sin reloj, y un balance honesto al final.
+Estado poscuántico: Juego de lógica. Juega en tu navegador sin instalar nada ni crear una cuenta.
+Última actualización: 2026-12-12
+- Jugar DEHA: https://mehmet.akcin.net/games/deha/
+- Por qué lo hice: https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/
+- ¿Para qué edad es DEHA? — Se construyó para mis hijos y no usa nada más allá de la aritmética cotidiana: detectar patrones, deducir y planificar. Los adultos también se atascan, y esa era la idea.
+- ¿DEHA rastrea a los jugadores? — No. No hay cuenta, ni anuncios ni analítica en el juego. Nada de lo que escribes sale de tu navegador.
+- ¿DEHA es gratuito? — Sí, completamente gratis y sin muro de pago. Funciona en el navegador en mehmet.akcin.net/games/deha/ en cualquier dispositivo.
+
+### Ferman DNS
+
+https://mehmet.akcin.net/es/tools/ferman/
+Servidor autoritativo para zonas firmadas con DNSSEC. La herramienta opcional de rotación verifica las firmas, los registros DS de la zona superior y los tiempos antes de publicar.
+Estado poscuántico: Listo para la era poscuántica. El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/ferman-dns
+Instalación: brew install mhmtkcn/tap/ferman
+- ¿Para qué sirve Ferman? — Servir zonas DNS de las que eres autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general.
+- ¿Cuánto ocupa ejecutarlo? — Un solo binario estático de unos 2 MB sin dependencias fuera de la biblioteca estándar de Go. La memoria inactiva es de unos 8 MB, así que cabe en hosts pequeños y en contenedores.
+- ¿Cómo lo instalo? — Descarga el paquete para tu sistema desde el último release en GitHub, o usa el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación.
+
+### Peyk DNS
+
+https://mehmet.akcin.net/es/tools/peyk/
+Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que autorices.
+Estado poscuántico: Listo para la era poscuántica. DNS sobre TLS y DNS sobre HTTPS usan X25519 + ML-KEM-768. Aún no: el DNS plano en el puerto 53 y las firmas DNSSEC de hoy.
+Última actualización: 2026-12-18
+- Código fuente: https://github.com/mhmtkcn/peyk-dns
+Instalación: brew install mhmtkcn/tap/peyk
+- ¿Para qué sirve Peyk? — Responder consultas DNS a tus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, usa Unbound o Knot Resolver.
+- ¿Peyk valida DNSSEC? — Sí, con -dnssec validate: las respuestas se verifican desde la raíz de confianza hacia abajo, con AD cuando validan y SERVFAIL más un Extended DNS Error explicativo cuando no. Se soportan NSEC, NSEC3, comodines y Ed25519.
+- ¿Los clientes pueden usar DNS cifrado? — Sí. DNS sobre TLS en el puerto 853 y DNS sobre HTTPS en /dns-query, solo TLS 1.3, con el intercambio poscuántico X25519+ML-KEM-768 preferido, o requerido con -pq-only.
+
+### Zamantp
+
+https://mehmet.akcin.net/es/tools/zamantp/
+Un servidor NTP. Entrega la hora del equipo y les dice con honestidad a los clientes cuándo no deben confiar en ella.
+Estado poscuántico: Listo para la era poscuántica. Las llaves de Network Time Security salen de X25519 + ML-KEM-768. Aún no: los clientes que usan NTP plano en vez de NTS.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/zamantp
+Instalación: brew install mhmtkcn/tap/zamantp
+- ¿Para qué sirve Zamantp? — Servir tiempo a clientes NTP desde el reloj de tu host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úsalo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto.
+- ¿Admite Network Time Security? — Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple.
+- ¿Qué tan pequeño es? — Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instala con un paquete de release o brew install mhmtkcn/tap/zamantp.
+
+### Sancak
+
+https://mehmet.akcin.net/es/tools/sancak/
+Un BGP speaker que solo anuncia. Anuncia tus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa.
+Estado poscuántico: Listo para la era poscuántica. Con TCP-AO, que usa secretos compartidos. Aún no: las sesiones que siguen en TCP-MD5 y las firmas RSA dentro de RPKI.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/sancak
+Instalación: brew install mhmtkcn/tap/sancak
+- ¿Para qué sirve Sancak? — Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a tus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante.
+- ¿Por qué Sancak solo anuncia? — Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a tus routers y retira rutas; no ejecuta las decisiones de enrutamiento de tu red.
+- ¿Puedo cambiar su configuración sin cortar sesiones? — Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando.
+
+### Kalkan
+
+https://mehmet.akcin.net/es/tools/kalkan/
+Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola, con copia de respaldo y reversión en una sola línea. Empieza con kalkan audit: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébala primero en una máquina de pruebas.
+Estado poscuántico: Sin criptografía propia. Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si tu servidor SSH ofrece intercambio de claves poscuántico. Ese es el próximo chequeo.
+Última actualización: 2026-12-17
+- Leer más: https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/
+- Código fuente: https://github.com/mhmtkcn/kalkan
+- ¿Es seguro ejecutar Kalkan en mi servidor? — Empieza en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplica los cambios solo después de revisar el plan, y prueba primero en una copia desechable.
+- ¿Qué sistemas admite Kalkan? — Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD y OpenBSD. Es una CLI de Go sin dependencias, con licencia Apache-2.0, y la versión 0.1.0-dev es experimental.
+- ¿Kalkan automatiza el endurecimiento? — No por defecto. Es interactivo y cauteloso: produce un plan que tú revisas, y la automatización existe pero está apagada hasta que la enciendas. Lee la guía del propio proyecto antes de activar nada en producción.
+
+### Hekim
+
+https://mehmet.akcin.net/es/tools/hekim/
+Un parchador de seguridad para Linux. Dos veces al día revisa las fuentes de CVE críticas e instala las actualizaciones de seguridad de tu distribución. Si prefieres decidir tú, no instala nada y solo te dice qué está pendiente. En ambos casos te enteras por un mensaje al iniciar sesión, un correo y un trap SNMP. Pruébalo con hekim scan: no necesita root y no cambia nada.
+Estado poscuántico: Listo para la era poscuántica. Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.
+Última actualización: 2026-12-17
+- Explotadas esta semana: https://mhmtkcn.github.io/hekim/exploited/
+- Código fuente: https://github.com/mhmtkcn/hekim
+- ¿Cambiará Hekim mi servidor al instalarse? — No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que los actives.
+- ¿Con qué frecuencia revisa Hekim? — Dos veces al día, a las 06:00 y 18:00, mediante un temporizador de systemd o una entrada de cron, leyendo feeds de CVE críticos y activamente explotados y dando una nota al host.
+- ¿Puede Hekim integrarse con mi stack de alertas? — Sí. Informa a Slack, Teams, Discord, PagerDuty y Prometheus, y cada release trae paquetes .deb, .rpm, .apk y Arch con sumas de verificación, firmas Sigstore y procedencia de la compilación.
+
+### Nabız
+
+https://mehmet.akcin.net/es/tools/nabiz/
+Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba nabiz check: solo lectura, sin alertas. Software experimental.
+Estado poscuántico: Listo para la era poscuántica. HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
+Última actualización: 2026-12-13
+- Leer más: https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/
+- Código fuente: https://github.com/mhmtkcn/nabiz
+- ¿Qué vigila Nabız? — CPU, memoria, swap, disco e inodos en rutas que configuras, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano.
+- ¿Nabız manda datos a afuera? — No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que configuras explícitamente, y el modo check no cambia ni envía nada.
+- ¿Nabız puede actuar, no solo alertar? — Tiene acciones de remediación restringidas que configuras a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; prueba la recuperación con fallos simulados primero.
+
+### DeviceHawk
+
+https://mehmet.akcin.net/es/tools/bekchi/
+¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.
+Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.
+DeviceHawk compara los datos disponibles con los registros recientes y modificados de NVD y el catálogo de vulnerabilidades explotadas de CISA. Algunos equipos no comparten suficiente información. Un informe sin avisos no garantiza que todo esté seguro.
+Estado poscuántico: Prueba privada. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
+Última actualización: 2026-12-19
+- Historia del proyecto: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/
+- ¿Qué es DeviceHawk? — Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en tu red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación.
+- ¿Por qué Bekchi cambió de nombre? — El proyecto se volvió DeviceHawk al crecer más allá de su primer alcance; la antigua build de Bekchi está retirada. La historia del proyecto está en el blog del sitio.
+- ¿DeviceHawk es de código abierto? — El registro público del proyecto es la entrada del blog y esta página. DeviceHawk se distribuye en privado durante las pruebas; la build retirada de Bekchi ya no está disponible.
+
+
+## Idiomas del sitio
+
+- English: https://mehmet.akcin.net/ | https://mehmet.akcin.net/llms.txt | https://mehmet.akcin.net/llms-full.txt
+- Türkçe: https://mehmet.akcin.net/tr/ | https://mehmet.akcin.net/tr/llms.txt | https://mehmet.akcin.net/tr/llms-full.txt
+- Español: https://mehmet.akcin.net/es/ | https://mehmet.akcin.net/es/llms.txt | https://mehmet.akcin.net/es/llms-full.txt
+- Português: https://mehmet.akcin.net/pt/ | https://mehmet.akcin.net/pt/llms.txt | https://mehmet.akcin.net/pt/llms-full.txt
+
+## Temas técnicos
+
+- [DNS y DNSSEC](https://mehmet.akcin.net/es/topics/dns/): Cómo funciona DNS, cómo se gestiona su clave raíz y cómo operar servicios autoritativos y recursivos con DNSSEC.
+- [BGP, enrutamiento e interconexión](https://mehmet.akcin.net/es/topics/bgp/): Investiga rutas BGP, validación RPKI, evidencia de traceroute y anycast. Lee notas de ingeniería y prueba las herramientas.
+- [Criptografía poscuántica y seguridad](https://mehmet.akcin.net/es/topics/post-quantum/): Comprende la preparación poscuántica, los límites del intercambio híbrido de claves y los pasos para proteger la infraestructura de internet.
+- [Infraestructura de internet en Latinoamérica](https://mehmet.akcin.net/es/topics/latin-america/): Explora los cables submarinos, centros de datos, puntos de intercambio y la geografía de la demanda en Latinoamérica.
+- [Infraestructura de IA e ingeniería](https://mehmet.akcin.net/es/topics/ai-infrastructure/): Explora hardware de IA local, cómo la inferencia cambia redes y centros de datos y la responsabilidad de ingeniería al usar IA.
+- [Chasis interactivo del Juniper MX480 (en inglés)](https://mehmet.akcin.net/mx480/): Explora las tarjetas de línea, fuentes de alimentación y motores de enrutamiento en una visualización interactiva.
+
+## Artículos
+
+- [¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet](https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/index.md): ¿Por qué SSH usa el puerto 22? Descubre las historias de cómo SSH, HTTP, BGP y otros protocolos de internet recibieron sus puertos.
+  English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
+- [La IA puede escribir código. No puede asumir las consecuencias.](https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/) (2026-12-28; Markdown: https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/index.md): Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.
+  English https://mehmet.akcin.net/blog/ai-engineering-accountability/; Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/; Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
+- [Guía gastronómica de Estambul: mis 10 restaurantes y un hotel](https://mehmet.akcin.net/es/blog/guia-local-estambul/) (2026-12-28; Markdown: https://mehmet.akcin.net/es/blog/guia-local-estambul/index.md): Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.
+  English https://mehmet.akcin.net/blog/istanbul-local-guide/; Türkçe https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/; Português https://mehmet.akcin.net/pt/blog/guia-local-istambul/
+- [Mis skills favoritas de Claude como ingeniero y CEO](https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/) (2026-12-20; Markdown: https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/index.md): Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.
+  English https://mehmet.akcin.net/blog/my-favorite-claude-skills/; Türkçe https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/; Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
+- [Si la IA avanza diez veces más rápido, ¿qué pasa con internet?](https://mehmet.akcin.net/es/blog/ia-10x-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/es/blog/ia-10x-internet/index.md): Las predicciones de Elad Gil para 2027 me hicieron pensar en la fibra, la energía, la inferencia y el cliente que quizá nunca visite tu sitio web.
+  English https://mehmet.akcin.net/blog/ai-10x-internet/; Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/; Português https://mehmet.akcin.net/pt/blog/ia-10x-internet/
+- [Derbent: un chequeo de BGP que muestra su evidencia](https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/) (2026-12-13; Markdown: https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/index.md): Descubre cómo Derbent consulta visibilidad BGP, caminos AS, vecinos, consistencia IRR y validación RPKI con evidencia de RIPE RIS.
+  English https://mehmet.akcin.net/blog/derbent-bgp-checkup/; Türkçe https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/; Português https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
+- [Nabız: tomarle el pulso a un servidor](https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/) (2026-12-13; Markdown: https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/index.md): Conoce Nabız, un vigilante de salud Linux de código abierto: chequeos de solo lectura, alertas, predicción de disco y heartbeat.
+  English https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/; Türkçe https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/; Português https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/
+- [IA en casa: NVIDIA DGX Spark frente a Mac Studio](https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/index.md): Cinco modelos locales en dos equipos de 128 GB. ¿Cuál instalaría en casa y cuál usaría para programar?
+  English https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/; Türkçe https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/; Português https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/
+- [El día que generamos la clave raíz del DNS](https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/index.md): En 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. Aquí están los videos, el guion y el registro.
+  English https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/; Türkçe https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/; Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
+- [DEHA: un juego de lógica que hice para poner a pensar a mis hijos](https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/index.md): DEHA es un juego de lógica gratuito para niños: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas y sin rastreo.
+  English https://mehmet.akcin.net/blog/deha-logic-game-for-kids/; Türkçe https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/; Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
+- [Kalkan y la caja de herramientas que he guardado por años](https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/index.md): Kalkan es una herramienta de seguridad Linux y BSD: auditoría de SSH y firewall, plan revisable y cambios por consola con respaldo y reversión.
+  English https://mehmet.akcin.net/blog/kalkan-server-hardening/; Türkçe https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/; Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
+- [piri: Infrapedia vuelve, construida al revés](https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/index.md): piri es un mapa abierto de 715 cables submarinos, 5.305 centros de datos, 1.167 puntos de intercambio y 144 redes terrestres africanas.
+  English https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/; Türkçe https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/; Português https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
+- [De Bekchi a DeviceHawk](https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/) (2026-12-11; Markdown: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/index.md): Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
+  English https://mehmet.akcin.net/blog/bekchi-home-network-security/; Türkçe https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/; Português https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
+- [El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?](https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/) (2026-12-11; Markdown: https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/index.md): Mapa de los cables submarinos y los 665 data centers de América Latina: São Paulo, Fortaleza, el Pacífico, el Caribe y la capacidad esperada a 2031.
+  English https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/; Türkçe https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/; Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/
+- [Hekim: una visita médica diaria para cada servidor Linux](https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/) (2026-12-10; Markdown: https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/index.md): Hekim mantiene tus servidores Linux al día frente a CVE críticas: cve.now y CISA KEV, apt/dnf/zypper/apk/pacman, parchar o solo notificar, MOTD, correo y SNMP.
+  English https://mehmet.akcin.net/blog/hekim-linux-security-patching/; Türkçe https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/; Português https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/
+- [Las 5 skills de IA que uso cada semana](https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/) (2026-12-08; Markdown: https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/index.md): Las cinco skills de IA que más uso: una junta asesora, primeros principios, humanizer, asistente de navegador y creador de skills.
+  English https://mehmet.akcin.net/blog/ai-skills-i-use/; Türkçe https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/; Português https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/
+- [La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.](https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/) (2026-12-03; Markdown: https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/index.md): La NSA pide migrar ya a la criptografía poscuántica. Las seis acciones en lenguaje sencillo, qué cambió esta semana y un plan de 30 días para su equipo.
+  English https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/; Türkçe https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/; Português https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/
+
+
+---
+
+# ¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet
+
+SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.
+
+Por Mehmet Akcin, 29 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/
+
+En julio de 1995, un programador finlandés llamado Tatu Ylonen necesitaba un número. Había escrito un programa para reemplazar a Telnet y FTP, y estaba a punto de publicarlo. Telnet usaba el puerto 23. FTP, el 21. Así que le escribió a IANA y pidió el 22.
+
+Según la hora de los correos, le respondieron en menos de 14 horas. No hubo comité ni tarifa. Joyce Reynolds le contestó que el 22 era suyo.
+
+La dirección IP lleva el paquete hasta la máquina correcta. El puerto le dice a esa máquina qué programa debe recibirlo. Escribimos estos números en los firewalls cada semana y casi nunca preguntamos quién los escogió. Volví a las listas viejas para averiguarlo. Algunos tienen una historia buenísima. De otros nadie dejó escrita la razón, y así lo voy a decir.
+
+## Al principio hubo un zar
+
+En mayo de 1972, Jon Postel, que trabajaba en UCLA, propuso que alguien llevara una lista oficial de números de socket, los antepasados de los puertos de hoy. Al encargado lo llamó "zar" y se ofreció con dos palabras: "me ?", algo así como "¿yo?".
+
+En diciembre, la lista ya lo presentaba como "el zar de los números de socket". Telnet tenía el 1, la transferencia de archivos el 3, el envío remoto de trabajos el 5, echo el 7 y discard el 9.
+
+Fíjense en que todos son impares. En la primera ARPANET las conexiones iban en un solo sentido, y para conversar hacían falta dos números vecinos. TCP funciona en ambos sentidos, así que el segundo número sobró. Los huecos se quedaron.
+
+## 21: FTP
+
+FTP empezó en el 3. Cuando rediseñaron el protocolo, las dos versiones tuvieron que convivir y la nueva recibió su propio número. En una lista de 1977 aparece la "vieja" transferencia de archivos en el 3 y la "nueva" en el 21. La vieja desapareció y nadie devolvió la nueva a su sitio.
+
+## 23: Telnet
+
+A Telnet le pasó lo mismo. El "viejo" tenía el 1, el primer número de la lista. El "nuevo" quedó en el 23. Si alguna vez se preguntaron por qué el protocolo de acceso remoto más antiguo de internet no tiene el número más bajo, la respuesta es que lo tuvo.
+
+## 25: El correo
+
+El correo tuvo antes otro puerto. En 1980, al Mail Transfer Protocol le asignaron el 57. Un año después, Postel publicó un reemplazo más sencillo, SMTP, en el puerto 25. Ese número también era de segunda mano. En 1977 pertenecía a algo llamado Distributed Programming System.
+
+En 1983 el 57 ya figuraba para acceso privado de terminales, y el correo sigue en el 25 desde entonces.
+
+## 53: DNS
+
+Este es el puerto con el que más tiempo he pasado. La lista de octubre de 1983 ya muestra el 53 como Domain Name Server. La especificación del DNS de Paul Mockapetris tiene fecha de noviembre de 1983. El puerto se publicó un mes antes que el protocolo.
+
+En el 42 había un servicio de nombres más antiguo. No encontré ninguna nota que explique por qué a DNS le tocó el 53.
+
+## 123: La hora
+
+En 1983 todo del 109 al 123 estaba libre, y un servicio de hora más simple usaba el 37. Dos años después, David Mills publicó NTP en el 123.
+
+En el Reino Unido se marca el 123 para oír la hora por teléfono. Me encantaría que esa fuera la razón, pero no encontré nada de Mills que lo diga.
+
+## 110 y 143: Para leer el correo
+
+POP2 tenía el 109. Cuando Marshall Rose escribió POP3 en 1988, se quedó con la puerta de al lado, el 110. IMAP ya estaba en el 143 en la lista de 1990. Quien configuró un programa de correo en los noventa seguramente todavía se sabe los dos de memoria.
+
+## 179: BGP
+
+En 1989, Kirk Lougheed y Len Bosack, de Cisco, se sentaron con Yakov Rekhter, de IBM, en la cafetería de una reunión del IETF. En una tarde dibujaron un nuevo protocolo de enrutamiento en servilletas. Las servilletas terminaron en la basura, pero Cisco guardó fotocopias.
+
+La especificación salió ese junio con el puerto TCP 179. Sabemos qué usaron de papel, pero no por qué les tocó el 179. Las redes que forman internet todavía usan ese puerto para contarse a dónde pueden llegar.
+
+## 80: La web
+
+El primer puerto de la web fue el 2784. Según Jeremy Keith, eran los últimos cuatro dígitos del teléfono de los papás de Tim Berners-Lee. El código antiguo del CERN todavía tenía una línea para probar el puerto viejo si nadie respondía en el 80.
+
+¿Y por qué el 80? En la lista de marzo de 1990, el 79 es de Finger, el 81 de un servidor de nombres y el 80 ni aparece. Estaba libre, y es más fácil de recordar que el teléfono de los papás de otra persona.
+
+## 443: La web segura
+
+HTTPS aparece en la lista de octubre de 1994 junto al nombre de Kipp Hickman y una dirección de mcom.com. Era Mosaic Communications, la empresa que después conocimos como Netscape. Hickman trabajaba allí en SSL.
+
+La explicación más repetida es que el 443 era simplemente el siguiente número libre. No pude confirmarla. Lo más probable es que su navegador haya usado ese puerto para cargar esta página.
+
+## 22: SSH
+
+Volvamos a Tatu. Ya usaba el 22 en su versión beta. Estaba libre, quedaba justo entre los dos protocolos que quería reemplazar, y pensó que un número así le daría algo de credibilidad al programa.
+
+También confesó que le daba miedo escribirle a Postel, el hombre detrás de los RFC fundamentales de internet. Igual mandó el correo, y dos días después salió SSH 1.0.
+
+## 465 y 587: El puerto que volvió
+
+El 465 se registró en los noventa para el correo cifrado. Después revocaron el registro y el número pasó a un protocolo de Cisco que no tenía nada que ver. La idea era que todos enviaran correo por el 587 y activaran el cifrado después de conectarse.
+
+Muchos programas de correo no hicieron caso y siguieron con el 465. En 2018 el IETF cedió. El RFC 8314 volvió a hacerlo oficial y llamó "verruga" a ese doble registro.
+
+## 666: Doom
+
+Busquen el 666 en el registro oficial de IANA y van a encontrar "doom Id Software". Comparte el número con un servicio más antiguo llamado mdqs. El registro no explica la razón. No creo que haga falta.
+
+## 8080: El de repuesto
+
+En Unix, los puertos por debajo del 1024 eran del administrador. Para probar un servidor web sin ser root hacía falta un número más alto. El manual del servidor del CERN sugería varios, entre ellos el 8080 y el viejo 2784. El 8080 parece un 80 escrito dos veces, y fue el que se quedó.
+
+## 5353: El DNS de la casa
+
+Cuando el portátil encuentra la impresora sin que nadie configure nada, muchas veces usa multicast DNS en el 5353, que es 53 dos veces. Los autores, ambos de Apple, explicaron por qué no usaron el 53. Algunas VPN mandan todo el tráfico de ese puerto a un servidor remoto, y la impresora no está allá.
+
+## 6379: Redis
+
+En el teclado de un teléfono, 6379 se lee MERZ, por Alessia Merz, una figura de la televisión italiana. Salvatore Sanfilippo, el creador de Redis, contó que muchos lo tomaron como una burla y que no lo era. A él y a un amigo les gustaba la ligereza con la que ella respondía en televisión. Les recordaba lo que sentían al programar por diversión.
+
+## Búsquenlo ustedes
+
+Años después trabajé en ICANN, que opera IANA, así que les tengo cariño a estas listas. Durante años esta estuvo a cargo de dos personas, Jon Postel y Joyce Reynolds, que contestaban sus correos.
+
+Si usan Mac o Linux, abran una terminal y escriban less /etc/services. Ahí están casi todos estos números. Si saben por qué a BGP le tocó el 179 o a DNS el 53, y me pueden mostrar dónde quedó escrito, cuéntenme y lo agrego aquí.
+
+¿Qué número tenían antes?
+21 · FTP
+Venía del 3
+
+23 · Telnet
+Venía del 1
+
+25 · SMTP
+El protocolo anterior de correo usaba el 57
+
+80 · HTTP
+La web empezó en el 2784
+
+110 · POP3
+Vecino de POP2, en el 109
+
+465 · Correo seguro
+Asignado, revocado y oficial otra vez
+
+## Fuentes
+
+- RFC 349 · Proposed Standard Socket Numbers · 1972: https://www.rfc-editor.org/rfc/rfc349.txt
+- RFC 433 · Socket Number List · 1972: https://datatracker.ietf.org/doc/rfc433/
+- RFC 739 · Assigned Numbers · 1977: https://www.rfc-editor.org/rfc/rfc739.txt
+- J. B. Crawford · NCP, FTP: https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html
+- RFC 772 · Mail Transfer Protocol · 1980: https://www.rfc-editor.org/rfc/rfc772.txt
+- RFC 788 · SMTP · 1981: https://www.rfc-editor.org/rfc/rfc788.txt
+- RFC 870 · Assigned Numbers · 1983: https://www.rfc-editor.org/rfc/rfc870.txt
+- RFC 883 · Domain Names · 1983: https://www.rfc-editor.org/rfc/rfc883.txt
+- RFC 958 · NTP · 1985: https://www.rfc-editor.org/rfc/rfc958.txt
+- RFC 1081 · POP3 · 1988: https://www.rfc-editor.org/rfc/rfc1081.html
+- RFC 1060 · Assigned Numbers · 1990: https://www.rfc-editor.org/rfc/rfc1060.txt
+- Cisco · The Two-Napkin Protocol: https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html
+- RFC 1105 · BGP · 1989: https://datatracker.ietf.org/doc/html/rfc1105/
+- Jeremy Keith · 2784: https://adactio.medium.com/2f2e2224eace
+- RFC 1700 · Assigned Numbers · 1994: https://www.rfc-editor.org/rfc/rfc1700.txt
+- Tatu Ylonen · SSH Port: https://ssh.com/ssh/port
+- RFC 8314 · 465, 587 · 2018: https://www.rfc-editor.org/rfc/rfc8314.html
+- IANA · 666: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666
+- W3C · CERN httpd · Privileged Ports: https://www.w3.org/Daemon/User/Installation/PrivilegedPorts
+- RFC 6762 · Multicast DNS · 2013: https://www.rfc-editor.org/rfc/rfc6762.txt
+- Salvatore Sanfilippo (antirez) · Hacker News · MERZ: https://news.ycombinator.com/item?id=35893871
+
+
+---
+
+# La IA puede escribir código. No puede asumir las consecuencias.
+
+Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.
+
+Por Mehmet Akcin, 28 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/
+
+Llevo unas semanas usando inteligencia artificial para acelerar mi trabajo en software de código abierto. Escribir código ya no es la parte lenta. La parte lenta es decidir qué aceptar.
+
+Comencé mi carrera como ingeniero y con el tiempo me convertí en CEO. Volver a dedicarle más tiempo al desarrollo de software me ha recordado algo que aprendí hace muchos años: a internet no le importa lo impresionante que parezca tu implementación. Le importa que funcione cuando algo sale mal.
+
+## Quince pull requests y una prueba más interesante
+
+En una revisión reciente de mantenimiento asistida por IA, hicimos un inventario de 44 repositorios de mi cuenta de GitHub, incluidos los forks. Se integraron 15 pull requests de seguridad y fortalecimiento. Esa cifra corresponde a cambios, no a vulnerabilidades distintas ni a una afirmación de que todos los repositorios ya son seguros.
+
+Uno de los trabajos más interesantes fue una prueba independiente de interoperabilidad para Sancak, mi software de enrutamiento de código abierto. Quería algo más que una prueba unitaria que confirmara que una función devolvía el valor esperado. Quería comprobar que un router BIRD real pudiera establecer una sesión BGP IPv6 autenticada, aprender el prefijo anunciado y el next hop, y detectar una falla por BFD antes de que venciera el hold timer de BGP. Después quería ver la sesión recuperarse.
+
+La primera prueba de laboratorio falló. El registro esperado de detección de la falla apareció justo al vencerse el plazo de comprobación. Ajustamos ese plazo, manteniéndolo bastante por debajo del hold timer, y repetimos toda la prueba de falla y recuperación. El laboratorio aislado de BIRD, las pruebas de Go, la detección de condiciones de carrera, vet y la auditoría de dependencias pasaron antes de integrar el pull request. Fue un entorno desechable de CI, no una validación de enrutamiento en producción.
+
+Ese ejemplo me parece más valioso que cien pruebas unitarias exitosas si ninguna comprueba el comportamiento que realmente importa.
+
+## Lo que espero de la ingeniería asistida por IA
+
+Hay cuatro preguntas que me hago cada vez con más frecuencia antes de aceptar un cambio:
+
+- ¿Qué estamos corrigiendo? Define un problema real y el comportamiento esperado antes de escribir la solución.
+
+- ¿Qué podría dejar de funcionar? Comprende las dependencias, los modos de falla y el alcance del cambio. Haz la corrección más pequeña que resuelva el problema.
+
+- ¿Cómo sabemos que funciona? Revisa la evidencia de las pruebas de la revisión exacta que se va a integrar. Cuando sea posible, prueba componentes reales y escenarios de falla, no solo las condiciones ideales.
+
+- ¿Quién asume las consecuencias? Respeta las reglas de contribución del proyecto, declara la asistencia cuando se requiera y prepárate para mantener, revertir o corregir el cambio.
+
+A veces, lo correcto es no integrar un cambio. Si una dependencia todavía no tiene una corrección publicada o una prueba esencial de plataforma no ha terminado, prefiero mantener abierto el pull request a fingir que el trabajo está terminado. Un CI exitoso no equivale, por sí solo, a certificar que algo está listo para producción.
+
+## De la ingeniería al liderazgo
+
+Creo que esto también aplica a la forma en que dirigimos empresas. La IA reduce el costo de producir una propuesta, un análisis, un cambio en un sistema o un documento de decisión. No elimina la necesidad de entender los supuestos, cuestionar la evidencia ni asignar responsabilidades con claridad.
+
+En una empresa de infraestructura, el costo de una mala decisión suele aparecer en otro lugar: un cliente que no puede conectarse, un ingeniero de turno a las tres de la mañana o una red que tarda más de lo debido en recuperarse.
+
+Quiero que usemos la IA con ambición donde nos ayuda a ser mejores. Pero también quiero que quienes responden por los sistemas tengan más tiempo para pensar, no menos.
+
+En 2027 quiero construir cosas útiles, hacerlas más confiables y ganarme la confianza de las personas que dependen de ellas.
+
+Cuatro preguntas antes de aceptar un cambio
+Problema
+¿Qué estamos corrigiendo?
+
+Riesgo
+¿Qué podría dejar de funcionar?
+
+Evidencia
+¿Cómo sabemos que funciona?
+
+Responsabilidad
+¿Quién asume las consecuencias?
+
+## Fuentes
+
+- Sancak: https://github.com/mhmtkcn/sancak
+- BIRD interoperability lab and CI evidence: https://github.com/mhmtkcn/sancak/pull/12
+
+
+---
+
+# Guía gastronómica de Estambul: mis 10 restaurantes y un hotel
+
+Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.
+
+Por Mehmet Akcin, 28 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/guia-local-estambul/
+
+Acabo de estar en Türkiye y me dieron ganas de compartir algo distinto a lo que suelo escribir. Nací y crecí en Estambul. Ahora vivo en Miami, pero Estambul sigue siendo mi hogar de una forma que ninguna otra ciudad puede serlo. Cada vez que regreso, recuerdo que las mejores experiencias no siempre son las más costosas y que la mejor comida no necesariamente está en los lugares con las mejores vistas.
+
+Mis amigos suelen preguntarme dónde comer cuando visitan la ciudad. Estas son mis diez recomendaciones personales, una por categoría, y el único hotel que reservaría. Estambul tiene comida extraordinaria para todos los presupuestos; estos son los lugares que recomendaría a mis amigos.
+
+Diez lugares para comer en Estambul
+
+- Mejor döner: Bayramoğlu Döner · Google Maps
+
+- Mejor mantı: Sinop Mantı · Google Maps
+
+- Mejor kebab en familia: Günaydın Kebap Etiler · Google Maps
+
+- Mejor pide del mar Negro: Haçapuri Karadeniz Pidesi · Google Maps
+
+- Mejor cağ kebab: Şehzade Cağ Kebap · Google Maps
+
+- Mejor pescado y mariscos: Balıkçı Kahraman · Google Maps
+
+- Mejor simit: Tarihi Karagümrük Simit Fırını · Google Maps
+
+- Mejor ciğer (hígado): Ciğerci Bahattin Levent · Google Maps
+
+- Mejor köfte: Tarihi Merkezefendi Köftecisi · Google Maps
+
+- Mejores postres y pasteles: Pelit Pastanesi Etiler · Google Maps
+
+## 1. Mejor döner: Bayramoğlu Döner
+
+Kavacık, Beykoz
+
+Qué pedir: Yaprak döner, pan lavaş recién horneado, ayran y sütlaç.
+
+Iría a Kavacık solo para este almuerzo. Láminas finas de döner, bordes crujientes, pan fresco y ayran: no hace falta más. Ve antes de la hora punta.
+
+Google Maps Sitio oficial / fotos
+
+## 2. Mejor mantı: Sinop Mantı
+
+Çiftehavuzlar, Kadıköy
+
+Qué pedir: Karışık mantı: ravioles al estilo de Sinop con nueces, yogur y mantequilla.
+
+Mi elección es la sucursal de Çiftehavuzlar en la avenida Bağdat. Pediría el mantı mixto, con nueces y yogur. Un clásico reconfortante del mar Negro.
+
+Google Maps Sitio oficial / fotos
+
+## 3. Mejor kebab en familia: Günaydın Kebap Etiler
+
+Etiler, Beşiktaş
+
+Qué pedir: Adana kebabı, con lahmacun e içli köfte para compartir.
+
+Una mesa para disfrutar con toda la familia, sin importar la edad. Para una cena de kebab turco en familia, reservaría en Etiler.
+
+Google Maps Sitio oficial / fotos
+
+## 4. Mejor pide del mar Negro: Haçapuri Karadeniz Pidesi
+
+Hasanpaşa, Kadıköy
+
+Qué pedir: Pide redondo de queso y huevo (yuvarlak peynirli yumurtalı pide).
+
+Mi elección para disfrutar de un pide del mar Negro. Cómelo caliente, mojando los bordes crujientes en el queso y el huevo.
+
+Google Maps Sitio oficial / fotos
+
+## 5. Mejor cağ kebab: Şehzade Cağ Kebap
+
+Hocapaşa, Sirkeci
+
+Qué pedir: Cağ kebabı de cordero al estilo de Erzurum, con lavaş y cebolla.
+
+El cağ kebab de Erzurum es distinto del döner y del kebab de Adana: el cordero se asa en un espetón horizontal y se corta en brochetas individuales. Pídelas recién hechas.
+
+Google Maps Sitio oficial / fotos
+
+## 6. Mejor pescado y mariscos: Balıkçı Kahraman
+
+Rumeli Kavağı, Sarıyer
+
+Qué pedir: Rodaballo al tandır, con ensalada de tomate.
+
+Mi recomendación para un almuerzo de pescado sin prisas. Pide el rodaballo cuando esté de temporada y reserva con antelación.
+
+Google Maps Sitio oficial / fotos
+
+## 7. Mejor simit: Tarihi Karagümrük Simit Fırını
+
+Karagümrük, Fatih
+
+Qué pedir: Simit recién horneado en horno de piedra, con té turco.
+
+Para probar un auténtico simit de Estambul, recomiendo esta panadería tradicional de barrio. Pide un simit crujiente recién horneado y un vaso de té.
+
+Google Maps
+
+## 8. Mejor ciğer (hígado): Ciğerci Bahattin Levent
+
+Levent, Beşiktaş
+
+Qué pedir: Brochetas de hígado de cordero (kuzu ciğer şiş), con lavaş, hierbas y cebolla.
+
+Mi elección es la sucursal de Levent, junto al metro en la avenida Büyükdere. Pide las brochetas de hígado calientes con abundantes hierbas y cebolla.
+
+Google Maps
+
+## 9. Mejor köfte: Tarihi Merkezefendi Köftecisi
+
+Merkezefendi, Zeytinburnu
+
+Qué pedir: Köfte de Merkezefendi a la parrilla, piyaz y ayran.
+
+Para mí, el köfte significa la combinación tradicional de albóndigas, ensalada de alubias y ayran. Este es el lugar que recomiendo para un almuerzo sencillo y satisfactorio.
+
+Google Maps Sitio oficial / fotos
+
+## 10. Mejores postres y pasteles: Pelit Pastanesi Etiler
+
+Etiler, Beşiktaş
+
+Qué pedir: Roz Çilekli (pastel clásico de fresas y crema), con té o café.
+
+Pelit es mi elección para postres y pasteles. Prueba el pastel clásico de fresas y crema con té o café.
+
+Google Maps Sitio oficial / fotos
+
+## Mejor hotel de lujo: Four Seasons Hotel Istanbul at the Bosphorus
+
+Beşiktaş, a orillas del Bósforo
+
+Si tuviera que recomendar un solo hotel de lujo en Estambul, elegiría Four Seasons Bosphorus por su ubicación junto al agua y su hospitalidad clásica. Reserva una habitación con vistas al Bósforo si puedes.
+
+Google Maps Web oficial del hotel
+
+
+
+
+---
+
+# Mis skills favoritas de Claude como ingeniero y CEO
+
+Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.
+
+Por Mehmet Akcin, 20 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/
+
+Como muchos de ustedes, voy de Claude a ChatGPT, Gemini y Grok. A veces varias veces al día. Disfruto usando los cuatro. Cada pocas semanas aparece algo que me hace replantear cómo los uso.
+
+Dejé de preguntarme cuál es el mejor. Me interesa mucho más cómo sacar lo mejor de cada uno.
+
+A principios de mes escribí sobre Las 5 skills de IA que uso cada semana. Ahora quiero compartir mis favoritas para cada plataforma. Empiezo con Claude.
+
+## 1. Skill Creator
+
+Si van a instalar una sola skill, empiecen por esta.
+
+Cuando me encuentro explicándole lo mismo por tercera vez a un asistente de IA, me pregunto si convendría convertirlo en una skill. Cómo evalúo una propuesta comercial, qué espero de una revisión de código o incluso cómo me gusta redactar mis correos.
+
+Skill Creator me ayuda a reutilizar esas instrucciones. Después de más de dos décadas en ingeniería, me hace gracia estar escribiendo la documentación de mi propio cerebro.
+
+## 2. Mi consejo asesor personal
+
+Esta la creé para mí. Dirigir una empresa puede ser solitario. Quienes te rodean pueden tener muy buenas razones para ver las cosas de otra manera y a veces decides sin haber escuchado todas las perspectivas.
+
+Así que creé seis asesores virtuales, cada uno con su propio encargo.
+
+- Benjamin Graham cuestiona mis supuestos financieros.
+
+- Mimar Sinan analiza los límites de la ingeniería.
+
+- San Martín busca oportunidades de expansión.
+
+- Inca Garcilaso se pone en el lugar del cliente.
+
+- Juscelino Kubitschek pregunta cómo vamos a llevarlo a cabo.
+
+- Santander piensa en las personas, la cultura y la confianza.
+
+Elegí a propósito figuras de distintas épocas, disciplinas y regiones del mundo. Discrepan entre sí. A veces todos discrepan conmigo. Esas suelen ser las conversaciones que más me interesan.
+
+## 3. Primeros principios
+
+Paso mucho tiempo pensando en redes, centros de datos y cada vez más en la inferencia de IA. En casi todas las conversaciones sobre infraestructura aparecen supuestos que alguien formuló hace años y que los demás heredamos.
+
+¿Dónde deberíamos instalar nuestro próximo clúster de GPU en América Latina?
+Antes de hablar de ciudades quiero saber de dónde viene la demanda, cuántos milisegundos importan de verdad, qué potencia eléctrica hay disponible, cuánto cuesta la conectividad y quién pagará por la capacidad.
+
+Esta skill me obliga a separar lo que sé de lo que creo. Una de mis instrucciones favoritas es muy sencilla.
+
+Si no encuentras pruebas de que algo ocurrió, dime que no encontraste pruebas. No concluyas que nunca ocurrió.
+
+## 4. Web App Testing
+
+He vuelto a dedicar más tiempo a programar. Proyectos como Piri y Menzil me recordaron cuánto disfruto creando cosas. También lo poco que me gusta descubrir que algo funciona perfectamente en mi computadora y falla en la de otra persona.
+
+A quien desarrolle una aplicación web le recomiendo echar un vistazo a Web App Testing de Anthropic. Usa Playwright para interactuar con una aplicación local. Antes de publicar le pediría que comprobara lo siguiente.
+
+- ¿Se puede navegar en una pantalla pequeña?
+
+- ¿Qué pasa si una API tarda 15 segundos en responder?
+
+- ¿Se puede usar la aplicación sin ratón?
+
+- ¿Qué aparece cuando no hay datos?
+
+- ¿El botón de volver del navegador funciona como se espera?
+
+La IA ha acelerado mucho la programación. Quiero que las pruebas avancen al mismo ritmo.
+
+## 5. Website Security Check
+
+Con esta soy un poco parcial porque la desarrollé yo.
+
+Veo a gente crear y publicar sitios web en una tarde. Es fantástico. Alguien con una idea puede tener un producto funcionando antes de cenar. Pero ¿quién revisa la seguridad antes de publicarlo?
+
+Esa pregunta me llevó a crear Website Security Check, una skill gratuita y de código abierto. Ayuda a revisar cabeceras de seguridad, configuración de cookies, páginas privadas y prácticas de despliegue.
+
+Quería que explicara cómo corregir el problema, qué podría dejar de funcionar y cómo comprobar el resultado. Decirle a alguien que tiene un problema es la parte fácil.
+
+Preparé versiones para Claude y OpenAI. El verificador de cabeceras funciona en local y no requiere claves de API. Descargar la skill para Claude (ZIP)
+
+## Algo que les recomiendo probar
+
+Creen al menos una skill propia.
+
+Piensen en algo que tardaron diez o veinte años en aprender a hacer bien y que hoy hacen casi por instinto. Intenten escribir exactamente cómo lo hacen.
+
+Probablemente descubran que saben mucho más de lo que pensaban y que vale la pena revisar algunos de sus propios supuestos.
+
+Empecé a escribir skills para enseñarle a un asistente de IA cómo pienso. Por el camino aprendí bastante sobre mi propia forma de pensar.
+
+En la próxima entrega compartiré mis skills favoritas de ChatGPT. Si crearon una para Claude que usan de verdad todos los días, me encantaría conocerla. Me encuentran en X o LinkedIn.
+
+Qué le preguntaría a Claude
+Skill Creator
+¿Podemos convertir esto en una skill?
+
+Consejo asesor
+¿Quién discreparía conmigo y por qué?
+
+Primeros principios
+¿Qué supuesto cambiaría mi decisión?
+
+Web App Testing
+¿Qué pasa si la API tarda 15 segundos?
+
+Website Security Check
+¿Cómo compruebo que funcionó la corrección?
+
+## Fuentes
+
+- Skill Creator: https://github.com/anthropics/skills/tree/main/skills/skill-creator
+- Web App Testing: https://github.com/anthropics/skills/tree/main/skills/webapp-testing
+- Website Security Check: https://github.com/mhmtkcn/site-launch-check
+
+
+---
+
+# Si la IA avanza diez veces más rápido, ¿qué pasa con internet?
+
+¿Qué cambia para las redes y los centros de datos cuando el próximo cliente es un agente de IA? Diez reflexiones tras más de dos décadas construyendo internet.
+
+Por Mehmet Akcin, 19 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/ia-10x-internet/
+
+Muéstrame el plano de un futuro centro de datos y dime que tiene dos proveedores de fibra. Mi primera pregunta suele ser «¿Los dos cruzan el mismo puente?».
+
+Pensé en ese puente mientras leía AI 10X acceleration in 2027, de Elad Gil. Un modelo puede mejorar en unas semanas. Abrir una segunda ruta de fibra puede tomar años. Si Elad se acerca siquiera a la realidad, ¿con qué frecuencia vamos a tropezar con esa diferencia de tiempos?
+
+Llevo más de dos décadas trabajando en DNS, anycast, distribución de contenidos y redes globales. Estas son diez cosas en las que pienso de cara a 2027.
+
+## 1. ¿Qué pasa con la hora pico cuando tus clientes nunca duermen?
+
+Durante buena parte de mi carrera se podía aprender mucho de una ciudad mirando la gráfica de tráfico. La gente llegaba a casa, veía un partido, jugaba un rato y se acostaba.
+
+Ahora imagina millones de agentes investigando, escribiendo código, consultando APIs y revisando el trabajo de otros agentes durante la noche. Algunas tareas podrían aprovechar las horas más baratas. Otras podrían arrancar a la vez porque alguien dejó la medianoche como hora predeterminada.
+
+Quiero saber qué le pasa a la hora pico. Es la hora para la que tenemos que dimensionar la red.
+
+## 2. ¿Dónde conviene ejecutar la inferencia?
+
+Podemos entrenar un modelo a miles de kilómetros de quienes van a usarlo. Pero intenta hablar con un asistente de voz que se demora un poco más de la cuenta después de cada frase. De pronto importa mucho dónde se procesa la solicitud.
+
+En la distribución de contenidos resolvimos un problema parecido acercando el contenido popular a los usuarios. Un video en caché puede quedarse en disco hasta que alguien lo pida. Una solicitud de inferencia necesita capacidad de cómputo en ese instante.
+
+Creo que veremos grandes instalaciones junto a centros regionales más pequeños. Antes de acercar una GPU al usuario, mediría cuánto de la espera corresponde a la red, cuánto a la cola y cuánto al modelo.
+
+## 3. Dos proveedores pueden compartir un punto de falla
+
+Volvamos al puente. Dos operadores pueden venderte circuitos distintos que pasan por el mismo ducto. Un solo corte deja ambos fuera de servicio. Incluso edificios separados por cientos de kilómetros pueden depender del mismo tramo de fibra.
+
+Antes de comprar el terreno quiero ver las rutas reales, los puntos de llegada de los cables submarinos, los puntos de intercambio de tráfico, las redes con las que puedo hacer peering y la capacidad disponible si pierdo una ruta.
+
+## 4. Los próximos mercados de centros de datos pueden sorprendernos
+
+La disponibilidad de energía, la refrigeración, el terreno y el plazo para recibir electricidad cambian el atractivo de una ubicación. Veo oportunidades en América Latina, Oriente Medio, África y Asia Central.
+
+La energía barata llama mi atención. Luego pregunto cuándo la pueden entregar, quién puede operar las instalaciones, qué tan predecibles son las reglas y qué redes llegan hasta allí.
+
+Cada país debería preguntarse qué parte de la economía mundial de la IA está especialmente bien preparado para atender.
+
+## 5. Puede que tu próximo cliente nunca visite tu sitio web
+
+Imagina que un desarrollador le pide esto a un agente.
+
+Despliega mi aplicación en cinco países. Mantén baja la latencia, garantiza que el servicio siga si falla una sede y gasta menos de 10.000 dólares al mes.
+
+¿Puede consultar tu inventario, comparar latencias, calcular el costo del ancho de banda y activar un servidor con el presupuesto aprobado? ¿Puede retirarlo y verificar que dejaron de cobrarle?
+
+Llevamos décadas facilitando la navegación a las personas y la indexación a los buscadores. Hoy le daría la documentación a un agente y observaría dónde se queda atascado.
+
+## 6. Empezaría por los primeros minutos de una interrupción
+
+Un corte de fibra puede generar cientos de alarmas, cambios de ruta y reportes de clientes. Un asistente útil ordenaría los eventos por hora, compararía las rutas afectadas con incidentes previos y le mostraría al ingeniero en qué basa su explicación.
+
+Lo probaría con incidentes ya resueltos. Ocultaría el informe final y le daría solo la información disponible en los primeros minutos. ¿Con qué frecuencia acierta? Y, sobre todo, ¿qué tan convincente suena cuando se equivoca?
+
+Quisiera saberlo antes de dejarlo hacer cambios en una red en producción.
+
+## 7. ¿Quién le dio permiso al agente?
+
+Cada vez es más fácil producir software a un ritmo que supera nuestra capacidad de revisarlo y mantenerlo. Los agentes agregan preguntas para quien recibe la llamada a las tres de la mañana.
+
+Si cambió una ruta, quiero saber qué identidad hizo el cambio, quién lo autorizó, qué datos usó y cómo revocar el acceso. También necesito un registro que me permita reconstruir el incidente.
+
+## 8. La experiencia cambia las preguntas
+
+Últimamente dedico más tiempo a programar, probar modelos y contribuir a proyectos de código abierto. Había olvidado cuánto disfruto la ingeniería.
+
+La IA puede producir mucho código en una tarde. Un ingeniero que ha vivido un incidente de enrutamiento sabe qué falla simular. Quien opera un centro de datos sabe qué fecha cuestionar en un estudio de viabilidad. Un emprendedor sabe que un producto técnicamente impresionante puede ser un pésimo negocio.
+
+Quizás algunos de los fundadores más interesantes de la próxima década en IA ya tengan 20 o 30 años de experiencia en otro sector.
+
+## 9. Me estoy acostumbrando a ser principiante otra vez
+
+Me quedó dando vueltas una idea de Elad. Quienes usan IA todos los días pueden tener una percepción muy distinta de lo que es posible frente a quienes la prueban de vez en cuando.
+
+Cuando un modelo falla en una tarea, quiero guardar la prueba para repetirla unos meses después.
+
+Mi plan para 2027 es sencillo. Crear algo cada semana, probarlo con usuarios reales, contribuir al código abierto, dedicar más tiempo a entender el problema y abandonar antes los experimentos que demuestren que no funcionan.
+
+## 10. El software y la construcción llevan ritmos distintos
+
+Un equipo puede lanzar un modelo nuevo mientras el promotor de un centro de datos sigue esperando un transformador. Tender un cable submarino, construir una línea de transmisión o conectar un gran complejo a la red eléctrica puede tomar años.
+
+De ese desfase saldrán algunos de los retos de ingeniería más interesantes. ¿Qué cargas podemos mover? ¿Dónde sobra capacidad hoy? ¿Qué limitación física vale la pena resolver primero?
+
+## Lo que sigue despertando mi curiosidad
+
+Desde la expansión del sistema raíz del DNS mediante anycast hasta la distribución de contenidos y la nube, he visto cómo cada generación necesita infraestructura que pocos años antes habría sido difícil justificar.
+
+Parte de lo que construyamos para la IA quedará sin uso. Algunos lugares que hoy pasamos por alto resultarán ser justo donde más necesitábamos capacidad.
+
+Después de más de dos décadas en este sector, me levanto temprano para escribir código y probar cosas que hace unos meses no podía hacer.
+
+Y en algún lugar alguien todavía tiene que encontrar una segunda forma de cruzar el río.
+
+Gracias a Elad Gil por escribir AI 10X acceleration in 2027 e inspirar estas reflexiones.
+
+Tres preguntas que haría antes de elegir un terreno
+Energía
+¿Cuándo se podrán conectar a la red eléctrica los primeros racks?
+
+Fibra
+¿Qué tramos comparten los dos operadores?
+
+Latencia
+¿Cuánto esperan por una respuesta los usuarios de las redes que te interesan?
+
+## Fuentes
+
+- Elad Gil, “AI 10X acceleration in 2027”: https://x.com/eladgil/status/2133665154470683001
+
+
+---
+
+# Derbent: un chequeo de BGP que muestra su evidencia
+
+Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con quién se conecta, qué rutas llegan a él, si los registros coinciden y si RPKI lo autoriza. Cada respuesta viene con su fuente.
+
+Por Mehmet Akcin, 13 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/
+
+## En resumen
+
+- Derbent es un chequeo gratuito de BGP en bgp.akcin.net. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet.
+
+- Muestra evidencia, no un puntaje. Cada número viene del Routing Information Service de RIPE NCC, con la fuente y la hora en que se consultó. Si una fuente no responde, lo dice en vez de adivinar.
+
+- Está listo para la era poscuántica. Tu navegador se conecta con TLS 1.3 y el intercambio híbrido X25519 + ML-KEM-768, por HTTP/2 y HTTP/3, y mi propia herramienta PQ Ready lo califica como listo.
+
+- Trata a todas las redes por igual, incluida la de EdgeUno. El código es abierto, con licencia BSD.
+
+Quien opera una red se hace las mismas preguntas todas las semanas. ¿Mi prefijo nuevo se ve en todas partes o solo en algunas? ¿El ROA que acabo de crear sí coincide con el anuncio? ¿Con qué redes está conectada esta red? ¿Los registros de enrutamiento dicen lo mismo que BGP? Los datos para responder todo eso son públicos, pero están repartidos en varias API, y leer JSON crudo a las dos de la mañana no tiene nada de divertido.
+
+Derbent reúne esas respuestas en una sola página.
+
+## Por qué ese nombre
+
+En el Imperio otomano, un derbent era un paso custodiado en un camino principal. Los pueblos vecinos mantenían el camino seguro y vigilaban quién pasaba, y a cambio quedaban exentos de algunos impuestos. Toda caravana tenía que cruzar uno. Las rutas BGP son el mismo tipo de camino: todo lo que viaja por internet pasa por ellas, y alguien tiene que estar pendiente de quién las usa.
+
+## Qué muestra
+
+- Para una red (ASN): quién la tiene, cuántos prefijos IPv4 e IPv6 ve el mundo, cuántos de los colectores de rutas de RIPE la ven, una muestra de sus vecinos dibujada como grafo y si sus anuncios coinciden con lo que tiene registrado en los registros de enrutamiento (IRR).
+
+- Para una dirección IP o un prefijo: si está anunciado, qué redes lo originan y una verificación RPKI para cada origen: válido, inválido o sin ROA que lo cubra.
+
+- Para un prefijo, las rutas que toma: Derbent puede cargar una muestra de los caminos AS que los colectores de RIPE vieron hacia él, agrupados y ordenados según cuántas veces apareció cada uno. Así ves qué redes hay entre los colectores y el origen. El orden es el que anunció BGP, no un contrato entre esas redes.
+
+- Una verificación rápida de origen: dale un ASN y un prefijo y te dice si RPKI autoriza esa pareja.
+
+La versión 0.3 divide cada informe en pestañas: resumen, prefijos relacionados, rutas, seguridad del enrutamiento y la evidencia sin procesar. Haz clic en cualquier red o prefijo de un informe para consultarlo enseguida. Tus búsquedas recientes se guardan solo en tu navegador y puedes borrarlas. La página funciona en español, inglés, portugués y turco, y todo lo que muestra también está disponible en JSON, así que puedes usarla desde un script.
+
+## Lo que no afirma
+
+A las herramientas de enrutamiento les encanta dar un solo puntaje de salud. Derbent no tiene uno, porque no hay una forma honesta de calcularlo. En cambio, es cuidadoso con lo que significan los datos. Los datos de RIS son una foto, no una transmisión en vivo. Que dos redes sean vecinas no dice nada sobre quién le paga a quién. RPKI verifica quién está autorizado a originar un prefijo, no la ruta completa, así que Derbent nunca dice que algo es un secuestro o una fuga de rutas. Y una fuente que no respondió aparece como no disponible, nunca como cero.
+
+## ¿Está listo para las computadoras cuánticas?
+
+Sí, donde importa. Todo lo que va entre tu navegador y Derbent usa TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, tanto en HTTP/2 como en HTTP/3. Las versiones antiguas de TLS están desactivadas. Un cliente demasiado viejo para ML-KEM todavía puede conectarse con X25519 clásico, pero todos los navegadores actuales usan el híbrido. PQ Ready le da 96 de 100.
+
+Todavía no: dos cosas que no dependen de mí. El certificado sigue firmado con un algoritmo clásico, como el de cualquier sitio web, porque las autoridades de certificación públicas aún no pueden emitir certificados poscuánticos para navegadores. Y la conexión de Derbent a los servidores de RIPE todavía usa intercambio de claves clásico, porque ellos aún no ofrecen ML-KEM. El día que lo ofrezcan, Derbent lo usará por sí solo. De todos modos, lo que consulta allí son datos públicos de enrutamiento.
+
+## Qué ha cambiado
+
+- Corrección, 13 de diciembre de 2026. Las redes muy grandes ahora cargan más de su informe. La primera consulta a RIPEstat para una red como Cloudflare puede tardar más de 15 segundos y devolver más de 5 MB, y antes Derbent se rendía. Ahora espera más y acepta respuestas más grandes. Si RIPEstat aun así no responde a tiempo, el informe lo dice con claridad, y volver a intentarlo un minuto después suele ser rápido.
+
+- Actualización del sitio, 13 de diciembre de 2026. El menú de apariencia ahora es un botón de día/noche bien visible en la barra superior: cada clic alterna entre Automático, Día y Noche. El sitio también les explica a los buscadores y asistentes de IA de qué se trata, con una imagen para compartir hecha a partir de un informe real, datos estructurados, un resumen en texto plano en bgp.akcin.net/llms.txt y una breve descripción para navegadores sin JavaScript.
+
+- 0.4, 13 de diciembre de 2026. Más rápido. Los resultados ahora aparecen por partes, a medida que responde cada fuente, gracias al nuevo endpoint de transmisión /api/v1/diagnose-stream, en lugar de esperar a la más lenta. Las consultas idénticas comparten una sola solicitud a RIPEstat, las respuestas recientes se guardan cinco minutos y la página es más liviana y tu navegador la guarda en caché. Las redes muy grandes todavía pueden tardar, porque la velocidad de la primera consulta depende de RIPEstat.
+
+- 0.3.1, 13 de diciembre de 2026. Apariencia de día, de noche o la del sistema, que tu navegador recuerda. La página ahora muestra su versión, la hora de compilación y la revisión del código, también disponibles en /api/v1/version. Un formulario de comentarios abre un correo ya redactado en tu propia aplicación de correo; Derbent no envía ni guarda nada.
+
+- 0.3, 12 de diciembre de 2026. Informes divididos en pestañas, con clic para consultar cualquier red o prefijo. Caminos AS observados para un prefijo, con el nuevo /api/v1/paths. Prefijos relacionados, verificaciones RPKI individuales y búsquedas recientes guardadas solo en tu navegador.
+
+- 0.2, 12 de diciembre de 2026. Un tablero nuevo: cifras principales, barras de visibilidad en RIS, una barra de consistencia de registros, un grafo de vecinos observados y una tabla de prefijos con filtro.
+
+- 0.1, 12 de diciembre de 2026. Primera versión pública en bgp.akcin.net: informes de redes, IP y prefijos, la verificación de origen RPKI y la API JSON, en cuatro idiomas.
+
+## Pruébalo
+
+Abre bgp.akcin.net y escribe tu propio ASN. Desde una terminal:
+
+curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/version'
+O corre tu propia copia. Es un solo programa pequeño en Go, sin base de datos:
+
+git clone https://github.com/mhmtkcn/derbent
+cd derbent && go run .
+Derbent es una versión temprana y no comercial, y los datos son de RIPE NCC, sujetos a sus condiciones de uso. El código está en github.com/mhmtkcn/derbent. Si muestra algo equivocado sobre tu red, o quieres una verificación que todavía no tiene, abre un issue o escríbeme en X o LinkedIn.
+
+## Créditos de los datos
+
+Todos los resultados de enrutamiento, registros y RPKI de Derbent vienen de RIPEstat, operado por RIPE NCC, y los datos de los colectores de rutas que hay detrás vienen del Routing Information Service de RIPE NCC. Ese servicio existe porque cientos de redes en todo el mundo comparten con él sus sesiones BGP. Derbent usa los datos según los términos y condiciones de RIPEstat, con fines no comerciales, y cada informe vincula cada cifra con su fuente y su hora de consulta. Gracias a RIPE NCC y a todas las redes que comparten sus rutas con RIS.
+
+Qué revisa Derbent
+Visibilidad
+Cuántos colectores de rutas de RIPE ven la red o el prefijo, en IPv4 y en IPv6.
+
+Vecinos
+Una muestra de redes adyacentes observadas. Ser vecinas no implica una relación comercial.
+
+Rutas
+Una muestra de los caminos AS observados hacia un prefijo, agrupados y ordenados según su frecuencia.
+
+Registros
+Si los anuncios BGP coinciden con las rutas registradas en el IRR.
+
+RPKI
+Si cada red de origen está autorizada por un ROA: válida, inválida o sin cobertura.
+
+## Fuentes
+
+- Derbent, live at bgp.akcin.net: https://bgp.akcin.net/
+- Derbent on GitHub: https://github.com/mhmtkcn/derbent
+- RIPEstat Data API, the source of Derbent’s routing data: https://stat.ripe.net/docs/data-api/ripestat-data-api
+- RIPE NCC Routing Information Service (RIS): https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/
+- RIPEstat service terms and conditions: https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/
+- RFC 6811: BGP prefix origin validation with RPKI: https://www.rfc-editor.org/rfc/rfc6811
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# Nabız: tomarle el pulso a un servidor
+
+Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.
+
+Por Mehmet Akcin, 13 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/
+
+## En corto
+
+- Qué es. Nabız es un vigilante pequeño y de código abierto para servidores Linux. Un solo binario en Go, solo con la biblioteca estándar, sin servidor central y sin telemetría.
+
+- Qué vigila. CPU, memoria, swap, espacio en disco e inodos, ancho de banda, servicios de systemd, presión de recursos, montajes faltantes y errores de red. Chequeos opcionales de SMART/NVMe, GPU NVIDIA, temperatura y ECC.
+
+- Cómo avisa. Slack, webhooks JSON, correo e informs SNMPv3 en la versión 0.3; colas independientes, Teams y traps SNMPv3 opcionales en la rama 0.4. Un receptor externo de heartbeat HTTPS permite detectar la ausencia del servidor.
+
+- Tranquilo por diseño. Las advertencias de utilización esperan tres lecturas seguidas por defecto; las críticas se notifican de inmediato. La recuperación exige un valor más bajo.
+
+- Alertas poscuánticas. HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
+
+Todas las caídas que recuerdo empezaron en silencio. Un disco que se llenó durante el fin de semana, un log que creció un poco más rápido de lo normal, un servicio que se murió a las 3 de la mañana y nadie lo notó hasta que lo notaron los clientes. La máquina lo sabía. Solo que no tenía cómo decírselo a nadie.
+
+Los grandes sistemas de monitoreo resuelven esto bien, y si ya usas Zabbix, Nagios o Prometheus, sigue usándolos. Pero todos necesitan un servidor central, y las máquinas pequeñas, los equipos de laboratorio y las VMs sueltas muchas veces nunca se agregan. Quería algo que pudiera instalar en cualquier servidor Linux en un minuto, que vigilara sus propios signos vitales y hablara en un canal que yo ya leo. Nada que alojar, nada que mande datos para afuera. Así que escribí Nabız.
+
+## Por qué el nombre
+
+Nabız significa pulso en turco. Es lo primero que revisa un médico, antes de cualquier examen, porque en pocos segundos te dice si algo anda muy mal. Hekim, el médico, ya mantiene mis servidores parchados. Nabız es la mano en la muñeca. Se suma al resto de la familia: Ferman, Peyk, Zamantp, Sancak, Hekim y Kalkan.
+
+Una mala hora en un disco. Un pico aislado no despierta a nadie: hacen falta tres lecturas seguidas por encima del 80% para lanzar una advertencia. Pasar del 95% es crítico de inmediato. El aviso de recuperación espera a que la lectura baje del 75%, así un valor que oscila alrededor de la línea no inunda el canal.
+
+## Cómo decide que algo anda mal
+
+Lo difícil del monitoreo no es medir. Es decidir cuándo molestar a una persona. Si avisas demasiado, la gente silencia el canal; si avisas tarde, ya no sirve. Nabız usa tres números, todos en la configuración:
+
+- Advertencia al 80%, pero solo después de tres lecturas seguidas. Un backup que satura la CPU por un minuto no es noticia.
+
+- Crítico al 95%, de inmediato. Un disco al 96% no necesita una segunda opinión.
+
+- Recuperado por debajo del 75%. El espacio entre 75 y 80 es a propósito. Sin él, un valor que ronda el 80% mandaría “advertencia, recuperado, advertencia, recuperado” toda la tarde.
+
+Mientras algo siga mal, llega un recordatorio por hora, no uno por minuto. Si una medición falla, por ejemplo un disco que no puede leer, cuenta como falla, nunca como sano. El silencio tiene que significar “todo bien”, no “no pude revisar”.
+
+# ops-alerts
+ADVERTENCIA · disco / en edge-mia-01disco / 86% usado (3 lecturas ≥ 80%) — 10:07
+
+CRÍTICO · disco / en edge-mia-01disco / 96% usado — 10:09
+
+RECORDATORIO · sigue críticodisco / 95% usado, 1 h desde la primera alerta — 11:09
+
+RECUPERADO · disco / en edge-mia-01disco / 73% usado — 11:24
+
+Así se ve el canal (ejemplo ilustrativo). Un mensaje cuando empieza, otro si empeora, un recordatorio cada hora mientras dura y uno cuando termina.
+
+## Dos formas de usarlo
+
+nabiz check toma dos lecturas con un segundo de diferencia, muestra lo que encontró y termina. No envía nada ni cambia nada, así que es seguro probarlo en cualquier máquina. nabiz watch es la versión que se queda corriendo: funciona como un servicio de systemd sin privilegios, escribe cada cambio de estado en el journal y envía las alertas.
+
+Tú le dices qué importa en esa máquina: qué discos, qué enlaces de red y de qué velocidad, qué servicios. Por defecto solo vigila el sistema de archivos raíz. Por ejemplo, "interfaces_mbps": {"eth0": 10000} vigila las dos direcciones de un enlace de 10 Gbps, y "services": ["nginx.service"] vigila nginx.
+
+## Lo único que puede arreglar, y por qué viene apagado
+
+El vigilante continuo corre sin privilegios y nunca borra archivos. Un temporizador separado y opcional de systemd, ejecutado como root, puede limpiar archivos archivados del journal de más de 14 días, máximo una vez por hora, si confirma que el sistema de archivos del journal está crítico. Vuelve a medir y reporta el resultado. No borra archivos arbitrarios ni reinicia servicios o máquinas.
+
+El ayudante viene desactivado y en modo de simulación. Revisa la política de retención de registros de auditoría y prueba en una VM desechable antes de habilitar la limpieza real.
+
+## ¿Está listo para las computadoras cuánticas?
+
+En HTTPS y SMTP con TLS implícito, el intercambio de claves está preparado para la era poscuántica, no toda la autenticación. Nabız ofrece tres grupos híbridos: X25519MLKEM768, SecP256r1MLKEM768 y SecP384r1MLKEM1024. Exige TLS 1.3 y verificación de certificados. SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
+
+preferredpor defecto
+Ofrece primero ML-KEM híbrido. Si el webhook no lo soporta, vuelve a TLS 1.3 clásico y te avisa localmente.
+Híbrido cuando se puedeNunca por debajo de TLS 1.3
+
+strictel más seguro
+Ofrece solo los tres grupos híbridos. Si el handshake no es híbrido, se detiene antes de que salga un solo byte de la alerta.
+Híbrido o nadaLa alerta queda en cola y reintenta
+
+compatibleel más silencioso
+Sigue ofreciendo híbridos, pero acepta TLS 1.3 clásico sin advertir. Para endpoints que no puedes cambiar.
+Híbrido cuando se puedeSin aviso al volver a clásico
+
+Las tres opciones de pq_mode. Todas exigen TLS 1.3, verifican el certificado y el nombre del host, y rechazan redirecciones y proxies.
+
+Puedes revisar tu propio endpoint con nabiz pq. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son poscuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados poscuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.
+
+## Lo que todavía no tiene
+
+La versión de desarrollo 0.3 en la rama principal incluye predicción de agotamiento de disco e inodos, presión de recursos en Linux, errores y pérdidas de red, chequeos de hardware, medición acotada del crecimiento de directorios, salida textfile para Prometheus, SMTP e informs SNMPv3. Un receptor externo de heartbeat HTTPS debe avisar si deja de recibir señales. Los chequeos de hardware dependen del sistema, permisos y herramientas opcionales.
+
+La actualización 0.4 de notificaciones pasó CI y está disponible en el pull request #2: colas persistentes independientes, rutas por severidad, tarjetas adaptativas de Teams, traps SNMPv3 opcionales, MIB configurable y nabiz notify test / nabiz notify status. Una falla de Slack no debería frenar una alerta SNMP al NOC.
+
+Ambas versiones son experimentales. Falta validar hardware real, destinos de notificación, interoperabilidad del MIB y limpieza destructiva en entornos similares a producción. Los chequeos de servicios HTTP siguen planeados. Mantén el monitoreo externo para fallas del servidor.
+
+## Pruébalo
+
+git clone https://github.com/mhmtkcn/nabiz
+cd nabiz && CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check
+Necesita Go 1.27.5 o más nuevo para compilar. Tiene licencia Apache y está en github.com/mhmtkcn/nabiz. Si lo usas en tus servidores, me gustaría saber qué detectó. Abre un issue o búscame en X o LinkedIn.
+
+Cómo funciona Nabız
+01. Medir
+Leer CPU, memoria, discos, ancho de banda y servicios del kernel, una vez por minuto.
+
+02. Decidir
+Tres lecturas sobre 80% para advertencia; 95% es crítico de inmediato.
+
+03. Avisar
+Slack o webhook con TLS poscuántico, con un recordatorio cada hora.
+
+04. Recuperar
+Un solo aviso de “todo bien” cuando baja del 75%.
+
+## Fuentes
+
+- Nabız on GitHub: https://github.com/mhmtkcn/nabiz
+- FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM): https://csrc.nist.gov/pubs/fips/203/final
+- IETF draft: hybrid ECDHE and ML-KEM key agreement for TLS 1.3: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
+- systemd journalctl manual, including --vacuum-time: https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
+- Hekim, the patching tool Nabız sits next to: https://github.com/mhmtkcn/hekim
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# IA en casa: NVIDIA DGX Spark frente a Mac Studio
+
+Cinco modelos locales en dos equipos de 128 GB. ¿Cuál instalaría en casa y cuál usaría para programar?
+
+Por Mehmet Akcin, 12 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/
+
+¿Qué computador necesito para correr mi propia IA? Me gusta poder guardar los documentos de la familia, el código y las conversaciones privadas en un equipo que controlo. Pero si cada pregunta demora un minuto, nadie en casa lo va a usar.
+
+## Mis cinco favoritos para cada equipo
+
+Al Mac Studio le pediría que le sirva a toda la familia. En el DGX Spark quiero trabajar con código y hacer pruebas antes de llevarlo a un servidor con CUDA. Por eso cambia mi primera opción. El orden refleja el uso que les daría, no la velocidad.
+
+Modelo · Descarga | Mac Studio | DGX Spark
+GPT-OSS 120B · 65 GB — Comparar dos pólizas y señalar las cláusulas que cambian. | #1 | #2
+Gemma 3 27B · 17 GB — Sacar las fechas de una foto de una circular del colegio. | #2 | #4
+Devstral 24B · 14 GB — Rastrear en varios archivos por qué falla una prueba y proponer un cambio mínimo. | #3 | #1
+Llama 3.3 70B · 43 GB — Resumir en inglés la transcripción de una reunión en español. | #4 | #3
+Qwen 3.8 Flash Next · 98 GB — Analizar un informe con gráficas cuando pueda dedicarle todo el equipo. | #5 | #5
+
+## Por qué dejo a Qwen de último
+
+Por espacio. Para leer una captura de pantalla probaría primero Gemma, que ocupa 17 GB, antes de cargar unos 98 GB de Qwen. El tamaño de la descarga no equivale a la memoria total que se necesita. El sistema, las imágenes y el historial también ocupan espacio. En ambos equipos empezaría con un solo modelo y un contexto de 4.096 tokens.
+El enlace de Qwen lleva al archivo IQ3_M, distinto del que se usó en la prueba. La versión Q4_K_M del mismo proveedor pesa unos 131 GB por sí sola. Revisa el formato y, para procesar imágenes, usa un proyector visual compatible.
+
+## Qué modelos tienen cifras comparables
+
+Encontré una prueba en ambos equipos para dos de los cinco modelos: GPT-OSS 120B y Qwen 3.8 Flash Next de Alibaba. No tengo cifras equivalentes para Gemma, Devstral ni Llama.
+
+El M4 Max con GPU de 40 núcleos tiene 546 GB/s de ancho de banda de memoria; Spark tiene 273 GB/s. El Mac puede mover el doble de datos, pero eso no implica el doble de velocidad en todo.
+Una prueba independiente de AIMultiple ejecutó ambos modelos con llama.cpp, Metal en el Mac y CUDA en Spark: 8.192 tokens de entrada y 1.024 de salida. Las gráficas usan esos resultados publicados, no mediciones propias. GPT-OSS usó MXFP4 y Qwen una cuantización mixta de 4,27 bits, un modelo a la vez.
+
+## Depende del trabajo
+El Mac completó el informe de GPT-OSS a 48,29 tokens/s (Spark: 41,20) y el de Qwen a 26,56 tokens/s (Spark: 23,36). Spark empezó a generar antes, especialmente con textos largos. La velocidad de modelos distintos no mide su inteligencia y los resultados dependen de la carga de trabajo. Para desarrollar software con Linux y CUDA destinado a centros de datos, Spark tiene ventaja.
+
+## Qué compraría
+Para casa elegiría el Mac Studio M5 Max de 128 GB con SSD de al menos 2 TB, empezando por GPT-OSS 120B. El M5 Max ofrece hasta 614 GB/s; las mediciones de arriba corresponden al M4 Max. Para fotos empezaría con Gemma. Un modelo grande a la vez y un contexto moderado.
+Si mi trabajo principal fuera desarrollar para CUDA, elegiría Spark. En casa, lo importante es que toda la familia quiera usar la IA.
+
+Las cifras, frente a frente
+Ancho de banda de memoria
+DGX Spark: 273 GB/s
+
+Mac Studio M4 Max: 546 GB/s
+
+GPT-OSS 120B · Respuesta completa
+DGX Spark: 41.2 tok/s
+
+Mac Studio M4 Max: 48.29 tok/s
+
+Qwen 3.8 Flash Next · Respuesta completa
+DGX Spark: 23.36 tok/s
+
+Mac Studio M4 Max: 26.56 tok/s
+
+Compare la longitud de entrada (segundos hasta el primer token de salida)
+2,048 tokens de entrada
+GPT-OSS 120B
+DGX Spark: 1.29 s
+
+Mac Studio M4 Max: 2.17 s
+
+Qwen 3.8 Flash Next
+DGX Spark: 2.34 s
+
+Mac Studio M4 Max: 3.41 s
+
+8,192 tokens de entrada
+GPT-OSS 120B
+DGX Spark: 4.64 s
+
+Mac Studio M4 Max: 9.14 s
+
+Qwen 3.8 Flash Next
+DGX Spark: 8.75 s
+
+Mac Studio M4 Max: 14.31 s
+
+Barras largas indican más ancho de banda o salida por segundo; en espera, cuanto más corta mejor. Fuente: AIMultiple, noviembre de 2026; prueba de informes, no del M5 Max.
+
+## Fuentes
+
+- AIMultiple – workstation benchmark and methodology (November 2026): https://aimultiple.com/dgx-spark-alternatives
+- NVIDIA – DGX Spark hardware specifications: https://docs.nvidia.com/dgx/dgx-spark/hardware.html
+- Apple – Mac Studio (2025) technical specifications: https://support.apple.com/en-us/122211
+- Apple – current Mac Studio technical specifications: https://www.apple.com/mac-studio/specs/
+- Ollama – Qwen3.8-Flash-Next: https://ollama.com/library/qwen3.8-flash-next
+- GPT-OSS 120B: https://ollama.com/library/gpt-oss:120b
+- Gemma 3 27B: https://ollama.com/library/gemma3:27b
+- Devstral 24B: https://ollama.com/library/devstral:24b
+- Llama 3.3 70B: https://ollama.com/library/llama3.3:70b
+- Qwen 3.8 Flash Next: https://huggingface.co/vultr/Qwen3.8-Flash-Next-GGUF
+
+
+---
+
+# El día que generamos la clave raíz del DNS
+
+Ocho segundos en el registro y 35 páginas de instrucciones. Lo que hice en la primera ceremonia y lo que todavía aplico como ingeniero y CEO.
+
+Por Mehmet Akcin, 12 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/
+
+Hay dos líneas en el registro del 16 de junio de 2010 que quiero mostrarles. A las 21:19:16 UTC la máquina empezó a generar un par de claves. A las 21:19:24 confirmó que había terminado.
+
+Ocho segundos. El guion que seguimos tiene 35 páginas.
+
+Ese día yo estaba en Culpeper, Virginia. En la primera página, al lado de mi nombre, aparecen las letras CA. Significan Ceremony Administrator. Me correspondió dirigir la primera ceremonia de ICANN para generar la clave de firma de claves (KSK) que se usaría en producción en la raíz del DNS.
+
+Culpeper, Virginia, 16 de junio de 2010. Soy el de camisa roja y corbata negra, en la mesa del frente.
+
+## Cómo llegué a esa sala
+
+Cuando entré a ICANN en 2006, L-root, uno de los 13 servidores raíz del DNS, operaba desde un solo lugar. Formé parte del equipo que desplegó anycast por primera vez en L-root. Empezamos con Los Ángeles y Miami. Podíamos responder desde dos ciudades a consultas dirigidas a la misma dirección IP. Si una sede quedaba fuera de servicio, el tráfico podía llegar a la otra.
+
+En marzo de 2013, Joe Abley documentó 273 nodos en 143 ubicaciones. Ese año salí de ICANN.
+
+Anycast nos ayudó a hacerle llegar una respuesta al usuario. DNSSEC abordaba otra pregunta. ¿Cómo podía el resolvedor comprobar que esa respuesta era auténtica?
+
+## Mi trabajo en Culpeper
+
+Fui parte del equipo original que diseñó DNSSEC para la raíz. ICANN y VeriSign trabajaron juntos con el apoyo de la NTIA del Departamento de Comercio de Estados Unidos. El 16 de junio, como administrador de la ceremonia, ejecuté los pasos que generaron la primera KSK de producción de la raíz. ICANN quedó a cargo de su custodia. Los responsables de criptografía, los testigos y los auditores supervisaron el proceso.
+
+La KSK firma el conjunto de claves públicas de la zona raíz. Otras claves firman los datos de la zona. A partir de una clave raíz de confianza, el resolvedor puede seguir la cadena de firmas y registros de delegación hasta un dominio firmado.
+
+Por eso importan los demás nombres de la primera página. Se puede ver quién era responsable de cada paso, mirar la ceremonia desde tres ángulos y comparar lo que hicimos con el guion. Dieciséis años después, cualquiera puede revisar mi trabajo.
+
+Tres días después hablé con Webrazzi en turco. El 12 de julio dirigí la segunda ceremonia en El Segundo, California. El 15 de julio se publicó el ancla de confianza de la raíz.
+
+## Del DNS a la distribución de contenido
+
+En Microsoft ayudé al equipo de DNS a mejorar la compatibilidad del servidor con los estándares del IETF. Luego quise trabajar en lo que pasa después de obtener una dirección. ¿Cómo se le entrega un archivo grande a alguien que está a miles de kilómetros? Eso me llevó a las redes de distribución de contenido y más tarde a la red global de Yahoo.
+
+## Por qué sigo programando
+
+Hoy soy CEO de EdgeUno. Llegué aquí como ingeniero. Sigo programando por las noches y los fines de semana.
+
+Puedo ver la nueva clave DNSSEC en mi servidor, pero es posible que el resolvedor de un usuario todavía tenga las claves anteriores en caché. ¿Qué pasa si empiezo a firmar solo con la nueva?
+
+Quería que la herramienta de verificación de Ferman ayudara a responder esa pregunta antes de publicar el cambio. Compara la zona propuesta con la actual y con los registros DS de la zona superior. Le pide al operador datos sobre cuánto tiempo pueden seguir en caché las claves anteriores. La decisión de retirar una clave queda en manos de una persona.
+
+Vuelvan al registro y busquen 19036. Esa era la etiqueta de la clave. Unas semanas después de esos ocho segundos en Culpeper, los operadores de DNS de todo el mundo podían usar ese número para reconocer la clave que generamos.
+
+La primera ceremonia de KSK raíz
+01. 16 junio 2010 · Culpeper
+Se generó la primera KSK raíz de producción con testigos.
+
+02. 12 julio · El Segundo
+La segunda ceremonia tuvo lugar en California.
+
+03. 15 julio · Ancla de confianza
+Se publicó el ancla de confianza raíz para resolutores validadores.
+
+## Fuentes
+
+- IANA · Root KSK Ceremony 1 · Recordings: https://www.iana.org/dnssec/ceremonies/1
+- ICANN · Ceremony 1 · PDF: https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf
+- IANA · kskgen · 2010-06-16: https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log
+- IANA · Root DNSSEC Launch Status Updates: https://www.iana.org/archive/root-dnssec-launch/launch-status-updates
+- IANA · Root KSK Ceremony 2: https://www.iana.org/dnssec/ceremonies/2
+- Webrazzi · Mehmet Akcin · 19.06.2010: https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/
+- ICANN · Update on IANA · 2007, p. 13: https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13
+- J. Abley · L-Root Anycast Node Identification · March 2013: https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3
+- Ferman · DNSSEC: https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks
+- IETF · RFC 7583 · DNSSEC Key Rollover Timing Considerations: https://www.rfc-editor.org/rfc/rfc7583.html
+- ICANN 37 · Root DNSSEC Design Team · Nairobi, 2010, p. 49: https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49
+- RFC 7108 · L-Root Anycast Nodes: https://www.rfc-editor.org/rfc/rfc7108.html
+
+
+---
+
+# DEHA: un juego de lógica que hice para poner a pensar a mis hijos
+
+Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.
+
+Por Mehmet Akcin, 12 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/
+
+Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego que trata justo de eso. No pide nada más allá de las cuentas de todos los días, y cada acertijo tiene dos pistas y un botón para saltarlo.
+
+Jugar DEHA
+
+## Qué trae
+
+La historia avanza en cuatro capítulos. Una estación de investigación en una isla remota deja de responder después de una tormenta. Llegas, la pones a funcionar, rescatas al equipo y luego descubres algo que sigue corriendo en su viejo archivo virtual. Cada capítulo tiene cinco acertijos, y cada uno cumple una función en la historia:
+
+- Descubrimiento. Un faro que parpadea siguiendo un patrón numérico, una nota con una palabra escondida y un tablero de interruptores donde hay que prender una luz sin disparar la alarma.
+
+- Reconstrucción. Un vehículo explorador que hay que guiar por un laberinto con pocos movimientos, unas cajas de suministros mal etiquetadas y una máquina cuya regla hay que deducir a partir de ejemplos.
+
+- Rescate. Reunir la mayor cantidad de energía sin pasarse de peso ni de presupuesto, un mapa de estrellas que se arma con pistas numéricas y cuatro personas que deben cruzar un puente a oscuras con una sola linterna.
+
+- Afterimage. Interruptores binarios, seguir a mano un programa corto, encontrar el único bit que cambió en una cuadrícula y un tablero de luces donde cada toque también cambia a sus vecinas.
+
+## Hecho para pensar, no para calificar
+
+Algunas decisiones pesan más que los acertijos mismos.
+
+- Equivocarse no te saca del juego. El juego dice “todavía no” y te invita a probar otro camino. Muchos acertijos muestran lecturas en vivo, así que puedes experimentar y ver qué cambia.
+
+- Las pistas llegan de a una. La primera orienta; la segunda casi la da. Usarlas está bien.
+
+- Puntos por pensar, no por la velocidad. Cada acertijo vale hasta 100 puntos. Las pistas y los intentos fallidos repetidos cuestan un poco; el tiempo no cuesta nada.
+
+- Adivinar no sirve. Si el juego ve respuestas a toda velocidad, o a alguien probando las opciones una por una, reinicia el acertijo, da una pausa corta para pensar y sugiere una mejor forma de entrarle, según el tipo de acertijo.
+
+- Un premio para reclamar con mamá o papá. Quien termina un capítulo con 300 de 500 puntos o más recibe un código Oro, Plata o Bronce. Los papás pueden verificar el código en la primera pantalla del juego, así que no se puede inventar. Cuál es el premio lo decides tú. Si no alcanza, el capítulo se puede volver a jugar.
+
+- Sin reloj ni tabla de posiciones. La velocidad no es pensar. Algunos de los mejores momentos son una pausa larga antes de que todo encaje.
+
+- Un balance honesto. Al final ves qué acertijos resolviste solo, cuáles con pistas y cuáles saltaste, agrupados por tipo de pensamiento. Dice con claridad que no es una prueba de coeficiente intelectual.
+
+- Tema para conversar. El balance cierra con unas preguntas para hablar en la mesa: qué acertijo te cambió la forma de pensar y qué intentarías distinto la próxima vez.
+
+## Por qué el nombre
+
+Deha significa genio en turco: una mente brillante. Acompaña a mis otros proyectos, que también toman su nombre del turco. El nombre no es una etiqueta para quien juega. Es un recordatorio de que pensar con claridad se construye un problema a la vez.
+
+## Seguro para que lo usen los niños
+
+DEHA es una sola página web. No hace solicitudes a la red, no carga nada de otros sitios, no guarda nada y no pide registro. La consola de abajo parece una terminal de hacker, pero es parte del juego y no puede tocar nada por fuera de él. Además, la página tiene una política de seguridad estricta, así que el navegador solo ejecuta el código del propio juego. Si descargas el balance, es un archivo de texto que se crea en tu propio dispositivo.
+
+Si tus hijos lo prueban, me encantaría saber qué acertijo los atrapó.
+
+Jugar DEHA
+
+Cuatro capítulos · cinco acertijos cada uno
+01. Descubrimiento
+Patrones, palabras ocultas e interruptores.
+
+02. Reconstrucción
+Planear rutas, deducir etiquetas y reglas.
+
+03. Rescate
+Presupuestos, mapas estelares y planificación.
+
+04. Imagen residual
+Binario, seguimiento de código y lógica.
+
+## Fuentes
+
+- Play DEHA: https://mehmet.akcin.net/games/deha/
+
+
+---
+
+# Kalkan y la caja de herramientas que he guardado por años
+
+Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.
+
+Por Mehmet Akcin, 12 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/
+
+Todo el que ha administrado servidores por un tiempo tiene esa carpeta: los scripts que copias en cada máquina nueva antes de confiar en ella. La mía ha crecido durante muchos años de operar redes y servidores. Algo es ingenioso, casi todo es aburrido, y cada pieza existe porque algo se dañó alguna vez.
+
+Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva. En mi página principal puedes ver dónde va cada una en el camino de una solicitud.
+
+## Por qué el nombre
+
+Kalkan significa escudo en turco. Un escudo no gana nada por sí solo. Recibe el primer golpe para que la persona que está detrás pueda seguir trabajando. Kalkan cierra las puertas fáciles de un servidor antes de que alguien intente abrirlas.
+
+## Qué hace
+
+- Mira. kalkan audit lee la configuración que tu servidor SSH está usando de verdad, revisa si hay un firewall activo y te dice qué necesita atención. Solo lee y no cambia nada.
+
+- Planea. Eliges un perfil: balanceado, estricto o tu propia configuración en un archivo JSON pequeño. Kalkan escribe exactamente qué cambiaría. Si le das las redes desde las que administras tus servidores, el plan incluye una regla de firewall para que solo esas redes lleguen al SSH.
+
+- Solo cambia cosas cuando estás en la consola. Para aplicar necesita root, una aprobación explícita y tu confirmación de que tienes una consola que no depende de SSH. Kalkan hace copia de la configuración de SSH, revisa la nueva con sshd antes de escribirla y nunca reinicia SSH por ti. Revertir es un solo comando.
+
+## Por qué es tan cuidadosa
+
+La forma más rápida de perder un servidor es endurecer el SSH desde una sesión de SSH. Es un error clásico, y una herramienta de endurecimiento que lo facilite es peor que no tener ninguna. Por eso Kalkan está pensada para no dejarte por fuera. No toca el inicio de sesión keyboard-interactive, porque muchas veces así funciona la autenticación multifactor. Guarda su configuración en un solo bloque bien marcado al inicio del archivo, para que puedas verla y quitarla. Y te dice claramente qué no revisa, en vez de darte un puntaje que parece más seguro de lo que es.
+
+La regla de firewall funciona igual. Va en su propia tabla, no toca tus reglas actuales, dura hasta el próximo reinicio y solo el propio recibo de Kalkan permite quitar esa tabla.
+
+## ¿Está lista para los computadores cuánticos?
+
+Kalkan no hace criptografía ni abre conexiones de red, así que no tiene nada que un computador cuántico pueda romper. Lo que todavía no hace es revisar si tu servidor SSH ofrece intercambio de claves poscuántico, como mlkem768x25519-sha256 en las versiones recientes de OpenSSH. Ese es el próximo chequeo que voy a agregar.
+
+## Pruébala
+
+git clone https://github.com/mhmtkcn/kalkan
+cd kalkan && go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit
+La última línea solo lee. Kalkan está pensada para Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD y OpenBSD, y tiene licencia Apache-2.0 en github.com/mhmtkcn/kalkan. La versión 0.1 es experimental y todavía no ha pasado una prueba completa en todos esos sistemas, así que córrela primero en una copia de un servidor.
+
+Esa es la idea de publicar todo esto. Si alguna te ahorra un fin de semana, valió la pena. Si algo se daña, o tienes un script propio que merece ser una herramienta, abre un issue o búscame en X o en LinkedIn.
+
+Un proceso de endurecimiento más seguro
+01. Auditar
+Lee la configuración de SSH y firewall sin cambios.
+
+02. Planear
+Genera un plan revisable antes de aplicar.
+
+03. Aprobar
+Requiere aprobación explícita y consola independiente.
+
+04. Validar y revertir
+Respalda, valida y conserva una forma de revertir.
+
+## Fuentes
+
+- Kalkan on GitHub: https://github.com/mhmtkcn/kalkan
+- OpenBSD manual: sshd_config, including Match blocks and authentication options: https://man.openbsd.org/sshd_config
+- nftables, the Linux packet filtering framework: https://netfilter.org/projects/nftables/
+- OpenBSD manual: pf.conf: https://man.openbsd.org/pf.conf
+- CIS Benchmarks, OS-specific hardening guidance: https://www.cisecurity.org/cis-benchmarks
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# piri: Infrapedia vuelve, construida al revés
+
+Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.
+
+Por Mehmet Akcin, 12 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/
+
+## En pocas palabras
+
+- Qué es. piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.
+
+- Por qué existe. Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.
+
+- Qué cambia. Sin necesidad de cuenta, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.
+
+- Cómo se mantiene al día. Los datos de infraestructura se actualizan cada semana, y el mapa incorpora los nuevos sismos y tormentas cada 30 minutos, siempre revisados antes de publicarse. El mapa en sí son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.
+
+- Lista para la era poscuántica. Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.
+
+Abrir piri Gratis · sin registro · código en GitHub
+
+Si le preguntas a la mayoría de la gente dónde está internet, señala hacia arriba, a “la nube”. En realidad está abajo: en cables tendidos en el fondo del océano, en edificios llenos de servidores junto a las autopistas y en salas donde cientos de redes se conectan al mismo switch para intercambiar tráfico. Dónde está cada cosa decide qué tan rápido carga una página, cuánto cuesta el ancho de banda y qué se rompe cuando un barco arrastra el ancla.
+
+Pasé buena parte de mi carrera en esos edificios y sobre esos cables, y siempre quise un solo mapa que lo mostrara todo junto.
+
+## De dónde viene Infrapedia
+
+Por eso fundé Infrapedia. La meta era un atlas de las redes y los centros de datos del mundo, la referencia que la industria pedía una y otra vez. Lo presenté en el IX Fórum de São Paulo en 2019 y de nuevo en 2022, y la respuesta me confirmó que la necesidad era real.
+
+Construirlo también me enseñó otra cosa: un atlas de infraestructura que curas tú mismo es una carga pesada. Alguien tiene que juntar los datos, revisarlos, guardarlos, mantener funcionando los accesos y los permisos, y perseguir a cada operador cuya red cambió el mes pasado. El mapa es lo fácil. El trabajo de verdad es mantenerlo.
+
+## Un enfoque muy distinto
+
+piri es mi regreso a la misma idea, pero construida al revés. En lugar de recolectar y curar los datos yo mismo, piri se apoya en fuentes que la industria ya mantiene al día:
+
+- PeeringDB para centros de datos y puntos de intercambio. Las redes mantienen ahí sus propios registros porque de eso depende su peering, así que los datos están más frescos de lo que podría lograr cualquier equipo externo.
+
+- El Submarine Cable Map de TeleGeography para los cables submarinos y las estaciones donde llegan a tierra.
+
+- AfTerFibre para la fibra terrestre en África. Steve Song mantiene vivo este mapa comunitario desde 2011 y lo comparte con una licencia abierta.
+
+Un pequeño script en Python descarga las tres fuentes, las limpia y genera unos cuantos archivos de mapa. Una tarea programada en GitHub lo ejecuta cada semana. El mapa es una sola página que lee esos archivos, así que no necesita base de datos ni cuenta. Hoy lo acompañan dos piezas pequeñas: una tarea que trae sismos y eventos naturales cada 30 minutos y un inicio de sesión opcional para funciones que más adelante lo van a necesitar. Si yo desapareciera mañana, cualquiera podría bifurcar el repositorio y seguir.
+
+Ese era el intercambio que buscaba: menos control sobre los datos, mucho menos mantenimiento y un mapa que se mantiene al día sin mí.
+
+## Qué puedes hacer
+
+- Buscar cualquier cosa. Escribe un cable, un punto de intercambio, un centro de datos, un operador o una ciudad, y el mapa vuela hasta ahí.
+
+- Seguir un cable. Haz clic en uno para iluminar toda su ruta y ver su longitud, el año en que entró en servicio y, cuando se ha hecho público, quiénes son sus dueños. Por ahora, 40 cables tienen dueños identificados.
+
+- Seguir la fibra por tierra. En África, haz clic en una ruta de fibra para ver quién la opera y desde cuándo funciona. Las rutas planeadas o en construcción aparecen punteadas.
+
+- Ver qué llega a cada lugar. Haz clic en una estación de aterrizaje y se iluminan todos los cables que llegan ahí.
+
+- Mirar dentro de un punto de intercambio. Haz clic en uno para ver cuántas redes tiene, con líneas trazadas hasta cada centro de datos al que llega. DE-CIX Frankfurt, por ejemplo, muestra 1.020 redes repartidas en 26 edificios.
+
+- Ver el tamaño de un vistazo. Los centros de datos y los puntos de intercambio se dibujan más grandes cuantas más redes tienen, así que los lugares que de verdad importan resaltan solos.
+
+- Girar el mundo. piri se abre como un globo. Puedes cambiar a un mapa plano, a una perspectiva inclinada, a las imágenes Blue Marble de la NASA o al relieve, cada uno con mapa base de día o de noche. En 23 ciudades puedes acercarte hasta ver los edificios en 3D.
+
+- Ver qué está haciendo la naturaleza. Activa las capas de Tierra y espacio para ver sismos, tormentas, incendios forestales, inundaciones y volcanes recientes junto a los cables y edificios que podrían afectar. Vienen apagadas para que el mapa siga siendo rápido.
+
+- Mirar hacia arriba. Activa los satélites para ver dónde está ahora el catálogo activo, y luego limítalo a Starlink, OneWeb, Amazon Kuiper o Iridium, o filtra por operador, tipo de hardware y año de lanzamiento.
+
+- Buscar una red. Escribe un número de AS como AS13335, o un nombre como Cloudflare, y verás dónde aparece esa red: los centros de datos y puntos de intercambio que declara, resaltados en el mapa. Abre un punto de intercambio para ver quién está conectado, o elige un país para ver un perfil rápido.
+
+## Poscuántico por defecto
+
+Como todo lo que estoy publicando, piri está listo para la era poscuántica. El sitio se sirve por TLS 1.3 con X25519 + ML-KEM-768, el intercambio de claves híbrido que impide que el tráfico grabado hoy se descifre mañana con una computadora cuántica. La biblioteca del mapa se sirve desde el propio piri y no desde una CDN, y el mapa base viene de OpenFreeMap, que usa el mismo intercambio de claves. Una política de seguridad estricta impide que la página se conecte a cualquier otro lugar, así que una dependencia nueva no puede colar en silencio una conexión que no sea poscuántica. Puedes comprobarlo tú mismo con PQ Ready. Las imágenes Blue Marble, el relieve y los datos de sismos y tormentas también se copian a piri de antemano, así que activarlos no suma ninguna conexión nueva.
+
+Lo que todavía no es poscuántico es la firma del certificado. Eso tiene que esperar a que las autoridades de certificación públicas emitan certificados poscuánticos.
+
+## Por qué “piri”
+
+El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1513 reunía cartas de muchas fuentes, algunas ya antiguas en su época, en una sola imagen de las costas en las que confiaban los navegantes. piri hace algo parecido con las costas de internet.
+
+## Lo que todavía no hace
+
+- Fibra terrestre fuera de África. Los cables bajo el mar están bien mapeados. Los que van bajo las carreteras, en su mayoría no, al menos en datos abiertos. África es la excepción, gracias a AfTerFibre. Iré sumando otras regiones a medida que aparezcan datos abiertos, y aun así la fibra terrestre siempre será más incompleta que la capa submarina.
+
+- Ubicación exacta de los puntos de intercambio. PeeringDB lista los edificios a los que llega un punto de intercambio, no un punto en el mapa. piri ubica cada uno en su edificio más céntrico. Para los que no listan ningún edificio, usa el centro de datos con más redes de su ciudad y marca la ubicación como aproximada.
+
+- Uso comercial de los datos de cables. TeleGeography comparte su mapa de cables con una licencia no comercial, así que la capa de cables de piri lleva las mismas condiciones.
+
+## Qué ha cambiado
+
+Aquí están las tres últimas versiones. Todas las anteriores están en el registro de cambios en GitHub (en inglés).
+
+- 1.1.5, 21 de diciembre de 2026. piri sigue funcionando cuando falla algo de lo que depende. Si no carga el mapa base, los cables, los sitios y la búsqueda aparecen sobre un fondo liso con una nota. Sin WebGL, el menú explica por qué el mapa no arranca. Los valores de enlace que no sirven se quitan de la dirección.
+
+- 1.1.4, 20 de diciembre de 2026. piri ahora se abre con el tema Día y el mapa plano, ajustado para que todo el mundo quepa en la ventana. El tema o la vista que elegiste antes sigue mandando.
+
+- 1.1.3, 20 de diciembre de 2026. piri tiene un logo nuevo: una «p» cuyo aro es el núcleo de un cable. Los botones seleccionados (Día y Noche, las vistas del mapa y las pestañas de la lista) ahora se ven igual. En el móvil el botón de minimizar apunta hacia abajo, y las casillas y el cursor de texto usan el verde azulado de piri.
+
+## Créditos de los datos
+
+piri existe porque otras personas comparten sus datos. Los centros de datos, los puntos de intercambio y la búsqueda de redes vienen de PeeringDB, según su política de uso aceptable, y los mantienen al día las propias redes. Los cables submarinos y las estaciones de aterrizaje son © TeleGeography, compartidos con licencia CC BY-NC-SA 3.0; por eso piri no es comercial. La fibra terrestre en África es © de los colaboradores de AfTerFibre, con licencia CC BY 4.0. El mapa base es de OpenFreeMap, © OpenMapTiles y © colaboradores de OpenStreetMap. Las imágenes son el Blue Marble de la NASA, vía NASA Earth Observatory y NASA GIBS; el relieve es de Mapterhorn y sus colaboradores; los sismos, del USGS, y los eventos naturales, de NASA EONET. La propiedad de 12 cables proviene de anuncios públicos de Google Cloud, Meta Engineering, Telxius, Seaborn Networks y Global Cloud Xchange. La propiedad de los cables también viene de los colaboradores de Wikidata (CC0). Las posiciones de los satélites se estiman con datos de CelesTrak; los operadores y el hardware vienen del GCAT de Jonathan McDowell (CC BY 4.0). La lista completa, con las fuentes que solo se usan al activarlas, está en la página de créditos de piri. Gracias a todos.
+
+Si ves algo mal en el mapa, lo mejor casi siempre es corregirlo en la fuente. Actualiza el registro en PeeringDB y piri toma el cambio a la semana siguiente.
+
+Cómo se arma piri cada semana
+01. Recolectar
+Descarga centros de datos y puntos de intercambio de PeeringDB, cables y estaciones de aterrizaje de TeleGeography, y la fibra africana de AfTerFibre.
+
+02. Limpiar
+Une los tramos de cada cable, ubica cada punto de intercambio en su edificio más céntrico y descarta los registros sin ubicación.
+
+03. Publicar
+Genera archivos de mapa simples y los sube al repositorio; una tarea semanal en GitHub lo repite sola.
+
+04. Explorar
+El mapa carga esos archivos por TLS poscuántico. Sin necesidad de cuenta.
+
+## Fuentes
+
+- piri, the live map: https://piri.akcin.net
+- piri source code on GitHub: https://github.com/mhmtkcn/piri
+- PeeringDB, the interconnection database: https://www.peeringdb.com
+- TeleGeography, Submarine Cable Map: https://www.submarinecablemap.com
+- AfTerFibre, African terrestrial fibre map: https://afterfibre.opentelecomdata.org
+- PQ Ready report for piri.akcin.net: https://pq.akcin.net/?d=piri.akcin.net
+- piri changelog: https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md
+- piri data credits: https://piri.akcin.net/web/credits.html
+- NASA GIBS, Blue Marble imagery: https://www.earthdata.nasa.gov/gibs
+- Mapterhorn terrain attribution: https://mapterhorn.com/attribution/
+- USGS earthquake feeds: https://earthquake.usgs.gov/
+- NASA EONET natural events: https://eonet.gsfc.nasa.gov/
+- OpenFreeMap base map: https://openfreemap.org/
+- IX Fórum 13 (2019), Infrapedia talk: https://forum.ix.br/2019/
+- IX Fórum 16 (2022), Infrapedia talk slides: https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf
+
+
+---
+
+# De Bekchi a DeviceHawk
+
+Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
+
+Por Mehmet Akcin, 11 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/
+
+¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.
+
+Visita devicehawk.app
+
+Prueba la demo interactiva. Explora una casa con 24 dispositivos y descubre cuáles son los tres que necesitan atención. La demo usa datos de ejemplo y no analiza tu red Wi-Fi.
+
+## Ver cómo funciona
+
+- Elige un dispositivo. Ábrelo en el panel y compara el modelo con el que aparece en la configuración del televisor.
+- Ponle un nombre. Cuando sepas cuál es, elige Identify device y guárdalo como “Televisor de la sala”.
+- Guarda la versión. Copia la versión exacta del software que aparece en el televisor. También puedes guardar el enlace HTTPS del fabricante.
+- Vuelve a revisar. Elige Scan Now para crear otro informe. Si ves un aviso, compara el modelo y la versión antes de actualizar.
+
+Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.
+
+DeviceHawk compara los datos disponibles con los registros recientes y modificados de NVD y el catálogo de vulnerabilidades explotadas de CISA. Algunos equipos no comparten suficiente información. Un informe sin avisos no garantiza que todo esté seguro.
+
+Archivo de Bekchi 0.25.0 (retirado)
+
+## En pocas palabras
+
+- Qué es. Bekchi es una app gratuita para Mac que revisa cada aparato conectado a la red de tu casa, desde el televisor y las cámaras hasta los enchufes inteligentes, los parlantes y la nevera, y te dice en palabras sencillas qué es inseguro y cómo arreglarlo.
+
+- Qué busca. Fallas que los atacantes están usando ahora mismo, puertas abiertas peligrosas como Telnet o la depuración de Android, contraseñas de fábrica si se lo pides, actualizaciones de firmware pendientes y televisores que reportan lo que ves.
+
+- Cómo lo sabe. Cuando el aparato lo permite, lee el modelo y la versión exacta de su firmware, y luego revisa los registros oficiales de vulnerabilidades para esa versión. Así hay menos falsas alarmas.
+
+- Los resultados se quedan en tu Mac. Sin cuenta, sin nube, sin registrarte en nada.
+
+- Gratis, pero no de código abierto. A diferencia de mis otras herramientas, esta es por ahora de código cerrado, mientras trabajo en una versión para el App Store.
+
+Hoy en una casa cualquiera hay decenas de cosas conectadas al wifi. La mayoría se configuró una vez y nunca más se actualizó. La cámara del garaje sigue con la contraseña que traía de fábrica, el televisor le manda en silencio a una empresa de publicidad lo que ves, y el router quizás tiene una falla que ya se está usando en ataques. Todo eso está en la misma red que tu portátil y los iPads de tus hijos. Y no ves nada de eso.
+
+Quería algo que revisara todos los días y me avisara como me gustaría que me avisara un ingeniero de seguridad: qué aparato, qué pasa, qué tan grave es y exactamente qué ajuste cambiar. Primero busqué. Fing es bueno para listar aparatos, y algunas apps más nuevas agregan un puntaje de seguridad. Ninguna de las que revisé dice comparar el firmware real de cada aparato con las fallas que se están explotando esta semana, y ninguna menciona la preparación poscuántica. Así que hice Bekchi.
+
+## Por qué el nombre
+
+Bekçi es la palabra turca para el sereno, el vigilante nocturno. En las ciudades otomanas, y todavía hoy en los barrios de Turquía, el bekçi recorre las calles de noche para que los demás puedan dormir. No te arregla la puerta. Te avisa que quedó abierta. Ese es el trabajo.
+
+## Qué revisa
+
+- Quién está en tu red. Recorre la red, escucha los nombres que los aparatos anuncian de sí mismos y busca el fabricante de cada uno.
+
+- Qué es exactamente cada aparato. Muchos te dicen su modelo y su firmware si les preguntas con buenos modales, entre ellos Roku, Chromecast, Sonos, Philips Hue, televisores Samsung y Sony, Apple TV, los enchufes Shelly y Kasa, las impresoras de red y cada nodo eero. Bekchi solo lee. Nunca inicia sesión ni cambia nada.
+
+- Fallas conocidas en esa versión exacta. Consulta la base de datos de vulnerabilidades del NIST, los registros oficiales de CVE, la base de datos de vulnerabilidades de la Unión Europea y las listas de Estados Unidos y la UE de fallas que se están explotando ahora. Si una falla se corrigió antes del firmware que tienes, Bekchi la oculta en vez de asustarte.
+
+- Puertas abiertas. Telnet, depuración de Android, cámaras que transmiten sin contraseña, páginas de administración por HTTP sin cifrar y puertos que tu router abrió a internet sin preguntarte.
+
+- Privacidad. Si quieres, con qué empresas habla cada aparato, incluidos los servicios que usan los televisores inteligentes para reportar lo que hay en pantalla, con el ajuste que lo apaga.
+
+El panel se abre en tu navegador, ordena lo que necesita atención y muestra cómo arreglar cada cosa. Ve marcando en la lista de arreglos lo que ya hiciste, y el siguiente escaneo confirma que de verdad quedó resuelto. Con un clic sacas un informe de seguridad de tu casa para imprimir o guardar en PDF. También revisa la configuración de tu wifi y tus aparatos de casa inteligente con Matter y Thread.
+
+## Lo que no puede hacer
+
+Un escaneo de red solo ve lo que el aparato le muestra a la red. Muchísimos electrodomésticos no publican ninguna información de vulnerabilidades, así que un resultado limpio quiere decir que no se conoce nada, no que no haya nada. Actualizar el firmware sigue siendo la mejor defensa. Además, esta es una versión temprana. La probé en la red de mi casa y sé que habrá cosas por corregir a medida que más hogares la usen.
+
+## ¿Está lista para las computadoras cuánticas?
+
+Para las conexiones que Bekchi hace por su cuenta, sí, y viene activado. Cuando consulta los modelos de tus aparatos, solo acepta TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que lo que envía no se puede grabar hoy y descifrar después. Si una base de datos no lo soporta, Bekchi te lo dice y tú decides. También revisa cada aparato de tu red y te muestra cuáles siguen usando cifrado clásico.
+
+Las actualizaciones van firmadas con ML-DSA-65, el estándar de firma poscuántica (FIPS 204). La app solo instala una versión firmada con la llave propia de Bekchi, así que si alguien alterara el archivo de este sitio, la actualización se rechazaría. Lo único que falta: la app no está firmada por Apple hasta que configure la cuenta de desarrollador.
+
+## Cómo instalarla
+
+No hay que instalar nada más: Bekchi trae su propio Python.
+
+- Descomprime la descarga y arrastra Bekchi a Aplicaciones.
+
+- La primera vez que la abras, macOS la va a bloquear porque todavía no está firmada. Ve a Configuración del Sistema › Privacidad y seguridad y haz clic en Abrir de todas formas. Si después macOS pregunta por python3.13, apruébalo igual: es el Python que trae Bekchi.
+
+- Haz clic en Permitir cuando macOS pregunte por los dispositivos de tu red local, y luego en Scan now.
+
+Las actualizaciones llegan solas. Cada vez que abres Bekchi, después de cada escaneo y al iniciar sesión, revisa este sitio por si hay una versión nueva. Si la hay, el panel muestra Update now: con un clic la descarga, verifica el checksum, la reemplaza en su lugar y vuelve a abrir la app. Sin ir al sitio web ni borrar archivos. Si prefieres que se instalen solas, escribe bekchi config --auto-update on.
+
+## Qué hay de nuevo
+
+0.25.0 (12 de diciembre de 2026)
+
+- Adiós a la Terminal. Cambia el nombre de un aparato, márcalo como revisado u oculta una vulnerabilidad que no aplica, todo desde el panel del aparato.
+
+- Ajustes dentro de la app. Activa los escaneos diarios, los avisos de aparatos nuevos y las actualizaciones automáticas con un clic.
+
+- Un primer uso más amable. El primer escaneo muestra qué está haciendo y por qué macOS pide acceso a tu red local. Si un escaneo falla, ves una frase clara y un botón para escanear de nuevo.
+
+0.24.0 (11 de diciembre de 2026)
+
+- Actualizaciones con firma poscuántica. Cada versión va firmada con ML-DSA-65 (FIPS 204), y Bekchi rechaza cualquier actualización que no esté firmada con su propia llave.
+
+- Lista de arreglos. Ve marcando lo que ya arreglaste. El siguiente escaneo confirma cada cosa o te avisa que sigue ahí.
+
+- Informe de seguridad de tu casa. Con un clic sacas un informe limpio para imprimir o guardar en PDF.
+
+- Más aparatos dicen su versión. Los enchufes Kasa, los televisores Sony y las impresoras de red ya informan su modelo y firmware exactos, y Bekchi te muestra cuándo eero tiene una actualización pendiente para cada nodo.
+
+0.23.1
+
+- Se arregló un cierre inesperado de bekchi update en Macs que también tenían una copia de desarrollo del código.
+
+Bekchi es gratis para usar en redes que sean tuyas o que tengas permiso de revisar. Se entrega tal como está, sin garantía, y las condiciones completas están en la licencia. Me encantaría saber qué encuentra en tu red y en qué se equivoca. Me encuentras en X o en LinkedIn.
+
+Conoce los dispositivos de tu Wi-Fi.
+Dispositivo
+Televisor de la sala
+
+Modelo
+Compara la etiqueta del televisor.
+
+Versión
+Revisa el menú de configuración.
+
+## Fuentes
+
+- CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- NIST, National Vulnerability Database: https://nvd.nist.gov
+- CVE Program, official CVE records: https://www.cve.org
+- ENISA, European Vulnerability Database: https://euvd.enisa.europa.eu
+- FIRST, Exploit Prediction Scoring System (EPSS): https://www.first.org/epss/
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?
+
+Mapeé los cables submarinos que llegan a América Latina y los 665 data centers de interconexión. São Paulo es la puerta de entrada, el Pacífico se queda corto y la capacidad podría más que duplicarse a 2031.
+
+Por Mehmet Akcin, 11 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/
+
+## En pocas palabras
+
+- Casi todo el internet de la región llega por el mar. Mapeé 31 cables submarinos que llegan a América Latina, y salen a tierra en una lista sorprendentemente corta de playas.
+
+- São Paulo es la puerta de entrada. Siete cables en servicio llegan a su costa, a poca distancia del data center más conectado de América Latina. Fortaleza tiene todavía más llegadas. La costa del Pacífico tiene muchas menos.
+
+- Los data centers siguen a los cables. De los 665 data centers de interconexión registrados en PeeringDB, 370 están en Brasil, y un solo edificio cerca de São Paulo tiene 604 redes.
+
+- Los próximos cinco años podrían más que duplicar la capacidad de la región. Mi estimación aproximada es de 1,4 GW hoy y de 3,5 a 4 GW en 2031. Lo que define si pasa es la energía, no la demanda.
+
+Cuando la gente se imagina el internet, se imagina algo que no pesa. En América Latina es muy físico. Llega por un puñado de playas, en cables del grosor de una manguera de jardín, y vive en unas pocas decenas de edificios cerca de esas playas. Dónde llegan esos cables y dónde están esos edificios define qué tan rápido carga una página en Lima, cuánto cuesta un gigabit en Bogotá y qué pasa cuando un barco arrastra su ancla frente a la costa de Chile.
+
+Así que puse las dos cosas en un solo mapa: los cables submarinos y todos los data centers de interconexión de la región.
+
+Cables submarinos que llegan a América Latina y 665 data centers de interconexión, según las redes presentes en cada uno. Las rutas de los cables son aproximadas. Fuentes: Submarine Cable Map de TeleGeography y PeeringDB, diciembre de 2026.
+
+Una aclaración sobre el mapa. La lista de cables y los puntos de llegada vienen del Submarine Cable Map de TeleGeography. Tracé cada cable por mar abierto entre sus puntos de llegada reales, así que las rutas se parecen mucho, pero no son exactamente, a los trazados reales. "Redes presentes" es el conteo de PeeringDB para cada data center, reportado por los mismos operadores, así que es un piso, no un techo.
+
+## São Paulo es la puerta de entrada
+
+Siete cables en servicio llegan a la costa de São Paulo, en Santos y Praia Grande: Seabras-1 y Monet hacia Estados Unidos, Malbec, Tannat y Firmina hacia Uruguay y Argentina, y los anillos más antiguos SAm-1 y SAC. De la playa a los data centers al occidente de la ciudad hay un trayecto corto. Por ahí entra de verdad el tráfico. Equinix SP4, en Barueri, tiene 604 redes, más que cualquier otro edificio de América Latina, y el Gran São Paulo por sí solo tiene casi tantos data centers como toda Argentina.
+
+## Fortaleza es el cruce de caminos
+
+Fortaleza, en la punta nororiental de Brasil, es la ciudad con más llegadas en mi lista: nueve cables en servicio. Es el salto más corto hacia Europa (EllaLink), hacia África (SACS a Angola, SAIL a Camerún) y hacia la costa este de Estados Unidos. Una ciudad que mucha gente fuera de Brasil no sabría ubicar en el mapa se volvió uno de los puntos de interconexión más importantes del hemisferio, con Tecto, AngoNAP y Ascenty operando ahí. Al lado, en Pecém, se construye un data center de 200 MW para un solo cliente.
+
+## El Pacífico se queda corto
+
+La costa occidental cuenta otra historia. La capacidad internacional de Perú llega a Lurín, al sur de Lima, y la de Chile a Valparaíso y Arica, por un puñado de sistemas: SAm-1, SAC, Mistral y Curie, de Google. Chile tiene además su propio cable doméstico, Prat, a lo largo de la costa. Es una lista corta para dos países que suman más de 50 millones de personas y tienen mercados de nube en crecimiento. Una sola falla del lado del Pacífico pesa más que una del lado del Atlántico, y por eso importan tanto rutas nuevas como Alisios, planeado para 2028, y Halaihai, que cruzará el Pacífico.
+
+## El Caribe es un conmutador
+
+Al norte de la línea ecuatorial el mapa se vuelve una red. Cartagena, Barranquilla, Panamá y Puerto Rico están cada una sobre varios sistemas, y casi todo termina llegando a la Florida, a Boca Raton o a Hollywood. Panamá es la bisagra: los cables que llegan por el lado del Caribe cruzan el istmo por tierra para alcanzar el Pacífico. México es la excepción. Su mayor mercado de data centers, Querétaro, está tierra adentro, y buena parte de su tráfico internacional llega a Estados Unidos por tierra, no por mar.
+
+## Dónde están los data centers
+
+Cada mercado tiene uno o dos edificios que lo lideran:
+
+- Brasil: 370 instalaciones registradas, encabezadas por Equinix SP4 (604 redes), SP2 (232) y RJ2 en Río (183).
+
+- Argentina: 70, repartidas por todo el país gracias a los puntos de intercambio de CABASE en 27 ciudades. CABASE Buenos Aires tiene 159 redes.
+
+- México: 54, con Querétaro como el nuevo centro. KIO Querétaro 1 va adelante con 69 redes.
+
+- Chile: 49, de las cuales 32 están en Santiago, encabezadas por Cirion SAN1 (71).
+
+- Colombia: 24, la mayoría en Bogotá, encabezadas por Equinix BG1 (82), con Barranquilla como llegada en la costa.
+
+- Perú: 15, y el mercado pasa por Cirion LIM1 (67).
+
+## Los próximos cinco años
+
+¿Cuánta capacidad hay y cuánta viene? La respuesta honesta depende de quién cuente. JLL calcula el inventario de data centers de la región en 1.105 MW a finales de 2025, frente a 384 MW en 2019. BNEF registra unos 1.183 MW en operación. Algunos estudios que incluyen sitios privados de empresas llegan a 2,5 GW. Mi número de trabajo para hoy es de unos 1,4 GW.
+
+Para 2031, el rango más probable que veo es de 3,5 a 4 GW, entre dos veces y media y tres veces lo de hoy. Es mi propia estimación aproximada, armada con estos pronósticos:
+
+- Brasil: JLL espera que el mercado se duplique a 2030, con 660 MW ya en construcción.
+
+- México: la Asociación Mexicana de Data Centers proyecta 1.516 MW a 2030, frente a 279 MW hoy. Cuento solo una parte, porque en México lo anunciado va muy por delante de lo que realmente opera.
+
+- Chile: Colliers cuenta 367,8 MW de capacidad nueva en proyectos hasta 2031.
+
+- Colombia: más de 400 MW en proyectos, la mayoría alrededor de Bogotá.
+
+Si solo se termina lo que está en construcción, la región queda cerca de 2,5 GW. Si se construyen los campus de IA anunciados en Río, Porto Alegre, Querétaro y la Patagonia, se pueden superar los 6 GW. Las decenas de gigavatios que a veces se citan son listas de anuncios, no pronósticos.
+
+## Las preguntas que me sigo haciendo
+
+- ¿Los cables van a crecer al ritmo de los edificios? En mi lista hay ocho sistemas nuevos planeados, pero los campus de IA se están diseñando en gigavatios. Un campus de 200 MW sirve tanto como las rutas que llegan a él.
+
+- ¿Está la costa del Pacífico a una mala semana de una crisis? Chile y Perú dependen de muy pocos sistemas. Allá la redundancia no es un lujo.
+
+- ¿Quién se queda con la energía? En Querétaro y en Santiago el límite lo pone la red eléctrica, no la tierra ni la demanda. Los países que conecten más rápido los data centers a la energía se van a quedar con la próxima ola.
+
+- ¿La región va a construir o solo a alquilar? La mayor parte de la capacidad nueva se construye para unas pocas plataformas globales. La pregunta interesante es cuánta de esa capacidad va a servir a empresas y usuarios latinoamericanos.
+
+Trabajo en esto todos los días en EdgeUno, donde conectamos muchos de estos edificios, pero el mapa es más grande que cualquier empresa. Lo voy a seguir actualizando a medida que entren cables y campus. Si ves algo que me quedó mal, escríbeme por LinkedIn o X.
+
+Dónde están los centros de interconexión
+665 centros de datos de PeeringDB · diciembre 2026
+Brasil: 370
+
+Resto de América Latina: 295
+
+Datos de PeeringDB citados en el artículo; cuentan instalaciones registradas, no capacidad total.
+
+## Fuentes
+
+- TeleGeography, Submarine Cable Map: https://www.submarinecablemap.com/
+- PeeringDB, facility listings for Latin America and the Caribbean: https://www.peeringdb.com/
+- JLL via Bloomberg Línea, Latin America data center inventory 2019 to 2025: https://www.bloomberglinea.com/economia/centros-de-datos-se-expanden-a-ritmo-record-en-latinoamerica-y-estos-cuatro-paises-dominan/
+- JLL, Data Center Brasil 2026: https://www.jll.com/en-us/insights/brazil-data-center-report-shows-record-growth-in-2026
+- Mexico Business News, BNEF and MEXDC on Mexico's operating capacity: https://mexicobusiness.news/energy/news/ioa-data-center-race-depends-grid-not-generation
+- Mexico Business News, MEXDC capacity outlook to 2030: https://mexicobusiness.news/energy/news/powering-manufacturing-and-data-center-boom
+- Intelligent CIO, Colliers on Chile's 367.8 MW pipeline: https://www.intelligentcio.com/latam/?p=20083
+- Industrial Info Resources, Colombia's data center pipeline: https://www.industrialinfo.com/iirenergy/industry-news/article/colombias-us343-billion-data-center-pipeline-could-add-more-than-400-mw-in-new-capacity--364784
+- Industrial Info Resources, Latin American data center projects: https://www.industrialinfo.com/news/article/latin-american-data-center-projects-near-us200-billion--364354
+
+
+---
+
+# Hekim: una visita médica diaria para cada servidor Linux
+
+Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Poscuántico por defecto.
+
+Por Mehmet Akcin, 10 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/
+
+La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.
+
+Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim: un solo binario, sin dependencias y gratis.
+
+## Por qué el nombre
+
+Hekim significa médico en turco. El palacio otomano tenía un hekimbaşı, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.
+
+## Qué pasa en cada visita
+
+- Se pone al día. Hekim toma las entradas críticas de cve.now, que reúne la lista CVE, NVD, GitHub, OSV, el catálogo de vulnerabilidades explotadas de CISA y EPSS. También lee directamente el catálogo de CISA como segunda fuente. Luego revisa cuáles de esas entradas afectan el software instalado en ese servidor.
+
+- Trata o informa. En un servidor configurado para parchar, instala las actualizaciones de seguridad que tu distribución ya publicó, con lo que ese servidor ya tenga: apt, dnf, yum, zypper, apk o pacman. Las correcciones solo vienen de tus propios repositorios. En un servidor configurado para notificar, no instala nada.
+
+- Revisa su trabajo. Todo lo que siga pendiente, cada paquete que le pediste no tocar, cada falla crítica que tu distribución todavía no corrige y cada reinicio necesario se convierte en un pendiente abierto.
+
+- Te avisa. Los pendientes aparecen en el aviso de inicio de sesión, en un correo (solo cuando la lista cambia, para que dos revisiones al día no se vuelvan spam) y en un trap que tu herramienta de monitoreo puede convertir en alerta. Cuando todo queda resuelto, el aviso desaparece y te llega un solo correo de “todo en orden”.
+
+## Parcha, o solo avísame
+
+Parchar automáticamente tiene sus riesgos. Una actualización puede reiniciar una base de datos en el peor momento. Por eso la decisión es una sola línea por servidor: action = patch o action = notify. El instalador te lo pregunta cuando lo configuras. En un servidor que solo notifica, quien lea el aviso ejecuta sudo hekim apply y listo.
+
+Mi regla: deja que parche solo las máquinas que puedes reconstruir en minutos, y deja a una persona pendiente de todo lo que guarda datos o mueve tráfico. Los valores por defecto también son prudentes: instala solo actualizaciones de seguridad, nunca reinicia a menos que lo permitas dentro de una ventana que tú eliges, y respeta tus archivos de configuración.
+
+## Actualización: seguro por defecto (versión 1.3)
+
+Unas horas después de publicar esto cambié los valores por defecto. Recién instalado, Hekim ya no cambia nada. Revisa las fuentes y te cuenta lo que encuentra. El parcheo automático, los reinicios automáticos y las nuevas mitigaciones quedan apagados hasta que tú los enciendas, y el instalador te pide escribir “yes” antes de parchar por su cuenta.
+
+Mitigaciones, para el tiempo en que todavía no hay corrección. Si una falla se está explotando y tu distribución aún no tiene la corrección, Hekim puede cambiar un ajuste, cerrar un puerto a todos menos a tus propias redes, detener un servicio o ejecutar un comando que tú escribiste. Solo usa reglas que un usuario root escribió en ese servidor, nunca lo que diga una fuente. Nunca detiene SSH, bases de datos, DNS, enrutamiento ni servidores web, nunca bloquea el puerto 22 y nunca sobrescribe un archivo que no haya creado. Cada cambio se deshace solo cuando la distribución publica la corrección. Hay reglas de ejemplo para empezar.
+
+Correcciones que ya existen en el proyecto original pero no en tu distribución. Hekim muestra el aviso o el parche del fabricante y la acción que recomienda CISA, pero sigue sin descargar código de fuera de tu gestor de paquetes. Si agregas el repositorio propio del fabricante, Hekim lo usa como cualquier otro.
+
+Hekim es software gratuito, entregado tal cual, sin ninguna garantía. Si activas algo automático, lo haces bajo tu propio riesgo. Lee primero el descargo de responsabilidad.
+
+## ¿Está listo para las computadoras cuánticas?
+
+Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con PQ Ready y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.
+
+Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados poscuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.
+
+## Pruébalo
+
+git clone https://github.com/mhmtkcn/hekim
+cd hekim && make && sudo make install
+sudo hekim -dry-run run
+La última línea muestra todo lo que haría sin cambiar nada. Tiene licencia BSD y está en github.com/mhmtkcn/hekim. Lo probé de punta a punta en Ubuntu. Si lo corres en RHEL, SUSE, Alpine o Arch, me encantaría saber cómo te fue. Abre un issue o escríbeme por X o LinkedIn.
+
+Cómo funciona Hekim
+01. Leer
+Lee alertas dos veces al día y revisa el software instalado.
+
+02. Parchear o avisar
+Usa actualizaciones de la distribución o avisa sin instalar.
+
+03. Verificar
+Revisa pendientes y reinicios necesarios.
+
+04. Informar
+Aviso de inicio de sesión, correo y SNMP trap.
+
+## Fuentes
+
+- Hekim on GitHub: https://github.com/mhmtkcn/hekim
+- cve.now, a merged feed of CVE, NVD, GitHub, OSV, CISA KEV and EPSS data: https://cve.now
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+- CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- Vuls, an agentless vulnerability scanner: https://github.com/future-architect/vuls
+
+
+---
+
+# Las 5 skills de IA que uso cada semana
+
+Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y la skill que escribe skills. Qué hace cada una y la regla que no negocio: la IA discute, yo decido.
+
+Por Mehmet Akcin, 8 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/
+
+Cuando cuento que uso un asistente de IA todos los días, la pregunta siempre es la misma: ¿y para qué lo usas exactamente? La respuesta honesta es: skills. El modelo es el motor. Las skills son los hábitos que le he enseñado.
+
+Una skill es simplemente una carpeta con instrucciones por escrito, a veces acompañadas de scripts o plantillas. Cuando una solicitud coincide con aquello para lo que sirve la skill, el asistente la lee y la sigue. Cuando no, la skill no estorba. Eso último importa más de lo que parece: puedo tener decenas instaladas sin que las conversaciones se vuelvan más lentas o más enredadas.
+
+Estas son las cinco que más uso, en el orden en que las instalaría si empezara de cero.
+
+## 1. Mi junta asesora
+
+Escribo "Board:" antes de una pregunta difícil y seis asesores de IA responden, cada uno desde un ángulo distinto. Uno solo se fija en el riesgo y en el precio. Otro reduce la pregunta a lo que es cierto en lo físico y en lo financiero. Otro pregunta qué jugada más grande me estoy perdiendo. Otro lo mira como lo vería un cliente. Otro pregunta quién es el dueño y para cuándo. Y otro pregunta qué le hace esto a la confianza y a las personas involucradas. Una presidenta, a quien llamé Zulai, reúne primero los hechos y separa lo que se sabe de lo que se supone.
+
+No hay votación. La junta cierra con el desacuerdo más fuerte y con la única pregunta que tengo que responder antes de decidir. Cada decisión queda registrada y, 90 días después, comparo lo que pasó con lo que la junta predijo. Si solo pudiera quedarme con un paso, me quedaría con ese. Me muestra en qué temas mi criterio es confiable y en cuáles no.
+
+## 2. Primeros principios
+
+Cuando escribo "first principles:", el asistente enumera cada supuesto en la forma en que planteé el problema, marca cada uno como hecho o inferencia y verifica los hechos contra mi correo y mis archivos. Lo que no puede confirmar lo marca como "no lo puedo ver", nunca como "no pasó". Después reconstruye la respuesta con lo que queda: máximo dos opciones, cada una con su costo, su riesgo principal y su nivel de confianza.
+
+La mayoría de las malas decisiones que he tomado empezaron con un supuesto que nunca escribí. Esta skill me obliga a escribirlos.
+
+## 3. Humanizer
+
+La escritura de la IA se delata: "no es solo X, es Y", frases que anuncian una idea en vez de decirla, todo en grupos de tres, guiones por todas partes. Esta skill se basa en la guía de Wikipedia para detectar textos escritos por IA y reescribe el texto para que suene como si lo hubiera escrito una persona, sin cambiar lo que dice. Todo lo que sale con mi nombre pasa por ahí. También lo usé con este sitio web.
+
+## 4. Asistente en el navegador
+
+Con esta skill el asistente trabaja en mi navegador de verdad: hace clic, llena formularios, lee páginas. En los últimos días actualizó mi titular de LinkedIn, verificó este sitio en Google Search Console y en Bing, y agregó un registro DNS para uno de mis proyectos.
+
+Le tengo confianza precisamente por sus límites. Nunca escribe mis contraseñas ni mis códigos de verificación; eso lo hago yo. Pregunta antes de enviar, comprar o borrar cualquier cosa. Piénsalo como un asistente capaz sentado en tu escritorio, no como un script.
+
+## 5. Creador de skills
+
+La skill que escribe skills. Describes cómo quieres que se haga algo y ella redacta las instrucciones, las prueba y te ayuda a afinarlas. Si te llevas una sola cosa de este artículo, que sea esta: las skills más útiles son las que describen cómo trabajas tú, y nadie más las puede escribir por ti.
+
+## Lo que he aprendido
+
+- Escribe cómo piensas. Mis dos skills más valiosas no son prompts ingeniosos. Son mis propios hábitos para decidir, escritos con la claridad suficiente para que una máquina los pueda seguir.
+
+- La IA discute; yo decido. La junta puede llevarme la contraria, y muchas veces debería. La decisión sigue siendo mía, y la responsabilidad también.
+
+- Primero los hechos, y di lo que no puedes ver. "No lo puedo ver" es la frase más útil de todo mi sistema. Evita que una suposición termine pasando por un hecho.
+
+- No pongas secretos en las instrucciones. Una skill es un archivo. Escríbela pensando que algún día otra persona la podría leer.
+
+Si tú también estás creando tus propias skills, me gustaría saber cuáles te han funcionado. Me encuentras en LinkedIn o en X.
+
+Qué hace cada skill
+Consejo asesor
+Cuestiona una decisión desde varios ángulos.
+
+Primeros principios
+Separa hechos de supuestos.
+
+Humanizador
+Revisa el texto sin cambiar el sentido.
+
+Navegador
+Ayuda con tareas en el navegador.
+
+Creador de skills
+Convierte tareas repetidas en instrucciones reutilizables.
+
+## Fuentes
+
+- Wikipedia, Signs of AI writing: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+
+
+---
+
+# La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.
+
+Las seis acciones inmediatas en lenguaje sencillo, qué cambió realmente esta semana y un plan de 30 días para equipos de redes, nube y seguridad.
+
+Por Mehmet Akcin, 3 de diciembre de 2026. URL: https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/
+
+## Resumen ejecutivo
+
+- Qué pasó. El 2 de diciembre la NSA pidió a los responsables de sistemas de seguridad nacional acelerar la migración a la criptografía poscuántica, y ocho de las mayores empresas tecnológicas dijeron que todos los demás también deberían hacerlo.
+
+- Qué significa. No hay evidencia pública de una ruptura práctica. El riesgo son los datos grabados hoy y descifrados después, y el hardware comprado ahora que no se pueda actualizar.
+
+- Mi recomendación. No esperes más detalles. Empieza este mes: nombra un responsable, haz el inventario de lo que está expuesto a internet, activa TLS 1.3 con intercambio de claves híbrido donde tu software ya lo soporte y exige requisitos poscuánticos en cada nueva orden de compra.
+
+- Lo que voy a hacer en EdgeUno. Esta semana nombro a un responsable de la migración, con presupuesto y mi respaldo. En 30 días ese equipo me trae un plan con fechas hecho por ellos. Desde enero no compramos equipos de red ni de seguridad sin una hoja de ruta poscuántica por escrito del proveedor. Y compartiremos nuestro plan con los clientes que lo pidan.
+
+Cuando la NSA publicó Immediate Actions to Push Toward Post-Quantum, mi línea de tiempo en X se dividió en dos. La mitad decía que el cifrado está roto. La otra mitad decía que no hay nada nuevo. Ninguna de las dos tiene toda la razón, y el trabajo de verdad está en medio.
+
+## Por qué le presto atención
+
+Trabajé en ICANN de 2006 a 2013. Formé parte del equipo que operaba L-root, uno de los 13 servidores raíz de internet, y en enero de 2010 fue el primer servidor raíz en servir datos DNSSEC. También estuve en el equipo de diseño original que firmó la zona raíz del DNS, con ICANN como titular de la clave de firma de claves de la raíz (KSK). También fui el Administrador de Ceremonias de ICANN para las operaciones de la KSK. Es la persona que dirige la ceremonia de claves: cada paso con la clave raíz se hace bajo la dirección del Administrador de Ceremonias, frente a los Oficiales Criptográficos de la comunidad y los auditores. ICANN describió la firma de la raíz como la mayor mejora estructural del DNS en veinte años. Ese proyecto me dejó una lección que no olvido. Cambiar la criptografía de internet casi nunca es un problema de matemáticas. Las matemáticas estaban listas mucho antes que nosotros. Lo que toma años es encontrar cada lugar donde vive la criptografía vieja, lograr que los fabricantes entreguen, y resolver qué hacer con los equipos que nadie puede actualizar. El cambio de la clave raíz lo volvió a demostrar: se planeó para octubre de 2017, se aplazó y se completó en octubre de 2018.
+
+De eso trata este aviso. Es un documento corto, y la mayor parte habla de inventario, proveedores y sistemas atascados.
+
+## Qué pasó realmente, sin drama
+
+- 22 de junio. La Orden Ejecutiva 14412 fijó fechas para los sistemas federales de Estados Unidos: establecimiento de claves poscuántico en los sistemas más sensibles para finales de 2030 y firmas digitales poscuánticas para finales de 2031.
+
+- Agosto. El IETF publicó el RFC 10024, el estándar para el acuerdo de claves híbrido poscuántico en TLS 1.3.
+
+- 30 de noviembre. Un equipo de investigación en IA publicó cuatro artículos de investigación sobre criptografía de retículos, la matemática detrás de ML-KEM y ML-DSA. El resultado principal es un nuevo algoritmo cuántico para ciertos problemas de retículos. La empresa y criptógrafos externos dijeron que no tiene efecto práctico en los sistemas de hoy. Un experto calculó que el ataque necesitaría un computador del tamaño de una galaxia. Ambos algoritmos siguen siendo la recomendación.
+
+- 2 de diciembre. La NSA pidió a los responsables de sistemas de seguridad nacional que aceleren, y citó descubrimientos recientes de empresas de IA de frontera que afectan a algunos sistemas criptográficos en uso. No publicó los detalles. La declaración conjunta del gobierno dijo que los avances recientes no representan una amenaza inmediata y generalizada, y advirtió que esto podría cambiar a medida que avance la IA.
+
+- También el 2 de diciembre. Amazon, Apple, Google, Microsoft y Oracle respaldaron públicamente la orientación.
+
+Entonces: no hay algoritmo nuevo, no hay fecha nueva y no hay evidencia pública de una ruptura práctica. Lo que cambió es el tono. El mensaje pasó de "planeen" a "háganlo". Nadie fuera de esas reuniones sabe exactamente qué se informó. El ingeniero de criptografía Filippo Valsorda lee el aviso como una señal de que las curvas elípticas comunes de 256 bits (P-256, X25519, Ed25519) podrían ser mucho más débiles de lo que se creía, posiblemente incluso sin un computador cuántico. La NSA no lo ha confirmado, y otros criptógrafos no están de acuerdo: la NSA exige P-384 en sus propios sistemas desde hace cerca de una década, así que dejar por fuera las curvas de 256 bits no es nuevo. No voy a adivinar. No hace falta saberlo para actuar.
+
+## Por qué moverse ahora
+
+- Cosechar ahora, descifrar después. Cualquiera puede grabar hoy tu tráfico cifrado y esperar. Si tus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.
+
+- El hardware dura mucho tiempo. Un router, firewall o HSM que compres en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compraste un problema.
+
+- La IA está acelerando la investigación en criptoanálisis. Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.
+
+## Las seis acciones, en lenguaje sencillo
+
+- Hacer el inventario de dónde se usa criptografía. TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anota producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.
+
+- Llevar TLS a la versión 1.3. Activa las opciones poscuánticas donde el producto las tenga. Si necesitas híbrido, sigue el RFC 10024. Elimina curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerza TLS 1.2 y déjalo registrado.
+
+- Contar con autoridades de certificación y raíces de confianza poscuánticas. Si un tercero opera tu PKI, pídele su fecha.
+
+- Reemplazar certificados y volver a firmar software. Reemite lo que dependa de algoritmos obsoletos, vuelve a firmar firmware y paquetes de actualización, y anota qué equipo es dueño de cada certificado.
+
+- Actualizar software y firmware. Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Prueba, actualiza y luego quita los valores antiguos por defecto. Si no hay actualización, pregúntale al proveedor por escrito.
+
+- Clasificar lo que no se puede actualizar. Aíslalo, segméntalo, vigila el tráfico en vivo para detectar criptografía débil y ponle fecha de reemplazo.
+
+## Lo que yo haría primero
+
+Intercambio de claves antes que firmas. El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregla primero el intercambio de claves en todo lo que esté expuesto a internet y deja firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compres ahora, revisa primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.
+
+Usa híbrido donde puedas. El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evita intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vendes a ese mercado, lee las preguntas frecuentes de la NSA antes de elegir.
+
+Arregla la orden de compra. Pídele a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsala.
+
+Seamos honestos con la infraestructura de internet. RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderte "enrutamiento seguro contra lo cuántico". Hazle seguimiento. No finjas que ya está resuelto.
+
+Diseña para la agilidad. Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.
+
+## Qué significa esto para Latinoamérica
+
+El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si operas un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no te obliga. Úsalo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarte cuestionarios.
+
+Las grandes nubes y CDN van adelante. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.
+
+## Un plan de 30 días
+
+- Semana 1. Nombra un responsable de la migración. Una persona, no un comité.
+
+- Semanas 1 y 2. Haz el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.
+
+- Semanas 2 y 3. Activa TLS 1.3 e intercambio de claves híbrido donde tu software actual ya lo soporte.
+
+- Semana 3. Envía las preguntas a tus diez proveedores principales y agrega requisitos poscuánticos a las nuevas órdenes de compra.
+
+- Semana 4. Publica la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísala cada mes con la dirección.
+
+## Preguntas frecuentes
+
+¿Qué es la criptografía poscuántica? Algoritmos de cifrado y firma diseñados para resistir ataques de computadores cuánticos. Los principales estándares del NIST son ML-KEM para intercambio de claves y ML-DSA para firmas.
+
+¿Qué es CNSA 2.0? La lista de algoritmos aprobados por la NSA para los sistemas de seguridad nacional de Estados Unidos. Las nuevas compras para esos sistemas deben soportarla desde 2027.
+
+¿Esto aplica fuera de Estados Unidos? Legalmente no. En la práctica, los mismos pasos protegen a cualquier organización, y el NCSC del Reino Unido dijo que la advertencia refuerza la necesidad de acelerar la migración, a un ritmo medido.
+
+Si tú también estás en esta migración, cuéntame qué te está frenando. Leo las respuestas.
+
+Plan de migración de 30 días
+01. Semana 1 · Responsable
+Nombra un responsable e identifica los sistemas expuestos a internet.
+
+02. Semana 2 · Inventario
+Identifica dónde se usa criptografía y qué se puede actualizar.
+
+03. Semana 3 · Pruebas
+Prueba el intercambio híbrido de claves en software compatible.
+
+04. Semana 4 · Plan
+Define fechas y requisitos para proveedores.
+
+## Fuentes
+
+- NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956): https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+- ONCD, NSA, CISA joint statement, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+- NSA press release, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+- ICANN, DNSSEC deployment in the root zone begins, January 27, 2010: https://www.icann.org/en/announcements/details/dnssec-deployment-in-root-zone-of-dns-begins-at-icann-27-1-2010-en
+- VentureBeat, December 3, 2026 (Valsorda reading of the advisory): https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers
+- CSO Online, December 3, 2026 (Valsorda on P-256, X25519, Ed25519): https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
+- IETF RFC 10024, hybrid key agreement for TLS 1.3: https://www.rfc-editor.org/rfc/rfc10024
+- Executive Order 14412: https://www.presidency.ucsb.edu/documents/executive-order-14412-securing-the-nation-against-advanced-cryptographic-attacks
+- ASD ACSC, CISA, NSA: Post-quantum questions to ask your vendors: https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors
