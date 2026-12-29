@@ -31,7 +31,7 @@
    "intro": {
     "en": "Use them in your browser. Nothing to install.",
     "tr": "Tarayıcınızda kullanın. Kurulacak bir şey yok.",
-    "es": "Úselas en su navegador. No hay nada que instalar.",
+    "es": "Úsalas en tu navegador. No hay nada que instalar.",
     "pt": "Use no navegador. Nada para instalar."
    }
   },
@@ -46,7 +46,7 @@
    "intro": {
     "en": "Run your own DNS and time service on your own IP space. Each is a single small Linux binary with no dependencies.",
     "tr": "Kendi DNS ve zaman servisinizi kendi IP alanınızda çalıştırın. Her biri bağımlılığı olmayan, tek ve küçük bir Linux programı.",
-    "es": "Opere su propio servicio de DNS y de hora en su propio espacio de IP. Cada uno es un binario pequeño para Linux, sin dependencias.",
+    "es": "Opera tu propio servicio de DNS y de hora en tu propio espacio de IP. Cada uno es un binario pequeño para Linux, sin dependencias.",
     "pt": "Rode o seu próprio serviço de DNS e de hora no seu próprio espaço de IP. Cada um é um binário pequeno para Linux, sem dependências."
    },
    "note": {
@@ -97,7 +97,7 @@
      "Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar."
     ],
     "es": [
-     "Escriba un dominio y vea si su sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha."
+     "Escribe un dominio y mira si tu sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha."
     ],
     "pt": [
      "Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna."
@@ -108,8 +108,8 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "Served over TLS 1.3 with X25519 + ML-KEM-768, and it runs its own test on itself. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.",
@@ -194,15 +194,15 @@
      ],
      [
       "¿Qué prueba realmente PQ Ready?",
-      "Prueba su sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compare los resultados con su propia configuración antes de actuar."
+      "Prueba tu sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compara los resultados con tu propia configuración antes de actuar."
      ],
      [
       "¿PQ Ready es gratuito?",
-      "Sí. Funciona en su navegador en pq.akcin.net, y la versión de línea de comandos es de código abierto bajo Apache-2.0 en GitHub. Sin cuenta, sin costo."
+      "Sí. Funciona en tu navegador en pq.akcin.net, y la versión de línea de comandos es de código abierto bajo Apache-2.0 en GitHub. Sin cuenta, sin costo."
      ],
      [
       "¿Con qué frecuencia debería ejecutarlo?",
-      "Ejecútelo cuando cambie la terminación TLS, agregue un subdominio o mueva hosts. La puntuación cambia cuando cambia el intercambio de claves, el correo o el DNS, así que es más útil justo después de cambios de infraestructura."
+      "Ejecútalo cuando cambies la terminación TLS, agregues un subdominio o muevas hosts. La puntuación cambia cuando cambia el intercambio de claves, el correo o el DNS, así que es más útil justo después de cambios de infraestructura."
      ]
     ],
     "pt": [
@@ -249,7 +249,7 @@
      "Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir."
     ],
     "es": [
-     "Un traceroute visual. Escriba un nombre de host y vea cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz."
+     "Un traceroute visual. Escribe un nombre de host y mira cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz."
     ],
     "pt": [
      "Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz."
@@ -342,7 +342,7 @@
     "es": [
      [
       "¿En qué se diferencia Menzil de un traceroute normal?",
-      "Un traceroute normal lista direcciones IP y retardos. Menzil ejecuta mtr, ubica cada salto en un mapa con registros de puntos de intercambio, nombres de routers y mediciones de RIPE, descarta cualquier ubicación que el tiempo de ida y vuelta haga físicamente imposible y muestra la evidencia de cada ubicación. No registra lo que usted traza."
+      "Un traceroute normal lista direcciones IP y retardos. Menzil ejecuta mtr, ubica cada salto en un mapa con registros de puntos de intercambio, nombres de routers y mediciones de RIPE, descarta cualquier ubicación que el tiempo de ida y vuelta haga físicamente imposible y muestra la evidencia de cada ubicación. No registra lo que trazas."
      ],
      [
       "¿Cómo ubica Menzil a los routers en el mapa?",
@@ -350,7 +350,7 @@
      ],
      [
       "¿Mi trazado es privado?",
-      "Trazar su propia IP es privado de forma predeterminada: el trazado no se guarda como enlace público. Los trazados públicos reciben un id corto y un enlace permanente solo cuando usted decide compartirlos."
+      "Trazar tu propia IP es privado de forma predeterminada: el trazado no se guarda como enlace público. Los trazados públicos reciben un id corto y un enlace permanente solo cuando decides compartirlos."
      ],
      [
       "¿Qué significa la estimación de cruce de frontera?",
@@ -401,7 +401,7 @@
      "BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir."
     ],
     "es": [
-     "Un chequeo de BGP. Escriba un ASN, una dirección IP o un prefijo y vea cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista."
+     "Un chequeo de BGP. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista."
     ],
     "pt": [
      "Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, quais caminhos chegam até ele, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra."
@@ -477,7 +477,7 @@
      ],
      [
       "What can I check with Derbent?",
-      "An ASN, an IP address or a prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation. It reads RIPE NCC RIS and RIPEstat data, so it covers the RIPE service region."
+      "An ASN, an IP address or a prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation. It reads RIPE NCC RIS and RIPEstat data, which cover networks worldwide, not only those in the RIPE region."
      ],
      [
       "Do I need an account or API key?",
@@ -495,7 +495,7 @@
      ],
      [
       "Derbent ile ne kontrol edebilirim?",
-      "Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu yüzden RIPE hizmet bölgesini kapsar."
+      "Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu veriler yalnızca RIPE bölgesini değil, dünyanın her yerindeki ağları kapsar."
      ],
      [
       "Hesap veya API anahtarı gerekiyor mu?",
@@ -513,7 +513,7 @@
      ],
      [
       "¿Qué puedo verificar con Derbent?",
-      "Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, así que cubre la región de servicio de RIPE."
+      "Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, que cubren redes de todo el mundo, no solo las de la región de RIPE."
      ],
      [
       "¿Necesito cuenta o clave de API?",
@@ -521,7 +521,7 @@
      ],
      [
       "¿Derbent muestra todas las rutas que toma mi tráfico?",
-      "No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de sus paquetes. Trátelo como evidencia para investigar, no como una captura de su tráfico."
+      "No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de tus paquetes. Trátalo como evidencia para investigar, no como una captura de tu tráfico."
      ]
     ],
     "pt": [
@@ -531,7 +531,7 @@
      ],
      [
       "O que posso verificar com o Derbent?",
-      "Um ASN, um endereço IP ou um prefixo: quem o anuncia, seus vizinhos, caminhos AS observados, consistência dos registros de roteamento e validação de origem RPKI. Lê dados da RIPE NCC RIS e RIPEstat, então cobre a região de serviço da RIPE."
+      "Um ASN, um endereço IP ou um prefixo: quem o anuncia, seus vizinhos, caminhos AS observados, consistência dos registros de roteamento e validação de origem RPKI. Lê dados da RIPE NCC RIS e RIPEstat, que cobrem redes do mundo todo, não só as da região da RIPE."
      ],
      [
       "Preciso de conta ou chave de API?",
@@ -562,16 +562,16 @@
    },
    "about": {
     "en": [
-     "A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the database."
+     "A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the upkeep."
     ],
     "tr": [
      "İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor."
     ],
     "es": [
-     "Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin la base de datos."
+     "Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin el mantenimiento."
     ],
     "pt": [
-     "Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o banco de dados."
+     "Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o trabalho de manutenção."
     ]
    },
    "pq": {
@@ -579,7 +579,7 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
+     "es": "Listo para la era poscuántica",
      "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
@@ -684,11 +684,11 @@
      ],
      [
       "¿Puedo usar piri en trabajo comercial?",
-      "Lea primero los créditos. Algunas capas, como las rutas de cables de TeleGeography, tienen licencia de uso no comercial, así que la reutilización comercial requiere una fuente licenciada. El código del mapa en sí es MIT."
+      "Lee primero los créditos. Algunas capas, como las rutas de cables de TeleGeography, tienen licencia de uso no comercial, así que la reutilización comercial requiere una fuente licenciada. El código del mapa en sí es MIT."
      ],
      [
       "¿Qué tan actualizados están los datos?",
-      "El conjunto se refresca según un calendario desde sus fuentes; cada versión anota qué cambió. Para campos sensibles a licencias, revise los términos de la fuente en la página de créditos antes de republicar."
+      "El conjunto se refresca según un calendario desde sus fuentes; cada versión anota qué cambió. Para campos sensibles a licencias, revisa los términos de la fuente en la página de créditos antes de republicar."
      ]
     ],
     "pt": [
@@ -752,7 +752,7 @@
     "detail": {
      "en": "Play in your browser. No installation or account needed.",
      "tr": "Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.",
-     "es": "Juegue en su navegador sin instalar nada ni crear una cuenta.",
+     "es": "Juega en tu navegador sin instalar nada ni crear una cuenta.",
      "pt": "Jogue no navegador sem instalar nada nem criar uma conta."
     }
    },
@@ -792,7 +792,7 @@
     "en": [
      [
       "What age is DEHA for?",
-      "It was built for Mehmet's kids and uses nothing beyond everyday arithmetic: pattern spotting, deduction and planning. Adults get stuck on it too, which was the point."
+      "I built it for my kids. It uses nothing beyond everyday arithmetic: pattern spotting, deduction and planning. Adults get stuck on it too, which was the point."
      ],
      [
       "Does DEHA track players?",
@@ -820,11 +820,11 @@
     "es": [
      [
       "¿Para qué edad es DEHA?",
-      "Se construyó para los hijos de Mehmet y no usa nada más allá de la aritmética cotidiana: detectar patrones, deducir y planificar. A los adultos también les cuesta atascarse, y ese era el punto."
+      "Se construyó para mis hijos y no usa nada más allá de la aritmética cotidiana: detectar patrones, deducir y planificar. Los adultos también se atascan, y esa era la idea."
      ],
      [
       "¿DEHA rastrea a los jugadores?",
-      "No. No hay cuenta, ni anuncios ni analítica en el juego. Nada de lo que escribe sale de su navegador."
+      "No. No hay cuenta, ni anuncios ni analítica en el juego. Nada de lo que escribes sale de tu navegador."
      ],
      [
       "¿DEHA es gratuito?",
@@ -882,8 +882,8 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.",
@@ -942,7 +942,7 @@
     "es": [
      [
       "¿Para qué sirve Ferman?",
-      "Servir zonas DNS de las que usted es autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general."
+      "Servir zonas DNS de las que eres autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general."
      ],
      [
       "¿Cuánto ocupa ejecutarlo?",
@@ -950,7 +950,7 @@
      ],
      [
       "¿Cómo lo instalo?",
-      "Descargue el paquete para su sistema desde el último release en GitHub, o use el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación."
+      "Descarga el paquete para tu sistema desde el último release en GitHub, o usa el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación."
      ]
     ],
     "pt": [
@@ -993,7 +993,7 @@
      "Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir."
     ],
     "es": [
-     "Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que usted autorice."
+     "Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que autorices."
     ],
     "pt": [
      "Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar."
@@ -1004,8 +1004,8 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "DNS over TLS and DNS over HTTPS use X25519 + ML-KEM-768. Not yet: plain DNS on port 53 and today’s DNSSEC signatures.",
@@ -1064,7 +1064,7 @@
     "es": [
      [
       "¿Para qué sirve Peyk?",
-      "Responder consultas DNS a sus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, use Unbound o Knot Resolver."
+      "Responder consultas DNS a tus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, usa Unbound o Knot Resolver."
      ],
      [
       "¿Peyk valida DNSSEC?",
@@ -1126,8 +1126,8 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "Network Time Security keys come from X25519 + ML-KEM-768. Not yet: clients that use plain NTP instead of NTS.",
@@ -1186,15 +1186,15 @@
     "es": [
      [
       "¿Para qué sirve Zamantp?",
-      "Servir tiempo a clientes NTP desde el reloj de su host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úselo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto."
+      "Servir tiempo a clientes NTP desde el reloj de tu host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úsalo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto."
      ],
      [
       "¿Admite Network Time Security?",
       "Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple."
      ],
      [
-      "Qué tan pequeño es?",
-      "Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instale con un paquete de release o brew install mhmtkcn/tap/zamantp."
+      "¿Qué tan pequeño es?",
+      "Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instala con un paquete de release o brew install mhmtkcn/tap/zamantp."
      ]
     ],
     "pt": [
@@ -1219,7 +1219,7 @@
    "name": "Sancak",
    "tagline": {
     "en": "Announce-only BGP speaker for anycast",
-    "tr": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
+    "tr": "Anycast için yalnızca duyuru yapan BGP speaker’ı",
     "es": "Speaker BGP solo de anuncios para anycast",
     "pt": "Speaker BGP só de anúncios para anycast"
    },
@@ -1234,10 +1234,10 @@
      "An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t."
     ],
     "tr": [
-     "Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker."
+     "Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker."
     ],
     "es": [
-     "Un BGP speaker que solo anuncia. Anuncia sus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa."
+     "Un BGP speaker que solo anuncia. Anuncia tus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa."
     ],
     "pt": [
      "Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa."
@@ -1248,8 +1248,8 @@
     "label": {
      "en": "Post-quantum ready",
      "tr": "Kuantum sonrasına hazır",
-     "es": "Lista para la era poscuántica",
-     "pt": "Pronta para a era pós-quântica"
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.",
@@ -1308,11 +1308,11 @@
     "es": [
      [
       "¿Para qué sirve Sancak?",
-      "Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a sus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante."
+      "Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a tus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante."
      ],
      [
       "¿Por qué Sancak solo anuncia?",
-      "Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a sus routers y retira rutas; no ejecuta las decisiones de enrutamiento de su red."
+      "Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a tus routers y retira rutas; no ejecuta las decisiones de enrutamiento de tu red."
      ],
      [
       "¿Puedo cambiar su configuración sin cortar sesiones?",
@@ -1359,7 +1359,7 @@
      "Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. <code>kalkan audit</code> ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin."
     ],
     "es": [
-     "Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que usted lo apruebe desde la consola, con copia de respaldo y reversión en una sola línea. Empiece con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébela primero en una máquina de pruebas."
+     "Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola, con copia de respaldo y reversión en una sola línea. Empieza con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébala primero en una máquina de pruebas."
     ],
     "pt": [
      "Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com <code>kalkan audit</code>: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes."
@@ -1375,8 +1375,8 @@
     },
     "detail": {
      "en": "Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.",
-     "tr": "Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.",
-     "es": "Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si su servidor SSH ofrece intercambio de claves post-cuántico. Ese es el próximo chequeo.",
+     "tr": "Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.",
+     "es": "Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si tu servidor SSH ofrece intercambio de claves poscuántico. Ese es el próximo chequeo.",
      "pt": "O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação."
     }
    },
@@ -1444,7 +1444,7 @@
     "es": [
      [
       "¿Es seguro ejecutar Kalkan en mi servidor?",
-      "Empiece en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplique cambios solo tras revisar el plan, y pruebe primero en una copia desechable."
+      "Empieza en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplica los cambios solo después de revisar el plan, y prueba primero en una copia desechable."
      ],
      [
       "¿Qué sistemas admite Kalkan?",
@@ -1452,7 +1452,7 @@
      ],
      [
       "¿Kalkan automatiza el endurecimiento?",
-      "No por defecto. Es interactivo y cauteloso: produce un plan que usted revisa, y la automatización existe pero está apagada hasta que usted la encienda. Lea la guía del propio proyecto antes de activar nada en producción."
+      "No por defecto. Es interactivo y cauteloso: produce un plan que tú revisas, y la automatización existe pero está apagada hasta que la enciendas. Lee la guía del propio proyecto antes de activar nada en producción."
      ]
     ],
     "pt": [
@@ -1505,9 +1505,9 @@
     "state": "ready",
     "label": {
      "en": "Post-quantum ready",
-     "tr": "Post-kuantuma hazır",
-     "es": "Listo para la era post-cuántica",
-     "pt": "Pronto para o pós-quântico"
+     "tr": "Kuantum sonrasına hazır",
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.",
@@ -1580,7 +1580,7 @@
     "es": [
      [
       "¿Cambiará Hekim mi servidor al instalarse?",
-      "No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que usted los active."
+      "No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que los actives."
      ],
      [
       "¿Con qué frecuencia revisa Hekim?",
@@ -1641,9 +1641,9 @@
     "state": "ready",
     "label": {
      "en": "Post-quantum ready",
-     "tr": "Post-kuantuma hazır",
-     "es": "Listo para la era post-cuántica",
-     "pt": "Pronto para o pós-quântico"
+     "tr": "Kuantum sonrasına hazır",
+     "es": "Listo para la era poscuántica",
+     "pt": "Pronto para a era pós-quântica"
     },
     "detail": {
      "en": "HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.",
@@ -1716,15 +1716,15 @@
     "es": [
      [
       "¿Qué vigila Nabız?",
-      "CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
+      "CPU, memoria, swap, disco e inodos en rutas que configuras, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
      ],
      [
       "¿Nabız manda datos a afuera?",
-      "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada."
+      "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que configuras explícitamente, y el modo check no cambia ni envía nada."
      ],
      [
       "¿Nabız puede actuar, no solo alertar?",
-      "Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero."
+      "Tiene acciones de remediación restringidas que configuras a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; prueba la recuperación con fallos simulados primero."
      ]
     ],
     "pt": [
@@ -1845,7 +1845,7 @@
     "es": [
      [
       "¿Qué es DeviceHawk?",
-      "Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en su red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación."
+      "Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en tu red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación."
      ],
      [
       "¿Por qué Bekchi cambió de nombre?",

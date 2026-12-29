@@ -13,7 +13,7 @@ canonical: https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Daha yeni Türkiye’deydim ve bu kez alışılmış yazılarımdan biraz farklı bir şey paylaşmak istedim. İstanbul’da doğdum, büyüdüm. 25 yılı aşkın süredir Miami’de yaşıyorum ama İstanbul benim için hâlâ başka hiçbir şehrin olamayacağı şekilde evim. Her dönüşümde en güzel deneyimlerin her zaman en pahalı olmadığını, en iyi yemeklerin de mutlaka en iyi manzaralı yerlerde bulunmadığını hatırlıyorum.
+Daha yeni Türkiye’deydim ve bu kez alışılmış yazılarımdan biraz farklı bir şey paylaşmak istedim. İstanbul’da doğdum, büyüdüm. Artık Miami’de yaşıyorum ama İstanbul benim için hâlâ başka hiçbir şehrin olamayacağı şekilde evim. Her dönüşümde en güzel deneyimlerin her zaman en pahalı olmadığını, en iyi yemeklerin de mutlaka en iyi manzaralı yerlerde bulunmadığını hatırlıyorum.
 
 Arkadaşlarım İstanbul’a geldiklerinde sık sık nerede yemek yemeleri gerektiğini soruyor. Her kategoride tek bir yer olmak üzere on kişisel yemek tavsiyem ve ardından tercih edeceğim tek otel var. İstanbul’da her bütçeye uygun harika lezzetler bulunuyor; arkadaşlarımı göndereceğim adresler bunlar.
 

@@ -17,7 +17,7 @@ Como muchos de ustedes, voy de Claude a ChatGPT, Gemini y Grok. A veces varias v
 
 Dejé de preguntarme cuál es el mejor. Me interesa mucho más cómo sacar lo mejor de cada uno.
 
-A principios de mes escribí sobre [Los 5 skills de IA que uso cada semana](https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/). Ahora quiero compartir mis favoritas para cada plataforma. Empiezo con Claude.
+A principios de mes escribí sobre [Las 5 skills de IA que uso cada semana](https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/). Ahora quiero compartir mis favoritas para cada plataforma. Empiezo con Claude.
 
 ## 1. Skill Creator
 
@@ -58,8 +58,6 @@ Antes de hablar de ciudades quiero saber de dónde viene la demanda, cuántos mi
 Esta skill me obliga a separar lo que sé de lo que creo. Una de mis instrucciones favoritas es muy sencilla.
 
 > Si no encuentras pruebas de que algo ocurrió, dime que no encontraste pruebas. No concluyas que nunca ocurrió.
-
-Esa distinción importa muchísimo cuando diriges una empresa.
 
 ## 4. Web App Testing
 

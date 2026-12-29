@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-kalkan-tr.png",
       "keywords": "sunucu sıkılaştırma, SSH güvenliği, Linux güvenliği, FreeBSD, OpenBSD, nftables, açık kaynak",
-      "wordCount": 579,
+      "wordCount": 484,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
@@ -299,7 +299,7 @@
       <h1>Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu</h1>
       <p class="dek">Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/tr/"><b>Mehmet Akcin</b></a><br>
-        <time datetime="2026-12-12">12 Aralık 2026</time> · 3 dk okuma</span></div>
+        <time datetime="2026-12-12">12 Aralık 2026</time> · 2 dk okuma</span></div>
     </header>
     <div class="ptools">
       <span class="label">Paylaş:</span>
@@ -310,20 +310,12 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="ksaca">Kısaca</h2>
-<ul>
-<li><b>Bu araçlar neden var?</b> Yıllardır kendi sunucularımda çalıştırdığım betik ve küçük programlarla dolu bir klasör tutuyorum. Şimdi onları toparlayıp ücretsiz ve açık kaynak olarak yayımlıyorum, başkaları sıfırdan yazmak zorunda kalmasın diye.</li>
-<li><b>En yenisi Kalkan.</b> Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı kurulumunuzu kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeyi değiştirmez.</li>
-<li><b>Artık sekiz araç var.</b> Her biri tek bir iş yapıyor ve adını Osmanlı tarihinden alıyor. <a href="/tr/">Ana sayfamda</a> her birinin bir isteğin yolunda nerede durduğunu görebilirsiniz.</li>
-<li><b>Kalkan henüz çok yeni.</b> 0.1 sürümü deneysel. Önemli bir sistemden önce bir test makinesinde deneyin.</li>
-</ul><figure class="post-visual"><figcaption>Daha güvenli sıkılaştırma adımları</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Denetle</summary><p>SSH ve güvenlik duvarı ayarlarını değiştirmeden oku.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Planla</summary><p>Uygulamadan önce incelenebilir bir plan oluştur.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Onayla</summary><p>Açık onay ve bağımsız konsol gerekir.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Doğrula ve geri al</summary><p>Ayarları yedekle, doğrula ve geri alma yolunu koru.</p></details></div></figure>
+<p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p><figure class="post-visual"><figcaption>Daha güvenli sıkılaştırma adımları</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Denetle</summary><p>SSH ve güvenlik duvarı ayarlarını değiştirmeden oku.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Planla</summary><p>Uygulamadan önce incelenebilir bir plan oluştur.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Onayla</summary><p>Açık onay ve bağımsız konsol gerekir.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Doğrula ve geri al</summary><p>Ayarları yedekle, doğrula ve geri alma yolunu koru.</p></details></div></figure>
 
-<p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
-
-<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi.</p>
+<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi. Her birinin bir isteğin yolunda nerede durduğunu <a href="/tr/">ana sayfamda</a> görebilirsiniz.</p>
 
 <h2 id="neden-bu-isim">Neden bu isim?</h2>
-<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Bu aracın işi de bu: biri denemeden önce sunucudaki kolay kapıları kapatmak.</p>
+<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Kalkan da biri denemeden önce sunucudaki kolay kapıları kapatır.</p>
 
 <h2 id="ne-yapyor">Ne yapıyor?</h2>
 <ol>
@@ -337,7 +329,7 @@
 <p>Güvenlik duvarı kuralı da aynı mantıkla çalışır. Kendi tablosunda durur, mevcut kurallarınıza dokunmaz, bir sonraki yeniden başlatmaya kadar geçerlidir ve o tabloyu ancak Kalkan’ın kendi makbuzu tekrar kaldırabilir.</p>
 
 <h2 id="kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</h2>
-<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
+<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
 
 <h2 id="deneyin">Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/kalkan
@@ -352,7 +344,7 @@ sudo ./kalkan audit</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/&text=Kalkan%20ve%20Y%C4%B1llard%C4%B1r%20Biriktirdi%C4%9Fim%20Ara%C3%A7%20Kutusu" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="Bu sayfada"><div class="k">Bu sayfada</div><ol><li><a href="#ksaca">Kısaca</a></li><li><a href="#neden-bu-isim">Neden bu isim?</a></li><li><a href="#ne-yapyor">Ne yapıyor?</a></li><li><a href="#neden-bu-kadar-temkinli">Neden bu kadar temkinli?</a></li><li><a href="#kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</a></li><li><a href="#deneyin">Deneyin</a></li></ol></aside>
+      <aside class="toc" aria-label="Bu sayfada"><div class="k">Bu sayfada</div><ol><li><a href="#neden-bu-isim">Neden bu isim?</a></li><li><a href="#ne-yapyor">Ne yapıyor?</a></li><li><a href="#neden-bu-kadar-temkinli">Neden bu kadar temkinli?</a></li><li><a href="#kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</a></li><li><a href="#deneyin">Deneyin</a></li></ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -385,7 +377,7 @@ sudo ./kalkan audit</code></pre>
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

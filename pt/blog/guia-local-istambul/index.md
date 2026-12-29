@@ -13,7 +13,7 @@ Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Acabei de estar na Türkiye e fiquei com vontade de compartilhar algo diferente do que costumo escrever. Nasci e cresci em Istambul. Moro em Miami há mais de 25 anos, mas Istambul continua sendo minha casa de um jeito que nenhuma outra cidade consegue ser. A cada retorno, lembro que as melhores experiências nem sempre são as mais caras, e a melhor comida nem sempre está nos lugares com as melhores vistas.
+Acabei de estar na Türkiye e fiquei com vontade de compartilhar algo diferente do que costumo escrever. Nasci e cresci em Istambul. Hoje moro em Miami, mas Istambul continua sendo minha casa de um jeito que nenhuma outra cidade consegue ser. A cada retorno, lembro que as melhores experiências nem sempre são as mais caras, e a melhor comida nem sempre está nos lugares com as melhores vistas.
 
 Amigos costumam me perguntar onde comer quando visitam a cidade. Estas são minhas dez recomendações pessoais, uma por categoria, seguidas do único hotel que eu reservaria. Istambul tem comida incrível para todos os bolsos; são estes os lugares que recomendo a meus amigos.
 

@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/",
       "image": "https://mehmet.akcin.net/og/2026-12-10-hekim-tr.png",
       "keywords": "Linux güvenlik yaması, otomatik güncelleme, CVE, CISA KEV, cve.now, SNMP trap, açık kaynak",
-      "wordCount": 882,
+      "wordCount": 778,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
@@ -296,7 +296,7 @@
     <div class="crumbs"><a href="/tr/">mehmet.akcin.net</a> / <a href="/tr/blog/">blog</a></div>
     <header class="post-head">
       <h1>Hekim: Her Linux Sunucusuna Günlük Vizite</h1>
-      <p class="dek">Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak post-kuantum.</p>
+      <p class="dek">Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak kuantum sonrası.</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/tr/"><b>Mehmet Akcin</b></a><br>
         <time datetime="2026-12-10">10 Aralık 2026</time> · Güncellendi <time datetime="2026-12-12">12 Aralık 2026</time> · 4 dk okuma</span></div>
     </header>
@@ -309,21 +309,12 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="ksaca">Kısaca</h2>
-<ul>
-<li><b>Ne?</b> Hekim, Linux sunucuları kritik güvenlik açıklarına karşı güncel tutan küçük, açık kaynaklı bir program. Tek bir dosya, hiçbir bağımlılık yok, ücretsiz.</li>
-<li><b>Ne yapıyor?</b> Günde iki kez kritik CVE kaynaklarını okuyor, dağıtımınızın güvenlik güncellemelerini kuruyor ve sonra kendi işini kontrol ediyor.</li>
-<li><b>Her sunucu için seçim sizde.</b> İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız. Kurulduğu haliyle sadece haber verir.</li>
-<li><b>Bir insana ihtiyaç olduğunda</b> üç yoldan haberiniz olur: sunucuya girdiğinizde çıkan mesaj, e-posta ve izleme sisteminize giden bir SNMP trap’i.</li>
-<li><b>Varsayılan olarak post-kuantum.</b> Kurduğu her bağlantı ML-KEM ya da güçlü simetrik şifreleme kullanıyor; daha zayıfını kabul etmiyor.</li>
-</ul><figure class="post-visual"><figcaption>Hekim nasıl çalışır?</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Oku</summary><p>Günde iki kez güvenlik açıklarını oku ve yazılımları denetle.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Yama veya bildirim</summary><p>Yalnızca dağıtım güncellemelerini kullan veya bildirim gönder.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Doğrula</summary><p>Kalan sorunları ve yeniden başlatma gereksinimini kontrol et.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Raporla</summary><p>Giriş bildirimi, e-posta ve SNMP trap.</p></details></div></figure>
+<p>Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.</p><figure class="post-visual"><figcaption>Hekim nasıl çalışır?</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Oku</summary><p>Günde iki kez güvenlik açıklarını oku ve yazılımları denetle.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Yama veya bildirim</summary><p>Yalnızca dağıtım güncellemelerini kullan veya bildirim gönder.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Doğrula</summary><p>Kalan sorunları ve yeniden başlatma gereksinimini kontrol et.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Raporla</summary><p>Giriş bildirimi, e-posta ve SNMP trap.</p></details></div></figure>
 
-<p>Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.</p>
-
-<p>Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım.</p>
+<p>Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım: tek dosya, bağımlılık yok, ücretsiz.</p>
 
 <h2 id="neden-bu-isim">Neden bu isim?</h2>
-<p>Osmanlı sarayında bir <i>hekimbaşı</i> bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Buradaki iş de tam olarak bu. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.</p>
+<p>Osmanlı sarayında bir <i>hekimbaşı</i> bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.</p>
 
 <h2 id="her-vizitede-ne-oluyor">Her vizitede ne oluyor?</h2>
 <ol>
@@ -345,7 +336,7 @@
 
 <h2 id="kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</h2>
 <p>Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da <a href="https://pq.akcin.net">PQ Ready</a> ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.</p>
-<p>Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri post-kuantum sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.</p>
+<p>Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri kuantum sonrası sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.</p>
 
 <h2 id="deneyin">Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/hekim
@@ -359,7 +350,7 @@ sudo hekim -dry-run run</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/&text=Hekim%3A%20Her%20Linux%20Sunucusuna%20G%C3%BCnl%C3%BCk%20Vizite" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="Bu sayfada"><div class="k">Bu sayfada</div><ol><li><a href="#ksaca">Kısaca</a></li><li><a href="#neden-bu-isim">Neden bu isim?</a></li><li><a href="#her-vizitede-ne-oluyor">Her vizitede ne oluyor?</a></li><li><a href="#yamay-yap-ya-da-sadece-haber-ver">Yamayı yap ya da sadece haber ver</a></li><li><a href="#gncelleme-varsaylan-olarak-gvenli-srm-1-3">Güncelleme: varsayılan olarak güvenli (sürüm 1.3)</a></li><li><a href="#kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</a></li><li><a href="#deneyin">Deneyin</a></li></ol></aside>
+      <aside class="toc" aria-label="Bu sayfada"><div class="k">Bu sayfada</div><ol><li><a href="#neden-bu-isim">Neden bu isim?</a></li><li><a href="#her-vizitede-ne-oluyor">Her vizitede ne oluyor?</a></li><li><a href="#yamay-yap-ya-da-sadece-haber-ver">Yamayı yap ya da sadece haber ver</a></li><li><a href="#gncelleme-varsaylan-olarak-gvenli-srm-1-3">Güncelleme: varsayılan olarak güvenli (sürüm 1.3)</a></li><li><a href="#kuantum-bilgisayarlara-hazr-m">Kuantum bilgisayarlara hazır mı?</a></li><li><a href="#deneyin">Deneyin</a></li></ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -392,7 +383,7 @@ sudo hekim -dry-run run</code></pre>
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

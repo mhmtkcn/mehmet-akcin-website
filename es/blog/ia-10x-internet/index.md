@@ -101,9 +101,7 @@ Desde la expansión del sistema raíz del DNS mediante anycast hasta la distribu
 
 Parte de lo que construyamos para la IA quedará sin uso. Algunos lugares que hoy pasamos por alto resultarán ser justo donde más necesitábamos capacidad.
 
-Después de más de dos décadas en este sector, me levanto temprano para escribir código y probar cosas que hace unos meses no podía hacer. Eso ya me dice que algo importante está pasando.
-
-**Internet puso la información al alcance del mundo. La IA tiene el potencial de hacer lo mismo con la inteligencia.**
+Después de más de dos décadas en este sector, me levanto temprano para escribir código y probar cosas que hace unos meses no podía hacer.
 
 Y en algún lugar alguien todavía tiene que encontrar una segunda forma de cruzar el río.
 

@@ -1,5 +1,5 @@
 ---
-title: "Bir mühendis ve CEO olarak en sevdiğim Claude becerileri"
+title: "Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri"
 author: Mehmet Akcin
 language: tr
 published: 2026-12-20
@@ -7,9 +7,9 @@ updated: 2026-12-20
 canonical: https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/
 ---
 
-# Bir mühendis ve CEO olarak en sevdiğim Claude becerileri
+# Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri
 
-GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş beceri var.
+GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-20
 
@@ -21,7 +21,7 @@ Bu ayın başında [Her Hafta Kullandığım 5 Yapay Zekâ Skill’i](https://me
 
 ## 1. Skill Creator
 
-Tek bir beceri yükleyecekseniz buradan başlayın.
+Tek bir skill yükleyecekseniz buradan başlayın.
 
 Bir yapay zekâ asistanına aynı şeyi üçüncü kez anlatırken kendime soruyorum. Bunu bir kez yazıp saklasam? Bir iş teklifini nasıl değerlendiririm, kod incelemesinde nelere bakılmasını isterim, hatta e-postalarımı nasıl yazarım?
 
@@ -55,17 +55,15 @@ Ağlar, veri merkezleri ve son zamanlarda yapay zekâ çıkarımı üzerine çok
 
 Şehirleri konuşmadan önce talebin nereden geldiğini, kaç milisaniyenin gerçekten fark yarattığını, ne kadar elektrik gücü bulunduğunu, bağlantı maliyetini ve kapasitenin parasını kimin ödeyeceğini bilmek istiyorum.
 
-Bu beceri bildiklerimle inandıklarımı ayırmamı sağlıyor. En sevdiğim talimatlardan biri çok basit.
+Bu skill bildiklerimle inandıklarımı ayırmamı sağlıyor. En sevdiğim talimatlardan biri çok basit.
 
 > Bir şeyin gerçekleştiğine dair kanıt bulamıyorsan bana kanıt bulamadığını söyle. Hiç gerçekleşmediği sonucuna varma.
-
-Şirket yönetirken bu ayrım çok önemli.
 
 ## 4. Web App Testing
 
 Yeniden yazılıma daha fazla zaman ayırıyorum. [Piri](https://piri.akcin.net/) ve [Menzil](https://miami.akcin.net/mtr/) gibi projeler üretmeyi ne kadar sevdiğimi hatırlattı. Benim bilgisayarımda kusursuz çalışan bir şeyin başkasında çalışmadığını öğrenmekten ne kadar hoşlanmadığımı da.
 
-Web uygulaması geliştirenlere Anthropic’in [Web App Testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) becerisini incelemelerini öneririm. Yerelde çalışan uygulamayı Playwright ile test ediyor. Yayından önce şunlara bakmasını isterdim.
+Web uygulaması geliştirenlere Anthropic’in [Web App Testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing) skill’ini incelemelerini öneririm. Yerelde çalışan uygulamayı Playwright ile test ediyor. Yayından önce şunlara bakmasını isterdim.
 
 - Küçük ekranda menüler çalışıyor mu?
 
@@ -85,7 +83,7 @@ Bunu ben geliştirdiğim için biraz taraflıyım.
 
 İnsanların bir öğleden sonra içinde site yapıp yayına aldıklarını görüyorum. Harika bir şey. Aklınıza gelen fikri akşam yemeğinden önce çalışan bir ürüne dönüştürebiliyorsunuz. Peki yayından önce güvenliği kim kontrol ediyor?
 
-Bu soru aklıma takılınca ücretsiz ve açık kaynaklı [Website Security Check](https://github.com/mhmtkcn/site-launch-check) becerisini geliştirdim. HTTP güvenlik başlıklarını, çerez ayarlarını, özel sayfaları ve dağıtım sürecini gözden geçirmeye yardımcı oluyor.
+Bu soru aklıma takılınca ücretsiz ve açık kaynaklı [Website Security Check](https://github.com/mhmtkcn/site-launch-check) skill’ini geliştirdim. HTTP güvenlik başlıklarını, çerez ayarlarını, özel sayfaları ve dağıtım sürecini gözden geçirmeye yardımcı oluyor.
 
 Sorunun nasıl giderileceğini, değişikliğin neyi bozabileceğini ve sonucunu nasıl doğrulayacağımızı anlatmasını istedim. Birine sorunu olduğunu söylemek işin kolay kısmı.
 
@@ -93,15 +91,15 @@ Hem Claude hem OpenAI için hazırladım. Başlıkları kontrol eden araç yerel
 
 ## Herkese bir önerim var
 
-En az bir beceriyi kendiniz yazın.
+En az bir skill’i kendiniz yazın.
 
 İyi yapmayı öğrenmek için on, belki yirmi yıl harcadığınız bir işi düşünün. Bugün neredeyse hiç düşünmeden yaptığınız bir şeyi. Şimdi tam olarak nasıl yaptığınızı yazmayı deneyin.
 
 Muhtemelen sandığınızdan çok daha fazlasını bildiğinizi ve bazı varsayımlarınıza tekrar bakmanız gerektiğini fark edeceksiniz.
 
-Bir yapay zekâ asistanına nasıl düşündüğümü öğretmek için beceriler yazmaya başladım. Bu süreçte kendi düşünme şeklim hakkında epey şey öğrendim.
+Bir yapay zekâ asistanına nasıl düşündüğümü öğretmek için skill’ler yazmaya başladım. Bu süreçte kendi düşünme şeklim hakkında epey şey öğrendim.
 
-Sırada en sevdiğim ChatGPT becerileri var. Claude için yazdığınız ve gerçekten her gün kullandığınız bir beceri varsa [X](https://x.com/mhmdatx) veya [LinkedIn](https://www.linkedin.com/in/mehmet) üzerinden duymak isterim.
+Sırada en sevdiğim ChatGPT skill’leri var. Claude için yazdığınız ve gerçekten her gün kullandığınız bir skill varsa [X](https://x.com/mhmdatx) veya [LinkedIn](https://www.linkedin.com/in/mehmet) üzerinden duymak isterim.
 
 ## Kaynaklar
 

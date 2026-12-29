@@ -101,7 +101,7 @@
           "name": "¿Cambiará Hekim mi servidor al instalarse?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que usted los active."
+            "text": "No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que los actives."
           }
         },
         {
@@ -310,18 +310,18 @@
 <section class="tsec about"><p>Un parchador de seguridad para Linux. Dos veces al día revisa las fuentes de CVE críticas e instala las actualizaciones de seguridad de tu distribución. Si prefieres decidir tú, no instala nada y solo te dice qué está pendiente. En ambos casos te enteras por un mensaje al iniciar sesión, un correo y un trap SNMP. Pruébalo con <code>hekim scan</code>: no necesita root y no cambia nada.</p></section>
 
 <section class="tsec"><h2>Estado poscuántico</h2>
-  <p class="pqbox"><b>Listo para la era post-cuántica</b><span>Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.</span></p>
+  <p class="pqbox"><b>Listo para la era poscuántica</b><span>Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.</span></p>
   
 </section>
 <section class="tsec faq"><h2>Preguntas frecuentes</h2>
-<details><summary>¿Cambiará Hekim mi servidor al instalarse?</summary><p>No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que usted los active.</p></details>
+<details><summary>¿Cambiará Hekim mi servidor al instalarse?</summary><p>No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que los actives.</p></details>
 <details><summary>¿Con qué frecuencia revisa Hekim?</summary><p>Dos veces al día, a las 06:00 y 18:00, mediante un temporizador de systemd o una entrada de cron, leyendo feeds de CVE críticos y activamente explotados y dando una nota al host.</p></details>
 <details><summary>¿Puede Hekim integrarse con mi stack de alertas?</summary><p>Sí. Informa a Slack, Teams, Discord, PagerDuty y Prometheus, y cada release trae paquetes .deb, .rpm, .apk y Arch con sumas de verificación, firmas Sigstore y procedencia de la compilación.</p></details>
 </section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-10">10 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
-          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
+          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
           <li class="trow" id="p-bekchi"><a href="/es/tools/bekchi/"><code>DeviceHawk</code><span>Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac</span></a><b class="led na" title="Prueba privada"><span class="vh">Prueba privada</span></b></li>
 </ul></section>
 </div>
@@ -340,7 +340,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

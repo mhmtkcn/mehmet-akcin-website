@@ -13,19 +13,7 @@ Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Buil
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## The short version
-
-- **What it is.** DEHA is a free logic game that runs in your browser: twenty puzzles inside a story about a silent island observatory and four researchers who need to be brought home.
-
-- **Why it exists.** I built it for my kids. The goal is simple: make them think.
-
-- **What it asks for.** Spotting patterns, deduction, planning ahead, a little binary and reading a few lines of pseudo-code. Nothing beyond everyday arithmetic.
-
-- **How it treats a wrong answer.** As a clue. There are two hints per puzzle, a skip button and no timer.
-
-- **Private by design.** No account, no ads, no tracking. Nothing you type leaves your browser.
-
-Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point.
+Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point. It needs nothing beyond everyday arithmetic, and every puzzle has two hints and a skip button.
 
 [Play DEHA](https://mehmet.akcin.net/games/deha/)
 

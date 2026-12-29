@@ -260,7 +260,7 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-19T21:36:00+00:00"
+PROFILE_MODIFIED = "2026-12-29T11:00:00+00:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
@@ -961,7 +961,7 @@ def build_sitemap(posts):
 def build_robots():
     bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
     txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt\n\n"
-    txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
+    txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\nDisallow: /content/\nDisallow: /src/\n\nUser-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /src/\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
     write("/robots.txt", txt)
 
 def strip_html(h):
@@ -1024,7 +1024,7 @@ The site is published in four languages with the same content:
 
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in the United States, Mexico, Brazil, Colombia, Argentina, Chile, Peru, Ecuador and Türkiye. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
 ## Open-source projects (what he is building now)
 

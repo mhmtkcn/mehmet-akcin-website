@@ -13,25 +13,13 @@ Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vez
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-10
 
-## Resumindo
-
-- **O que é.** O Hekim é um programa pequeno e open source que mantém servidores Linux em dia contra vulnerabilidades críticas. Um único binário, sem dependências, de graça.
-
-- **O que ele faz.** Duas vezes por dia ele lê os feeds de CVEs críticas, instala as atualizações de segurança da sua distribuição e depois confere o próprio trabalho.
-
-- **Você escolhe em cada servidor.** Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando. Recém-instalado, ele só avisa.
-
-- **Quando precisa de uma pessoa,** você fica sabendo de três jeitos: um aviso no login, um e-mail e um trap SNMP para o seu sistema de monitoramento.
-
-- **Pós-quântica por padrão.** Toda conexão que ele abre usa ML-KEM ou criptografia simétrica forte, e recusa qualquer coisa mais fraca.
-
 A maioria das invasões não precisa de um ataque novo e engenhoso. Ela usa um bug corrigido semanas atrás, num servidor que ninguém teve tempo de atualizar. Aplicar patch é o trabalho menos empolgante da operação, e é justamente ele que decide, em silêncio, o quanto o seu ano vai ser ruim.
 
-Eu queria algo que fizesse essa parte chata todo dia sem ninguém pedir, e que avisasse com clareza quando não conseguisse. Antes procurei, porque prefiro usar uma boa ferramenta a escrever uma nova. As peças existem: o unattended-upgrades e o dnf-automatic instalam atualizações, cada um numa família de distribuições; o Vuls encontra vulnerabilidades, mas não corrige; e o Foreman ou o Uyuni aplicam patches em frotas inteiras, se você topar operar mais um servidor e mais um banco de dados. Não encontrei um programa pequeno que fizesse o ciclo inteiro em cada máquina. Então escrevi o Hekim.
+Eu queria algo que fizesse essa parte chata todo dia sem ninguém pedir, e que avisasse com clareza quando não conseguisse. Antes procurei, porque prefiro usar uma boa ferramenta a escrever uma nova. As peças existem: o unattended-upgrades e o dnf-automatic instalam atualizações, cada um numa família de distribuições; o Vuls encontra vulnerabilidades, mas não corrige; e o Foreman ou o Uyuni aplicam patches em frotas inteiras, se você topar operar mais um servidor e mais um banco de dados. Não encontrei um programa pequeno que fizesse o ciclo inteiro em cada máquina. Então escrevi o Hekim: um único binário, sem dependências, de graça.
 
 ## Por que esse nome
 
-*Hekim* quer dizer médico em turco. O palácio otomano tinha um *hekimbaşı*, um médico-chefe cuja função era cuidar da saúde da casa todos os dias, e não esperar alguém adoecer. É esse o trabalho aqui. O Hekim faz companhia às minhas outras ferramentas pequenas, batizadas com a mesma lógica: Ferman, Peyk, Zamantp e Sancak.
+*Hekim* quer dizer médico em turco. O palácio otomano tinha um *hekimbaşı*, um médico-chefe cuja função era cuidar da saúde da casa todos os dias, e não esperar alguém adoecer. O Hekim faz companhia às minhas outras ferramentas pequenas, batizadas com a mesma lógica: Ferman, Peyk, Zamantp e Sancak.
 
 ## O que acontece em cada visita
 

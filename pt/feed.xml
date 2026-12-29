@@ -6,7 +6,7 @@
   <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
   <language>pt-br</language>
-  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
     <title>A IA pode escrever código. Não pode assumir as consequências.</title>
     <link>https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/</link>
@@ -14,7 +14,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.</description>
-    <content:encoded><![CDATA[<p><i>O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.</i></p><p>Nas últimas semanas, tenho usado inteligência artificial para acelerar meu trabalho com software de código aberto. A principal lição não foi quanto código a IA consegue escrever. Foi perceber o quanto o discernimento de engenharia se torna importante quando escrever código deixa de ser o gargalo.</p>
+    <content:encoded><![CDATA[<p><i>O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.</i></p><p>Nas últimas semanas, tenho usado inteligência artificial para acelerar meu trabalho com software de código aberto. Escrever código já não é a parte demorada. Decidir o que aceitar é.</p>
 <p>Comecei minha carreira como engenheiro e, com o tempo, me tornei CEO. Voltar a dedicar mais tempo ao desenvolvimento de software me lembrou de algo que aprendi há muitos anos: a internet não se importa com o quanto sua implementação parece impressionante. Ela se importa com o fato de funcionar quando algo dá errado.</p>
 <h2>Quinze pull requests e um teste mais interessante</h2>
 <p>Em uma revisão recente de manutenção assistida por IA, fizemos um inventário de 44 repositórios da minha conta do GitHub, incluindo forks. Quinze pull requests de segurança e fortalecimento foram integrados. Esse é o número de mudanças, não de vulnerabilidades distintas nem uma afirmação de que todos os repositórios agora estão seguros.</p>
@@ -34,8 +34,7 @@
 <p>Acredito que isso também se aplica à forma como administramos empresas. A IA reduz o custo de produzir uma proposta, uma análise, uma mudança em um sistema ou um documento de decisão. Ela não elimina a necessidade de entender as premissas, questionar as evidências ou definir claramente quem é responsável.</p>
 <p>Em uma empresa de infraestrutura, o custo de uma decisão errada costuma aparecer em outro lugar: um cliente que não consegue se conectar, um engenheiro de plantão às três da manhã ou uma rede que demora mais do que deveria para se recuperar.</p>
 <p>Quero que usemos a IA com intensidade onde ela nos torna melhores. Mas também quero que as pessoas responsáveis pelos sistemas tenham mais tempo para pensar, não menos.</p>
-<p>Minha meta para 2027 não é produzir a maior quantidade de código. É construir coisas úteis, torná-las mais confiáveis e conquistar a confiança de quem depende delas.</p>
-<p>A IA pode escrever código. A responsabilidade pelo que entregamos continua sendo nossa.</p>]]></content:encoded>
+<p>Em 2027 quero construir coisas úteis, torná-las mais confiáveis e conquistar a confiança de quem depende delas.</p>]]></content:encoded>
   </item>
   <item>
     <title>Guia gastronômico de Istambul: meus 10 restaurantes e um hotel</title>
@@ -44,7 +43,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.</description>
-    <content:encoded><![CDATA[<p><i>Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.</i></p><p>Acabei de estar na Türkiye e fiquei com vontade de compartilhar algo diferente do que costumo escrever. Nasci e cresci em Istambul. Moro em Miami há mais de 25 anos, mas Istambul continua sendo minha casa de um jeito que nenhuma outra cidade consegue ser. A cada retorno, lembro que as melhores experiências nem sempre são as mais caras, e a melhor comida nem sempre está nos lugares com as melhores vistas.</p>
+    <content:encoded><![CDATA[<p><i>Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.</i></p><p>Acabei de estar na Türkiye e fiquei com vontade de compartilhar algo diferente do que costumo escrever. Nasci e cresci em Istambul. Hoje moro em Miami, mas Istambul continua sendo minha casa de um jeito que nenhuma outra cidade consegue ser. A cada retorno, lembro que as melhores experiências nem sempre são as mais caras, e a melhor comida nem sempre está nos lugares com as melhores vistas.</p>
 <p>Amigos costumam me perguntar onde comer quando visitam a cidade. Estas são minhas dez recomendações pessoais, uma por categoria, seguidas do único hotel que eu reservaria. Istambul tem comida incrível para todos os bolsos; são estes os lugares que recomendo a meus amigos.</p>
 <div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">Dez lugares para comer em Istambul</p><ol style="margin:0;padding-left:1.5em">
 <li><strong>Melhor döner:</strong> Bayramoğlu Döner · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
@@ -145,7 +144,6 @@
 <p>Antes de falar de cidades, quero saber de onde vem a demanda, quantos milissegundos realmente fazem diferença, quanta potência elétrica está disponível, quanto custa a conectividade e quem vai pagar pela capacidade.</p>
 <p>Essa skill me obriga a separar o que sei daquilo em que acredito. Uma das minhas instruções favoritas é bem simples.</p>
 <blockquote>Se não encontrar evidências de que algo aconteceu, diga que não encontrou evidências. Não conclua que nunca aconteceu.</blockquote>
-<p>Essa diferença importa muito para quem dirige uma empresa.</p>
 <h2>4. Web App Testing</h2>
 <p>Voltei a dedicar mais tempo à programação. Projetos como <a href="https://piri.akcin.net/">Piri</a> e <a href="https://miami.akcin.net/mtr/">Menzil</a> me lembraram do quanto gosto de construir coisas. Também me lembraram de como é frustrante descobrir que algo funciona perfeitamente no meu computador e falha no de outra pessoa.</p>
 <p>Para quem desenvolve aplicações web, recomendo conhecer a skill <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> da Anthropic. Ela usa o Playwright para interagir com uma aplicação local. Antes de publicar eu pediria estes testes.</p>
@@ -222,8 +220,7 @@
 <h2>O que ainda desperta minha curiosidade</h2>
 <p>Da expansão do sistema raiz do DNS com anycast à distribuição de conteúdo e à computação em nuvem, vi cada geração criar demanda por uma infraestrutura que poucos anos antes seria difícil justificar.</p>
 <p>Parte do que construirmos para a IA ficará ociosa. Alguns dos lugares que hoje passam despercebidos serão justamente aqueles em que mais precisávamos de capacidade.</p>
-<p>Depois de mais de duas décadas no setor, acordo cedo para escrever código e testar coisas que não conseguia fazer há poucos meses. Só isso já me diz que algo importante está acontecendo.</p>
-<p><strong>A internet tornou a informação acessível no mundo inteiro. A IA tem o potencial de fazer o mesmo pela inteligência.</strong></p>
+<p>Depois de mais de duas décadas no setor, acordo cedo para escrever código e testar coisas que não conseguia fazer há poucos meses.</p>
 <p>E em algum lugar alguém ainda precisa encontrar uma segunda maneira de atravessar o rio.</p>
 <p><em>Obrigado a Elad Gil por escrever <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> e inspirar estas reflexões.</em></p>]]></content:encoded>
   </item>
@@ -470,16 +467,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>DEHA é um jogo de lógica gratuito para crianças no navegador: 20 enigmas de padrões, dedução, planejamento, binário e código, com dicas, sem relógio nem rastreamento.</description>
-    <content:encoded><![CDATA[<p><i>Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem rastreamento. Fiz para os meus filhos, e ele trava adulto também.</i></p><h2>Resumindo</h2>
-<ul>
-<li><b>O que é.</b> O DEHA é um jogo de lógica gratuito que roda no navegador: vinte enigmas dentro de uma história sobre um observatório numa ilha que ficou em silêncio e quatro pesquisadores que precisam voltar para casa.</li>
-<li><b>Por que existe.</b> Eu fiz para os meus filhos. O objetivo é simples: fazer eles pensarem.</li>
-<li><b>O que ele pede.</b> Achar padrões, deduzir, planejar com antecedência, um pouco de binário e ler algumas linhas de pseudocódigo. Nada além da conta do dia a dia.</li>
-<li><b>O que ele faz com uma resposta errada.</b> Trata como pista. São duas dicas por enigma, um botão de pular e nenhum relógio.</li>
-<li><b>Privado desde o começo.</b> Sem conta, sem anúncio, sem rastreamento. Nada do que você digita sai do seu navegador.</li>
-</ul>
-
-<p>Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal.</p>
+    <content:encoded><![CDATA[<p><i>Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem rastreamento. Fiz para os meus filhos, e ele trava adulto também.</i></p><p>Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal. Ele não pede nada além da conta do dia a dia, e cada enigma tem duas dicas e um botão de pular.</p>
 
 <p><a class="btn primary" href="/games/deha/">Jogar DEHA</a></p>
 
@@ -521,20 +509,12 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>O Kalkan é uma ferramenta open source de hardening para servidores Linux e BSD: auditoria de SSH e firewall, plano revisável e mudanças só pelo console, com backup e rollback.</description>
-    <content:encoded><![CDATA[<p><i>Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus próprios servidores. A mais nova é o Kalkan, uma ferramenta cuidadosa que verifica o SSH e o firewall, monta um plano e não muda nada até você aprovar pelo console.</i></p><h2>Resumindo</h2>
-<ul>
-<li><b>Por que essas ferramentas existem.</b> Há anos mantenho uma pasta de scripts e programas pequenos que rodo nos meus próprios servidores. Estou organizando tudo e publicando, de graça e em open source, para que ninguém mais precise escrever do zero.</li>
-<li><b>A mais nova é o Kalkan,</b> uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ele verifica a configuração de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console.</li>
-<li><b>Já são oito,</b> cada uma faz um único trabalho e cada uma leva um nome da história otomana. Na minha <a href="/pt/">página inicial</a> dá para ver onde cada uma fica no caminho de uma requisição.</li>
-<li><b>O Kalkan ainda está no começo.</b> A versão 0.1 é experimental. Teste numa máquina de testes antes de usar em algo importante.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus próprios servidores. A mais nova é o Kalkan, uma ferramenta cuidadosa que verifica o SSH e o firewall, monta um plano e não muda nada até você aprovar pelo console.</i></p><p>Todo mundo que administra servidores há algum tempo tem essa pasta: os scripts que você copia para cada máquina nova antes de confiar nela. A minha cresceu ao longo de muitos anos operando redes e servidores. Uma parte é engenhosa, quase tudo é sem graça, e cada pedaço existe porque alguma coisa quebrou um dia.</p>
 
-<p>Todo mundo que administra servidores há algum tempo tem essa pasta: os scripts que você copia para cada máquina nova antes de confiar nela. A minha cresceu ao longo de muitos anos operando redes e servidores. Uma parte é engenhosa, quase tudo é sem graça, e cada pedaço existe porque alguma coisa quebrou um dia.</p>
-
-<p>Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova.</p>
+<p>Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova. Na minha <a href="/pt/">página inicial</a> dá para ver onde cada uma fica no caminho de uma requisição.</p>
 
 <h2>Por que esse nome</h2>
-<p><i>Kalkan</i> quer dizer escudo em turco. Um escudo não ganha nada sozinho. Ele recebe o primeiro golpe para que a pessoa atrás dele possa continuar trabalhando. É esse o trabalho: fechar as portas fáceis de um servidor antes que alguém tente abri-las.</p>
+<p><i>Kalkan</i> quer dizer escudo em turco. Um escudo não ganha nada sozinho. Ele recebe o primeiro golpe para que a pessoa atrás dele possa continuar trabalhando. O Kalkan fecha as portas fáceis de um servidor antes que alguém tente abri-las.</p>
 
 <h2>O que ele faz</h2>
 <ol>
@@ -564,12 +544,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>O piri é um mapa aberto, gratuito e pronto para a era pós-quântica com 715 cabos submarinos, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, feito com dados do PeeringDB, da TeleGeography e do AfTerFibre.</description>
-    <content:encoded><![CDATA[<p><i>Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem banco de dados e sem exigir conta, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.</i></p><h2>Em resumo</h2>
+    <content:encoded><![CDATA[<p><i>Anos atrás criei a Infrapedia para mapear a camada física da internet. O piri retoma a ideia sem exigir conta, montado inteiramente com dados abertos que se atualizam sozinhos toda semana.</i></p><h2>Em resumo</h2>
 <ul>
 <li><b>O que é.</b> O piri é um mapa aberto e gratuito da camada física da internet: 715 cabos submarinos, 1.930 estações de ancoragem, 144 redes de fibra terrestre na África, 5.305 data centers e 1.167 pontos de troca de tráfego, tudo num só mapa em que dá para buscar.</li>
 <li><b>Por que existe.</b> Anos atrás criei a Infrapedia para mapear a infraestrutura da internet no mundo. O piri retoma essa ideia com uma abordagem bem diferente.</li>
-<li><b>O que muda.</b> Sem banco de dados, sem precisar de conta, sem editores para agradar. O piri se monta sozinho a partir de fontes abertas que o próprio setor já mantém atualizadas e publica o resultado como arquivos simples.</li>
-<li><b>Como ele se mantém atualizado.</b> Os dados de infraestrutura são atualizados toda semana, e o mapa recebe os novos terremotos e tempestades duas vezes por dia, sempre conferidos antes de entrar no ar. O site inteiro são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
+<li><b>O que muda.</b> Sem precisar de conta, sem editores para agradar. O piri se monta sozinho a partir de fontes abertas que o próprio setor já mantém atualizadas e publica o resultado como arquivos simples.</li>
+<li><b>Como ele se mantém atualizado.</b> Os dados de infraestrutura são atualizados toda semana, e o mapa recebe os novos terremotos e tempestades a cada 30 minutos, sempre conferidos antes de entrar no ar. O mapa em si são poucos arquivos estáticos que você pode copiar, fazer um fork ou hospedar por conta própria.</li>
 <li><b>Pronto para a era pós-quântica.</b> Toda conexão que o seu navegador faz para carregar o mapa usa troca de chaves pós-quântica.</li>
 </ul>
 
@@ -592,7 +572,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>AfTerFibre</b> para a fibra terrestre na África. Steve Song mantém esse mapa comunitário vivo desde 2011 e o compartilha com uma licença aberta.</li>
 </ul>
 
-<p>Um script curto em Python baixa as três fontes, faz a limpeza e gera alguns arquivos de mapa. Uma tarefa agendada no GitHub roda isso toda semana. O site em si é uma única página, sem código de servidor por trás. Não há onde fazer login nem banco de dados para cair, e se eu sumisse amanhã, qualquer pessoa poderia fazer um fork do repositório e seguir em frente.</p>
+<p>Um script curto em Python baixa as três fontes, faz a limpeza e gera alguns arquivos de mapa. Uma tarefa agendada no GitHub roda isso toda semana. O mapa em si é uma única página que lê esses arquivos, então não precisa de banco de dados nem de conta. Hoje há duas peças pequenas ao lado dele: uma tarefa que busca terremotos e eventos naturais a cada 30 minutos e um login opcional para recursos que vão precisar dele no futuro. Se eu sumisse amanhã, qualquer pessoa poderia fazer um fork do repositório e seguir em frente.</p>
 
 <p>Era essa a troca que eu queria: menos controle sobre os dados, muito menos manutenção e um mapa que continua atualizado sem mim.</p>
 
@@ -625,53 +605,11 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>O que mudou</h2>
+<p>Aqui estão as três últimas versões. Todas as anteriores estão no <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de mudanças no GitHub</a> (em inglês).</p>
 <ul>
 <li><b>1.1.5, 21 de dezembro de 2026.</b> O piri continua funcionando quando algo de que depende falha. Se o mapa base não carrega, os cabos, os locais e a busca aparecem sobre um fundo liso com um aviso. Sem WebGL, o menu explica por que o mapa não inicia. Valores de link que não servem são retirados do endereço.</li>
 <li><b>1.1.4, 20 de dezembro de 2026.</b> O piri agora abre no tema Dia e no mapa plano, ajustado para o mundo inteiro caber na janela. O tema ou a vista que você escolheu antes continua valendo.</li>
 <li><b>1.1.3, 20 de dezembro de 2026.</b> O piri tem um novo logo: um «p» cujo aro é o núcleo de um cabo. Os botões selecionados (Dia e Noite, as vistas do mapa e as abas da lista) agora têm a mesma aparência. No celular o botão de minimizar aponta para baixo, e as caixas de seleção e o cursor de texto usam o verde-azulado do piri.</li>
-<li><b>1.1.2, 19 de dezembro de 2026.</b> Ninguém mais consegue bloquear o acesso à sua conta. Antes, oito senhas erradas para um mesmo usuário, vindas de qualquer lugar, bloqueavam o acesso por 15 minutos. Agora o navegador em que você já entrou tem um limite próprio. Quando chegam muitas tentativas ao mesmo tempo, as que excedem recebem logo um aviso de que o serviço está ocupado.</li>
-<li><b>1.1.1, 19 de dezembro de 2026.</b> O perfil de uma rede continua à vista quando você a abre, mesmo com a lista do que está no mapa aberta. E, se você escolher o mapa plano assim que a página carrega, o globo inicial não desfaz mais essa escolha.</li>
-<li><b>1.1.0, 19 de dezembro de 2026.</b> Abrir uma rede ou um país agora tira o local que você tinha escolhido, e Limpar deixa o link limpo. O mapa já abre como globo e continua assim ao trocar entre Dia e Noite. O painel de uma rede mostra quantos dos locais informados estão no mapa, por exemplo 274 de 287. A camada de população vai sumindo conforme você se aproxima de uma cidade, a barra de escala não aparece mais cortada e o South American Crossing passa a ter a Cirion Technologies como dona.</li>
-<li><b>1.0.16, 19 de dezembro de 2026.</b> O botão Voltar funciona de novo: abrir uma rede, um país ou um cabo adiciona um passo ao histórico do navegador, então Voltar leva você ao que estava vendo antes. A busca de redes não fica mais presa a resultados antigos, encontra números AS digitados com zeros à esquerda e trata os acentos do mesmo jeito que a busca principal.</li>
-<li><b>1.0.15, 18 de dezembro de 2026.</b> A busca, os contadores e os filtros ficam prontos mais cedo. Antes eles esperavam o mapa de fundo terminar de carregar, mesmo quando os dados já tinham chegado. Em uma conexão lenta, isso economiza alguns segundos.</li>
-<li><b>1.0.14, 18 de dezembro de 2026.</b> O mapa aparece muito mais rápido. Os cabos, os data centers e os pontos de troca de tráfego só eram desenhados depois que o mapa de fundo terminava de carregar. Agora eles são desenhados primeiro, assim que a página fica pronta: em um teste com uma conexão de 10 Mbps, apareceram em cerca de 1,5 segundo em vez de 6. O arquivo que alimenta a busca e os filtros também ficou uns 40% menor.</li>
-<li><b>1.0.13, 18 de dezembro de 2026.</b> Duas novidades. A nova opção “Population density”, em “Map views”, colore a terra de acordo com o número de habitantes por km², com a estimativa para 2025 do GHSL, da Comissão Europeia. Ela fica por baixo dos cabos e dos data centers, então dá para ver onde está a infraestrutura em relação a onde as pessoas vivem. O piri também passou a ter login opcional, pensado para recursos que vão precisar de conta mais adiante. Hoje nada no mapa exige conta. As contas são criadas com um código de convite ou por aprovação, e o piri guarda só o nome de usuário e um hash da senha, sem e-mail.</li>
-<li><b>1.0.12, 17 de dezembro de 2026.</b> Uma atualização de segurança. A biblioteca do mapa, MapLibre GL JS, passou da versão 5.6.0 para a 5.24.2 para corrigir uma falha divulgada na forma como ela limpa os créditos do mapa. No piri o risco era baixo, porque a política de segurança de conteúdo do site já bloqueava o ataque. Agora uma verificação semanal audita as bibliotecas incluídas.</li>
-<li><b>1.0.11, 16 de dezembro de 2026.</b> Os números de “On the map now” já aparecem certos quando o mapa abre. Às vezes a contagem era feita pouco antes de o mapa plano virar globo e ficava errada até você mover o mapa.</li>
-<li><b>1.0.10, 16 de dezembro de 2026.</b> Uma rodada de correções. A lista “On the map now” deixava muitos cabos de fora na visão de globo (em uma vista da África, mostrava 58 de 351) e agora conta direito. O que você escolhe na busca aparece no mapa mesmo com a camada desligada, os filtros de cabos também valem para os cabos destacados de um país, os cartões abertos não fecham mais quando você muda um filtro que não tem nada a ver, e as janelas de satélites e terremotos somem quando você desliga os pontos.</li>
-<li><b>1.0.9, 16 de dezembro de 2026.</b> Terremotos e eventos naturais mais atualizados. Agora o próprio servidor do piri busca os dados no USGS e na NASA a cada 30 minutos, em vez de esperar por uma tarefa agendada no GitHub que muitas vezes só rodava uma ou duas vezes por dia.</li>
-<li><b>1.0.8, 16 de dezembro de 2026.</b> Os satélites voltaram. Eles ficavam ocultos sempre que o arquivo de posições tinha mais de três horas, e isso acontecia na maior parte do dia. Agora o arquivo traz a órbita de cada satélite e o seu navegador calcula onde ele está, atualizando mais ou menos a cada minuto. Galileo e GLONASS ganharam entradas próprias no filtro, a busca não depende mais de acentos (“dusseldorf” encontra Düsseldorf), desligar os cabos submarinos também esconde os que a visão de um país tinha destacado, e ao trocar uma cidade em 3D pelo globo o mapa volta a se afastar.</li>
-<li><b>1.0.7, 14 de dezembro de 2026.</b> O rodapé do menu agora tem um link para o histórico completo de mudanças no GitHub.</li>
-<li><b>1.0.6, 14 de dezembro de 2026.</b> O mapa diurno ficou mais nítido: os cabos ganharam um contorno escuro fino para que as cores claras se destaquem sobre terra e mar, e o cabo selecionado é desenhado em tinta escura em vez de branco. Os símbolos do menu agora são pequenos ícones desenhados que ficam iguais em qualquer aparelho, o cartão de detalhes mostra primeiro o nome e o texto acompanha o tamanho de fonte do seu navegador.</li>
-<li><b>1.0.5, 14 de dezembro de 2026.</b> Testado num celular emulado com toque: ao selecionar algo, o cartão abre no topo do painel inferior e o mapa enquadra a seleção na área visível acima dele; o cabeçalho do menu não ocupa mais o painel, e a escala e a atribuição do mapa saem do caminho. No modo noturno, o link para pular para a busca e a atribuição do mapa ficaram fáceis de ler. As páginas de créditos dos dados e de “página não encontrada” finalmente têm a cara do piri, no claro e no escuro, e o mapa, os marcadores e a legenda usam um só conjunto de cores.</li>
-<li><b>1.0.4, 14 de dezembro de 2026.</b> A lista <i>On the map now</i> conta apenas os cabos e rotas de fibra que o mapa realmente desenha na sua visão, então em Londres não aparecem mais cabos que só passam por perto, e tipos sem nada à vista ficam ocultos. As seções do menu agora são títulos entre os quais dá para pular com um leitor de tela, os símbolos dos botões não são mais lidos em voz alta e o Tab chega ao menu antes dos controles do mapa. Um endereço digitado errado agora mostra uma página de “página não encontrada” de verdade.</li>
-<li><b>1.0.3, 14 de dezembro de 2026.</b> O mapa agora tem uma versão em texto: a seção <i>On the map now</i> lista os cabos, estações de ancoragem, data centers, pontos de troca e rotas de fibra que estão à vista, seguindo suas camadas e filtros. Links compartilhados de redes e países já abrem com os destaques desenhados, e os destaques mantêm o formato, então a cor nunca é a única pista. A busca, os resultados dos filtros e um novo link para pular direto para a busca funcionam com leitores de tela, e no celular a página não dá mais zoom quando você toca na caixa de busca.</li>
-<li><b>1.0.2, 14 de dezembro de 2026.</b> Uma versão de acabamento. Filtros que nunca davam resultado ficam ocultos até que os dados possam respondê-los. Com o mapa afastado, data centers e pontos de troca sobrepostos saem da frente, deixando à mostra os cabos e os nomes de lugares. O texto pequeno ficou mais fácil de ler, os filtros de desastres naturais usam amostras de cor iguais às do mapa, as linhas de camadas ficaram mais fáceis de tocar no celular e agora dá para adicionar o piri à tela inicial.</li>
-<li><b>1.0.1, 14 de dezembro de 2026.</b> Tudo o que você encontrar agora tem seu próprio link para compartilhar: um cabo, um data center, a presença de uma rede ou um país inteiro. Os cartões de detalhes ligam o mapa: um cabo lista suas estações de ancoragem por país, e uma estação de ancoragem mostra os data centers e pontos de troca próximos. Com o mundo inteiro na tela, o mapa fica mais limpo e os cabos se destacam.</li>
-<li><b>1.0.0, 13 de dezembro de 2026.</b> A primeira versão estável. Cabos submarinos, estações de ancoragem, data centers, pontos de troca de tráfego e fibra africana num só mapa, com busca por rede, empresa ou país, posições de satélites com seus detalhes e verificações automáticas de que o site no ar funciona como deve.</li>
-<li><b>0.15.0, 13 de dezembro de 2026.</b> Os países agora são associados com cuidado: cada local traz um código de país padrão tirado da sua fonte, e os países de um cabo vêm das estações de ancoragem a que ele realmente se conecta. Cabos que cruzam a linha internacional de data no Pacífico agora mostram o Pacífico ao aproximar, e não o mundo inteiro.</li>
-<li><b>0.14.0, 13 de dezembro de 2026.</b> As visualizações do mapa (globo, plano, perspectiva, imagens da Terra, relevo e cidades em 3D) agora aparecem abertas no topo do menu. Se a atualização dos satélites falhar, o mapa mantém as últimas posições boas em vez de perdê-las.</li>
-<li><b>0.13.0, 13 de dezembro de 2026.</b> Dados mais frescos sem reconstruir o site. Terremotos, eventos naturais e posições de satélites são verificados a cada duas horas, o catálogo de redes duas vezes por dia e os dados de infraestrutura diariamente. Cada arquivo é conferido antes de ir ao ar, e um dado mais antigo nunca substitui um mais novo.</li>
-<li><b>0.12.0, 13 de dezembro de 2026.</b> Mais rápido no celular e em conexões lentas. Ao buscar uma rede, agora só um pequeno índice de nomes é baixado, e não o catálogo inteiro; a busca no mapa não trava mais enquanto você digita, e os celulares usam menos memória.</li>
-<li><b>0.11.0, 13 de dezembro de 2026.</b> Cada cabo, estação de ancoragem, data center e ponto de troca agora tem um identificador permanente, que não muda mesmo se o nome ou a posição mudarem. Cada registro também guarda de onde veio a informação e quando.</li>
-<li><b>0.10.0, 13 de dezembro de 2026.</b> Atualizações mais seguras: cada nova versão do site entra de uma vez só e é verificada, e se algo der errado a anterior volta sozinha. Se uma camada não carregar, as outras continuam aparecendo, e a lista de fontes embaixo do menu virou um único link para os créditos de dados.</li>
-<li><b>0.9.0, 13 de dezembro de 2026.</b> Um menu mais limpo, que coloca a infraestrutura em primeiro lugar, com um botão de Atualizar no topo. As estações de ancoragem agora aparecem como âncoras turquesa. As camadas de aviões e navios saíram: o piri fica só com a internet.</li>
-<li><b>0.8.1, 13 de dezembro de 2026.</b> Escolha uma rede ou uma empresa e o mapa se aproxima da sua presença, destaca cada local que ela declara e esmaece todo o resto.</li>
-<li><b>0.8.0, 13 de dezembro de 2026.</b> Procure qualquer rede pelo número de AS ou pelo nome da empresa e veja todos os data centers e pontos de troca de tráfego onde ela declara presença. Abra um ponto de troca para ver quem está conectado ali, ou escolha um país para ver um perfil dos seus data centers, pontos de troca, cabos e redes.</li>
-<li><b>0.7.1, 13 de dezembro de 2026.</b> No celular, o menu agora começa recolhido, então você vê o mapa primeiro. Nos bastidores, cada publicação confere se os blocos do mapa estão mesmo sendo servidos.</li>
-<li><b>0.7.0, 13 de dezembro de 2026.</b> A camada de satélites agora cobre todo o catálogo ativo, não só o Starlink, e a maioria dos satélites mostra a operadora e o hardware. Nos bastidores, o piri já consegue carregar o mapa em partes, como blocos vetoriais, para o navegador baixar só a área que você está vendo. Esse modo foi ligado no mesmo dia.</li>
-<li><b>0.6.7, 13 de dezembro de 2026.</b> Mais espaço para o mapa: esconda o menu e o mapa ocupa a tela toda; no celular, o menu vira uma gaveta que sobe da parte de baixo. Os controles estão agrupados em seções que dá para recolher, a busca fica no topo, <kbd>/</kbd> leva direto a ela e o mapa desenha mais rápido.</li>
-<li><b>0.6.6, 13 de dezembro de 2026.</b> Marcadores que se distinguem de relance: quadrados azuis para data centers, losangos violeta para pontos de troca e um ícone de onda sísmica para terremotos. Uma única camada de satélites com filtros por constelação, operadora, tipo de hardware e ano de lançamento, além da densidade histórica de tráfego aéreo e marítimo.</li>
-<li><b>0.6.5, 13 de dezembro de 2026.</b> Donos para 40 cabos, contra 12 antes: mais divulgações de operadoras e uma atualização semanal do Wikidata onde não há divulgação. As estimativas de posição do Starlink agora são coletadas automaticamente, mas só aparecem quando você liga a camada. Quem volta ao site sempre vê os dados mais recentes.</li>
-<li><b>0.6.4, 13 de dezembro de 2026.</b> Cada camada de Terra e espaço agora diz com clareza se os dados estão faltando, desatualizados ou com falha, e há um botão para tentar de novo. Nos bastidores, cada build confere se o mapa continua dentro de um orçamento de download, e só uma lista explícita de arquivos é publicada.</li>
-<li><b>0.6.3, 13 de dezembro de 2026.</b> Sobrevoe 23 cidades em 3D, com os prédios do OpenStreetMap na altura real em volta dos data centers. O piri também ficou mais fácil de ler para buscadores e assistentes de IA, com uma imagem de compartilhamento desenhada com os próprios dados e um <code>llms.txt</code>.</li>
-<li><b>0.6.2, 13 de dezembro de 2026.</b> De quem é cada cabo: os detalhes agora mostram os donos informados, o tipo de evidência e a data, com uma nota quando a divulgação é parcial ou antiga. Por enquanto 12 cabos têm propriedade documentada, a partir de divulgações públicas do Google Cloud, da Meta, da Telxius, da Seaborn Networks e da Global Cloud Xchange.</li>
-<li><b>0.6.1, 13 de dezembro de 2026.</b> Snapshots semanais confiáveis: se uma fonte vier vazia, quebrada ou com bem menos registros que na semana anterior, ela é descartada e a última cópia boa fica. O rodapé mostra o quão recente é cada fonte. O globo agora aparece logo ao abrir, e as visões Blue Marble e de relevo funcionam. Toda fonte agora recebe crédito no próprio mapa.</li>
-<li><b>0.6, 13 de dezembro de 2026.</b> Infraestrutura em primeiro lugar: eventos da Terra, satélites e camadas de tráfego ficam desligados até você ligá-los, e só então carregam. As imagens da NASA e o relevo ficam instalados no próprio servidor do piri.</li>
-<li><b>0.5, 13 de dezembro de 2026.</b> Visões de globo, plana e em perspectiva. Terremotos do USGS e eventos naturais da NASA, atualizados a cada 30 minutos. Estimativas opcionais de posição de satélites.</li>
-<li><b>0.4, 13 de dezembro de 2026.</b> Mapas diurno e noturno, filtros de cabos por dono, fornecedor e status, um botão de feedback, e a versão e a data de build no rodapé.</li>
-<li><b>13 de dezembro de 2026.</b> Fibra terrestre em toda a África graças ao AfTerFibre, linhas de cada ponto de troca até os seus data centers e reforço pós-quântico.</li>
-<li><b>12 de dezembro de 2026.</b> Primeira versão pública: cabos submarinos, estações de ancoragem, data centers e pontos de troca de tráfego, com busca.</li>
 </ul>
 
 <h2>Créditos dos dados</h2>
@@ -831,21 +769,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>O Hekim mantém servidores Linux em dia contra CVEs críticas: cve.now e CISA KEV, apt/dnf/zypper/apk/pacman, aplicar ou só avisar, MOTD, e-mail e SNMP.</description>
-    <content:encoded><![CDATA[<p><i>Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vezes por dia, aplica os patches ou só avisa o que está pendente, e chama uma pessoa quando precisa. Pós-quântica por padrão.</i></p><h2>Resumindo</h2>
-<ul>
-<li><b>O que é.</b> O Hekim é um programa pequeno e open source que mantém servidores Linux em dia contra vulnerabilidades críticas. Um único binário, sem dependências, de graça.</li>
-<li><b>O que ele faz.</b> Duas vezes por dia ele lê os feeds de CVEs críticas, instala as atualizações de segurança da sua distribuição e depois confere o próprio trabalho.</li>
-<li><b>Você escolhe em cada servidor.</b> Ele pode aplicar os patches sozinho, ou só avisar o que está pendente para você instalar com um único comando. Recém-instalado, ele só avisa.</li>
-<li><b>Quando precisa de uma pessoa,</b> você fica sabendo de três jeitos: um aviso no login, um e-mail e um trap SNMP para o seu sistema de monitoramento.</li>
-<li><b>Pós-quântica por padrão.</b> Toda conexão que ele abre usa ML-KEM ou criptografia simétrica forte, e recusa qualquer coisa mais fraca.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Uma ferramenta pequena e open source que lê os feeds de CVEs críticas duas vezes por dia, aplica os patches ou só avisa o que está pendente, e chama uma pessoa quando precisa. Pós-quântica por padrão.</i></p><p>A maioria das invasões não precisa de um ataque novo e engenhoso. Ela usa um bug corrigido semanas atrás, num servidor que ninguém teve tempo de atualizar. Aplicar patch é o trabalho menos empolgante da operação, e é justamente ele que decide, em silêncio, o quanto o seu ano vai ser ruim.</p>
 
-<p>A maioria das invasões não precisa de um ataque novo e engenhoso. Ela usa um bug corrigido semanas atrás, num servidor que ninguém teve tempo de atualizar. Aplicar patch é o trabalho menos empolgante da operação, e é justamente ele que decide, em silêncio, o quanto o seu ano vai ser ruim.</p>
-
-<p>Eu queria algo que fizesse essa parte chata todo dia sem ninguém pedir, e que avisasse com clareza quando não conseguisse. Antes procurei, porque prefiro usar uma boa ferramenta a escrever uma nova. As peças existem: o unattended-upgrades e o dnf-automatic instalam atualizações, cada um numa família de distribuições; o Vuls encontra vulnerabilidades, mas não corrige; e o Foreman ou o Uyuni aplicam patches em frotas inteiras, se você topar operar mais um servidor e mais um banco de dados. Não encontrei um programa pequeno que fizesse o ciclo inteiro em cada máquina. Então escrevi o Hekim.</p>
+<p>Eu queria algo que fizesse essa parte chata todo dia sem ninguém pedir, e que avisasse com clareza quando não conseguisse. Antes procurei, porque prefiro usar uma boa ferramenta a escrever uma nova. As peças existem: o unattended-upgrades e o dnf-automatic instalam atualizações, cada um numa família de distribuições; o Vuls encontra vulnerabilidades, mas não corrige; e o Foreman ou o Uyuni aplicam patches em frotas inteiras, se você topar operar mais um servidor e mais um banco de dados. Não encontrei um programa pequeno que fizesse o ciclo inteiro em cada máquina. Então escrevi o Hekim: um único binário, sem dependências, de graça.</p>
 
 <h2>Por que esse nome</h2>
-<p><i>Hekim</i> quer dizer médico em turco. O palácio otomano tinha um <i>hekimbaşı</i>, um médico-chefe cuja função era cuidar da saúde da casa todos os dias, e não esperar alguém adoecer. É esse o trabalho aqui. O Hekim faz companhia às minhas outras ferramentas pequenas, batizadas com a mesma lógica: Ferman, Peyk, Zamantp e Sancak.</p>
+<p><i>Hekim</i> quer dizer médico em turco. O palácio otomano tinha um <i>hekimbaşı</i>, um médico-chefe cuja função era cuidar da saúde da casa todos os dias, e não esperar alguém adoecer. O Hekim faz companhia às minhas outras ferramentas pequenas, batizadas com a mesma lógica: Ferman, Peyk, Zamantp e Sancak.</p>
 
 <h2>O que acontece em cada visita</h2>
 <ol>
@@ -882,15 +811,7 @@ sudo hekim -dry-run run</code></pre>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>As cinco skills de IA que eu mais uso: um conselho consultivo de IA, primeiros princípios, humanizer, assistente no navegador e o criador de skills.</description>
-    <content:encoded><![CDATA[<p><i>Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.</i></p><h2>Resumo</h2>
-<ul>
-<li><b>O que é uma skill.</b> Uma pasta com instruções que ensina o assistente de IA a fazer um tipo de trabalho do jeito que eu quero. O assistente de IA só carrega essa pasta quando aquele trabalho aparece.</li>
-<li><b>Por que isso importa.</b> Sem skills, eu repetia as mesmas preferências em toda conversa. Com elas, meu jeito de trabalhar fica escrito uma vez e é usado sempre.</li>
-<li><b>As cinco que eu mais uso.</b> Duas eu mesmo escrevi (um conselho consultivo e uma rotina de primeiros princípios), uma deixa o texto da IA com cara de humano, uma trabalha no meu navegador e outra escreve novas skills.</li>
-<li><b>A regra que eu não abro mão.</b> A IA argumenta, eu decido. Nenhuma dessas skills toma decisão por mim.</li>
-</ul>
-
-<p>Quando conto que uso o assistente de IA todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
+    <content:encoded><![CDATA[<p><i>Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um assistente no navegador e a skill que escreve skills. O que cada uma faz e a regra que eu não abro mão: a IA argumenta, eu decido.</i></p><p>Quando conto que uso o assistente de IA todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.</p>
 
 <p>Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o assistente de IA lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.</p>
 

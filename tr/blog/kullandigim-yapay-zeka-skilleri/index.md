@@ -13,17 +13,7 @@ Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda ça
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-08
 
-## Kısaca
-
-- **Skill nedir?** yapay zekâ asistanına bir işi tam istediğim gibi yapmayı öğreten talimatların bulunduğu bir klasör. yapay zekâ asistanı onu sadece o iş gündeme geldiğinde yükler.
-
-- **Neden önemli?** Skill’ler olmadan her konuşmada aynı tercihleri baştan anlatıyordum. Şimdi çalışma şeklim bir kez yazılıyor, her seferinde kullanılıyor.
-
-- **En çok kullandığım beş skill.** İkisini kendim yazdım (bir danışma kurulu ve bir ilk prensipler rutini). Biri yapay zekâ metnini insan yazmış gibi yapıyor, biri tarayıcımda çalışıyor, biri de yeni skill’ler yazıyor.
-
-- **Vazgeçmediğim kural.** Yapay zekâ tartışır, kararı ben veririm. Bu skill’lerin hiçbiri benim yerime karar vermiyor.
-
-yapay zekâ asistanını her gün kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.
+Her gün bir yapay zekâ asistanı kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.
 
 Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda yapay zekâ asistanı onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.
 

@@ -13,7 +13,7 @@ Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, ke
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-I was just in Türkiye, and I felt like sharing something a little different from what I normally write about. I was born and raised in Istanbul. I’ve lived in Miami for more than 25 years, but Istanbul is still home in a way no other city can be. Every time I go back, I’m reminded that the best experiences aren't always the most expensive, and the best food isn't necessarily in the places with the best views.
+I was just in Türkiye, and I felt like sharing something a little different from what I normally write about. I was born and raised in Istanbul. I live in Miami now, but Istanbul is still home in a way no other city can be. Every time I go back, I’m reminded that the best experiences aren't always the most expensive, and the best food isn't necessarily in the places with the best views.
 
 Friends often ask me where to eat when they visit. These are my ten personal food recommendations, one for each category, followed by the one hotel I would book. Istanbul has incredible food at every price point, and these are the places I would send my friends.
 

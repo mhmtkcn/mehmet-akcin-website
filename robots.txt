@@ -18,8 +18,12 @@ User-agent: Meta-ExternalAgent
 User-agent: Amazonbot
 User-agent: YandexBot
 Allow: /
+Disallow: /content/
+Disallow: /src/
 
 User-agent: *
 Allow: /
+Disallow: /content/
+Disallow: /src/
 
 Sitemap: https://mehmet.akcin.net/sitemap.xml

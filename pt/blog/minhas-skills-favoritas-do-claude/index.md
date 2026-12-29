@@ -59,8 +59,6 @@ Essa skill me obriga a separar o que sei daquilo em que acredito. Uma das minhas
 
 > Se não encontrar evidências de que algo aconteceu, diga que não encontrou evidências. Não conclua que nunca aconteceu.
 
-Essa diferença importa muito para quem dirige uma empresa.
-
 ## 4. Web App Testing
 
 Voltei a dedicar mais tempo à programação. Projetos como [Piri](https://piri.akcin.net/) e [Menzil](https://miami.akcin.net/mtr/) me lembraram do quanto gosto de construir coisas. Também me lembraram de como é frustrante descobrir que algo funciona perfeitamente no meu computador e falha no de outra pessoa.

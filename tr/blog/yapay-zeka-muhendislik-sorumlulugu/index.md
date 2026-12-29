@@ -13,7 +13,7 @@ Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Çıkardığım en önemli ders, yapay zekânın ne kadar çok kod yazabildiği değil. Kod yazmak artık darboğaz olmaktan çıktığında mühendislik muhakemesinin ne kadar önemli hâle geldiği.
+Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Kod yazmak artık işin yavaş kısmı değil. Yavaş olan, neyi kabul edeceğine karar vermek.
 
 Kariyerime mühendis olarak başladım, daha sonra CEO oldum. Yeniden yazılım geliştirmeye daha fazla zaman ayırmak bana yıllar önce öğrendiğim bir şeyi hatırlattı: İnternet, yazdığınız kodun ne kadar etkileyici göründüğüyle ilgilenmez. Bir şeyler ters gittiğinde çalışıp çalışmadığıyla ilgilenir.
 
@@ -31,13 +31,13 @@ Gerçekten önemli davranışı sınamayan yüz başarılı birim testindense b�
 
 Bir değişikliği kabul etmeden önce giderek daha sık sorduğum dört soru var:
 
-- **Neyi düzeltiyoruz?** Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımla.
+- **Neyi düzeltiyoruz?** Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımlayın.
 
-- **Ne bozulabilir?** Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anla. Problemi çözen en küçük düzeltmeyi yap.
+- **Ne bozulabilir?** Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anlayın. Problemi çözen en küçük düzeltmeyi yapın.
 
-- **Çalıştığını nereden biliyoruz?** Birleştirilecek sürümün test kanıtlarına bak. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sına.
+- **Çalıştığını nereden biliyoruz?** Birleştirilecek sürümün test kanıtlarına bakın. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sınayın.
 
-- **Sonuçların sorumluluğu kime ait?** Projenin katkı kurallarına uy, gerektiğinde yapay zekâ desteğini belirt ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır ol.
+- **Sonuçların sorumluluğu kime ait?** Projenin katkı kurallarına uyun, gerektiğinde yapay zekâ desteğini belirtin ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır olun.
 
 Bazen doğru sonuç, değişikliği birleştirmemektir. Bir bağımlılık için yayımlanmış düzeltme yoksa veya önemli bir platform testi tamamlanmadıysa, işi bitmiş gibi göstermektense pull request’i açık tutmayı tercih ederim. CI testlerinin yeşil olması tek başına üretime hazır olunduğunun belgesi değildir.
 
@@ -49,9 +49,7 @@ Bir altyapı şirketinde yanlış kararın bedeli çoğu zaman başka bir yerde 
 
 Yapay zekâyı bizi daha iyi hâle getirdiği her yerde güçlü biçimde kullanmak istiyorum. Ama sistemlerin sorumluluğunu taşıyan insanların düşünmeye daha az değil, daha fazla zamanı olsun istiyorum.
 
-2027’de hedefim en çok kodu üretmek değil. Faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara bağımlı insanların güvenini kazanmak.
-
-Yapay zekâ kod yazabilir. Yayımladığımız yazılımın sorumluluğu hâlâ bize aittir.
+2027’de faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara güvenen insanların güvenini hak etmek istiyorum.
 
 ## Kaynaklar
 

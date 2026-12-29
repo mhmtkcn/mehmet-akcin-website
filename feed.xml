@@ -6,7 +6,7 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
   <item>
     <title>AI Can Write Code. It Cannot Own the Consequences.</title>
     <link>https://mehmet.akcin.net/blog/ai-engineering-accountability/</link>
@@ -14,7 +14,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</description>
-    <content:encoded><![CDATA[<p><i>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</i></p><p>Over the past few weeks, I’ve been using AI to accelerate my open-source software development. The biggest lesson hasn’t been how much code AI can write. It’s how important engineering judgment becomes when writing code is no longer the bottleneck.</p>
+    <content:encoded><![CDATA[<p><i>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</i></p><p>For the past few weeks I’ve been using AI to speed up my open-source work. Writing code is no longer the slow part. Deciding what to accept is.</p>
 <p>I started my career in engineering and eventually became a CEO. Spending more time building software again has reminded me of something I learned a long time ago: the Internet doesn’t care how impressive your implementation looks. It cares whether it works when something goes wrong.</p>
 <h2>Fifteen pull requests, and one more interesting test</h2>
 <p>In a recent AI-assisted maintenance sweep, we inventoried 44 repositories under my GitHub account, including forks. Fifteen security and hardening pull requests were merged. That’s a count of changes, not a count of distinct vulnerabilities or a claim that every repository is now secure.</p>
@@ -34,8 +34,7 @@
 <p>I think this applies to the way we run companies, too. AI reduces the cost of producing a proposal, an analysis, a change to a system or a decision memo. It does not remove the need to understand the assumptions, challenge the evidence or assign clear ownership.</p>
 <p>For an infrastructure company, the cost of a wrong decision often shows up somewhere else: a customer who cannot connect, an engineer on call at three in the morning or a network that takes longer to recover than it should.</p>
 <p>I want us to use AI aggressively where it makes us better. But I also want the people accountable for the systems to have more time to think, not less.</p>
-<p>My goal for 2027 isn’t to produce the most code. It’s to build useful things, make them more reliable and earn the trust of the people who depend on them.</p>
-<p>AI can write code. The responsibility for what we ship is still ours.</p>]]></content:encoded>
+<p>In 2027 I want to build useful things, make them more reliable and earn the trust of the people who depend on them.</p>]]></content:encoded>
   </item>
   <item>
     <title>Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel</title>
@@ -44,7 +43,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.</description>
-    <content:encoded><![CDATA[<p><i>Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.</i></p><p>I was just in Türkiye, and I felt like sharing something a little different from what I normally write about. I was born and raised in Istanbul. I’ve lived in Miami for more than 25 years, but Istanbul is still home in a way no other city can be. Every time I go back, I’m reminded that the best experiences aren&#x27;t always the most expensive, and the best food isn&#x27;t necessarily in the places with the best views.</p>
+    <content:encoded><![CDATA[<p><i>Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.</i></p><p>I was just in Türkiye, and I felt like sharing something a little different from what I normally write about. I was born and raised in Istanbul. I live in Miami now, but Istanbul is still home in a way no other city can be. Every time I go back, I’m reminded that the best experiences aren&#x27;t always the most expensive, and the best food isn&#x27;t necessarily in the places with the best views.</p>
 <p>Friends often ask me where to eat when they visit. These are my ten personal food recommendations, one for each category, followed by the one hotel I would book. Istanbul has incredible food at every price point, and these are the places I would send my friends.</p>
 <div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">Ten places to eat in Istanbul</p><ol style="margin:0;padding-left:1.5em">
 <li><strong>Best döner:</strong> Bayramoğlu Döner · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
@@ -145,7 +144,6 @@
 <p>Before discussing cities, I want to understand where demand originates, what latency actually matters, how much power is available, what connectivity costs and who will pay for the capacity.</p>
 <p>This skill makes me separate what I know from what I believe. One of my favorite instructions is surprisingly simple.</p>
 <blockquote>If you can’t find evidence that something happened, tell me you couldn’t find the evidence. Don’t conclude that it never happened.</blockquote>
-<p>That distinction matters enormously when you’re running a business.</p>
 <h2>4. Web App Testing</h2>
 <p>I’ve been spending more time writing software again. Projects like <a href="https://piri.akcin.net/">Piri</a> and <a href="https://miami.akcin.net/mtr/">Menzil</a> have reminded me how much I enjoy building things. They’ve also reminded me how much I dislike discovering that something works perfectly on my computer and fails for someone else.</p>
 <p>For anyone building a web app, I’d recommend looking at Anthropic’s <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> skill. It uses Playwright to interact with a local application. Here’s what I’d ask it to check before a release.</p>
@@ -222,8 +220,7 @@
 <h2>What keeps me curious</h2>
 <p>From the expansion of the DNS root system through anycast to content delivery and cloud computing, I’ve seen each generation create demand for infrastructure that was hard to justify a few years earlier.</p>
 <p>Some of what we build for AI will sit idle. Some of the places we overlook today will turn out to be exactly where we needed capacity.</p>
-<p>After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago. That alone tells me something important is happening.</p>
-<p><strong>The Internet made information globally accessible. AI has the potential to do the same for intelligence.</strong></p>
+<p>After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago.</p>
 <p>And somewhere, someone still has to find a second way across the river.</p>
 <p><em>Thank you to Elad Gil for writing <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> and inspiring these reflections.</em></p>]]></content:encoded>
   </item>
@@ -475,16 +472,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.</description>
-    <content:encoded><![CDATA[<p><i>Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What it is.</b> DEHA is a free logic game that runs in your browser: twenty puzzles inside a story about a silent island observatory and four researchers who need to be brought home.</li>
-<li><b>Why it exists.</b> I built it for my kids. The goal is simple: make them think.</li>
-<li><b>What it asks for.</b> Spotting patterns, deduction, planning ahead, a little binary and reading a few lines of pseudo-code. Nothing beyond everyday arithmetic.</li>
-<li><b>How it treats a wrong answer.</b> As a clue. There are two hints per puzzle, a skip button and no timer.</li>
-<li><b>Private by design.</b> No account, no ads, no tracking. Nothing you type leaves your browser.</li>
-</ul>
-
-<p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point.</p>
+    <content:encoded><![CDATA[<p><i>Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.</i></p><p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point. It needs nothing beyond everyday arithmetic, and every puzzle has two hints and a skip button.</p>
 
 <p><a class="btn primary" href="/games/deha/">Play DEHA</a></p>
 
@@ -526,20 +514,12 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.</description>
-    <content:encoded><![CDATA[<p><i>I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.</i></p><h2>The short version</h2>
-<ul>
-<li><b>Why these tools exist.</b> For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.</li>
-<li><b>The newest one is Kalkan,</b> a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.</li>
-<li><b>There are eight now,</b> each doing one job, and each named after something from Ottoman history. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</li>
-<li><b>Kalkan is early.</b> Version 0.1 is experimental. Try it on a test machine before anything that matters.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.</i></p><p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
 
-<p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
-
-<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.</p>
+<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</p>
 
 <h2>Why the name</h2>
-<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.</p>
+<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. Kalkan closes the easy doors on a server before someone tries them.</p>
 
 <h2>What it does</h2>
 <ol>
@@ -569,12 +549,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.</description>
-    <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
+    <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no account needed, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
 <li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
-<li><b>What’s different.</b> No database, no account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
-<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
+<li><b>What’s different.</b> No account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
+<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms every 30 minutes, all checked before they go live. The map itself is a handful of static files you can copy, fork or host yourself.</li>
 <li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
 </ul>
 
@@ -597,7 +577,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>AfTerFibre</b> for terrestrial fibre across Africa. Steve Song has kept this community map going since 2011, and it’s shared under an open licence.</li>
 </ul>
 
-<p>A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The site itself is a single page with no server code behind it. There’s nothing to log in to and no database to fall over, and if I disappeared tomorrow anyone could fork the repository and carry on.</p>
+<p>A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The map itself is a single page that reads those files, so it doesn’t need a database or an account. Two small things now run beside it: a job that fetches earthquakes and natural events every 30 minutes, and an optional sign-in for features that will need one later. If I disappeared tomorrow, anyone could fork the repository and carry on.</p>
 
 <p>That’s the trade I wanted: less control over the data, much less upkeep, and a map that stays current without me.</p>
 
@@ -630,53 +610,11 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>What’s changed</h2>
+<p>The last three releases are below. Every earlier one is in the <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">full changelog on GitHub</a>.</p>
 <ul>
 <li><b>1.1.5, December 21, 2026.</b> piri keeps working when something it depends on fails. If the base map can't load, cables, sites and search appear on a plain background with a note. Without WebGL, the menu says why the map can't start. Link values that can't be used are dropped from the address.</li>
 <li><b>1.1.4, December 20, 2026.</b> piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.</li>
 <li><b>1.1.3, December 20, 2026.</b> piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.</li>
-<li><b>1.1.2, December 19, 2026.</b> Nobody can lock you out of your account any more. Eight wrong passwords for a username, sent from anywhere, used to block it for 15 minutes. A browser you have signed in from before now has its own limit. When many sign-ins arrive at once, the extra ones get a quick "busy, try again" answer.</li>
-<li><b>1.1.1, December 19, 2026.</b> A network's profile stays in view when you open it, even with the list of what is on the map open. Choosing Flat right after the page loads is no longer undone by the opening globe.</li>
-<li><b>1.1.0, December 19, 2026.</b> Opening a network or country now replaces the site you had picked before, and Clear leaves a clean link. The map opens as a globe straight away and stays one when you switch between Day and Night. A network's panel now says how many of its reported sites are on the map, for example 274 of 287. Population shading fades as you zoom into a city, the scale bar is no longer cut off, and South American Crossing lists Cirion Technologies as its owner.</li>
-<li><b>1.0.16, December 19, 2026.</b> The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.</li>
-<li><b>1.0.15, December 18, 2026.</b> Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.</li>
-<li><b>1.0.14, December 18, 2026.</b> The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.</li>
-<li><b>1.0.13, December 18, 2026.</b> Two additions. A new “Population density” option in “Map views” shades the land by people per km², using the European Commission’s GHSL estimate for 2025. It sits under the cables and data centers, so you can see where the infrastructure is against where people live. piri also has optional sign-in now, for features that will need an account later. Nothing on the map needs one today. Accounts are by invite or approval, and piri keeps only a username and a password hash, with no email address.</li>
-<li><b>1.0.12, December 17, 2026.</b> A security update. The map library, MapLibre GL JS, went from 5.6.0 to 5.24.2 to close a published flaw in how it cleans map credits. The risk on piri was low, because the site’s content security policy already blocked the attack. A weekly check now audits the bundled libraries.</li>
-<li><b>1.0.11, December 16, 2026.</b> The “On the map now” counts are now right as soon as the map opens. Sometimes they were made just before the flat map turned into a globe, and stayed wrong until you moved it.</li>
-<li><b>1.0.10, December 16, 2026.</b> A round of bug fixes. The “On the map now” list missed many cables on the globe (in one view of Africa it showed 58 of 351) and now counts them properly. Anything you pick from search is drawn even if its layer is off, cable filters also apply to a country’s highlighted cables, open cards no longer close when you change an unrelated filter, and satellite and earthquake pop-ups close when you switch their dots off.</li>
-<li><b>1.0.9, December 16, 2026.</b> Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.</li>
-<li><b>1.0.8, December 16, 2026.</b> Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.</li>
-<li><b>1.0.7, December 14, 2026.</b> The menu footer now links to the full changelog on GitHub.</li>
-<li><b>1.0.6, December 14, 2026.</b> The Day map is clearer: cables get a thin dark outline so pale colours stand out over land and sea, and a selected cable is drawn in dark ink instead of white. The menu’s symbols are now small drawn icons that look the same on every device, a detail card shows the name first, and text grows with your browser’s font size.</li>
-<li><b>1.0.5, December 14, 2026.</b> Tested on an emulated phone with touch: selecting something now opens its card at the top of the bottom sheet and frames it in the map above, the menu header no longer eats the sheet, and the map scale and attribution stay out of the way. In Night mode the skip link and the map attribution are now easy to read. The data credits and “page not found” pages finally look like piri, in light and dark, and the map, markers and legend all share one set of colours.</li>
-<li><b>1.0.4, December 14, 2026.</b> The <i>On the map now</i> list counts only cables and fibre routes the map actually draws in your view, so a London view no longer lists cables that merely pass nearby, and types with nothing in view are hidden. Menu sections are now headings that screen readers can jump between, button symbols are no longer read aloud, and Tab reaches the menu before the map controls. A mistyped address now shows a proper “page not found” page.</li>
-<li><b>1.0.3, December 14, 2026.</b> The map now has a text version: an <i>On the map now</i> section lists the cables, landing stations, data centers, exchanges and fibre routes in view, and follows your layers and filters. Shared network and country links draw their highlights straight away, and highlights keep their shapes so colour is never the only clue. Search, filter results and a new skip link work with screen readers, and on phones the page no longer zooms when you tap the search box.</li>
-<li><b>1.0.2, December 14, 2026.</b> A polish release. Filters that could never match anything are hidden until the data can answer them. Zoomed out, overlapping data centers and exchanges step aside so the cables and place names show through. Small text is easier to read, the natural-hazard filters use colour swatches that match the map, layer rows are easier to tap on phones, and you can add piri to your home screen.</li>
-<li><b>1.0.1, December 14, 2026.</b> Anything you find now has its own link to share: a cable, a data center, a network&#8217;s footprint or a whole country. Detail cards link the map together, so a cable lists its landing stations by country and a landing station shows the data centers and exchanges nearby. At world zoom the map is calmer, so the cables stand out.</li>
-<li><b>1.0.0, December 13, 2026.</b> The first stable release. Subsea cables, landing stations, data centers, internet exchanges and African fibre on one map, searchable by network, company or country, with satellite positions and their details, and automatic checks that the live site works as it should.</li>
-<li><b>0.15.0, December 13, 2026.</b> Countries are now matched carefully: every site carries a standard country code taken from its source, and a cable's countries come from the landing stations it actually connects. Cables that cross the Pacific date line now zoom to the Pacific instead of the whole world.</li>
-<li><b>0.14.0, December 13, 2026.</b> Map views (globe, flat, perspective, Earth imagery, terrain and 3D cities) now open at the top of the menu. If a satellite refresh fails, the map keeps the last good positions instead of losing them.</li>
-<li><b>0.13.0, December 13, 2026.</b> Fresher data without rebuilding the site. Earthquakes, natural events and satellite positions are checked for updates every two hours, the network catalogue twice a day and the infrastructure data daily. Every file is checked before it goes live, and older data can never replace newer data.</li>
-<li><b>0.12.0, December 13, 2026.</b> Faster on phones and slow connections. Searching for a network now downloads a small name index instead of the whole catalogue, map search no longer stutters while you type, and phones use less memory.</li>
-<li><b>0.11.0, December 13, 2026.</b> Every cable, landing station, data center and exchange now has a permanent ID that stays the same if its name or position changes, and each record notes where its information came from and when.</li>
-<li><b>0.10.0, December 13, 2026.</b> Safer updates: each new version of the site is switched in all at once and checked, and the old one comes back automatically if something is wrong. If one layer fails to load, the rest still appear, and the list of sources under the menu became a single Data credits link.</li>
-<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.</li>
-<li><b>0.8.1, December 13, 2026.</b> Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.</li>
-<li><b>0.8.0, December 13, 2026.</b> Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.</li>
-<li><b>0.7.1, December 13, 2026.</b> On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.</li>
-<li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.</li>
-<li><b>0.6.7, December 13, 2026.</b> More room for the map: hide the menu and the map fills the screen, and on phones it becomes a drawer at the bottom. The controls are grouped into sections you can fold away, search sits at the top, <kbd>/</kbd> jumps to it, and the map draws faster.</li>
-<li><b>0.6.6, December 13, 2026.</b> Markers you can tell apart at a glance: blue squares for data centers, violet diamonds for exchanges and a seismic-wave icon for earthquakes. One satellite layer with filters by constellation, operator, hardware type and launch year, plus historical aircraft and shipping density.</li>
-<li><b>0.6.5, December 13, 2026.</b> Owners for 40 cables, up from 12: more operator disclosures, plus a weekly refresh from Wikidata where no disclosure exists. Starlink position estimates are now collected automatically, and still only appear when you switch the layer on. Returning visitors always get the latest data.</li>
-<li><b>0.6.4, December 13, 2026.</b> Each Earth &amp; space layer now says clearly whether its data is missing, stale or failed, with a Retry button. Behind the scenes, every build checks that the map stays within a download budget, and only an explicit list of files is ever published.</li>
-<li><b>0.6.3, December 13, 2026.</b> Fly into 23 cities in 3D, with OpenStreetMap buildings at their real heights around the data centers. piri also became easier for search engines and AI assistants to read, with a share image drawn from its own data and an <code>llms.txt</code>.</li>
-<li><b>0.6.2, December 13, 2026.</b> Who owns a cable: details now show reported owners, the kind of evidence and its date, with a note when a disclosure is partial or old. Twelve cables have curated ownership so far, from public disclosures by Google Cloud, Meta, Telxius, Seaborn Networks and Global Cloud Xchange.</li>
-<li><b>0.6.1, December 13, 2026.</b> Weekly snapshots you can trust: a source that comes back empty, broken or with far fewer records than last week is rejected, and the last good copy stays. The footer shows how fresh each source is. The globe now appears on first load, and the Blue Marble and terrain views work. Every source is now credited on the map itself.</li>
-<li><b>0.6, December 13, 2026.</b> Infrastructure first: Earth events, satellites and traffic layers are off until you switch them on, and load only then. NASA imagery and terrain are installed on piri’s own server.</li>
-<li><b>0.5, December 13, 2026.</b> Globe, flat and perspective views. Earthquakes from USGS and natural events from NASA, refreshed every 30 minutes. Optional satellite position estimates.</li>
-<li><b>0.4, December 13, 2026.</b> Day and night maps, cable filters by owner, supplier and status, a feedback button, and the version and build date in the footer.</li>
-<li><b>December 13, 2026.</b> Terrestrial fibre across Africa from AfTerFibre, lines from each internet exchange to its data centers, and post-quantum hardening.</li>
-<li><b>December 12, 2026.</b> First public version: subsea cables, landing stations, data centers and internet exchanges, with search.</li>
 </ul>
 
 <h2>Data credits</h2>
@@ -836,21 +774,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.</description>
-    <content:encoded><![CDATA[<p><i>A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What it is.</b> Hekim is a small open-source program that keeps Linux servers patched against critical vulnerabilities. One binary, no dependencies, free.</li>
-<li><b>What it does.</b> Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.</li>
-<li><b>Your choice per server.</b> Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it. Out of the box, it only tells you.</li>
-<li><b>When it needs a person,</b> you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.</li>
-<li><b>Post-quantum by default.</b> Every connection it makes uses ML-KEM or strong symmetric crypto, and it refuses anything weaker.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</i></p><p>Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.</p>
 
-<p>Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.</p>
-
-<p>I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim.</p>
+<p>I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim: one binary, no dependencies, free.</p>
 
 <h2>Why the name</h2>
-<p><i>Hekim</i> is Turkish for physician. The Ottoman palace kept a <i>hekimbaşı</i>, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. That’s the job here. It sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.</p>
+<p><i>Hekim</i> is Turkish for physician. The Ottoman palace kept a <i>hekimbaşı</i>, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. Hekim sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.</p>
 
 <h2>What happens at each visit</h2>
 <ol>
@@ -887,17 +816,9 @@ sudo hekim -dry-run run</code></pre>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>The five AI skills I use most: an AI advisory board, first principles, a humanizer, Browser assistant and skill creator. How I use each one.</description>
-    <content:encoded><![CDATA[<p><i>An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What a skill is.</b> A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. the AI assistant loads it only when the job comes up.</li>
-<li><b>Why it matters.</b> Without skills, I explained the same preferences in every conversation. With them, the way I work is written down once and used every time.</li>
-<li><b>The five I use most.</b> Two I wrote myself (an advisory board and a first-principles routine), one that makes AI text sound human, one that works in my browser, and one that writes new skills.</li>
-<li><b>The rule I keep.</b> AI argues, I decide. None of these skills makes a call for me.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.</i></p><p>People keep asking me the same question after I mention I use an AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.</p>
 
-<p>People keep asking me the same question after I mention I use the AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.</p>
-
-<p>A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the AI assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.</p>
+<p>A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.</p>
 
 <p>Here are the five I use most, in the order I'd install them if I started again.</p>
 
@@ -906,14 +827,14 @@ sudo hekim -dry-run run</code></pre>
 <p>There is no vote. The board closes with the sharpest disagreement and the one question I have to answer before I decide. Every decision gets logged, and 90 days later I compare what happened with what the board predicted. That last step is the one I'd keep if I could keep only one. It shows me where my judgment is reliable and where it isn't.</p>
 
 <h2>2. First principles</h2>
-<p>When I write "first principles:" the AI assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.</p>
+<p>When I write "first principles:", the assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.</p>
 <p>Most bad decisions I've made started with an assumption I never wrote down. This skill makes me write them down.</p>
 
 <h2>3. Humanizer</h2>
 <p>AI writing has tells: "it's not just X, it's Y", sentences that announce a point instead of making it, everything in threes, dashes everywhere. This skill is built on Wikipedia's guide to spotting AI writing and rewrites text so it reads like a person wrote it, without changing what it says. Anything that goes out under my name goes through it. I ran it over this website, too.</p>
 
 <h2>4. Browser assistant</h2>
-<p>This lets the AI assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.</p>
+<p>This lets the assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.</p>
 <p>The limits are the reason I trust it. It never types my passwords or verification codes; I do. It asks before it sends, buys or deletes anything. Treat it like a capable assistant sitting at your desk, not like a script.</p>
 
 <h2>5. Skill creator</h2>
