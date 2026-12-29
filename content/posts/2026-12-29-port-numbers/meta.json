@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "sources": [
+    [
+      "RFC 349 · Proposed Standard Socket Numbers · 1972",
+      "https://www.rfc-editor.org/rfc/rfc349.txt"
+    ],
+    [
+      "RFC 433 · Socket Number List · 1972",
+      "https://datatracker.ietf.org/doc/rfc433/"
+    ],
+    [
+      "RFC 739 · Assigned Numbers · 1977",
+      "https://www.rfc-editor.org/rfc/rfc739.txt"
+    ],
+    [
+      "J. B. Crawford · NCP, FTP",
+      "https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html"
+    ],
+    [
+      "RFC 772 · Mail Transfer Protocol · 1980",
+      "https://www.rfc-editor.org/rfc/rfc772.txt"
+    ],
+    [
+      "RFC 788 · SMTP · 1981",
+      "https://www.rfc-editor.org/rfc/rfc788.txt"
+    ],
+    [
+      "RFC 870 · Assigned Numbers · 1983",
+      "https://www.rfc-editor.org/rfc/rfc870.txt"
+    ],
+    [
+      "RFC 883 · Domain Names · 1983",
+      "https://www.rfc-editor.org/rfc/rfc883.txt"
+    ],
+    [
+      "RFC 958 · NTP · 1985",
+      "https://www.rfc-editor.org/rfc/rfc958.txt"
+    ],
+    [
+      "RFC 1081 · POP3 · 1988",
+      "https://www.rfc-editor.org/rfc/rfc1081.html"
+    ],
+    [
+      "RFC 1060 · Assigned Numbers · 1990",
+      "https://www.rfc-editor.org/rfc/rfc1060.txt"
+    ],
+    [
+      "Cisco · The Two-Napkin Protocol",
+      "https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html"
+    ],
+    [
+      "RFC 1105 · BGP · 1989",
+      "https://datatracker.ietf.org/doc/html/rfc1105/"
+    ],
+    [
+      "Jeremy Keith · 2784",
+      "https://adactio.medium.com/2f2e2224eace"
+    ],
+    [
+      "RFC 1700 · Assigned Numbers · 1994",
+      "https://www.rfc-editor.org/rfc/rfc1700.txt"
+    ],
+    [
+      "Tatu Ylonen · SSH Port",
+      "https://ssh.com/ssh/port"
+    ],
+    [
+      "RFC 8314 · 465, 587 · 2018",
+      "https://www.rfc-editor.org/rfc/rfc8314.html"
+    ],
+    [
+      "IANA · 666",
+      "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666"
+    ],
+    [
+      "W3C · CERN httpd · Privileged Ports",
+      "https://www.w3.org/Daemon/User/Installation/PrivilegedPorts"
+    ],
+    [
+      "RFC 6762 · Multicast DNS · 2013",
+      "https://www.rfc-editor.org/rfc/rfc6762.txt"
+    ],
+    [
+      "Salvatore Sanfilippo (antirez) · Hacker News · MERZ",
+      "https://news.ycombinator.com/item?id=35893871"
+    ]
+  ],
+  "langs": {
+    "en": {
+      "slug": "why-ssh-is-port-22",
+      "title": "Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers",
+      "seo_title": "Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers | Mehmet Akcin",
+      "description": "SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.",
+      "subtitle": "SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.",
+      "card": "How ports got their numbers",
+      "keywords": [
+        "port numbers",
+        "SSH port 22",
+        "HTTP port 80",
+        "HTTPS port 443",
+        "IANA",
+        "Jon Postel"
+      ]
+    },
+    "tr": {
+      "slug": "ssh-neden-22-port-hikayeleri",
+      "title": "SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi",
+      "seo_title": "SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi | Mehmet Akcin",
+      "description": "SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.",
+      "subtitle": "SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.",
+      "card": "Portlar numarasını nasıl aldı?",
+      "keywords": [
+        "port numaraları",
+        "SSH port 22",
+        "HTTP port 80",
+        "HTTPS port 443",
+        "IANA",
+        "Jon Postel"
+      ]
+    },
+    "es": {
+      "slug": "por-que-ssh-usa-el-puerto-22",
+      "title": "¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet",
+      "seo_title": "¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet | Mehmet Akcin",
+      "description": "SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.",
+      "subtitle": "SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.",
+      "card": "La historia de los puertos",
+      "keywords": [
+        "números de puerto",
+        "SSH puerto 22",
+        "HTTP puerto 80",
+        "HTTPS puerto 443",
+        "IANA",
+        "Jon Postel"
+      ]
+    },
+    "pt": {
+      "slug": "por-que-o-ssh-usa-a-porta-22",
+      "title": "Por que o SSH usa a porta 22? As histórias por trás das portas da internet",
+      "seo_title": "Por que o SSH usa a porta 22? As histórias por trás das portas da internet | Mehmet Akcin",
+      "description": "O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.",
+      "subtitle": "O SSH pediu a 22 por e-mail. A web começou com o telefone dos pais de alguém. O BGP nasceu em guardanapos. Foi assim que as portas mais conhecidas da internet ganharam seus números.",
+      "card": "A história das portas",
+      "keywords": [
+        "números de porta",
+        "SSH porta 22",
+        "HTTP porta 80",
+        "HTTPS porta 443",
+        "IANA",
+        "Jon Postel"
+      ]
+    }
+  }
+}

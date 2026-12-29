@@ -1,0 +1,97 @@
+<p>Em julho de 1995, um programador finlandês chamado Tatu Ylonen precisava de um número. Ele tinha escrito um programa para substituir o Telnet e o FTP e estava prestes a lançá-lo. O Telnet usava a porta 23. O FTP, a 21. Ele <a href="https://ssh.com/ssh/port">mandou um e-mail para a IANA</a> e pediu a 22.</p>
+
+<p>Pelo horário das mensagens, a resposta veio em menos de 14 horas. Não teve comitê nem taxa. Joyce Reynolds respondeu que a 22 era dele.</p>
+
+<p>O endereço IP leva o pacote até a máquina certa. A porta diz a essa máquina qual programa deve recebê-lo. A gente digita esses números em firewalls toda semana e quase nunca pergunta quem escolheu. Voltei às listas antigas para descobrir. Alguns têm uma história ótima. De outros, ninguém deixou o motivo por escrito, e vou dizer quando for o caso.</p>
+
+<h2>No começo, havia um czar</h2>
+
+<p>Em maio de 1972, Jon Postel, então na UCLA, <a href="https://www.rfc-editor.org/rfc/rfc349.txt">propôs</a> que alguém mantivesse uma lista oficial de números de socket, os antepassados das portas de hoje. Chamou o cargo de "czar" e se ofereceu com duas palavras: "me ?", ou seja, "eu?".</p>
+
+<p>Em dezembro, a lista já o apresentava como <a href="https://datatracker.ietf.org/doc/rfc433/">"o czar dos números de socket"</a>. O Telnet era 1, a transferência de arquivos era 3, o envio remoto de tarefas era 5, echo era 7 e discard, 9.</p>
+
+<p>Repare que são todos ímpares. Na primeira ARPANET, cada conexão ia em um sentido só, e uma conversa precisava de <a href="https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html">dois números vizinhos</a>. O TCP funciona nos dois sentidos, então o segundo número sobrou. Os buracos ficaram.</p>
+
+<h2>21: FTP</h2>
+
+<p>O FTP começou na 3. Quando o protocolo foi redesenhado, as duas versões precisaram conviver, e a nova ganhou um número próprio. Uma <a href="https://www.rfc-editor.org/rfc/rfc739.txt">lista de 1977</a> traz a transferência de arquivos "antiga" na 3 e a "nova" na 21. A antiga sumiu e ninguém levou a nova de volta.</p>
+
+<h2>23: Telnet</h2>
+
+<p>Com o Telnet foi igual. O "antigo" era 1, o primeiro número da lista. O "novo" ficou na 23. Se você já se perguntou por que o protocolo de login mais velho da internet não tem o menor número, ele já teve.</p>
+
+<h2>25: E-mail</h2>
+
+<p>O e-mail teve outra porta antes. Em 1980, o Mail Transfer Protocol <a href="https://www.rfc-editor.org/rfc/rfc772.txt">recebeu a 57</a>. Um ano depois, Postel publicou um substituto mais simples, o SMTP, <a href="https://www.rfc-editor.org/rfc/rfc788.txt">na porta 25</a>. Esse número também era de segunda mão. Em 1977, pertencia a algo chamado Distributed Programming System.</p>
+
+<p>Em 1983, a 57 já aparecia para <a href="https://www.rfc-editor.org/rfc/rfc870.txt">acesso privado de terminais</a>, e o e-mail está na 25 desde então.</p>
+
+<h2>53: DNS</h2>
+
+<p>Esta é a porta com que mais convivi. A <a href="https://www.rfc-editor.org/rfc/rfc870.txt">lista de outubro de 1983</a> já mostra a 53 como Domain Name Server. A <a href="https://www.rfc-editor.org/rfc/rfc883.txt">especificação do DNS</a>, de Paul Mockapetris, é de novembro de 1983. A porta foi publicada um mês antes do protocolo.</p>
+
+<p>Na 42 havia um serviço de nomes mais antigo. Não encontrei nenhuma anotação que explique por que o DNS ficou com a 53.</p>
+
+<h2>123: A hora</h2>
+
+<p>Em 1983, tudo de 109 a 123 estava livre, e um serviço de hora mais simples usava a 37. Dois anos depois, David Mills publicou o <a href="https://www.rfc-editor.org/rfc/rfc958.txt">NTP na 123</a>.</p>
+
+<p>No Reino Unido, você disca 123 para ouvir a hora certa. Eu adoraria que o motivo fosse esse, mas não achei nada do Mills dizendo isso.</p>
+
+<h2>110 e 143: Para ler o e-mail</h2>
+
+<p>O POP2 tinha a 109. Quando Marshall Rose escreveu o <a href="https://www.rfc-editor.org/rfc/rfc1081.html">POP3</a>, em 1988, ele foi para a porta ao lado, a 110. O IMAP já estava na 143 na <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">lista de 1990</a>. Quem configurou programa de e-mail nos anos 90 provavelmente ainda sabe as duas de cor.</p>
+
+<h2>179: BGP</h2>
+
+<p>Em 1989, Kirk Lougheed e Len Bosack, da Cisco, sentaram com Yakov Rekhter, da IBM, na cafeteria de uma reunião do IETF. Em uma tarde, rabiscaram um novo protocolo de roteamento <a href="https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html">em guardanapos</a>. Os guardanapos foram parar no lixo, mas a Cisco guardou as fotocópias.</p>
+
+<p>A <a href="https://datatracker.ietf.org/doc/html/rfc1105/">especificação saiu em junho daquele ano</a> com a porta TCP 179. Sabemos o que eles usaram como papel, mas não por que receberam a 179. É por ela que as redes que formam a internet ainda contam umas às outras aonde conseguem chegar.</p>
+
+<h2>80: A web</h2>
+
+<p>A primeira porta da web foi a 2784. <a href="https://adactio.medium.com/2f2e2224eace">Segundo Jeremy Keith</a>, eram os quatro últimos dígitos do telefone dos pais de Tim Berners-Lee. O código antigo do CERN ainda tinha uma linha para tentar a porta velha se ninguém respondesse na 80.</p>
+
+<p>E por que 80? Na <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">lista de março de 1990</a>, a 79 é do Finger, a 81 é de um servidor de nomes e a 80 nem aparece. Estava livre, e é mais fácil de lembrar do que o telefone dos pais de outra pessoa.</p>
+
+<h2>443: A web segura</h2>
+
+<p>O HTTPS aparece na <a href="https://www.rfc-editor.org/rfc/rfc1700.txt">lista de outubro de 1994</a> ao lado do nome de Kipp Hickman e de um endereço da mcom.com. Era a Mosaic Communications, empresa que depois conhecemos como Netscape. Hickman trabalhava no SSL.</p>
+
+<p>O palpite mais comum é que 443 era só o próximo número livre. Não consegui confirmar. Hoje, é provável que seu navegador tenha usado essa porta para abrir esta página.</p>
+
+<h2>22: SSH</h2>
+
+<p>Voltando ao Tatu. Ele já usava a 22 na versão beta. Estava vazia, ficava bem entre os dois protocolos que ele queria substituir, e ele achou que um número assim daria alguma credibilidade ao programa.</p>
+
+<p>Ele também contou que tinha medo de escrever para o Postel, o homem por trás dos RFCs fundamentais da internet. Mandou o e-mail mesmo assim, e dois dias depois o SSH 1.0 estava no ar.</p>
+
+<h2>465 e 587: A porta que voltou</h2>
+
+<p>A 465 foi registrada nos anos 90 para e-mail criptografado. Depois o registro foi revogado, e o número passou para um protocolo da Cisco sem nenhuma relação. A ideia era que todo mundo enviasse e-mail pela 587 e ativasse a criptografia depois de conectar.</p>
+
+<p>Muitos programas de e-mail ignoraram isso e continuaram na 465. Em 2018, o IETF cedeu. O <a href="https://www.rfc-editor.org/rfc/rfc8314.html">RFC 8314</a> tornou a 465 oficial de novo e chamou o registro duplo de "verruga".</p>
+
+<h2>666: Doom</h2>
+
+<p>Procure 666 no <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666">registro oficial da IANA</a> e você vai achar "doom Id Software". O número é dividido com um serviço mais antigo chamado mdqs. O registro não explica o motivo. Acho que nem precisa.</p>
+
+<h2>8080: A reserva</h2>
+
+<p>No Unix, as portas abaixo de 1024 eram do administrador. Para testar um servidor web sem ser root, era preciso um número maior. O <a href="https://www.w3.org/Daemon/User/Installation/PrivilegedPorts">manual do servidor do CERN</a> sugeria alguns, entre eles a 8080 e a velha 2784. A 8080 parece um 80 escrito duas vezes, e foi ela que pegou.</p>
+
+<h2>5353: O DNS da sua casa</h2>
+
+<p>Quando o notebook acha a impressora sem ninguém configurar nada, muitas vezes ele está usando multicast DNS na 5353, que é 53 duas vezes. Os autores, os dois da Apple, <a href="https://www.rfc-editor.org/rfc/rfc6762.txt">explicaram por que não usaram a 53</a>. Algumas VPNs mandam todo o tráfego dessa porta para um servidor remoto, e a sua impressora não está lá.</p>
+
+<h2>6379: Redis</h2>
+
+<p>No teclado do telefone, 6379 forma MERZ, de Alessia Merz, uma personalidade da TV italiana. Salvatore Sanfilippo, criador do Redis, <a href="https://news.ycombinator.com/item?id=35893871">contou</a> que muita gente entendeu como deboche, e não era. Ele e um amigo gostavam do jeito leve com que ela respondia na TV. Aquilo lembrava a eles a graça de programar por diversão.</p>
+
+<!--benchmark-->
+
+<h2>Veja você mesmo</h2>
+
+<p>Anos depois trabalhei na ICANN, que opera a IANA, então tenho um carinho por essas listas. Durante anos, esta ficou nas mãos de duas pessoas, Jon Postel e Joyce Reynolds, que respondiam aos e-mails.</p>
+
+<p>Se você usa Mac ou Linux, abra um terminal e digite <code>less /etc/services</code>. Quase todos esses números estão lá. Se você sabe por que o BGP ficou com a 179 ou o DNS com a 53, e pode me mostrar onde isso está escrito, me conte. Eu acrescento aqui.</p>
