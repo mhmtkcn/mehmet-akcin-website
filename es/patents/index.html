@@ -174,6 +174,7 @@
 .profile .pat{padding:0;list-style:none}
 .profile .pat li{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .profile .pat .yr{margin-left:auto}
+.profile .pat .note{flex-basis:100%;max-width:68ch;color:var(--muted)}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
 .profile summary{cursor:pointer;font-weight:700}
 .profile blockquote{margin:0 0 2.4rem;padding:0;font-size:clamp(1.9rem,4.4vw,3rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:var(--ink);max-width:22ch;text-wrap:balance}
@@ -249,25 +250,25 @@
 <main class="wrap" id="main"><div class="profile">
         <h1>Patentes</h1><p class="deck">Figuro como inventor en 10 patentes estadounidenses cuyo titular es Microsoft Technology Licensing. Los títulos aparecen en inglés, tal como se registraron.</p><div class="pat-group">Mitigación de ataques de red</div>
             <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9621577B2/en">US 9,621,577</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span><span class="note">Cuando un sitio recibe un ataque de denegación de servicio, un gateway coordina con el proveedor de internet o el punto de intercambio para atraer ese tráfico y filtrarlo ahí.</span></li>
               <li><a class="no" href="https://patents.google.com/patent/US9853998B2/en">US 9,853,998</a><span>Mitigation of computer network attacks</span><span class="yr">2017</span></li>
               <li><a class="no" href="https://patents.google.com/patent/US10187422B2/en">US 10,187,422</a><span>Mitigation of computer network attacks</span><span class="yr">2019</span></li>
             </ul>
             <div class="pat-group">Seguridad DNS</div>
             <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9769193B2/en">US 9,769,193</a><span>Advanced security for domain names</span><span class="yr">2017</span><span class="note">Revisa los registros de seguridad en el servidor de nombres anterior y en el nuevo antes de mover un dominio, para frenar a quien intente robarlo sin controlar el servidor original.</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9894041B2/en">US 9,894,041</a><span>Secure domain name resolution in computer networks</span><span class="yr">2018</span><span class="note">Esconde el nombre que consultas dentro de otro cifrado, para que un servidor DNS en el que no confías pueda pasar la pregunta sin leerla ni cambiarla.</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10270806B2/en">US 10,270,806</a><span>Defense against NXDOMAIN hijacking in domain name systems</span><span class="yr">2019</span><span class="note">Algunos proveedores de internet responden a un nombre mal escrito con su propia página. Esto permite que la aplicación consulte un servidor DNS de confianza y sepa cuándo un nombre de verdad no existe.</span></li>
               <li><a class="no" href="https://patents.google.com/patent/US10567429B2/en">US 10,567,429</a><span>Defense against NXDOMAIN hijacking in domain name systems (continuation)</span><span class="yr">2020</span></li>
             </ul>
             <div class="pat-group">Operación de DNS</div>
             <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span></li>
-              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9887956B2/en">US 9,887,956</a><span>Remote purge of DNS cache</span><span class="yr">2018</span><span class="note">Permite que un dispositivo le pida a una caché DNS que borre algunas o todas las respuestas guardadas y traiga otras nuevas.</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US10298539B2/en">US 10,298,539</a><span>Passive delegations and records</span><span class="yr">2019</span><span class="note">Mantiene registrado un servidor de nombres de reserva que solo se usa cuando ninguno de los activos del dominio responde.</span></li>
             </ul>
             <div class="pat-group">Distribución de contenido</div>
             <ul class="pat">
-              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span></li>
+              <li><a class="no" href="https://patents.google.com/patent/US9819760B2/en">US 9,819,760</a><span>Method and system for accelerated on-premise content delivery</span><span class="yr">2017</span><span class="note">Acelera descargas grandes, como videos y actualizaciones de software, al guardar una copia en un equipo que ya está en tu red local.</span></li>
             </ul>
         <div class="cta"></div>
         <nav aria-label="Mehmet Akcin"><a href="/es/teaching/">Clases</a><a href="/es/speaker/">Kit para eventos</a><a href="/es/impact/">Impacto del código abierto</a><a href="/es/research/">Notas de investigación</a><a href="/es/behind-the-internet/">Behind the Internet</a><a href="/es/story/">Por qué fundé EdgeUno</a></nav></div></main>
@@ -276,7 +277,7 @@
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-26T18:04+00:00">2026-12-26 18:04 UTC</time> · v1.222</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

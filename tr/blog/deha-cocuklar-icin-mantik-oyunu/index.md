@@ -13,19 +13,7 @@ Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## Kısaca
-
-- **Ne?** DEHA, tarayıcıda oynanan ücretsiz bir mantık oyunu. Bir adadaki sessizliğe gömülmüş gözlemevini ve eve döndürülmesi gereken dört araştırmacıyı anlatan bir hikâyenin içinde yirmi bulmaca var.
-
-- **Neden?** Çocuklarım için yaptım. Amacım basit: düşündürmek.
-
-- **Ne istiyor?** Örüntü yakalamak, akıl yürütmek, önünü görmek, biraz ikili sayı sistemi ve birkaç satırlık sahte kod okumak. Günlük hesabın ötesinde matematik yok.
-
-- **Yanlış cevaba ne diyor?** Onu bir ipucu sayıyor. Her bulmacada iki ipucu ve bir atla düğmesi var; süre sınırı yok.
-
-- **Baştan gizlilik.** Hesap yok, reklam yok, takip yok. Yazdığınız hiçbir şey tarayıcınızdan dışarı çıkmıyor.
-
-Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım.
+Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım. Günlük hesabın ötesinde matematik istemiyor; her bulmacada iki ipucu ve bir atla düğmesi var.
 
 [DEHA’yı oyna](https://mehmet.akcin.net/games/deha/)
 

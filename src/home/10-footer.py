@@ -17,6 +17,6 @@ T = [
  '<div class="pal-foot">↑↓ mover · ↵ ir · esc fechar</div>'),
 ('placeholder="Jump to… try &quot;dns&quot; or &quot;book&quot;" aria-label="Search sections"',
  'placeholder="Git… &quot;dns&quot; ya da &quot;randevu&quot; yazmayı deneyin" aria-label="Bölümlerde ara"',
- 'placeholder="Ir a… pruebe &quot;dns&quot; o &quot;reunión&quot;" aria-label="Buscar secciones"',
+ 'placeholder="Ir a… prueba &quot;dns&quot; o &quot;reunión&quot;" aria-label="Buscar secciones"',
  'placeholder="Ir para… tente &quot;dns&quot; ou &quot;reunião&quot;" aria-label="Buscar seções"'),
 ]

@@ -6,7 +6,112 @@
   <atom:link href="https://mehmet.akcin.net/tr/feed.xml" rel="self" type="application/rss+xml"/>
   <description>İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.</description>
   <language>tr</language>
-  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi</title>
+    <link>https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/</guid>
+    <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.</description>
+    <content:encoded><![CDATA[<p><i>SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.</i></p><p>Temmuz 1995’te Finlandiyalı programcı Tatu Ylonen’in bir numaraya ihtiyacı vardı. Telnet ile FTP’nin yerini alacak bir program yazmıştı ve yayımlamak üzereydi. Telnet 23 numaralı portu, FTP ise 21’i kullanıyordu. <a href="https://ssh.com/ssh/port">IANA’ya bir e-posta yazıp</a> 22’yi istedi.</p>
+
+<p>E-postaların saatlerine bakılırsa yanıt 14 saatten kısa sürede geldi. Ne komisyon vardı ne de başvuru ücreti. Joyce Reynolds, 22’nin artık onun olduğunu yazdı.</p>
+
+<p>IP adresi paketi doğru makineye götürür. Port numarası da o makineye paketi hangi programa vereceğini söyler. Bu numaraları her hafta güvenlik duvarlarına yazıyoruz ama kimin seçtiğini pek sormuyoruz. Ben de eski listelere dönüp baktım. Bazılarının hikâyesi çok güzel. Bazılarının nedenini ise kimse yazmamış, onları da açıkça söyleyeceğim.</p>
+
+<h2>Önce bir "çar" vardı</h2>
+
+<p>Mayıs 1972’de UCLA’de çalışan Jon Postel, bugünkü portların atası olan soket numaraları için birinin resmî bir liste tutmasını <a href="https://www.rfc-editor.org/rfc/rfc349.txt">önerdi</a>. Bu işi yapacak kişiye "çar" dedi ve iki kelimeyle gönüllü oldu: "me ?" Yani "ben mi?"</p>
+
+<p>Aralık ayında yayımlanan liste onu <a href="https://datatracker.ietf.org/doc/rfc433/">"soket numaralarının çarı"</a> diye anıyordu. Telnet 1, dosya aktarımı 3, uzaktan iş gönderme 5, echo 7, discard 9 numaradaydı.</p>
+
+<p>Hepsi tek sayı, fark ettiniz mi? İlk ARPANET’te bağlantılar tek yönlüydü. Karşılıklı konuşmak için <a href="https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html">yan yana iki numara</a> gerekiyordu. TCP iki yönde de çalıştığı için ikinci numaraya gerek kalmadı ama boşluklar listede durdu.</p>
+
+<h2>21: FTP</h2>
+
+<p>FTP işe 3 numarada başladı. Protokol yeniden tasarlanınca iki sürümün bir süre birlikte yaşaması gerekti, yenisine ayrı bir numara verildi. <a href="https://www.rfc-editor.org/rfc/rfc739.txt">1977 tarihli listede</a> "Eski Dosya Aktarımı" 3’te, "Yeni Dosya Aktarımı" 21’de görünüyor. Eskisi kullanımdan kalktı, yenisini de kimse geri taşımadı.</p>
+
+<h2>23: Telnet</h2>
+
+<p>Telnet’in hikâyesi de aynı. "Eski Telnet" listenin ilk numarası olan 1’deydi, "Yeni Telnet" 23’e yerleşti. İnternetin en eski oturum açma protokolü neden en küçük numarada değil diye merak ettiyseniz, bir zamanlar öyleydi.</p>
+
+<h2>25: E-posta</h2>
+
+<p>E-postanın ilk portu 25 değildi. 1980’de Mail Transfer Protocol’e <a href="https://www.rfc-editor.org/rfc/rfc772.txt">57 numara verilmişti</a>. Postel bir yıl sonra onun daha sade hâli olan SMTP’yi <a href="https://www.rfc-editor.org/rfc/rfc788.txt">25 numaralı portla</a> yayımladı. O numara da ikinci eldi. 1977’de Distributed Programming System adlı başka bir işe ayrılmıştı.</p>
+
+<p>1983’e gelindiğinde 57, <a href="https://www.rfc-editor.org/rfc/rfc870.txt">"özel terminal erişimi"</a> için listelenmişti. E-posta o günden beri 25’te.</p>
+
+<h2>53: DNS</h2>
+
+<p>En çok vakit geçirdiğim port bu. <a href="https://www.rfc-editor.org/rfc/rfc870.txt">Ekim 1983 listesinde</a> 53’ün karşısında Domain Name Server yazıyor. Paul Mockapetris’in <a href="https://www.rfc-editor.org/rfc/rfc883.txt">DNS belgesi</a> ise Kasım 1983 tarihli. Yani port, protokolden bir ay önce basılmış.</p>
+
+<p>42’de daha eski bir isim servisi vardı. DNS’e neden 53 verildiğini anlatan bir not bulamadım.</p>
+
+<h2>123: Saat</h2>
+
+<p>1983’te 109 ile 123 arası boştu, daha basit bir saat servisi de 37’yi kullanıyordu. David Mills iki yıl sonra <a href="https://www.rfc-editor.org/rfc/rfc958.txt">NTP’yi 123 numarayla</a> yayımladı.</p>
+
+<p>İngiltere’de saati öğrenmek için telefonda 123 çevrilir. Keşke nedeni bu olsaydı ama Mills’in böyle bir şey söylediğine rastlamadım.</p>
+
+<h2>110 ve 143: Gelen kutusu</h2>
+
+<p>POP2’nin portu 109’du. Marshall Rose 1988’de <a href="https://www.rfc-editor.org/rfc/rfc1081.html">POP3’ü</a> yazınca bir yandaki kapıya, 110’a yerleşti. IMAP de <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">1990 listesinde</a> 143’te. Doksanlarda e-posta programı kurduysanız ikisini de hâlâ ezbere biliyor olabilirsiniz.</p>
+
+<h2>179: BGP</h2>
+
+<p>1989’da Cisco’dan Kirk Lougheed ve Len Bosack, IBM’den Yakov Rekhter ile bir IETF toplantısının kafeteryasında oturdu. Bir öğleden sonra yeni bir yönlendirme protokolünü <a href="https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html">peçetelere</a> çizdiler. Peçeteler çöpe gitti ama Cisco fotokopilerini sakladı.</p>
+
+<p><a href="https://datatracker.ietf.org/doc/html/rfc1105/">Belge o yılın haziranında</a> TCP 179 portuyla çıktı. Kâğıt olarak ne kullandıklarını biliyoruz, neden 179 aldıklarını bilmiyoruz. İnterneti oluşturan ağlar, nerelere ulaşabildiklerini birbirlerine hâlâ bu port üzerinden anlatıyor.</p>
+
+<h2>80: Web</h2>
+
+<p>Web’in ilk portu 2784’tü. <a href="https://adactio.medium.com/2f2e2224eace">Jeremy Keith’in anlattığına göre</a> bu, Tim Berners-Lee’nin anne ve babasının telefon numarasının son dört hanesiydi. CERN’deki eski kodda, 80’den yanıt gelmezse eski portu denemesini söyleyen bir satır bile duruyordu.</p>
+
+<p>Peki neden 80? <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">Mart 1990 listesinde</a> 79 Finger’ın, 81 bir isim sunucusunun. 80 ise listede hiç yok. Boştu, üstelik başkasının anne babasının telefonundan daha kolay akılda kalıyor.</p>
+
+<h2>443: Güvenli web</h2>
+
+<p>HTTPS, <a href="https://www.rfc-editor.org/rfc/rfc1700.txt">Ekim 1994 listesinde</a> Kipp Hickman adıyla ve mcom.com uzantılı bir adresle karşımıza çıkıyor. Bu, sonradan Netscape olarak tanıdığımız Mosaic Communications’dı. Hickman orada SSL üzerinde çalışıyordu.</p>
+
+<p>Yaygın tahmin, 443’ün sıradaki boş numara olduğu yönünde. Bunu doğrulayamadım. Bugün tarayıcınız bu sayfayı büyük olasılıkla o port üzerinden açtı.</p>
+
+<h2>22: SSH</h2>
+
+<p>Tatu’ya dönelim. Beta sürümünde zaten 22’yi kullanıyordu. Numara boştu ve yerini almak istediği iki protokolün tam ortasındaydı. Böyle bir numaranın yazılıma biraz itibar kazandıracağını da düşünmüştü.</p>
+
+<p>Postel’e yazmaktan çekindiğini de itiraf ediyor. Karşısında internetin temel RFC’lerinin arkasındaki isim vardı. Yine de e-postayı gönderdi. İki gün sonra SSH 1.0 yayındaydı.</p>
+
+<h2>465 ve 587: Geri dönen port</h2>
+
+<p>465, doksanlarda şifreli e-posta için kaydedildi. Sonra kayıt iptal edildi ve numara, Cisco’nun ilgisiz bir protokolüne verildi. Herkesin 587’ye bağlanıp şifrelemeyi sonradan başlatması bekleniyordu.</p>
+
+<p>Pek çok e-posta yazılımı buna uymadı, 465’i kullanmaya devam etti. IETF 2018’de durumu kabullendi. <a href="https://www.rfc-editor.org/rfc/rfc8314.html">RFC 8314</a> ile 465 yeniden resmî oldu. Belge, aynı numaranın iki işe kayıtlı olmasını "siğil" diye niteliyor.</p>
+
+<h2>666: Doom</h2>
+
+<p><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666">IANA’nın resmî kaydında</a> 666’yı ararsanız "doom Id Software" yazısını görürsünüz. Aynı numarada mdqs adlı daha eski bir servis de var. Kayıtta neden belirtilmemiş. Bence gerek de yok.</p>
+
+<h2>8080: Yedek</h2>
+
+<p>Unix’te 1024’ün altındaki portlar sistem yöneticisine ayrılmıştı. Root yetkisi olmadan bir web sunucusu denemek isterseniz daha büyük bir numara gerekiyordu. <a href="https://www.w3.org/Daemon/User/Installation/PrivilegedPorts">CERN’in sunucu kılavuzu</a> aralarında 8080’in ve eski 2784’ün de olduğu birkaç numara öneriyordu. 8080, yan yana yazılmış iki 80 gibi. Akılda kalan da o oldu.</p>
+
+<h2>5353: Evinizin DNS’i</h2>
+
+<p>Dizüstü bilgisayarınız hiçbir ayar yapmadan yazıcıyı buluyorsa çoğu zaman 5353 üzerinden multicast DNS kullanıyordur. Yani iki kere 53. İkisi de Apple’da çalışan yazarlar <a href="https://www.rfc-editor.org/rfc/rfc6762.txt">neden 53’ü kullanmadıklarını</a> anlatmış. Bazı VPN yazılımları 53 numaralı portun bütün trafiğini uzaktaki bir sunucuya gönderiyor. Yazıcınız ise orada değil.</p>
+
+<h2>6379: Redis</h2>
+
+<p>Telefon tuşlarında 6379, MERZ diye okunur. İtalyan televizyon yıldızı Alessia Merz’in soyadı. Redis’i yazan Salvatore Sanfilippo, bunun hakaret sanıldığını ama öyle olmadığını <a href="https://news.ycombinator.com/item?id=35893871">anlatmıştı</a>. Bir arkadaşıyla birlikte Merz’in televizyonda sorulara verdiği rahat yanıtları seviyorlarmış. Bu hâli onlara keyif için kod yazmayı hatırlatıyormuş.</p>
+
+<!--benchmark-->
+
+<h2>Kendiniz bakın</h2>
+
+<p>Sonraki yıllarda IANA’yı yürüten ICANN’de çalıştım, bu listeleri o yüzden ayrı severim. Bu liste yıllarca iki kişiye emanetti. Jon Postel ile Joyce Reynolds, gelen e-postalara yanıt veriyordu.</p>
+
+<p>Mac ya da Linux kullanıyorsanız terminali açıp <code>less /etc/services</code> yazın. Bu numaraların çoğunu orada bulacaksınız. BGP’nin neden 179, DNS’in neden 53 aldığını biliyorsanız ve yazılı bir kaynak gösterebiliyorsanız lütfen bana iletin. Buraya eklerim.</p>]]></content:encoded>
+  </item>
   <item>
     <title>Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez.</title>
     <link>https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/</link>
@@ -14,7 +119,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.</description>
-    <content:encoded><![CDATA[<p><i>Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.</i></p><p>Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Çıkardığım en önemli ders, yapay zekânın ne kadar çok kod yazabildiği değil. Kod yazmak artık darboğaz olmaktan çıktığında mühendislik muhakemesinin ne kadar önemli hâle geldiği.</p>
+    <content:encoded><![CDATA[<p><i>Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.</i></p><p>Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Kod yazmak artık işin yavaş kısmı değil. Yavaş olan, neyi kabul edeceğine karar vermek.</p>
 <p>Kariyerime mühendis olarak başladım, daha sonra CEO oldum. Yeniden yazılım geliştirmeye daha fazla zaman ayırmak bana yıllar önce öğrendiğim bir şeyi hatırlattı: İnternet, yazdığınız kodun ne kadar etkileyici göründüğüyle ilgilenmez. Bir şeyler ters gittiğinde çalışıp çalışmadığıyla ilgilenir.</p>
 <h2>On beş pull request ve daha ilginç bir test</h2>
 <p>Yakın zamanda yapay zekâ destekli bir bakım çalışmasında GitHub hesabımdaki, fork’lar da dâhil olmak üzere, 44 deponun envanterini çıkardık. Güvenlik ve dayanıklılığı artırmaya yönelik 15 pull request birleştirildi. Bu sayı yapılan değişikliklerin sayısıdır; ayrı ayrı tespit edilmiş güvenlik açıklarının sayısı veya tüm depoların artık güvenli olduğu iddiası değildir.</p>
@@ -24,31 +129,106 @@
 <h2>Yapay zekâ destekli mühendislikten beklentim</h2>
 <p>Bir değişikliği kabul etmeden önce giderek daha sık sorduğum dört soru var:</p>
 <ul>
-<li><strong>Neyi düzeltiyoruz?</strong> Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımla.</li>
-<li><strong>Ne bozulabilir?</strong> Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anla. Problemi çözen en küçük düzeltmeyi yap.</li>
-<li><strong>Çalıştığını nereden biliyoruz?</strong> Birleştirilecek sürümün test kanıtlarına bak. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sına.</li>
-<li><strong>Sonuçların sorumluluğu kime ait?</strong> Projenin katkı kurallarına uy, gerektiğinde yapay zekâ desteğini belirt ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır ol.</li>
+<li><strong>Neyi düzeltiyoruz?</strong> Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımlayın.</li>
+<li><strong>Ne bozulabilir?</strong> Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anlayın. Problemi çözen en küçük düzeltmeyi yapın.</li>
+<li><strong>Çalıştığını nereden biliyoruz?</strong> Birleştirilecek sürümün test kanıtlarına bakın. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sınayın.</li>
+<li><strong>Sonuçların sorumluluğu kime ait?</strong> Projenin katkı kurallarına uyun, gerektiğinde yapay zekâ desteğini belirtin ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır olun.</li>
 </ul>
 <p>Bazen doğru sonuç, değişikliği birleştirmemektir. Bir bağımlılık için yayımlanmış düzeltme yoksa veya önemli bir platform testi tamamlanmadıysa, işi bitmiş gibi göstermektense pull request’i açık tutmayı tercih ederim. CI testlerinin yeşil olması tek başına üretime hazır olunduğunun belgesi değildir.</p>
 <h2>Mühendislikten liderliğe</h2>
 <p>Bunun şirket yönetimi için de geçerli olduğunu düşünüyorum. Yapay zekâ bir teklif, analiz, sistem değişikliği veya karar notu hazırlamanın maliyetini azaltıyor. Ancak varsayımları anlamak, kanıtları sorgulamak ve sorumluluğu netleştirmek hâlâ gerekiyor.</p>
 <p>Bir altyapı şirketinde yanlış kararın bedeli çoğu zaman başka bir yerde ortaya çıkar: bağlantı kuramayan bir müşteri, sabahın üçünde görev başında olan bir mühendis veya olması gerekenden daha geç toparlanan bir ağ.</p>
 <p>Yapay zekâyı bizi daha iyi hâle getirdiği her yerde güçlü biçimde kullanmak istiyorum. Ama sistemlerin sorumluluğunu taşıyan insanların düşünmeye daha az değil, daha fazla zamanı olsun istiyorum.</p>
-<p>2027’de hedefim en çok kodu üretmek değil. Faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara bağımlı insanların güvenini kazanmak.</p>
-<p>Yapay zekâ kod yazabilir. Yayımladığımız yazılımın sorumluluğu hâlâ bize aittir.</p>]]></content:encoded>
+<p>2027’de faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara güvenen insanların güvenini hak etmek istiyorum.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Bir mühendis ve CEO olarak en sevdiğim Claude becerileri</title>
+    <title>İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel</title>
+    <link>https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.</description>
+    <content:encoded><![CDATA[<p><i>İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.</i></p><p>Daha yeni Türkiye’deydim ve bu kez alışılmış yazılarımdan biraz farklı bir şey paylaşmak istedim. İstanbul’da doğdum, büyüdüm. Artık Miami’de yaşıyorum ama İstanbul benim için hâlâ başka hiçbir şehrin olamayacağı şekilde evim. Her dönüşümde en güzel deneyimlerin her zaman en pahalı olmadığını, en iyi yemeklerin de mutlaka en iyi manzaralı yerlerde bulunmadığını hatırlıyorum.</p>
+<p>Arkadaşlarım İstanbul’a geldiklerinde sık sık nerede yemek yemeleri gerektiğini soruyor. Her kategoride tek bir yer olmak üzere on kişisel yemek tavsiyem ve ardından tercih edeceğim tek otel var. İstanbul’da her bütçeye uygun harika lezzetler bulunuyor; arkadaşlarımı göndereceğim adresler bunlar.</p>
+<div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">İstanbul’da 10 lezzet durağı</p><ol style="margin:0;padding-left:1.5em">
+<li><strong>En iyi döner:</strong> Bayramoğlu Döner · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi mantı:</strong> Sinop Mantı · <a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Ailece en iyi kebap:</strong> Günaydın Kebap Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi Karadeniz pidesi:</strong> Haçapuri Karadeniz Pidesi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi cağ kebabı:</strong> Şehzade Cağ Kebap · <a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi balık:</strong> Balıkçı Kahraman · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi simit:</strong> Tarihi Karagümrük Simit Fırını · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi ciğer:</strong> Ciğerci Bahattin Levent · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi köfte:</strong> Tarihi Merkezefendi Köftecisi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>En iyi tatlı ve pasta:</strong> Pelit Pastanesi Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+</ol></div>
+<h2>1. En iyi döner: Bayramoğlu Döner</h2>
+<p><strong>Kavacık, Beykoz</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Yaprak döner, taze tandır lavaşı, ayran ve sütlaç.</p>
+<p>Sadece bu öğle yemeği için Kavacık’a gitmeye değer. İncecik döner, çıtır kenarlar, taze ekmek ve ayran: fazla söze gerek yok. Öğle kalabalığından önce gidin.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/bayramogludonerkavacik/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>2. En iyi mantı: Sinop Mantı</h2>
+<p><strong>Çiftehavuzlar, Kadıköy</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Karışık Sinop mantısı: cevizli, yoğurtlu ve tereyağlı.</p>
+<p>Benim tercihim Bağdat Caddesi’ndeki Çiftehavuzlar şubesi. Cevizli ve yoğurtlu karışık mantı benim siparişim olurdu. Karadeniz mutfağının vazgeçilmezlerinden.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://sinopmantikadikoy.com/lezzetlerimiz/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>3. Ailece en iyi kebap: Günaydın Kebap Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Adana kebabı; ortaya lahmacun ve içli köfte.</p>
+<p>Ailede her neslin keyif alabileceği bir sofra. Ailece güzel bir Türk kebap yemeği için Etiler şubesini tercih ederim.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://gunaydinet.com/kebap-steak-menu/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>4. En iyi Karadeniz pidesi: Haçapuri Karadeniz Pidesi</h2>
+<p><strong>Hasanpaşa, Kadıköy</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Yuvarlak peynirli yumurtalı pide.</p>
+<p>Karadeniz pidesi için tercihim burası. Pide sıcakken çıtır kenarlarından koparıp peynir ve yumurtaya banın.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/hacapuripide/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>5. En iyi cağ kebabı: Şehzade Cağ Kebap</h2>
+<p><strong>Hocapaşa, Sirkeci</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Erzurum usulü kuzu cağ kebabı, lavaş ve soğan.</p>
+<p>Erzurum usulü cağ kebabı dönerden ve Adana kebabından farklıdır: kuzu eti yatay şişte pişirilip cağlara kesilir. Cağları ocaktan sıcak geldikçe yiyin.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/sehzadecagkebap/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>6. En iyi balık: Balıkçı Kahraman</h2>
+<p><strong>Rumeli Kavağı, Sarıyer</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Tandırda kalkan, yanında domates salatası.</p>
+<p>Uzun bir balık öğle yemeği için tavsiyem burası. Mevsimindeyse kalkan sipariş edin; önceden rezervasyon yaptırmayı unutmayın.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.balikcikahraman.com/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>7. En iyi simit: Tarihi Karagümrük Simit Fırını</h2>
+<p><strong>Karagümrük, Fatih</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Taş fırından sıcak simit, yanında Türk çayı.</p>
+<p>Gerçek İstanbul simidi için bu geleneksel mahalle fırınını tavsiye ediyorum. Fırından yeni çıkmış çıtır simit ve bir bardak çay alın.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>8. En iyi ciğer: Ciğerci Bahattin Levent</h2>
+<p><strong>Levent, Beşiktaş</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Kuzu ciğer şiş, lavaş, yeşillik ve soğan.</p>
+<p>Benim tercihim özellikle Büyükdere Caddesi’nde, metro girişinin yanındaki Levent şubesi. Sıcak ciğer şişi bol yeşillik ve soğanla yiyin.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>9. En iyi köfte: Tarihi Merkezefendi Köftecisi</h2>
+<p><strong>Merkezefendi, Zeytinburnu</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Izgara Merkezefendi köftesi, piyaz ve ayran.</p>
+<p>Benim için köfte, piyaz ve ayran üçlüsüyle anlam kazanıyor. Böyle sade ve doyurucu bir öğle yemeği için bu adresi öneriyorum.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://tarihimerkezefendikoftecisi.com.tr/tr/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>10. En iyi tatlı ve pasta: Pelit Pastanesi Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>Ne sipariş etmeli?</strong> Roz Çilekli yaş pasta, çay veya kahveyle.</p>
+<p>Tatlı ve pasta için tercihim Pelit. Klasik çilekli yaş pastayı çay veya kahveyle deneyin.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.pelit.com.tr/pelit-subesi/etiler/" rel="noopener" class="pbtn">Resmî site / fotoğraflar</a></p>
+<h2>En iyi lüks otel: Four Seasons Hotel Istanbul at the Bosphorus</h2>
+<p><strong>Beşiktaş, Boğaz kıyısı</strong></p>
+<p>İstanbul’da tek bir lüks otel tavsiye edecek olsam Boğaz kıyısındaki konumu ve klasik misafirperverliği nedeniyle Four Seasons Bosphorus’u seçerdim. Mümkünse Boğaz manzaralı oda ayırtın.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.fourseasons.com/bosphorus/" rel="noopener" class="pbtn">Otelin resmî sitesi</a></p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri</title>
     <link>https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/</guid>
     <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş beceri var.</description>
-    <content:encoded><![CDATA[<p><i>GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş beceri var.</i></p><p>Birçoğunuz gibi ben de Claude, ChatGPT, Gemini ve Grok arasında gidip geliyorum. Bazen aynı gün içinde birkaç kez. Dördünü de severek kullanıyorum. Birkaç haftada bir öyle bir yenilik geliyor ki çalışma şeklimi tekrar düşünüyorum.</p>
+    <description>GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.</description>
+    <content:encoded><![CDATA[<p><i>GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.</i></p><p>Birçoğunuz gibi ben de Claude, ChatGPT, Gemini ve Grok arasında gidip geliyorum. Bazen aynı gün içinde birkaç kez. Dördünü de severek kullanıyorum. Birkaç haftada bir öyle bir yenilik geliyor ki çalışma şeklimi tekrar düşünüyorum.</p>
 <p>Hangisi en iyi diye düşünmeyi bıraktım. Artık her birinden nasıl daha iyi yararlanabileceğimi merak ediyorum.</p>
 <p>Bu ayın başında <a href="/tr/blog/kullandigim-yapay-zeka-skilleri/">Her Hafta Kullandığım 5 Yapay Zekâ Skill’i</a> hakkında yazdım. Şimdi de her platform için favorilerimi paylaşmak istiyorum. Claude ile başlayayım.</p>
 <h2>1. Skill Creator</h2>
-<p>Tek bir beceri yükleyecekseniz buradan başlayın.</p>
+<p>Tek bir skill yükleyecekseniz buradan başlayın.</p>
 <p>Bir yapay zekâ asistanına aynı şeyi üçüncü kez anlatırken kendime soruyorum. Bunu bir kez yazıp saklasam? Bir iş teklifini nasıl değerlendiririm, kod incelemesinde nelere bakılmasını isterim, hatta e-postalarımı nasıl yazarım?</p>
 <p><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">Skill Creator</a> bu talimatları tekrar kullanabileceğim bir hale getiriyor. Yirmi yılı aşkın mühendislik hayatımdan sonra kendi beynimin dokümantasyonunu yazıyor olmak biraz komiğime gidiyor.</p>
 <h2>2. Kendi danışma kurulum</h2>
@@ -67,12 +247,11 @@
 <p>Ağlar, veri merkezleri ve son zamanlarda yapay zekâ çıkarımı üzerine çok düşünüyorum. Altyapı tartışmalarının hemen hepsinde yıllar önce birinin yaptığı, diğerlerinin de devraldığı varsayımlar var.</p>
 <blockquote>Latin Amerika’daki bir sonraki GPU kümemizi nereye kuralım?</blockquote>
 <p>Şehirleri konuşmadan önce talebin nereden geldiğini, kaç milisaniyenin gerçekten fark yarattığını, ne kadar elektrik gücü bulunduğunu, bağlantı maliyetini ve kapasitenin parasını kimin ödeyeceğini bilmek istiyorum.</p>
-<p>Bu beceri bildiklerimle inandıklarımı ayırmamı sağlıyor. En sevdiğim talimatlardan biri çok basit.</p>
+<p>Bu skill bildiklerimle inandıklarımı ayırmamı sağlıyor. En sevdiğim talimatlardan biri çok basit.</p>
 <blockquote>Bir şeyin gerçekleştiğine dair kanıt bulamıyorsan bana kanıt bulamadığını söyle. Hiç gerçekleşmediği sonucuna varma.</blockquote>
-<p>Şirket yönetirken bu ayrım çok önemli.</p>
 <h2>4. Web App Testing</h2>
 <p>Yeniden yazılıma daha fazla zaman ayırıyorum. <a href="https://piri.akcin.net/">Piri</a> ve <a href="https://miami.akcin.net/mtr/">Menzil</a> gibi projeler üretmeyi ne kadar sevdiğimi hatırlattı. Benim bilgisayarımda kusursuz çalışan bir şeyin başkasında çalışmadığını öğrenmekten ne kadar hoşlanmadığımı da.</p>
-<p>Web uygulaması geliştirenlere Anthropic’in <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> becerisini incelemelerini öneririm. Yerelde çalışan uygulamayı Playwright ile test ediyor. Yayından önce şunlara bakmasını isterdim.</p>
+<p>Web uygulaması geliştirenlere Anthropic’in <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> skill’ini incelemelerini öneririm. Yerelde çalışan uygulamayı Playwright ile test ediyor. Yayından önce şunlara bakmasını isterdim.</p>
 <ul>
 <li>Küçük ekranda menüler çalışıyor mu?</li>
 <li>API yanıtı 15 saniye gecikirse ne oluyor?</li>
@@ -84,15 +263,15 @@
 <h2>5. Website Security Check</h2>
 <p>Bunu ben geliştirdiğim için biraz taraflıyım.</p>
 <p>İnsanların bir öğleden sonra içinde site yapıp yayına aldıklarını görüyorum. Harika bir şey. Aklınıza gelen fikri akşam yemeğinden önce çalışan bir ürüne dönüştürebiliyorsunuz. Peki yayından önce güvenliği kim kontrol ediyor?</p>
-<p>Bu soru aklıma takılınca ücretsiz ve açık kaynaklı <a href="https://github.com/mhmtkcn/site-launch-check">Website Security Check</a> becerisini geliştirdim. HTTP güvenlik başlıklarını, çerez ayarlarını, özel sayfaları ve dağıtım sürecini gözden geçirmeye yardımcı oluyor.</p>
+<p>Bu soru aklıma takılınca ücretsiz ve açık kaynaklı <a href="https://github.com/mhmtkcn/site-launch-check">Website Security Check</a> skill’ini geliştirdim. HTTP güvenlik başlıklarını, çerez ayarlarını, özel sayfaları ve dağıtım sürecini gözden geçirmeye yardımcı oluyor.</p>
 <p>Sorunun nasıl giderileceğini, değişikliğin neyi bozabileceğini ve sonucunu nasıl doğrulayacağımızı anlatmasını istedim. Birine sorunu olduğunu söylemek işin kolay kısmı.</p>
 <p>Hem Claude hem OpenAI için hazırladım. Başlıkları kontrol eden araç yerel olarak çalışıyor ve API anahtarı gerektirmiyor. <a href="https://github.com/mhmtkcn/site-launch-check/raw/main/website-security-check-claude.zip">Claude için indir (ZIP)</a></p>
 <h2>Herkese bir önerim var</h2>
-<p>En az bir beceriyi kendiniz yazın.</p>
+<p>En az bir skill’i kendiniz yazın.</p>
 <p>İyi yapmayı öğrenmek için on, belki yirmi yıl harcadığınız bir işi düşünün. Bugün neredeyse hiç düşünmeden yaptığınız bir şeyi. Şimdi tam olarak nasıl yaptığınızı yazmayı deneyin.</p>
 <p>Muhtemelen sandığınızdan çok daha fazlasını bildiğinizi ve bazı varsayımlarınıza tekrar bakmanız gerektiğini fark edeceksiniz.</p>
-<p>Bir yapay zekâ asistanına nasıl düşündüğümü öğretmek için beceriler yazmaya başladım. Bu süreçte kendi düşünme şeklim hakkında epey şey öğrendim.</p>
-<p>Sırada en sevdiğim ChatGPT becerileri var. Claude için yazdığınız ve gerçekten her gün kullandığınız bir beceri varsa <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden duymak isterim.</p>]]></content:encoded>
+<p>Bir yapay zekâ asistanına nasıl düşündüğümü öğretmek için skill’ler yazmaya başladım. Bu süreçte kendi düşünme şeklim hakkında epey şey öğrendim.</p>
+<p>Sırada en sevdiğim ChatGPT skill’leri var. Claude için yazdığınız ve gerçekten her gün kullandığınız bir skill varsa <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden duymak isterim.</p>]]></content:encoded>
   </item>
   <item>
     <title>Yapay zekâ 10 kat hızlanırsa internete ne olur?</title>
@@ -146,9 +325,8 @@
 <h2>Merakım neden hâlâ canlı?</h2>
 <p>DNS kök sisteminin anycast ile yaygınlaşmasından içerik dağıtımına ve bulut bilişime kadar her yeni dönemde, birkaç yıl önce yatırımını savunmanın zor olduğu altyapılara ihtiyaç doğduğunu gördüm.</p>
 <p>Yapay zekâ için kurduklarımızın bir kısmı atıl kalacak. Bugün gözden kaçırdığımız bazı yerlerde ise tam da ihtiyacımız olan kapasitenin eksikliğini hissedeceğiz.</p>
-<p>Bu sektörde yirmi yılı geride bıraktım. Hâlâ sabah erkenden kalkıp kod yazıyor, birkaç ay önce yapamadığım şeyleri deniyorum. Bu bile bana önemli bir değişim yaşadığımızı söylüyor.</p>
-<p><strong>İnternet, bilgiyi dünyanın her yerinden erişilebilir kıldı. Yapay zekâ aynı şeyi zekâ için yapabilir.</strong></p>
-<p>Bir yerlerde birinin hâlâ nehri geçmek için ikinci bir yol bulması gerekiyor.</p>
+<p>Bu sektörde yirmi yılı geride bıraktım. Hâlâ sabah erkenden kalkıp kod yazıyor, birkaç ay önce yapamadığım şeyleri deniyorum.</p>
+<p>Ve bir yerlerde birinin hâlâ nehri geçmek için ikinci bir yol bulması gerekiyor.</p>
 <p><em>Bu yazıya ilham veren <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> makalesi için Elad Gil’e teşekkür ederim.</em></p>]]></content:encoded>
   </item>
   <item>
@@ -220,14 +398,14 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar post-kuantum TLS ile Slack’e ya da webhook’a gider.</description>
+    <description>Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar kuantum sonrası TLS ile Slack’e ya da webhook’a gider.</description>
     <content:encoded><![CDATA[<p><i>Hekim sunucularımı yamalı tutuyor. Nabız ise nabzı tutan el: işlemciyi, belleği, diskleri, bant genişliğini ve servisleri izleyen, bir şey ters gittiğinde ve düzeldiğinde Slack’ten haber veren küçük bir bekçi.</i></p><h2>Kısaca</h2>
 <ul>
 <li><b>Nedir?</b> Nabız, Linux sunucular için küçük, açık kaynak bir bekçi. Tek bir Go dosyası; yalnızca standart kütüphane, merkezi sunucu yok, telemetri yok.</li>
 <li><b>Neyi izler?</b> İşlemci, bellek, swap, disk alanı ve inode’lar, bant genişliği, systemd servisleri, kaynak baskısı, eksik bağlama noktaları ve ağ hataları. SMART/NVMe, NVIDIA GPU, sıcaklık ve ECC kontrolleri isteğe bağlıdır.</li>
 <li><b>Nasıl haber verir?</b> 0.3 sürümünde Slack, JSON webhook, e-posta ve SNMPv3 inform; 0.4 geliştirme dalında ayrı kuyruklar, Teams ve isteğe bağlı SNMPv3 trap. Bağımsız HTTPS heartbeat alıcısı sunucunun erişilemediğini fark edebilir.</li>
 <li><b>Sakin olacak şekilde tasarlandı.</b> Kullanım uyarıları varsayılan olarak üst üste üç ölçüm bekler; kritik durumlar hemen bildirilir. Düzelme için daha düşük bir değer gerekir.</li>
-<li><b>Post-kuantum uyarılar.</b> HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</li>
+<li><b>Kuantum sonrası uyarılar.</b> HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</li>
 </ul>
 
 <p>Hatırladığım her kesinti sessizce başladı. Hafta sonu dolan bir disk, her zamankinden biraz hızlı büyüyen bir log, gece üçte ölen ve müşteriler fark edene kadar kimsenin görmediği bir servis. Makine biliyordu. Sadece kimseye söyleyecek yolu yoktu.</p>
@@ -305,11 +483,11 @@ cd derbent &amp;&amp; go run .</code></pre>
 <p>Yardımcı servis varsayılan olarak kapalıdır ve deneme modunda çalışır. Gerçek temizliği açmadan önce denetim kayıtlarının saklama kurallarını kontrol edin ve geçici bir sanal makinede deneyin.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
-<p>HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi post-kuantuma hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</p>
+<p>HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi kuantum sonrasına hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.</p>
 
 <figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>varsayılan</span></div><p>Önce hibrit ML-KEM önerir. Webhook desteklemiyorsa klasik TLS 1.3’e döner ve sizi yerel olarak uyarır.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Asla TLS 1.3’ün altına inmez</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>en güvenli</span></div><p>Yalnızca üç hibrit grubu önerir. El sıkışma hibrit değilse uyarının tek baytı bile çıkmadan durur.</p><div class="nbz-lock"><span>Ya hibrit ya hiç</span><span>Uyarı kuyrukta bekler, yeniden dener</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>en sessiz</span></div><p>Yine hibrit önerir ama klasik TLS 1.3’ü uyarı vermeden kabul eder. Değiştiremediğiniz uç noktalar için.</p><div class="nbz-lock"><span>Mümkünse hibrit</span><span>Geri dönüşte uyarı yok</span></div></div></div><figcaption>Üç <code>pq_mode</code> ayarı. Hepsi TLS 1.3 ister, sertifikayı ve alan adını doğrular, yönlendirmeleri ve proxy’leri reddeder.</figcaption></figure>
 
-<p>Kendi uç noktanızı <code>nabiz pq</code> ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz post-kuantum değil: sertifika imzaları (sertifika otoriteleri post-kuantum sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.</p>
+<p>Kendi uç noktanızı <code>nabiz pq</code> ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz kuantum sonrasına hazır değil: sertifika imzaları (sertifika otoriteleri kuantum sonrası sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.</p>
 
 <h2>Henüz olmayanlar</h2>
 <p>Ana daldaki deneysel 0.3 sürümü disk ve inode doluluk tahminleri, Linux kaynak baskısı, ağ hataları ve kayıpları, donanım kontrolleri, sınırlı dizin büyümesi ölçümleri, Prometheus textfile çıktısı, SMTP ve SNMPv3 inform bildirimlerini içeriyor. HTTPS heartbeat sinyalleri eksildiğinde bağımsız alıcı uyarı vermelidir. Donanım kontrolleri işletim sistemi, izinler ve isteğe bağlı araçlara bağlıdır.</p>
@@ -355,6 +533,8 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 
 <p>O gün Virginia eyaletinin Culpeper kentindeydim. İlk sayfada adımın yanında iki harf göreceksiniz. <b>CA</b>, yani Ceremony Administrator. ICANN’in DNS kök bölgesinde kullanılacak ilk anahtar imzalama anahtarını (KSK) ürettiğimiz töreni ben yönettim.</p>
 
+<figure class="photo"><picture><source type="image/webp" srcset="/assets/photos/dns-root-key-ceremony-2010-640.webp 640w, /assets/photos/dns-root-key-ceremony-2010.webp 1024w" sizes="(max-width: 760px) 100vw, 760px"><img src="/assets/photos/dns-root-key-ceremony-2010.jpg" alt="Mehmet Akcin, kırmızı gömlek ve siyah kravatla, ilk DNS kök anahtarı töreninde ön masada, izleyicilerin karşısında; Culpeper, Virginia, 16 Haziran 2010" width="1024" height="683" loading="lazy" decoding="async"></picture><figcaption>Culpeper, Virginia, 16 Haziran 2010. Ön masada, kırmızı gömlek ve siyah kravatlı olan benim.</figcaption></figure>
+
 <h2>O odaya nasıl geldim?</h2>
 
 <p>2006’da ICANN’e katıldığımda internetin 13 kök DNS sunucusundan biri olan L-root tek bir noktadan hizmet veriyordu. L-root’u ilk kez anycast’e geçiren ekipteydim. <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles ve Miami</a> ile başladık. Aynı IP adresine gelen sorguları iki farklı şehirden yanıtlayabiliyorduk. Biri devre dışı kalırsa trafik diğerine yönlenebiliyordu.</p>
@@ -394,16 +574,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</description>
-    <content:encoded><![CDATA[<p><i>Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok. Çocuklarım için yaptım, yetişkinleri de takıyor.</i></p><h2>Kısaca</h2>
-<ul>
-<li><b>Ne?</b> DEHA, tarayıcıda oynanan ücretsiz bir mantık oyunu. Bir adadaki sessizliğe gömülmüş gözlemevini ve eve döndürülmesi gereken dört araştırmacıyı anlatan bir hikâyenin içinde yirmi bulmaca var.</li>
-<li><b>Neden?</b> Çocuklarım için yaptım. Amacım basit: düşündürmek.</li>
-<li><b>Ne istiyor?</b> Örüntü yakalamak, akıl yürütmek, önünü görmek, biraz ikili sayı sistemi ve birkaç satırlık sahte kod okumak. Günlük hesabın ötesinde matematik yok.</li>
-<li><b>Yanlış cevaba ne diyor?</b> Onu bir ipucu sayıyor. Her bulmacada iki ipucu ve bir atla düğmesi var; süre sınırı yok.</li>
-<li><b>Baştan gizlilik.</b> Hesap yok, reklam yok, takip yok. Yazdığınız hiçbir şey tarayıcınızdan dışarı çıkmıyor.</li>
-</ul>
-
-<p>Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım.</p>
+    <content:encoded><![CDATA[<p><i>Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok. Çocuklarım için yaptım, yetişkinleri de takıyor.</i></p><p>Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım. Günlük hesabın ötesinde matematik istemiyor; her bulmacada iki ipucu ve bir atla düğmesi var.</p>
 
 <p><a class="btn primary" href="/games/deha/">DEHA’yı oyna</a></p>
 
@@ -445,20 +616,12 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.</description>
-    <content:encoded><![CDATA[<p><i>Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.</i></p><h2>Kısaca</h2>
-<ul>
-<li><b>Bu araçlar neden var?</b> Yıllardır kendi sunucularımda çalıştırdığım betik ve küçük programlarla dolu bir klasör tutuyorum. Şimdi onları toparlayıp ücretsiz ve açık kaynak olarak yayımlıyorum, başkaları sıfırdan yazmak zorunda kalmasın diye.</li>
-<li><b>En yenisi Kalkan.</b> Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı kurulumunuzu kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeyi değiştirmez.</li>
-<li><b>Artık sekiz araç var.</b> Her biri tek bir iş yapıyor ve adını Osmanlı tarihinden alıyor. <a href="/tr/">Ana sayfamda</a> her birinin bir isteğin yolunda nerede durduğunu görebilirsiniz.</li>
-<li><b>Kalkan henüz çok yeni.</b> 0.1 sürümü deneysel. Önemli bir sistemden önce bir test makinesinde deneyin.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.</i></p><p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
 
-<p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
-
-<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi.</p>
+<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi. Her birinin bir isteğin yolunda nerede durduğunu <a href="/tr/">ana sayfamda</a> görebilirsiniz.</p>
 
 <h2>Neden bu isim?</h2>
-<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Bu aracın işi de bu: biri denemeden önce sunucudaki kolay kapıları kapatmak.</p>
+<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Kalkan da biri denemeden önce sunucudaki kolay kapıları kapatır.</p>
 
 <h2>Ne yapıyor?</h2>
 <ol>
@@ -472,7 +635,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 <p>Güvenlik duvarı kuralı da aynı mantıkla çalışır. Kendi tablosunda durur, mevcut kurallarınıza dokunmaz, bir sonraki yeniden başlatmaya kadar geçerlidir ve o tabloyu ancak Kalkan’ın kendi makbuzu tekrar kaldırabilir.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
-<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
+<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
 
 <h2>Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/kalkan
@@ -488,12 +651,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>piri; 715 denizaltı kablosunu, Afrika’daki 144 karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını gösteren, PeeringDB, TeleGeography ve AfTerFibre verileriyle kurulan, kuantum sonrasına hazır, ücretsiz ve açık bir harita.</description>
-    <content:encoded><![CDATA[<p><i>Yıllar önce internetin fiziksel katmanını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri veritabanı ve hesap gerektirmeden, tamamen her hafta kendini yenileyen açık verilerle yeniden hayata geçiriyor.</i></p><h2>Kısaca</h2>
+    <content:encoded><![CDATA[<p><i>Yıllar önce internetin fiziksel katmanını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri hesap gerektirmeden, tamamen her hafta kendini yenileyen açık verilerle yeniden hayata geçiriyor.</i></p><h2>Kısaca</h2>
 <ul>
 <li><b>Ne bu?</b> piri, internetin fiziksel katmanını gösteren ücretsiz ve açık bir harita: 715 denizaltı kablosu, 1.930 karaya çıkış istasyonu, Afrika genelinde 144 karasal fiber ağı, 5.305 veri merkezi ve 1.167 internet değişim noktası, hepsi içinde arama yapabileceğiniz tek bir haritada.</li>
 <li><b>Neden var?</b> Yıllar önce dünyanın internet altyapısını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri bambaşka bir yaklaşımla geri getiriyor.</li>
-<li><b>Farkı ne?</b> Veritabanı yok, hesap açmanız gerekmiyor, memnun edilmesi gereken editörler yok. piri kendini sektörün zaten güncel tuttuğu açık kaynaklardan kuruyor ve sonucu düz dosyalar olarak yayımlıyor.</li>
-<li><b>Nasıl güncel kalıyor?</b> Altyapı verisi her hafta, yeni depremler ve fırtınalar ise haritaya günde iki kez ekleniyor; hepsi yayına girmeden önce kontrol ediliyor. Sitenin tamamı, kopyalayabileceğiniz, çatallayabileceğiniz ya da kendiniz barındırabileceğiniz birkaç statik dosyadan ibaret.</li>
+<li><b>Farkı ne?</b> Hesap açmanız gerekmiyor, memnun edilmesi gereken editörler yok. piri kendini sektörün zaten güncel tuttuğu açık kaynaklardan kuruyor ve sonucu düz dosyalar olarak yayımlıyor.</li>
+<li><b>Nasıl güncel kalıyor?</b> Altyapı verisi her hafta, yeni depremler ve fırtınalar ise haritaya 30 dakikada bir ekleniyor; hepsi yayına girmeden önce kontrol ediliyor. Haritanın kendisi, kopyalayabileceğiniz, çatallayabileceğiniz ya da kendiniz barındırabileceğiniz birkaç statik dosyadan ibaret.</li>
 <li><b>Kuantum sonrasına hazır.</b> Tarayıcınızın haritayı yüklemek için kurduğu her bağlantı kuantum sonrası anahtar değişimi kullanıyor.</li>
 </ul>
 
@@ -516,7 +679,7 @@ sudo ./kalkan audit</code></pre>
 <li>Afrika’daki karasal fiber için <b>AfTerFibre</b>. Steve Song bu topluluk haritasını 2011’den beri yaşatıyor ve açık bir lisansla paylaşıyor.</li>
 </ul>
 
-<p>Kısa bir Python betiği üçünü de indiriyor, temizliyor ve birkaç harita dosyası yazıyor. GitHub’daki zamanlanmış bir görev bunu her hafta çalıştırıyor. Sitenin kendisi, arkasında hiçbir sunucu kodu olmayan tek bir sayfa. Giriş yapılacak bir yer, çökecek bir veritabanı yok. Yarın ortadan kaybolsam bile herkes depoyu çatallayıp kaldığı yerden devam edebilir.</p>
+<p>Kısa bir Python betiği üçünü de indiriyor, temizliyor ve birkaç harita dosyası yazıyor. GitHub’daki zamanlanmış bir görev bunu her hafta çalıştırıyor. Haritanın kendisi bu dosyaları okuyan tek bir sayfa; çalışması için veritabanı da hesap da gerekmiyor. Artık yanında iki küçük parça daha var: depremleri ve doğa olaylarını 30 dakikada bir getiren bir görev ve ileride hesap isteyecek özellikler için isteğe bağlı giriş. Yarın ortadan kaybolsam bile herkes depoyu çatallayıp kaldığı yerden devam edebilir.</p>
 
 <p>İstediğim takas tam olarak buydu: Veri üzerinde daha az kontrol, çok daha az bakım ve ben olmadan da güncel kalan bir harita.</p>
 
@@ -549,53 +712,11 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>Neler değişti?</h2>
+<p>Son üç sürüm aşağıda. Öncekilerin hepsi <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">GitHub’daki değişiklik günlüğünde</a> (İngilizce).</p>
 <ul>
 <li><b>1.1.5, 21 Aralık 2026.</b> piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.</li>
 <li><b>1.1.4, 20 Aralık 2026.</b> piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.</li>
 <li><b>1.1.3, 20 Aralık 2026.</b> piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.</li>
-<li><b>1.1.2, 19 Aralık 2026.</b> Artık kimse sizi hesabınızın dışında bırakamaz. Eskiden bir kullanıcı adı için herhangi bir yerden sekiz kez yanlış parola girilince o hesap 15 dakika kilitleniyordu. Şimdi daha önce giriş yaptığınız tarayıcının kendi sınırı var. Aynı anda çok fazla giriş denemesi gelirse fazlası bekletilmiyor, hemen "meşgul, yeniden deneyin" yanıtı alıyor.</li>
-<li><b>1.1.1, 19 Aralık 2026.</b> Bir ağı açtığınızda, haritada görünenlerin listesi açık olsa bile ağın profili ekranda kalıyor. Sayfa açılır açılmaz düz haritayı seçerseniz açılıştaki küre görünümü artık bu seçimi geri almıyor.</li>
-<li><b>1.1.0, 19 Aralık 2026.</b> Bir ağ ya da ülke açtığınızda daha önce seçtiğiniz yer artık kalkıyor, Temizle de bağlantıyı tertemiz bırakıyor. Harita doğrudan küre olarak açılıyor ve Gündüz ile Gece arasında geçince de küre kalıyor. Bir ağın panelinde, bildirdiği yerlerden kaçının haritada olduğu yazıyor; örneğin 287 yerden 274'ü. Nüfus katmanı bir şehre yaklaştıkça soluklaşıyor, ölçek çubuğu artık kesilmiyor ve South American Crossing'in sahibi olarak Cirion Technologies görünüyor.</li>
-<li><b>1.0.16, 19 Aralık 2026.</b> Geri düğmesi yeniden çalışıyor: bir ağ, ülke ya da kablo açtığınızda tarayıcı geçmişine bir adım ekleniyor, böylece Geri sizi az önce baktığınız yere götürüyor. Ağ araması da artık eski sonuçlarla karışmıyor, başında sıfır olan AS numaralarını buluyor ve aksanlı harfleri ana aramayla aynı şekilde eşleştiriyor.</li>
-<li><b>1.0.15, 18 Aralık 2026.</b> Arama, sayılar ve filtreler artık daha erken hazır. Eskiden verileri gelmiş olsa bile arka plan haritasının yüklenmesini bekliyorlardı. Yavaş bir bağlantıda bu birkaç saniye kazandırıyor.</li>
-<li><b>1.0.14, 18 Aralık 2026.</b> Harita artık çok daha çabuk açılıyor. Kablolar, veri merkezleri ve internet değişim noktaları eskiden ancak arka plan haritası tamamen yüklendikten sonra çiziliyordu. Şimdi sayfa hazır olur olmaz ilk onlar çiziliyor: 10 Mbps’lik bir bağlantıyla yapılan testte 6 saniye yerine yaklaşık 1,5 saniyede göründüler. Aramayı ve filtreleri besleyen dosya da yaklaşık %40 küçüldü.</li>
-<li><b>1.0.13, 18 Aralık 2026.</b> İki yenilik. “Map views” altındaki yeni “Population density” seçeneği, karaları kilometrekareye düşen insan sayısına göre renklendiriyor; veri, Avrupa Komisyonu’nun GHSL çalışmasının 2025 tahmini. Katman kabloların ve veri merkezlerinin altında durduğu için altyapının, insanların yaşadığı yerlere göre nerede olduğunu görebiliyorsunuz. piri’de artık isteğe bağlı oturum açma da var; ileride hesap gerektirecek özellikler için. Bugün haritadaki hiçbir şey hesap istemiyor. Hesaplar davet koduyla ya da onayla açılıyor; piri yalnızca kullanıcı adını ve parolanın özetini saklıyor, e-posta adresi tutmuyor.</li>
-<li><b>1.0.12, 17 Aralık 2026.</b> Bir güvenlik güncellemesi. Harita kütüphanesi MapLibre GL JS, harita atıflarını temizleme biçimindeki yayımlanmış bir açığı kapatmak için 5.6.0’dan 5.24.2’ye yükseltildi. piri’de risk düşüktü, çünkü sitenin içerik güvenlik politikası bu saldırıyı zaten engelliyordu. Artık haftalık bir denetim, siteyle birlikte gelen kütüphaneleri kontrol ediyor.</li>
-<li><b>1.0.11, 16 Aralık 2026.</b> “On the map now” sayıları artık harita açılır açılmaz doğru. Bazen sayım, düz harita küreye dönüşmeden hemen önce yapılıyor ve siz haritayı oynatana kadar yanlış kalıyordu.</li>
-<li><b>1.0.10, 16 Aralık 2026.</b> Bir dizi hata düzeltmesi. “On the map now” listesi küre görünümünde pek çok kabloyu atlıyordu (Afrika’ya bakan bir görünümde 351 kablonun yalnızca 58’ini gösteriyordu); artık doğru sayıyor. Aramadan seçtiğiniz her şey, katmanı kapalı olsa bile haritada çiziliyor. Kablo filtreleri bir ülke için vurgulanan kablolara da uygulanıyor, ilgisiz bir filtreyi değiştirince açık kart kapanmıyor, uydu ve deprem pencereleri de noktaları kapattığınızda kayboluyor.</li>
-<li><b>1.0.9, 16 Aralık 2026.</b> Depremler ve doğa olayları artık daha güncel. piri’nin kendi sunucusu verileri her 30 dakikada bir USGS ve NASA’dan alıyor; eskiden GitHub’da zamanlanmış bir görevi bekliyordu, o da çoğu gün yalnızca bir iki kez çalışıyordu.</li>
-<li><b>1.0.8, 16 Aralık 2026.</b> Uydular geri döndü. Konum dosyası üç saatten eskiyse uydular gizleniyordu; meğer günün büyük bölümünde durum buymuş. Artık dosyada her uydunun yörüngesi var, nerede olduğunu da tarayıcınız hesaplıyor ve yaklaşık dakikada bir güncelliyor. Galileo ve GLONASS filtrede kendi adlarıyla yer alıyor, arama aksanlı harflere takılmıyor (“dusseldorf” yazınca Düsseldorf da çıkıyor), denizaltı kablolarını kapattığınızda ülke görünümünün vurguladığı kablolar da gizleniyor, 3B şehirden küreye dönünce harita yeniden uzaklaşıyor.</li>
-<li><b>1.0.7, 14 Aralık 2026.</b> Menünün altında artık GitHub’daki sürüm notlarının tamamına giden bir bağlantı var.</li>
-<li><b>1.0.6, 14 Aralık 2026.</b> Gündüz haritası daha net: kabloların etrafında ince koyu bir kontur var, böylece açık renkler karada da denizde de seçiliyor; seçili kablo da beyaz yerine koyu mürekkeple çiziliyor. Menüdeki simgeler artık her cihazda aynı görünen küçük çizim ikonlar, ayrıntı kartı önce adı gösteriyor ve yazılar tarayıcınızın yazı boyutuyla birlikte büyüyor.</li>
-<li><b>1.0.5, 14 Aralık 2026.</b> Dokunmatik bir telefon emülasyonunda test edildi: bir şey seçtiğinizde kartı artık alt panelin en üstünde açılıyor ve harita onu panelin üstündeki alanda gösteriyor; menü başlığı paneli kaplamıyor, harita ölçeği ve kaynak bilgisi de yoldan çekiliyor. Gece modunda “aramaya atla” bağlantısı ve harita kaynak bilgisi artık rahatça okunuyor. Veri kaynakları ve “sayfa bulunamadı” sayfaları nihayet piri gibi görünüyor, açık ve koyu temada; harita, işaretler ve gösterge de tek bir renk setini paylaşıyor.</li>
-<li><b>1.0.4, 14 Aralık 2026.</b> <i>On the map now</i> listesi artık yalnızca haritanın görünümünüzde gerçekten çizdiği kabloları ve fiber hatlarını sayıyor; Londra görünümünde sadece yakından geçen kablolar artık listelenmiyor, görünümde hiçbir şeyi olmayan türler de gizleniyor. Menü bölümleri artık başlık; ekran okuyucularla aralarında atlanabiliyor. Düğmelerdeki simgeler sesli okunmuyor, Tab tuşu da önce menüye, sonra harita kontrollerine gidiyor. Yanlış yazılan bir adres artık düzgün bir “sayfa bulunamadı” sayfası gösteriyor.</li>
-<li><b>1.0.3, 14 Aralık 2026.</b> Haritanın artık bir metin hâli var: <i>On the map now</i> bölümü görünümdeki kabloları, iniş istasyonlarını, veri merkezlerini, değişim noktalarını ve fiber hatlarını listeliyor; açık katmanlarınızı ve filtrelerinizi takip ediyor. Paylaşılan ağ ve ülke bağlantıları vurgularını hemen çiziyor, vurgular da şekillerini koruyor; böylece ayırt etmek için yalnızca renge bakmak gerekmiyor. Arama, filtre sonuçları ve yeni “aramaya atla” bağlantısı ekran okuyucularla çalışıyor; telefonda arama kutusuna dokununca sayfa artık yakınlaşmıyor.</li>
-<li><b>1.0.2, 14 Aralık 2026.</b> Bir cilalama sürümü. Hiçbir sonuç veremeyecek filtreler, veriler onları yanıtlayabilene kadar gizleniyor. Uzaktan bakınca üst üste binen veri merkezleri ve değişim noktaları geri çekiliyor; kablolar ve yer adları görünür kalıyor. Küçük yazılar artık daha rahat okunuyor, doğal afet filtrelerinde haritadaki renklerle aynı renk kutucukları var, katman satırlarına telefonda dokunmak daha kolay ve piri'yi ana ekranınıza ekleyebiliyorsunuz.</li>
-<li><b>1.0.1, 14 Aralık 2026.</b> Bulduğunuz her şeyin artık paylaşılabilir bir bağlantısı var: bir kablo, bir veri merkezi, bir ağın izi ya da koca bir ülke. Ayrıntı kartları haritayı birbirine bağlıyor: bir kablo iniş istasyonlarını ülkelere göre sıralıyor, bir iniş istasyonu da yakınındaki veri merkezlerini ve değişim noktalarını gösteriyor. Dünya ölçeğinde harita daha sade, böylece kablolar öne çıkıyor.</li>
-<li><b>1.0.0, 13 Aralık 2026.</b> İlk kararlı sürüm. Denizaltı kabloları, iniş istasyonları, veri merkezleri, internet değişim noktaları ve Afrika’daki fiber tek haritada; ağa, şirkete ya da ülkeye göre aranabiliyor. Uydu konumları ve ayrıntıları da var, canlı sitenin düzgün çalıştığını denetleyen otomatik kontroller de.</li>
-<li><b>0.15.0, 13 Aralık 2026.</b> Ülkeler artık özenle eşleşiyor: her nokta, kaynağından alınan standart bir ülke kodu taşıyor; bir kablonun ülkeleri de gerçekten bağlandığı iniş istasyonlarından geliyor. Pasifik’te tarih çizgisini geçen kablolar artık bütün dünyayı değil, Pasifik’i gösterecek şekilde yakınlaşıyor.</li>
-<li><b>0.14.0, 13 Aralık 2026.</b> Harita görünümleri (küre, düz, perspektif, uydu görüntüsü, arazi ve 3B şehirler) artık menünün en üstünde, açık olarak geliyor. Uydu verisi yenilenemezse harita son sağlam konumları kaybetmeden göstermeye devam ediyor.</li>
-<li><b>0.13.0, 13 Aralık 2026.</b> Siteyi yeniden kurmadan daha taze veri. Depremler, doğal olaylar ve uydu konumları iki saatte bir, ağ kataloğu günde iki kez, altyapı verisi her gün güncelleme için kontrol ediliyor. Her dosya yayına girmeden önce denetleniyor ve eski veri hiçbir zaman yenisinin yerine geçemiyor.</li>
-<li><b>0.12.0, 13 Aralık 2026.</b> Telefonda ve yavaş bağlantılarda daha hızlı. Bir ağı ararken artık bütün katalog değil, küçük bir isim dizini iniyor; harita aramasında yazarken takılma yok, telefonlar daha az bellek kullanıyor.</li>
-<li><b>0.11.0, 13 Aralık 2026.</b> Her kablo, iniş istasyonu, veri merkezi ve değişim noktasının artık kalıcı bir kimliği var; adı ya da konumu değişse de aynı kalıyor. Her kayıt, bilgisinin nereden ve ne zaman geldiğini de saklıyor.</li>
-<li><b>0.10.0, 13 Aralık 2026.</b> Daha güvenli güncellemeler: sitenin her yeni sürümü tek seferde devreye alınıp kontrol ediliyor, bir sorun çıkarsa eski sürüm kendiliğinden geri geliyor. Bir katman yüklenemezse diğerleri yine görünüyor; menünün altındaki kaynak listesi tek bir “Veri kaynakları” bağlantısına dönüştü.</li>
-<li><b>0.9.0, 13 Aralık 2026.</b> Altyapıyı öne çıkaran, daha sade bir menü; en üstte bir Yenile düğmesi. İniş istasyonları artık turkuaz çapalarla gösteriliyor. Uçak ve gemi katmanları kaldırıldı; piri artık yalnızca internetin kendisine odaklanıyor.</li>
-<li><b>0.8.1, 13 Aralık 2026.</b> Bir ağ ya da şirket seçince harita onun ayak izine yakınlaşıyor, bildirdiği tüm noktaları vurguluyor ve geri kalan her şeyi soluklaştırıyor.</li>
-<li><b>0.8.0, 13 Aralık 2026.</b> Herhangi bir ağı AS numarası ya da şirket adıyla arayın, bulunduğunu bildirdiği tüm veri merkezlerini ve değişim noktalarını görün. Bir değişim noktasını açıp oraya kimlerin bağlı olduğuna bakın ya da bir ülke seçip veri merkezleri, değişim noktaları, kabloları ve ağlarından oluşan profilini görün.</li>
-<li><b>0.7.1, 13 Aralık 2026.</b> Telefonda menü artık kapalı açılıyor, böylece önce haritayı görüyorsunuz. Perde arkasında her yayın, harita karolarının gerçekten sunulduğunu kontrol ediyor.</li>
-<li><b>0.7.0, 13 Aralık 2026.</b> Uydu katmanı artık yalnızca Starlink’i değil, tüm aktif kataloğu kapsıyor; uyduların çoğunda operatör ve donanım bilgisi de görünüyor. Perde arkasında piri artık haritayı vektör karolar hâlinde parça parça yükleyebiliyor, böylece tarayıcı yalnızca baktığınız bölgeyi indiriyor. Bu mod aynı gün devreye alındı.</li>
-<li><b>0.6.7, 13 Aralık 2026.</b> Haritaya daha fazla yer: menüyü gizleyince harita tüm ekranı kaplıyor, telefonda ise menü alttan açılan bir çekmeceye dönüşüyor. Kontroller katlanabilen bölümlere ayrıldı, arama en üstte, <kbd>/</kbd> tuşu doğrudan aramaya götürüyor ve harita daha hızlı çiziliyor.</li>
-<li><b>0.6.6, 13 Aralık 2026.</b> Bir bakışta ayırt edilen işaretler: veri merkezleri için mavi kareler, değişim noktaları için mor baklavalar, depremler için sismik dalga simgesi. Takımyıldıza, operatöre, donanım tipine ve fırlatma yılına göre süzülebilen tek bir uydu katmanı; ayrıca geçmiş uçak ve gemi trafiği yoğunluğu.</li>
-<li><b>0.6.5, 13 Aralık 2026.</b> Sahibi bilinen kablo sayısı 12’den 40’a çıktı: daha fazla operatör açıklaması ve açıklama olmayan yerlerde Wikidata’dan haftalık güncelleme. Starlink konum tahminleri artık otomatik toplanıyor, ama katmanı siz açmadıkça görünmüyor. Siteye dönen ziyaretçiler de her zaman en güncel veriyi görüyor.</li>
-<li><b>0.6.4, 13 Aralık 2026.</b> Yer ve uzay katmanlarının her biri artık verisinin eksik, eski ya da hatalı olup olmadığını açıkça söylüyor; bir de Yeniden dene düğmesi var. Perde arkasında her derleme haritanın indirme bütçesini aşmadığını kontrol ediyor ve yalnızca açıkça listelenmiş dosyalar yayımlanıyor.</li>
-<li><b>0.6.3, 13 Aralık 2026.</b> 23 şehre 3D olarak uçun; veri merkezlerinin çevresindeki binalar OpenStreetMap’teki gerçek yükseklikleriyle görünüyor. piri arama motorları ve yapay zekâ asistanları için de daha okunur hale geldi: kendi verisinden çizilen bir paylaşım görseli ve bir <code>llms.txt</code> eklendi.</li>
-<li><b>0.6.2, 13 Aralık 2026.</b> Kablonun sahibi kim: Ayrıntılarda artık bildirilen sahipler, kanıtın türü ve tarihi görünüyor; açıklama kısmi ya da eskiyse bir not da ekleniyor. Şimdilik 12 kablonun sahiplik bilgisi, Google Cloud, Meta, Telxius, Seaborn Networks ve Global Cloud Xchange’in kamuya açık açıklamalarından derlendi.</li>
-<li><b>0.6.1, 13 Aralık 2026.</b> Güvenilir haftalık anlık görüntüler: Boş, bozuk ya da geçen haftaya göre çok daha az kayıtla gelen bir kaynak reddediliyor ve son sağlam kopya yerinde kalıyor. Alt bilgi her kaynağın ne kadar güncel olduğunu gösteriyor. Küre artık ilk açılışta görünüyor; Blue Marble ve arazi görünümleri çalışıyor. Her kaynak artık haritanın üzerinde de anılıyor.</li>
-<li><b>0.6, 13 Aralık 2026.</b> Önce altyapı: Yer olayları, uydular ve trafik katmanları siz açana kadar kapalı ve ancak o zaman yükleniyor. NASA görüntüleri ve arazi verisi piri’nin kendi sunucusuna kuruluyor.</li>
-<li><b>0.5, 13 Aralık 2026.</b> Küre, düz ve perspektif görünümler. USGS’den depremler ve NASA’dan doğa olayları, 30 dakikada bir yenileniyor. İsteğe bağlı uydu konum tahminleri.</li>
-<li><b>0.4, 13 Aralık 2026.</b> Gündüz ve gece haritaları, kabloları sahibine, tedarikçisine ve durumuna göre süzme, geri bildirim düğmesi ve alt bilgide sürüm ile derleme tarihi.</li>
-<li><b>13 Aralık 2026.</b> AfTerFibre’dan Afrika genelinde karasal fiber, her internet değişim noktasından veri merkezlerine çizilen hatlar ve kuantum sonrası sağlamlaştırma.</li>
-<li><b>12 Aralık 2026.</b> İlk herkese açık sürüm: denizaltı kabloları, karaya çıkış istasyonları, veri merkezleri ve internet değişim noktaları, aramayla birlikte.</li>
 </ul>
 
 <h2>Veri kaynakları ve teşekkür</h2>
@@ -755,21 +876,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.</description>
-    <content:encoded><![CDATA[<p><i>Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak post-kuantum.</i></p><h2>Kısaca</h2>
-<ul>
-<li><b>Ne?</b> Hekim, Linux sunucuları kritik güvenlik açıklarına karşı güncel tutan küçük, açık kaynaklı bir program. Tek bir dosya, hiçbir bağımlılık yok, ücretsiz.</li>
-<li><b>Ne yapıyor?</b> Günde iki kez kritik CVE kaynaklarını okuyor, dağıtımınızın güvenlik güncellemelerini kuruyor ve sonra kendi işini kontrol ediyor.</li>
-<li><b>Her sunucu için seçim sizde.</b> İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız. Kurulduğu haliyle sadece haber verir.</li>
-<li><b>Bir insana ihtiyaç olduğunda</b> üç yoldan haberiniz olur: sunucuya girdiğinizde çıkan mesaj, e-posta ve izleme sisteminize giden bir SNMP trap’i.</li>
-<li><b>Varsayılan olarak post-kuantum.</b> Kurduğu her bağlantı ML-KEM ya da güçlü simetrik şifreleme kullanıyor; daha zayıfını kabul etmiyor.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak kuantum sonrası.</i></p><p>Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.</p>
 
-<p>Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.</p>
-
-<p>Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım.</p>
+<p>Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım: tek dosya, bağımlılık yok, ücretsiz.</p>
 
 <h2>Neden bu isim?</h2>
-<p>Osmanlı sarayında bir <i>hekimbaşı</i> bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Buradaki iş de tam olarak bu. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.</p>
+<p>Osmanlı sarayında bir <i>hekimbaşı</i> bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.</p>
 
 <h2>Her vizitede ne oluyor?</h2>
 <ol>
@@ -791,7 +903,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
 <p>Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da <a href="https://pq.akcin.net">PQ Ready</a> ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.</p>
-<p>Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri post-kuantum sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.</p>
+<p>Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri kuantum sonrası sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.</p>
 
 <h2>Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/hekim
@@ -806,15 +918,7 @@ sudo hekim -dry-run run</code></pre>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>En sık kullandığım beş yapay zekâ skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Tarayıcı asistanı ve skill oluşturucu. Her birini nasıl kullanıyorum.</description>
-    <content:encoded><![CDATA[<p><i>Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.</i></p><h2>Kısaca</h2>
-<ul>
-<li><b>Skill nedir?</b> yapay zekâ asistanına bir işi tam istediğim gibi yapmayı öğreten talimatların bulunduğu bir klasör. yapay zekâ asistanı onu sadece o iş gündeme geldiğinde yükler.</li>
-<li><b>Neden önemli?</b> Skill’ler olmadan her konuşmada aynı tercihleri baştan anlatıyordum. Şimdi çalışma şeklim bir kez yazılıyor, her seferinde kullanılıyor.</li>
-<li><b>En çok kullandığım beş skill.</b> İkisini kendim yazdım (bir danışma kurulu ve bir ilk prensipler rutini). Biri yapay zekâ metnini insan yazmış gibi yapıyor, biri tarayıcımda çalışıyor, biri de yeni skill’ler yazıyor.</li>
-<li><b>Vazgeçmediğim kural.</b> Yapay zekâ tartışır, kararı ben veririm. Bu skill’lerin hiçbiri benim yerime karar vermiyor.</li>
-</ul>
-
-<p>yapay zekâ asistanını her gün kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.</p>
+    <content:encoded><![CDATA[<p><i>Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.</i></p><p>Her gün bir yapay zekâ asistanı kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.</p>
 
 <p>Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda yapay zekâ asistanı onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.</p>
 

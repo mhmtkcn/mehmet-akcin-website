@@ -19,7 +19,7 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-03
 
 - **Qué significa.** No hay evidencia pública de una ruptura práctica. El riesgo son los datos grabados hoy y descifrados después, y el hardware comprado ahora que no se pueda actualizar.
 
-- **Mi recomendación.** No espere más detalles. Empiece este mes: nombre un responsable, haga el inventario de lo que está expuesto a internet, active TLS 1.3 con intercambio de claves híbrido donde su software ya lo soporte y exija requisitos poscuánticos en cada nueva orden de compra.
+- **Mi recomendación.** No esperes más detalles. Empieza este mes: nombra un responsable, haz el inventario de lo que está expuesto a internet, activa TLS 1.3 con intercambio de claves híbrido donde tu software ya lo soporte y exige requisitos poscuánticos en cada nueva orden de compra.
 
 - **Lo que voy a hacer en EdgeUno.** Esta semana nombro a un responsable de la migración, con presupuesto y mi respaldo. En 30 días ese equipo me trae un plan con fechas hecho por ellos. Desde enero no compramos equipos de red ni de seguridad sin una hoja de ruta poscuántica por escrito del proveedor. Y compartiremos nuestro plan con los clientes que lo pidan.
 
@@ -47,55 +47,55 @@ Entonces: no hay algoritmo nuevo, no hay fecha nueva y no hay evidencia pública
 
 ## Por qué moverse ahora
 
-- **Cosechar ahora, descifrar después.** Cualquiera puede grabar hoy su tráfico cifrado y esperar. Si sus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.
+- **Cosechar ahora, descifrar después.** Cualquiera puede grabar hoy tu tráfico cifrado y esperar. Si tus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.
 
-- **El hardware dura mucho tiempo.** Un router, firewall o HSM que compre en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compró un problema.
+- **El hardware dura mucho tiempo.** Un router, firewall o HSM que compres en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compraste un problema.
 
 - **La IA está acelerando la investigación en criptoanálisis.** Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.
 
 ## Las seis acciones, en lenguaje sencillo
 
-- **Hacer el inventario de dónde se usa criptografía.** TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anote producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.
+- **Hacer el inventario de dónde se usa criptografía.** TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anota producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.
 
-- **Llevar TLS a la versión 1.3.** Active las opciones poscuánticas donde el producto las tenga. Si necesita híbrido, siga el RFC 10024. Elimine curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerce TLS 1.2 y déjelo registrado.
+- **Llevar TLS a la versión 1.3.** Activa las opciones poscuánticas donde el producto las tenga. Si necesitas híbrido, sigue el RFC 10024. Elimina curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerza TLS 1.2 y déjalo registrado.
 
-- **Contar con autoridades de certificación y raíces de confianza poscuánticas.** Si un tercero opera su PKI, pídale su fecha.
+- **Contar con autoridades de certificación y raíces de confianza poscuánticas.** Si un tercero opera tu PKI, pídele su fecha.
 
-- **Reemplazar certificados y volver a firmar software.** Reemita lo que dependa de algoritmos obsoletos, vuelva a firmar firmware y paquetes de actualización, y anote qué equipo es dueño de cada certificado.
+- **Reemplazar certificados y volver a firmar software.** Reemite lo que dependa de algoritmos obsoletos, vuelve a firmar firmware y paquetes de actualización, y anota qué equipo es dueño de cada certificado.
 
-- **Actualizar software y firmware.** Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Pruebe, actualice y luego quite los valores antiguos por defecto. Si no hay actualización, pregúntele al proveedor por escrito.
+- **Actualizar software y firmware.** Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Prueba, actualiza y luego quita los valores antiguos por defecto. Si no hay actualización, pregúntale al proveedor por escrito.
 
-- **Clasificar lo que no se puede actualizar.** Aíslelo, segméntelo, vigile el tráfico en vivo para detectar criptografía débil y póngale fecha de reemplazo.
+- **Clasificar lo que no se puede actualizar.** Aíslalo, segméntalo, vigila el tráfico en vivo para detectar criptografía débil y ponle fecha de reemplazo.
 
 ## Lo que yo haría primero
 
-**Intercambio de claves antes que firmas.** El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregle primero el intercambio de claves en todo lo que esté expuesto a internet y deje firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compre ahora, revise primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.
+**Intercambio de claves antes que firmas.** El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregla primero el intercambio de claves en todo lo que esté expuesto a internet y deja firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compres ahora, revisa primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.
 
-**Use híbrido donde pueda.** El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evite intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vende a ese mercado, lea las preguntas frecuentes de la NSA antes de elegir.
+**Usa híbrido donde puedas.** El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evita intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vendes a ese mercado, lee las preguntas frecuentes de la NSA antes de elegir.
 
-**Arregle la orden de compra.** Pídale a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsela.
+**Arregla la orden de compra.** Pídele a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsala.
 
-**Seamos honestos con la infraestructura de internet.** RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderle "enrutamiento seguro contra lo cuántico". Hágale seguimiento. No finja que ya está resuelto.
+**Seamos honestos con la infraestructura de internet.** RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderte "enrutamiento seguro contra lo cuántico". Hazle seguimiento. No finjas que ya está resuelto.
 
-**Diseñe para la agilidad.** Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.
+**Diseña para la agilidad.** Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.
 
 ## Qué significa esto para Latinoamérica
 
-El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si usted opera un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no lo obliga. Úselo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarle cuestionarios.
+El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si operas un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no te obliga. Úsalo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarte cuestionarios.
 
 Las grandes nubes y CDN van adelante. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.
 
 ## Un plan de 30 días
 
-- **Semana 1.** Nombre un responsable de la migración. Una persona, no un comité.
+- **Semana 1.** Nombra un responsable de la migración. Una persona, no un comité.
 
-- **Semanas 1 y 2.** Haga el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.
+- **Semanas 1 y 2.** Haz el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.
 
-- **Semanas 2 y 3.** Active TLS 1.3 e intercambio de claves híbrido donde su software actual ya lo soporte.
+- **Semanas 2 y 3.** Activa TLS 1.3 e intercambio de claves híbrido donde tu software actual ya lo soporte.
 
-- **Semana 3.** Envíe las preguntas a sus diez proveedores principales y agregue requisitos poscuánticos a las nuevas órdenes de compra.
+- **Semana 3.** Envía las preguntas a tus diez proveedores principales y agrega requisitos poscuánticos a las nuevas órdenes de compra.
 
-- **Semana 4.** Publique la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísela cada mes con la dirección.
+- **Semana 4.** Publica la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísala cada mes con la dirección.
 
 ## Preguntas frecuentes
 
@@ -105,7 +105,7 @@ Las grandes nubes y CDN van adelante. La brecha en nuestra región está en el m
 
 **¿Esto aplica fuera de Estados Unidos?** Legalmente no. En la práctica, los mismos pasos protegen a cualquier organización, y el NCSC del Reino Unido dijo que la advertencia refuerza la necesidad de acelerar la migración, a un ritmo medido.
 
-*Si usted también está en esta migración, cuénteme qué lo está frenando. Leo las respuestas.*
+*Si tú también estás en esta migración, cuéntame qué te está frenando. Leo las respuestas.*
 
 ## Fuentes
 

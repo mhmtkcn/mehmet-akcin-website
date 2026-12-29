@@ -9,29 +9,17 @@ canonical: https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/
 
 # Hekim: Her Linux Sunucusuna Günlük Vizite
 
-Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak post-kuantum.
+Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak kuantum sonrası.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-10
 
-## Kısaca
-
-- **Ne?** Hekim, Linux sunucuları kritik güvenlik açıklarına karşı güncel tutan küçük, açık kaynaklı bir program. Tek bir dosya, hiçbir bağımlılık yok, ücretsiz.
-
-- **Ne yapıyor?** Günde iki kez kritik CVE kaynaklarını okuyor, dağıtımınızın güvenlik güncellemelerini kuruyor ve sonra kendi işini kontrol ediyor.
-
-- **Her sunucu için seçim sizde.** İsterseniz yamayı kendisi yapar, isterseniz sadece neyin beklediğini söyler; siz de tek bir komutla kurarsınız. Kurulduğu haliyle sadece haber verir.
-
-- **Bir insana ihtiyaç olduğunda** üç yoldan haberiniz olur: sunucuya girdiğinizde çıkan mesaj, e-posta ve izleme sisteminize giden bir SNMP trap’i.
-
-- **Varsayılan olarak post-kuantum.** Kurduğu her bağlantı ML-KEM ya da güçlü simetrik şifreleme kullanıyor; daha zayıfını kabul etmiyor.
-
 Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.
 
-Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım.
+Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım: tek dosya, bağımlılık yok, ücretsiz.
 
 ## Neden bu isim?
 
-Osmanlı sarayında bir *hekimbaşı* bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Buradaki iş de tam olarak bu. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.
+Osmanlı sarayında bir *hekimbaşı* bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.
 
 ## Her vizitede ne oluyor?
 
@@ -63,7 +51,7 @@ Hekim ücretsiz bir yazılım; olduğu gibi, hiçbir garanti verilmeden sunuluyo
 
 Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da [PQ Ready](https://pq.akcin.net) ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.
 
-Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri post-kuantum sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.
+Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri kuantum sonrası sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.
 
 ## Deneyin
 

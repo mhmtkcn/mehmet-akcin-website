@@ -260,7 +260,7 @@ def _asset_version(path):
 
 ANALYTICS_SCRIPT = f'<script defer src="/assets/analytics.js?v={_asset_version("/assets/analytics.js")}"></script>'
 # Editorial dates, not the day a build happens to run.
-PROFILE_MODIFIED = "2026-12-19T21:36:00+00:00"
+PROFILE_MODIFIED = "2026-12-29T11:00:00+00:00"
 PROFILE_REVISED = PROFILE_MODIFIED[:10]
 TALKS_REVISED = "2026-12-18"
 PRESS_REVISED = "2026-12-12"
@@ -581,6 +581,9 @@ def add_ids(body, l):
 # Lightweight, server-rendered graphics: all labels and values are real HTML.
 # Native details controls work without JavaScript and are keyboard accessible.
 VISUAL_CSS = """
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
@@ -639,6 +642,8 @@ def visual_panel(p, l):
     return "".join(out)
 
 RELATED = {
+    "port-numbers": ("ceremony", "derbent"),
+    "istanbul-local-guide": ("piri", "ai-engineering-accountability"),
     "ai-engineering-accountability": ("claude-skills", "ai-skills"),
     "claude-skills": ("ai-skills", "ai-internet"),
     "ai-internet": ("latam-data-centers", "ai-desktop"),
@@ -691,6 +696,32 @@ def build_post(p, l, posts):
             {"@type": "ListItem", "position": 1, "name": "Mehmet Akcin", "item": url(LANGS[l]["prefix"])},
             {"@type": "ListItem", "position": 2, "name": u["blog"], "item": url(LANGS[l]["prefix"] + "blog/")},
             {"@type": "ListItem", "position": 3, "name": P["title"], "item": url(P["path"])}]}]}
+    if not p["sources"]:
+        ld["@graph"][0].pop("citation", None)
+    # Editorial travel recommendations are a category list, not a ranking of venues.
+    if P.get("guide_items"):
+        items = []
+        for i, (pick, (anchor, _)) in enumerate(zip(P["guide_items"], toc), 1):
+            item = {"@type": pick.get("type", "Restaurant") if P.get("hotel") else ("Place" if pick.get("official") else "Thing"), "name": pick["name"],
+                    "description": pick["category"] + " — " + pick["area"]}
+            if pick.get("official"):
+                item["url"] = pick["official"]
+            if pick.get("map"):
+                item["hasMap"] = pick["map"]
+            items.append({"@type": "ListItem", "position": i, "url": url(P["path"]) + "#" + anchor, "item": item})
+        ld["@graph"].append({"@type": "ItemList", "@id": url(P["path"]) + "#recommendations",
+                            "name": P["title"], "itemListOrder": "https://schema.org/ItemListOrderUnordered",
+                            "numberOfItems": len(items), "itemListElement": items})
+        ld["@graph"][0]["mainEntity"] = {"@id": url(P["path"]) + "#recommendations"}
+    if P.get("hotel"):
+        hotel = P["hotel"]
+        hotel_id = url(P["path"]) + "#hotel"
+        ld["@graph"].append({"@type": "Hotel", "@id": hotel_id, "name": hotel["name"],
+                            "description": hotel["category"] + " — " + hotel["area"],
+                            "url": hotel["official"], "hasMap": hotel["map"]})
+        ld["@graph"][0]["mentions"] = {"@id": hotel_id}
+    if P.get("hero_image"):
+        ld["@graph"][0]["image"] = [url(P["hero_image"]), img]
     meta_extra = (f'<meta property="article:published_time" content="{p["date"].isoformat()}">\n'
                   f'<meta property="article:modified_time" content="{p["updated"].isoformat()}">\n'
                   f'<meta property="article:author" content="{SITE}/">\n'
@@ -701,6 +732,7 @@ def build_post(p, l, posts):
     from urllib.parse import quote
     others = "".join(f'<a href="{p["langs"][o]["path"]}" hreflang="{LANGS[o]["html"]}" lang="{LANGS[o]["html"]}" data-l="{o}"><span class="fl">{flag(LANGS[o]["flag"])}</span>{LANGS[o]["name"]}</a>' for o in ORDER if o != l)
     srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
+    source_section = f'<section class="srcs"><h2 id="sources">{u["sources"]}</h2><ol>{srcs}</ol></section>' if srcs else ""
     tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
     updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
@@ -735,7 +767,7 @@ def build_post(p, l, posts):
     <div class="post-wrap">
       <div class="prose">
 {body}
-        <section class="srcs"><h2 id="sources">{u['sources']}</h2><ol>{srcs}</ol></section>
+        {source_section}
         {related_links(p, l, posts)}
         <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
         <div class="cta-end"><a class="btn primary" href="{LANGS[l]['prefix']}blog/">{follow} →</a>
@@ -933,7 +965,7 @@ def build_sitemap(posts):
 def build_robots():
     bots = ["Googlebot", "Bingbot", "DuckDuckBot", "Applebot", "Applebot-Extended", "Google-Extended", "PerplexityBot", "Perplexity-User", "OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "CCBot", "Meta-ExternalAgent", "Amazonbot", "YandexBot"]
     txt = "# mehmet.akcin.net: search engines and AI assistants are welcome.\n# Optional plain-text site summary: https://mehmet.akcin.net/llms.txt\n\n"
-    txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\n\nUser-agent: *\nAllow: /\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
+    txt += "".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\nDisallow: /content/\nDisallow: /src/\n\nUser-agent: *\nAllow: /\nDisallow: /content/\nDisallow: /src/\n\nSitemap: https://mehmet.akcin.net/sitemap.xml\n"
     write("/robots.txt", txt)
 
 def strip_html(h):
@@ -980,7 +1012,7 @@ def build_post_markdown(p, l):
     text = (f"---\ntitle: {json.dumps(P['title'], ensure_ascii=False)}\nauthor: Mehmet Akcin\nlanguage: {LANGS[l]['html']}\n"
             f"published: {p['date'].isoformat()}\nupdated: {p['updated'].isoformat()}\ncanonical: {url(P['path'])}\n---\n\n"
             f"# {P['title']}\n\n{P['subtitle']}\n\nBy [Mehmet Akcin]({SITE}/), {p['date'].isoformat()}\n\n"
-            f"{to_markdown(P['body'])}\n\n## {UI[l]['sources']}\n\n{srcs}")
+            f"{to_markdown(P['body'])}\n" + (f"\n## {UI[l]['sources']}\n\n{srcs}" if srcs else ""))
     write(P["path"] + "index.md", text)
 
 def build_llms(posts):
@@ -996,7 +1028,7 @@ The site is published in four languages with the same content:
 
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in the United States, Mexico, Brazil, Colombia, Argentina, Chile, Peru, Ecuador and Türkiye. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
 ## Open-source projects (what he is building now)
 
@@ -1093,7 +1125,7 @@ He is not the actor or cinematographer with a similar name listed on film databa
     full = facts
     for p in posts:
         P = p["langs"]["en"]
-        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n"
+        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n" + ("\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n" if p["sources"] else "")
     write("/llms-full.txt", full)
 
 def build_privacy(l):

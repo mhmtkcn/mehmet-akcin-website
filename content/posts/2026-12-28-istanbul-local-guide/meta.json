@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-28",
+  "langs": {
+    "en": {
+      "slug": "istanbul-local-guide",
+      "title": "Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel",
+      "seo_title": "10 Best Istanbul Restaurants & One Hotel | Mehmet Akcin",
+      "description": "Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.",
+      "subtitle": "Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.",
+      "card": "Istanbul: 10 food favorites",
+      "keywords": [
+        "best restaurants Istanbul",
+        "Istanbul food guide",
+        "best döner Istanbul",
+        "best fish restaurant Istanbul",
+        "best hotel Istanbul Bosphorus",
+        "best mantı Istanbul",
+        "best kebab Istanbul",
+        "best pide Istanbul",
+        "best köfte Istanbul",
+        "best ciğer Istanbul",
+        "best cağ kebab Istanbul",
+        "best simit Istanbul",
+        "best desserts and cakes Istanbul",
+        "Pelit Pastanesi",
+        "Ciğerci Bahattin Levent"
+      ],
+      "guide_items": [
+        {
+          "name": "Bayramoğlu Döner",
+          "category": "Best döner",
+          "area": "Kavacık, Beykoz",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/bayramogludonerkavacik/"
+        },
+        {
+          "name": "Sinop Mantı",
+          "category": "Best mantı",
+          "area": "Çiftehavuzlar, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://sinopmantikadikoy.com/lezzetlerimiz/"
+        },
+        {
+          "name": "Günaydın Kebap Etiler",
+          "category": "Best kebab with family",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://gunaydinet.com/kebap-steak-menu/"
+        },
+        {
+          "name": "Haçapuri Karadeniz Pidesi",
+          "category": "Best Black Sea pide",
+          "area": "Hasanpaşa, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/hacapuripide/"
+        },
+        {
+          "name": "Şehzade Cağ Kebap",
+          "category": "Best cağ kebab",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/sehzadecagkebap/"
+        },
+        {
+          "name": "Balıkçı Kahraman",
+          "category": "Best seafood",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
+        },
+        {
+          "name": "Tarihi Karagümrük Simit Fırını",
+          "category": "Best simit",
+          "area": "Karagümrük, Fatih",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Bakery"
+        },
+        {
+          "name": "Ciğerci Bahattin Levent",
+          "category": "Best ciğer (liver)",
+          "area": "Levent, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Restaurant"
+        },
+        {
+          "name": "Tarihi Merkezefendi Köftecisi",
+          "category": "Best köfte",
+          "area": "Merkezefendi, Zeytinburnu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://tarihimerkezefendikoftecisi.com.tr/tr/"
+        },
+        {
+          "name": "Pelit Pastanesi Etiler",
+          "category": "Best desserts and cakes",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.pelit.com.tr/pelit-subesi/etiler/",
+          "type": "Bakery"
+        }
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Best luxury hotel",
+        "area": "Beşiktaş, Bosphorus waterfront",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
+    },
+    "tr": {
+      "slug": "istanbul-yerel-gezi-rehberi",
+      "title": "İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel",
+      "seo_title": "İstanbul’un En İyi 10 Restoranı ve Bir Otel | Mehmet Akcin",
+      "description": "İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.",
+      "subtitle": "İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.",
+      "card": "İstanbul: 10 lezzet durağı",
+      "keywords": [
+        "İstanbul en iyi restoranlar",
+        "İstanbul yemek rehberi",
+        "İstanbul en iyi döner",
+        "İstanbul en iyi balıkçı",
+        "İstanbul Boğaz otel",
+        "İstanbul en iyi mantı",
+        "İstanbul en iyi kebap",
+        "İstanbul en iyi pide",
+        "İstanbul en iyi köfte",
+        "İstanbul en iyi ciğer",
+        "İstanbul en iyi cağ kebabı",
+        "İstanbul en iyi simit",
+        "İstanbul en iyi tatlı ve pasta",
+        "Pelit Pastanesi",
+        "Ciğerci Bahattin Levent"
+      ],
+      "guide_items": [
+        {
+          "name": "Bayramoğlu Döner",
+          "category": "En iyi döner",
+          "area": "Kavacık, Beykoz",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/bayramogludonerkavacik/"
+        },
+        {
+          "name": "Sinop Mantı",
+          "category": "En iyi mantı",
+          "area": "Çiftehavuzlar, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://sinopmantikadikoy.com/lezzetlerimiz/"
+        },
+        {
+          "name": "Günaydın Kebap Etiler",
+          "category": "Ailece en iyi kebap",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://gunaydinet.com/kebap-steak-menu/"
+        },
+        {
+          "name": "Haçapuri Karadeniz Pidesi",
+          "category": "En iyi Karadeniz pidesi",
+          "area": "Hasanpaşa, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/hacapuripide/"
+        },
+        {
+          "name": "Şehzade Cağ Kebap",
+          "category": "En iyi cağ kebabı",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/sehzadecagkebap/"
+        },
+        {
+          "name": "Balıkçı Kahraman",
+          "category": "En iyi balık",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
+        },
+        {
+          "name": "Tarihi Karagümrük Simit Fırını",
+          "category": "En iyi simit",
+          "area": "Karagümrük, Fatih",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Bakery"
+        },
+        {
+          "name": "Ciğerci Bahattin Levent",
+          "category": "En iyi ciğer",
+          "area": "Levent, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Restaurant"
+        },
+        {
+          "name": "Tarihi Merkezefendi Köftecisi",
+          "category": "En iyi köfte",
+          "area": "Merkezefendi, Zeytinburnu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://tarihimerkezefendikoftecisi.com.tr/tr/"
+        },
+        {
+          "name": "Pelit Pastanesi Etiler",
+          "category": "En iyi tatlı ve pasta",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.pelit.com.tr/pelit-subesi/etiler/",
+          "type": "Bakery"
+        }
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "En iyi lüks otel",
+        "area": "Beşiktaş, Boğaz kıyısı",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
+    },
+    "es": {
+      "slug": "guia-local-estambul",
+      "title": "Guía gastronómica de Estambul: mis 10 restaurantes y un hotel",
+      "seo_title": "10 mejores restaurantes de Estambul y un hotel | Mehmet Akcin",
+      "description": "Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.",
+      "subtitle": "Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.",
+      "card": "Estambul: 10 favoritos gastronómicos",
+      "keywords": [
+        "mejores restaurantes Estambul",
+        "guía gastronómica Estambul",
+        "mejor döner Estambul",
+        "pescado Estambul",
+        "hotel de lujo Bósforo",
+        "mantı Estambul",
+        "kebab Estambul",
+        "pide Estambul",
+        "köfte Estambul",
+        "ciğer Estambul",
+        "mejor cağ kebab Estambul",
+        "mejor simit Estambul",
+        "mejores pasteles Estambul",
+        "Pelit Pastanesi",
+        "Ciğerci Bahattin Levent"
+      ],
+      "guide_items": [
+        {
+          "name": "Bayramoğlu Döner",
+          "category": "Mejor döner",
+          "area": "Kavacık, Beykoz",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/bayramogludonerkavacik/"
+        },
+        {
+          "name": "Sinop Mantı",
+          "category": "Mejor mantı",
+          "area": "Çiftehavuzlar, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://sinopmantikadikoy.com/lezzetlerimiz/"
+        },
+        {
+          "name": "Günaydın Kebap Etiler",
+          "category": "Mejor kebab en familia",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://gunaydinet.com/kebap-steak-menu/"
+        },
+        {
+          "name": "Haçapuri Karadeniz Pidesi",
+          "category": "Mejor pide del mar Negro",
+          "area": "Hasanpaşa, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/hacapuripide/"
+        },
+        {
+          "name": "Şehzade Cağ Kebap",
+          "category": "Mejor cağ kebab",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/sehzadecagkebap/"
+        },
+        {
+          "name": "Balıkçı Kahraman",
+          "category": "Mejor pescado y mariscos",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
+        },
+        {
+          "name": "Tarihi Karagümrük Simit Fırını",
+          "category": "Mejor simit",
+          "area": "Karagümrük, Fatih",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Bakery"
+        },
+        {
+          "name": "Ciğerci Bahattin Levent",
+          "category": "Mejor ciğer (hígado)",
+          "area": "Levent, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Restaurant"
+        },
+        {
+          "name": "Tarihi Merkezefendi Köftecisi",
+          "category": "Mejor köfte",
+          "area": "Merkezefendi, Zeytinburnu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://tarihimerkezefendikoftecisi.com.tr/tr/"
+        },
+        {
+          "name": "Pelit Pastanesi Etiler",
+          "category": "Mejores postres y pasteles",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.pelit.com.tr/pelit-subesi/etiler/",
+          "type": "Bakery"
+        }
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Mejor hotel de lujo",
+        "area": "Beşiktaş, a orillas del Bósforo",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
+    },
+    "pt": {
+      "slug": "guia-local-istambul",
+      "title": "Guia gastronômico de Istambul: meus 10 restaurantes e um hotel",
+      "seo_title": "10 melhores restaurantes de Istambul e um hotel | Mehmet Akcin",
+      "description": "Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.",
+      "subtitle": "Mehmet Akcin, nascido em Istambul e morador de Miami, recomenda dez lugares para comer pratos turcos e um único hotel: Four Seasons Bosphorus.",
+      "card": "Istambul: 10 favoritos gastronômicos",
+      "keywords": [
+        "melhores restaurantes Istambul",
+        "guia gastronômico Istambul",
+        "melhor döner Istambul",
+        "peixe Istambul",
+        "hotel de luxo Bósforo",
+        "mantı Istambul",
+        "kebab Istambul",
+        "pide Istambul",
+        "köfte Istambul",
+        "ciğer Istambul",
+        "melhor cağ kebab Istambul",
+        "melhor simit Istambul",
+        "melhores bolos Istambul",
+        "Pelit Pastanesi",
+        "Ciğerci Bahattin Levent"
+      ],
+      "guide_items": [
+        {
+          "name": "Bayramoğlu Döner",
+          "category": "Melhor döner",
+          "area": "Kavacık, Beykoz",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/bayramogludonerkavacik/"
+        },
+        {
+          "name": "Sinop Mantı",
+          "category": "Melhor mantı",
+          "area": "Çiftehavuzlar, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://sinopmantikadikoy.com/lezzetlerimiz/"
+        },
+        {
+          "name": "Günaydın Kebap Etiler",
+          "category": "Melhor kebab em família",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://gunaydinet.com/kebap-steak-menu/"
+        },
+        {
+          "name": "Haçapuri Karadeniz Pidesi",
+          "category": "Melhor pide do Mar Negro",
+          "area": "Hasanpaşa, Kadıköy",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/hacapuripide/"
+        },
+        {
+          "name": "Şehzade Cağ Kebap",
+          "category": "Melhor cağ kebab",
+          "area": "Hocapaşa, Sirkeci",
+          "map": "https://www.google.com/maps/search/?api=1&query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.instagram.com/sehzadecagkebap/"
+        },
+        {
+          "name": "Balıkçı Kahraman",
+          "category": "Melhores peixes e frutos do mar",
+          "area": "Rumeli Kavağı, Sarıyer",
+          "map": "https://www.google.com/maps/search/?api=1&query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.balikcikahraman.com/"
+        },
+        {
+          "name": "Tarihi Karagümrük Simit Fırını",
+          "category": "Melhor simit",
+          "area": "Karagümrük, Fatih",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Bakery"
+        },
+        {
+          "name": "Ciğerci Bahattin Levent",
+          "category": "Melhor ciğer (fígado)",
+          "area": "Levent, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": null,
+          "type": "Restaurant"
+        },
+        {
+          "name": "Tarihi Merkezefendi Köftecisi",
+          "category": "Melhor köfte",
+          "area": "Merkezefendi, Zeytinburnu",
+          "map": "https://www.google.com/maps/search/?api=1&query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://tarihimerkezefendikoftecisi.com.tr/tr/"
+        },
+        {
+          "name": "Pelit Pastanesi Etiler",
+          "category": "Melhores sobremesas e bolos",
+          "area": "Etiler, Beşiktaş",
+          "map": "https://www.google.com/maps/search/?api=1&query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+          "official": "https://www.pelit.com.tr/pelit-subesi/etiler/",
+          "type": "Bakery"
+        }
+      ],
+      "hotel": {
+        "name": "Four Seasons Hotel Istanbul at the Bosphorus",
+        "category": "Melhor hotel de luxo",
+        "area": "Beşiktaş, à beira do Bósforo",
+        "map": "https://www.google.com/maps/search/?api=1&query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye",
+        "official": "https://www.fourseasons.com/bosphorus/"
+      }
+    }
+  }
+}

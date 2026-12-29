@@ -23,7 +23,7 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-13
 
 - **Sakin olacak şekilde tasarlandı.** Kullanım uyarıları varsayılan olarak üst üste üç ölçüm bekler; kritik durumlar hemen bildirilir. Düzelme için daha düşük bir değer gerekir.
 
-- **Post-kuantum uyarılar.** HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+- **Kuantum sonrası uyarılar.** HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
 
 Hatırladığım her kesinti sessizce başladı. Hafta sonu dolan bir disk, her zamankinden biraz hızlı büyüyen bir log, gece üçte ölen ve müşteriler fark edene kadar kimsenin görmediği bir servis. Makine biliyordu. Sadece kimseye söyleyecek yolu yoktu.
 
@@ -73,7 +73,7 @@ Yardımcı servis varsayılan olarak kapalıdır ve deneme modunda çalışır. 
 
 ## Kuantum bilgisayarlara hazır mı?
 
-HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi post-kuantuma hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi kuantum sonrasına hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
 
 `preferred`varsayılan
 
@@ -95,7 +95,7 @@ Mümkünse hibritGeri dönüşte uyarı yok
 
 Üç `pq_mode` ayarı. Hepsi TLS 1.3 ister, sertifikayı ve alan adını doğrular, yönlendirmeleri ve proxy’leri reddeder.
 
-Kendi uç noktanızı `nabiz pq` ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz post-kuantum değil: sertifika imzaları (sertifika otoriteleri post-kuantum sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.
+Kendi uç noktanızı `nabiz pq` ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz kuantum sonrasına hazır değil: sertifika imzaları (sertifika otoriteleri kuantum sonrası sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.
 
 ## Henüz olmayanlar
 

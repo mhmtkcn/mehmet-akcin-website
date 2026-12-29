@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad | Mehmet Akcin</title>
-<meta name="description" content="Cómo maneja sus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.">
+<meta name="description" content="Cómo maneja tus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/es/privacidad/">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Privacidad | Mehmet Akcin">
-<meta property="og:description" content="Cómo maneja sus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.">
+<meta property="og:description" content="Cómo maneja tus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.">
 <meta property="og:url" content="https://mehmet.akcin.net/es/privacidad/">
 <meta property="og:locale" content="es_CO">
 <meta property="og:locale:alternate" content="en_US">
@@ -40,8 +40,10 @@
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
 <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
@@ -81,7 +83,7 @@
   .prose pre code { background: none; padding: 0; font-size: 14.5px; }
   .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
   .toc { position: sticky; top: 84px; font-size: 14px; }
-  .toc .k { font-family: var(--mono); font-size: 12px; color: var(--signal); margin-bottom: 10px; }
+  .toc .k { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
   .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
@@ -103,36 +105,23 @@
 
   body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
   .post .crumbs { margin-top: 30px; }
-  .post .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--signal); background: var(--signal-soft); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
-  .post .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.2); }
   .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
   .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
-  .post .facts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); overflow: hidden; }
-  .post .facts > div { padding: 14px 18px; border-left: 1px solid var(--line); min-width: 0; }
-  .post .facts > div:first-child { border-left: 0; }
-  .post .facts .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); font-weight: 600; }
-  .post .facts .v { font-size: 21px; font-weight: 700; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .post .facts .v.date { font-size: 17px; white-space: normal; line-height: 1.25; padding-top: 3px; }
-  .post .facts .v small { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0; }
   .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
   .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
   .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
   .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; position: relative; padding-left: 16px; }
-  .post .prose h2::before { content: ""; position: absolute; left: 0; top: .22em; bottom: .22em; width: 4px; border-radius: 4px; background: linear-gradient(180deg, var(--signal), var(--signal-2)); }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
   .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 6px; box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .toc .k { font-family: var(--body); text-transform: uppercase; letter-spacing: .06em; font-size: 11.5px; font-weight: 600; color: var(--dim); }
   .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
   .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
   .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
   .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 860px) { .post .facts { grid-template-columns: 1fr 1fr; } .post .facts > div:first-child { grid-column: 1 / -1; } .post .facts > div:nth-child(n+2) { border-top: 1px solid var(--line); } .post .facts > div:nth-child(even) { border-left: 0; } }
-  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .facts, .post .toc, .post .srcs, .post .cta-end { box-shadow: none; } }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 </style>
 </head><body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -202,33 +191,33 @@
 </header>
 <main class="wrap" id="main">
   <div class="crumbs"><a href="/es/">mehmet.akcin.net</a> / privacidad</div>
-  <header class="post-head"><h1>Privacidad</h1><p class="dek">En este sitio uso estadísticas respetuosas de la privacidad, no publicidad. A continuación explico qué guarda su navegador y qué información reciben los servicios que hacen posible el sitio.</p></header>
+  <header class="post-head"><h1>Privacidad</h1><p class="dek">En este sitio uso estadísticas respetuosas de la privacidad, no publicidad. A continuación explico qué guarda tu navegador y qué información reciben los servicios que hacen posible el sitio.</p></header>
   <div class="prose">
 
 <h2>Quién está detrás de este sitio</h2>
-<p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puede escribirme a <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;">&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;</a>.</p>
+<p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puedes escribirme a <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;">&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;</a>.</p>
 
 <h2>Qué datos recojo</h2>
-<p>En el sitio principal no hay formularios, cuentas, comentarios ni publicidad. Uso GoatCounter en la página de inicio y el blog para conocer el tráfico agregado, incluidas las páginas visitadas, las referencias, el país aproximado y los datos del navegador y dispositivo. También lleva algunos totales anónimos, como cuántas veces se copia un comando de instalación o se abre un enlace de contacto, sin nada sobre quién lo hizo. GoatCounter no utiliza cookies de visitantes ni almacena de forma persistente las direcciones IP o los agentes de usuario completos. Procesa temporalmente la IP y datos del navegador para contar visitas repetidas. No vendo datos de visitantes. Consulte la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidad de GoatCounter</a>. No se carga la analítica en los juegos ni cuando están activados Do Not Track o Global Privacy Control.</p>
+<p>En el sitio principal no hay formularios, cuentas, comentarios ni publicidad. Uso GoatCounter en la página de inicio y el blog para conocer el tráfico agregado, incluidas las páginas visitadas, las referencias, el país aproximado y los datos del navegador y dispositivo. También lleva algunos totales anónimos, como cuántas veces se copia un comando de instalación o se abre un enlace de contacto, sin nada sobre quién lo hizo. GoatCounter no utiliza cookies de visitantes ni almacena de forma persistente las direcciones IP o los agentes de usuario completos. Procesa temporalmente la IP y datos del navegador para contar visitas repetidas. No vendo datos de visitantes. Consulta la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidad de GoatCounter</a>. No se carga la analítica en los juegos ni cuando están activados Do Not Track o Global Privacy Control.</p>
 
-<h2>Lo que guarda su navegador</h2>
-<p>Si cambia entre el modo día y el modo noche o elige un idioma, su navegador recuerda esa preferencia en el almacenamiento local. Se queda en su dispositivo, nunca me llega y puede borrarla cuando quiera desde la configuración del navegador.</p>
+<h2>Lo que guarda tu navegador</h2>
+<p>Si cambias entre el modo día y el modo noche o eliges un idioma, tu navegador recuerda esa preferencia en el almacenamiento local. Se queda en tu dispositivo, nunca me llega y puedes borrarla cuando quieras desde la configuración del navegador.</p>
 
 <h2>Hosting</h2>
-<p>El sitio está alojado en GitHub Pages, de GitHub, Inc., en Estados Unidos. Como cualquier proveedor de hosting, GitHub registra las direcciones IP de los visitantes por seguridad. Yo no tengo acceso a esos registros. Consulte la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+<p>El sitio está alojado en GitHub Pages, de GitHub, Inc., en Estados Unidos. Como cualquier proveedor de hosting, GitHub registra las direcciones IP de los visitantes por seguridad. Yo no tengo acceso a esos registros. Consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
 
 <h2>Contenido de otros servicios</h2>
 <ul>
-<li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando usted llega a ella; en ese momento TradingView recibe su dirección IP y puede usar sus propias cookies. Consulte la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
-<li><b>PQ Ready y Menzil.</b> Las dos casillas de la parte superior de la página de inicio envían el dominio o host que usted escribe a PQ Ready (pq.akcin.net) o a Menzil (miami.akcin.net). Yo opero ambos. Usan lo que escribe solo para hacer la revisión y guardan los resultados unos minutos para que las revisiones repetidas sean rápidas.</li>
-<li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios lo llevan a servicios con sus propias políticas de privacidad.</li>
+<li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando llegas a ella; en ese momento TradingView recibe tu dirección IP y puede usar sus propias cookies. Consulta la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
+<li><b>PQ Ready y Menzil.</b> Las dos casillas de la parte superior de la página de inicio envían el dominio o host que escribes a PQ Ready (pq.akcin.net) o a Menzil (miami.akcin.net). Yo opero ambos. Usan lo que escribes solo para hacer la revisión y guardan los resultados unos minutos para que las revisiones repetidas sean rápidas.</li>
+<li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios te llevan a servicios con sus propias políticas de privacidad.</li>
 </ul>
 
-<h2>Si me escribe</h2>
-<p>Uso su correo solo para responderle y no lo agrego a ninguna lista.</p>
+<h2>Si me escribes</h2>
+<p>Uso tu correo solo para responderte y no lo agrego a ninguna lista.</p>
 
-<h2>Sus derechos</h2>
-<p>Según dónde viva, normas como la Ley 1581 de 2012 de Colombia (habeas data), el RGPD (Unión Europea y Reino Unido), la LGPD (Brasil), la KVKK (Turquía) y la CCPA (California) le dan derecho a saber qué datos suyos tengo, a corregirlos o a pedir que los borre. Escríbame a <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;">&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;</a> y le respondo en un máximo de 30 días.</p>
+<h2>Tus derechos</h2>
+<p>Según dónde vivas, normas como la Ley 1581 de 2012 de Colombia (habeas data), el RGPD (Unión Europea y Reino Unido), la LGPD (Brasil), la KVKK (Turquía) y la CCPA (California) te dan derecho a saber qué datos tuyos tengo, a corregirlos o a pedir que los borre. Escríbeme a <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;">&#109;&#101;&#104;&#109;&#101;&#116;&#64;&#97;&#107;&#99;&#105;&#110;&#46;&#110;&#101;&#116;</a> y te respondo en un máximo de 30 días.</p>
 
 <h2>Cambios</h2>
 <p>Si algo de esto cambia, actualizo esta página y la fecha de abajo.</p>
@@ -239,8 +228,9 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-14T13:42+00:00">2026-12-14 13:42 UTC</time> · v1.2</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T11:11+00:00">2026-12-29 11:11 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

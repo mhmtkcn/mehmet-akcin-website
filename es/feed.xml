@@ -6,7 +6,112 @@
   <atom:link href="https://mehmet.akcin.net/es/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestructura de internet, seguridad, data centers y emprender en las Américas. Cada artículo se publica en inglés, turco, español y portugués.</description>
   <language>es-co</language>
-  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet</title>
+    <link>https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/</guid>
+    <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.</description>
+    <content:encoded><![CDATA[<p><i>SSH pidió el 22 por correo. La web empezó con el teléfono de unos papás. BGP nació en servilletas. Así recibieron su número los puertos más conocidos de internet.</i></p><p>En julio de 1995, un programador finlandés llamado Tatu Ylonen necesitaba un número. Había escrito un programa para reemplazar a Telnet y FTP, y estaba a punto de publicarlo. Telnet usaba el puerto 23. FTP, el 21. Así que <a href="https://ssh.com/ssh/port">le escribió a IANA</a> y pidió el 22.</p>
+
+<p>Según la hora de los correos, le respondieron en menos de 14 horas. No hubo comité ni tarifa. Joyce Reynolds le contestó que el 22 era suyo.</p>
+
+<p>La dirección IP lleva el paquete hasta la máquina correcta. El puerto le dice a esa máquina qué programa debe recibirlo. Escribimos estos números en los firewalls cada semana y casi nunca preguntamos quién los escogió. Volví a las listas viejas para averiguarlo. Algunos tienen una historia buenísima. De otros nadie dejó escrita la razón, y así lo voy a decir.</p>
+
+<h2>Al principio hubo un zar</h2>
+
+<p>En mayo de 1972, Jon Postel, que trabajaba en UCLA, <a href="https://www.rfc-editor.org/rfc/rfc349.txt">propuso</a> que alguien llevara una lista oficial de números de socket, los antepasados de los puertos de hoy. Al encargado lo llamó "zar" y se ofreció con dos palabras: "me ?", algo así como "¿yo?".</p>
+
+<p>En diciembre, la lista ya lo presentaba como <a href="https://datatracker.ietf.org/doc/rfc433/">"el zar de los números de socket"</a>. Telnet tenía el 1, la transferencia de archivos el 3, el envío remoto de trabajos el 5, echo el 7 y discard el 9.</p>
+
+<p>Fíjense en que todos son impares. En la primera ARPANET las conexiones iban en un solo sentido, y para conversar hacían falta <a href="https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html">dos números vecinos</a>. TCP funciona en ambos sentidos, así que el segundo número sobró. Los huecos se quedaron.</p>
+
+<h2>21: FTP</h2>
+
+<p>FTP empezó en el 3. Cuando rediseñaron el protocolo, las dos versiones tuvieron que convivir y la nueva recibió su propio número. En una <a href="https://www.rfc-editor.org/rfc/rfc739.txt">lista de 1977</a> aparece la "vieja" transferencia de archivos en el 3 y la "nueva" en el 21. La vieja desapareció y nadie devolvió la nueva a su sitio.</p>
+
+<h2>23: Telnet</h2>
+
+<p>A Telnet le pasó lo mismo. El "viejo" tenía el 1, el primer número de la lista. El "nuevo" quedó en el 23. Si alguna vez se preguntaron por qué el protocolo de acceso remoto más antiguo de internet no tiene el número más bajo, la respuesta es que lo tuvo.</p>
+
+<h2>25: El correo</h2>
+
+<p>El correo tuvo antes otro puerto. En 1980, al Mail Transfer Protocol le <a href="https://www.rfc-editor.org/rfc/rfc772.txt">asignaron el 57</a>. Un año después, Postel publicó un reemplazo más sencillo, SMTP, <a href="https://www.rfc-editor.org/rfc/rfc788.txt">en el puerto 25</a>. Ese número también era de segunda mano. En 1977 pertenecía a algo llamado Distributed Programming System.</p>
+
+<p>En 1983 el 57 ya figuraba para <a href="https://www.rfc-editor.org/rfc/rfc870.txt">acceso privado de terminales</a>, y el correo sigue en el 25 desde entonces.</p>
+
+<h2>53: DNS</h2>
+
+<p>Este es el puerto con el que más tiempo he pasado. La <a href="https://www.rfc-editor.org/rfc/rfc870.txt">lista de octubre de 1983</a> ya muestra el 53 como Domain Name Server. La <a href="https://www.rfc-editor.org/rfc/rfc883.txt">especificación del DNS</a> de Paul Mockapetris tiene fecha de noviembre de 1983. El puerto se publicó un mes antes que el protocolo.</p>
+
+<p>En el 42 había un servicio de nombres más antiguo. No encontré ninguna nota que explique por qué a DNS le tocó el 53.</p>
+
+<h2>123: La hora</h2>
+
+<p>En 1983 todo del 109 al 123 estaba libre, y un servicio de hora más simple usaba el 37. Dos años después, David Mills publicó <a href="https://www.rfc-editor.org/rfc/rfc958.txt">NTP en el 123</a>.</p>
+
+<p>En el Reino Unido se marca el 123 para oír la hora por teléfono. Me encantaría que esa fuera la razón, pero no encontré nada de Mills que lo diga.</p>
+
+<h2>110 y 143: Para leer el correo</h2>
+
+<p>POP2 tenía el 109. Cuando Marshall Rose escribió <a href="https://www.rfc-editor.org/rfc/rfc1081.html">POP3</a> en 1988, se quedó con la puerta de al lado, el 110. IMAP ya estaba en el 143 en la <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">lista de 1990</a>. Quien configuró un programa de correo en los noventa seguramente todavía se sabe los dos de memoria.</p>
+
+<h2>179: BGP</h2>
+
+<p>En 1989, Kirk Lougheed y Len Bosack, de Cisco, se sentaron con Yakov Rekhter, de IBM, en la cafetería de una reunión del IETF. En una tarde dibujaron un nuevo protocolo de enrutamiento <a href="https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html">en servilletas</a>. Las servilletas terminaron en la basura, pero Cisco guardó fotocopias.</p>
+
+<p>La <a href="https://datatracker.ietf.org/doc/html/rfc1105/">especificación salió ese junio</a> con el puerto TCP 179. Sabemos qué usaron de papel, pero no por qué les tocó el 179. Las redes que forman internet todavía usan ese puerto para contarse a dónde pueden llegar.</p>
+
+<h2>80: La web</h2>
+
+<p>El primer puerto de la web fue el 2784. <a href="https://adactio.medium.com/2f2e2224eace">Según Jeremy Keith</a>, eran los últimos cuatro dígitos del teléfono de los papás de Tim Berners-Lee. El código antiguo del CERN todavía tenía una línea para probar el puerto viejo si nadie respondía en el 80.</p>
+
+<p>¿Y por qué el 80? En la <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">lista de marzo de 1990</a>, el 79 es de Finger, el 81 de un servidor de nombres y el 80 ni aparece. Estaba libre, y es más fácil de recordar que el teléfono de los papás de otra persona.</p>
+
+<h2>443: La web segura</h2>
+
+<p>HTTPS aparece en la <a href="https://www.rfc-editor.org/rfc/rfc1700.txt">lista de octubre de 1994</a> junto al nombre de Kipp Hickman y una dirección de mcom.com. Era Mosaic Communications, la empresa que después conocimos como Netscape. Hickman trabajaba allí en SSL.</p>
+
+<p>La explicación más repetida es que el 443 era simplemente el siguiente número libre. No pude confirmarla. Lo más probable es que su navegador haya usado ese puerto para cargar esta página.</p>
+
+<h2>22: SSH</h2>
+
+<p>Volvamos a Tatu. Ya usaba el 22 en su versión beta. Estaba libre, quedaba justo entre los dos protocolos que quería reemplazar, y pensó que un número así le daría algo de credibilidad al programa.</p>
+
+<p>También confesó que le daba miedo escribirle a Postel, el hombre detrás de los RFC fundamentales de internet. Igual mandó el correo, y dos días después salió SSH 1.0.</p>
+
+<h2>465 y 587: El puerto que volvió</h2>
+
+<p>El 465 se registró en los noventa para el correo cifrado. Después revocaron el registro y el número pasó a un protocolo de Cisco que no tenía nada que ver. La idea era que todos enviaran correo por el 587 y activaran el cifrado después de conectarse.</p>
+
+<p>Muchos programas de correo no hicieron caso y siguieron con el 465. En 2018 el IETF cedió. El <a href="https://www.rfc-editor.org/rfc/rfc8314.html">RFC 8314</a> volvió a hacerlo oficial y llamó "verruga" a ese doble registro.</p>
+
+<h2>666: Doom</h2>
+
+<p>Busquen el 666 en el <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666">registro oficial de IANA</a> y van a encontrar "doom Id Software". Comparte el número con un servicio más antiguo llamado mdqs. El registro no explica la razón. No creo que haga falta.</p>
+
+<h2>8080: El de repuesto</h2>
+
+<p>En Unix, los puertos por debajo del 1024 eran del administrador. Para probar un servidor web sin ser root hacía falta un número más alto. El <a href="https://www.w3.org/Daemon/User/Installation/PrivilegedPorts">manual del servidor del CERN</a> sugería varios, entre ellos el 8080 y el viejo 2784. El 8080 parece un 80 escrito dos veces, y fue el que se quedó.</p>
+
+<h2>5353: El DNS de la casa</h2>
+
+<p>Cuando el portátil encuentra la impresora sin que nadie configure nada, muchas veces usa multicast DNS en el 5353, que es 53 dos veces. Los autores, ambos de Apple, <a href="https://www.rfc-editor.org/rfc/rfc6762.txt">explicaron por qué no usaron el 53</a>. Algunas VPN mandan todo el tráfico de ese puerto a un servidor remoto, y la impresora no está allá.</p>
+
+<h2>6379: Redis</h2>
+
+<p>En el teclado de un teléfono, 6379 se lee MERZ, por Alessia Merz, una figura de la televisión italiana. Salvatore Sanfilippo, el creador de Redis, <a href="https://news.ycombinator.com/item?id=35893871">contó</a> que muchos lo tomaron como una burla y que no lo era. A él y a un amigo les gustaba la ligereza con la que ella respondía en televisión. Les recordaba lo que sentían al programar por diversión.</p>
+
+<!--benchmark-->
+
+<h2>Búsquenlo ustedes</h2>
+
+<p>Años después trabajé en ICANN, que opera IANA, así que les tengo cariño a estas listas. Durante años esta estuvo a cargo de dos personas, Jon Postel y Joyce Reynolds, que contestaban sus correos.</p>
+
+<p>Si usan Mac o Linux, abran una terminal y escriban <code>less /etc/services</code>. Ahí están casi todos estos números. Si saben por qué a BGP le tocó el 179 o a DNS el 53, y me pueden mostrar dónde quedó escrito, cuéntenme y lo agrego aquí.</p>]]></content:encoded>
+  </item>
   <item>
     <title>La IA puede escribir código. No puede asumir las consecuencias.</title>
     <link>https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/</link>
@@ -14,8 +119,8 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.</description>
-    <content:encoded><![CDATA[<p><i>Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.</i></p><p>Durante las últimas semanas he estado usando inteligencia artificial para acelerar mi trabajo en software de código abierto. La lección más importante no ha sido cuánto código puede escribir la IA, sino cuánto más importante se vuelve el criterio de ingeniería cuando escribir código deja de ser el cuello de botella.</p>
-<p>Comencé mi carrera como ingeniero y con el tiempo me convertí en CEO. Volver a dedicarle más tiempo al desarrollo de software me ha recordado algo que aprendí hace muchos años: a Internet no le importa lo impresionante que parezca tu implementación. Le importa que funcione cuando algo sale mal.</p>
+    <content:encoded><![CDATA[<p><i>Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.</i></p><p>Llevo unas semanas usando inteligencia artificial para acelerar mi trabajo en software de código abierto. Escribir código ya no es la parte lenta. La parte lenta es decidir qué aceptar.</p>
+<p>Comencé mi carrera como ingeniero y con el tiempo me convertí en CEO. Volver a dedicarle más tiempo al desarrollo de software me ha recordado algo que aprendí hace muchos años: a internet no le importa lo impresionante que parezca tu implementación. Le importa que funcione cuando algo sale mal.</p>
 <h2>Quince pull requests y una prueba más interesante</h2>
 <p>En una revisión reciente de mantenimiento asistida por IA, hicimos un inventario de 44 repositorios de mi cuenta de GitHub, incluidos los forks. Se integraron 15 pull requests de seguridad y fortalecimiento. Esa cifra corresponde a cambios, no a vulnerabilidades distintas ni a una afirmación de que todos los repositorios ya son seguros.</p>
 <p>Uno de los trabajos más interesantes fue una prueba independiente de interoperabilidad para <a href="https://github.com/mhmtkcn/sancak">Sancak</a>, mi software de enrutamiento de código abierto. Quería algo más que una prueba unitaria que confirmara que una función devolvía el valor esperado. Quería comprobar que un router BIRD real pudiera establecer una sesión BGP IPv6 autenticada, aprender el prefijo anunciado y el next hop, y detectar una falla por BFD antes de que venciera el hold timer de BGP. Después quería ver la sesión recuperarse.</p>
@@ -34,8 +139,83 @@
 <p>Creo que esto también aplica a la forma en que dirigimos empresas. La IA reduce el costo de producir una propuesta, un análisis, un cambio en un sistema o un documento de decisión. No elimina la necesidad de entender los supuestos, cuestionar la evidencia ni asignar responsabilidades con claridad.</p>
 <p>En una empresa de infraestructura, el costo de una mala decisión suele aparecer en otro lugar: un cliente que no puede conectarse, un ingeniero de turno a las tres de la mañana o una red que tarda más de lo debido en recuperarse.</p>
 <p>Quiero que usemos la IA con ambición donde nos ayuda a ser mejores. Pero también quiero que quienes responden por los sistemas tengan más tiempo para pensar, no menos.</p>
-<p>Mi meta para 2027 no es producir la mayor cantidad de código. Es construir cosas útiles, hacerlas más confiables y ganarme la confianza de las personas que dependen de ellas.</p>
-<p>La IA puede escribir código. La responsabilidad por lo que entregamos sigue siendo nuestra.</p>]]></content:encoded>
+<p>En 2027 quiero construir cosas útiles, hacerlas más confiables y ganarme la confianza de las personas que dependen de ellas.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Guía gastronómica de Estambul: mis 10 restaurantes y un hotel</title>
+    <link>https://mehmet.akcin.net/es/blog/guia-local-estambul/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/guia-local-estambul/</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.</description>
+    <content:encoded><![CDATA[<p><i>Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.</i></p><p>Acabo de estar en Türkiye y me dieron ganas de compartir algo distinto a lo que suelo escribir. Nací y crecí en Estambul. Ahora vivo en Miami, pero Estambul sigue siendo mi hogar de una forma que ninguna otra ciudad puede serlo. Cada vez que regreso, recuerdo que las mejores experiencias no siempre son las más costosas y que la mejor comida no necesariamente está en los lugares con las mejores vistas.</p>
+<p>Mis amigos suelen preguntarme dónde comer cuando visitan la ciudad. Estas son mis diez recomendaciones personales, una por categoría, y el único hotel que reservaría. Estambul tiene comida extraordinaria para todos los presupuestos; estos son los lugares que recomendaría a mis amigos.</p>
+<div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">Diez lugares para comer en Estambul</p><ol style="margin:0;padding-left:1.5em">
+<li><strong>Mejor döner:</strong> Bayramoğlu Döner · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor mantı:</strong> Sinop Mantı · <a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor kebab en familia:</strong> Günaydın Kebap Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor pide del mar Negro:</strong> Haçapuri Karadeniz Pidesi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor cağ kebab:</strong> Şehzade Cağ Kebap · <a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor pescado y mariscos:</strong> Balıkçı Kahraman · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor simit:</strong> Tarihi Karagümrük Simit Fırını · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor ciğer (hígado):</strong> Ciğerci Bahattin Levent · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejor köfte:</strong> Tarihi Merkezefendi Köftecisi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Mejores postres y pasteles:</strong> Pelit Pastanesi Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+</ol></div>
+<h2>1. Mejor döner: Bayramoğlu Döner</h2>
+<p><strong>Kavacık, Beykoz</strong></p>
+<p><strong>Qué pedir:</strong> Yaprak döner, pan lavaş recién horneado, ayran y sütlaç.</p>
+<p>Iría a Kavacık solo para este almuerzo. Láminas finas de döner, bordes crujientes, pan fresco y ayran: no hace falta más. Ve antes de la hora punta.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/bayramogludonerkavacik/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>2. Mejor mantı: Sinop Mantı</h2>
+<p><strong>Çiftehavuzlar, Kadıköy</strong></p>
+<p><strong>Qué pedir:</strong> Karışık mantı: ravioles al estilo de Sinop con nueces, yogur y mantequilla.</p>
+<p>Mi elección es la sucursal de Çiftehavuzlar en la avenida Bağdat. Pediría el mantı mixto, con nueces y yogur. Un clásico reconfortante del mar Negro.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://sinopmantikadikoy.com/lezzetlerimiz/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>3. Mejor kebab en familia: Günaydın Kebap Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>Qué pedir:</strong> Adana kebabı, con lahmacun e içli köfte para compartir.</p>
+<p>Una mesa para disfrutar con toda la familia, sin importar la edad. Para una cena de kebab turco en familia, reservaría en Etiler.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://gunaydinet.com/kebap-steak-menu/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>4. Mejor pide del mar Negro: Haçapuri Karadeniz Pidesi</h2>
+<p><strong>Hasanpaşa, Kadıköy</strong></p>
+<p><strong>Qué pedir:</strong> Pide redondo de queso y huevo (yuvarlak peynirli yumurtalı pide).</p>
+<p>Mi elección para disfrutar de un pide del mar Negro. Cómelo caliente, mojando los bordes crujientes en el queso y el huevo.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/hacapuripide/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>5. Mejor cağ kebab: Şehzade Cağ Kebap</h2>
+<p><strong>Hocapaşa, Sirkeci</strong></p>
+<p><strong>Qué pedir:</strong> Cağ kebabı de cordero al estilo de Erzurum, con lavaş y cebolla.</p>
+<p>El cağ kebab de Erzurum es distinto del döner y del kebab de Adana: el cordero se asa en un espetón horizontal y se corta en brochetas individuales. Pídelas recién hechas.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/sehzadecagkebap/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>6. Mejor pescado y mariscos: Balıkçı Kahraman</h2>
+<p><strong>Rumeli Kavağı, Sarıyer</strong></p>
+<p><strong>Qué pedir:</strong> Rodaballo al tandır, con ensalada de tomate.</p>
+<p>Mi recomendación para un almuerzo de pescado sin prisas. Pide el rodaballo cuando esté de temporada y reserva con antelación.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.balikcikahraman.com/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>7. Mejor simit: Tarihi Karagümrük Simit Fırını</h2>
+<p><strong>Karagümrük, Fatih</strong></p>
+<p><strong>Qué pedir:</strong> Simit recién horneado en horno de piedra, con té turco.</p>
+<p>Para probar un auténtico simit de Estambul, recomiendo esta panadería tradicional de barrio. Pide un simit crujiente recién horneado y un vaso de té.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>8. Mejor ciğer (hígado): Ciğerci Bahattin Levent</h2>
+<p><strong>Levent, Beşiktaş</strong></p>
+<p><strong>Qué pedir:</strong> Brochetas de hígado de cordero (kuzu ciğer şiş), con lavaş, hierbas y cebolla.</p>
+<p>Mi elección es la sucursal de Levent, junto al metro en la avenida Büyükdere. Pide las brochetas de hígado calientes con abundantes hierbas y cebolla.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>9. Mejor köfte: Tarihi Merkezefendi Köftecisi</h2>
+<p><strong>Merkezefendi, Zeytinburnu</strong></p>
+<p><strong>Qué pedir:</strong> Köfte de Merkezefendi a la parrilla, piyaz y ayran.</p>
+<p>Para mí, el köfte significa la combinación tradicional de albóndigas, ensalada de alubias y ayran. Este es el lugar que recomiendo para un almuerzo sencillo y satisfactorio.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://tarihimerkezefendikoftecisi.com.tr/tr/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>10. Mejores postres y pasteles: Pelit Pastanesi Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>Qué pedir:</strong> Roz Çilekli (pastel clásico de fresas y crema), con té o café.</p>
+<p>Pelit es mi elección para postres y pasteles. Prueba el pastel clásico de fresas y crema con té o café.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.pelit.com.tr/pelit-subesi/etiler/" rel="noopener" class="pbtn">Sitio oficial / fotos</a></p>
+<h2>Mejor hotel de lujo: Four Seasons Hotel Istanbul at the Bosphorus</h2>
+<p><strong>Beşiktaş, a orillas del Bósforo</strong></p>
+<p>Si tuviera que recomendar un solo hotel de lujo en Estambul, elegiría Four Seasons Bosphorus por su ubicación junto al agua y su hospitalidad clásica. Reserva una habitación con vistas al Bósforo si puedes.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.fourseasons.com/bosphorus/" rel="noopener" class="pbtn">Web oficial del hotel</a></p>]]></content:encoded>
   </item>
   <item>
     <title>Mis skills favoritas de Claude como ingeniero y CEO</title>
@@ -46,7 +226,7 @@
     <description>Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.</description>
     <content:encoded><![CDATA[<p><i>Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.</i></p><p>Como muchos de ustedes, voy de Claude a ChatGPT, Gemini y Grok. A veces varias veces al día. Disfruto usando los cuatro. Cada pocas semanas aparece algo que me hace replantear cómo los uso.</p>
 <p>Dejé de preguntarme cuál es el mejor. Me interesa mucho más cómo sacar lo mejor de cada uno.</p>
-<p>A principios de mes escribí sobre <a href="/es/blog/skills-de-ia-que-uso/">Los 5 skills de IA que uso cada semana</a>. Ahora quiero compartir mis favoritas para cada plataforma. Empiezo con Claude.</p>
+<p>A principios de mes escribí sobre <a href="/es/blog/skills-de-ia-que-uso/">Las 5 skills de IA que uso cada semana</a>. Ahora quiero compartir mis favoritas para cada plataforma. Empiezo con Claude.</p>
 <h2>1. Skill Creator</h2>
 <p>Si van a instalar una sola skill, empiecen por esta.</p>
 <p>Cuando me encuentro explicándole lo mismo por tercera vez a un asistente de IA, me pregunto si convendría convertirlo en una skill. Cómo evalúo una propuesta comercial, qué espero de una revisión de código o incluso cómo me gusta redactar mis correos.</p>
@@ -69,7 +249,6 @@
 <p>Antes de hablar de ciudades quiero saber de dónde viene la demanda, cuántos milisegundos importan de verdad, qué potencia eléctrica hay disponible, cuánto cuesta la conectividad y quién pagará por la capacidad.</p>
 <p>Esta skill me obliga a separar lo que sé de lo que creo. Una de mis instrucciones favoritas es muy sencilla.</p>
 <blockquote>Si no encuentras pruebas de que algo ocurrió, dime que no encontraste pruebas. No concluyas que nunca ocurrió.</blockquote>
-<p>Esa distinción importa muchísimo cuando diriges una empresa.</p>
 <h2>4. Web App Testing</h2>
 <p>He vuelto a dedicar más tiempo a programar. Proyectos como <a href="https://piri.akcin.net/">Piri</a> y <a href="https://miami.akcin.net/mtr/">Menzil</a> me recordaron cuánto disfruto creando cosas. También lo poco que me gusta descubrir que algo funciona perfectamente en mi computadora y falla en la de otra persona.</p>
 <p>A quien desarrolle una aplicación web le recomiendo echar un vistazo a <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> de Anthropic. Usa Playwright para interactuar con una aplicación local. Antes de publicar le pediría que comprobara lo siguiente.</p>
@@ -146,8 +325,7 @@
 <h2>Lo que sigue despertando mi curiosidad</h2>
 <p>Desde la expansión del sistema raíz del DNS mediante anycast hasta la distribución de contenidos y la nube, he visto cómo cada generación necesita infraestructura que pocos años antes habría sido difícil justificar.</p>
 <p>Parte de lo que construyamos para la IA quedará sin uso. Algunos lugares que hoy pasamos por alto resultarán ser justo donde más necesitábamos capacidad.</p>
-<p>Después de más de dos décadas en este sector, me levanto temprano para escribir código y probar cosas que hace unos meses no podía hacer. Eso ya me dice que algo importante está pasando.</p>
-<p><strong>Internet puso la información al alcance del mundo. La IA tiene el potencial de hacer lo mismo con la inteligencia.</strong></p>
+<p>Después de más de dos décadas en este sector, me levanto temprano para escribir código y probar cosas que hace unos meses no podía hacer.</p>
 <p>Y en algún lugar alguien todavía tiene que encontrar una segunda forma de cruzar el río.</p>
 <p><em>Gracias a Elad Gil por escribir <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> e inspirar estas reflexiones.</em></p>]]></content:encoded>
   </item>
@@ -220,14 +398,14 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.</description>
+    <description>Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS poscuántico.</description>
     <content:encoded><![CDATA[<p><i>Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.</i></p><h2>En corto</h2>
 <ul>
 <li><b>Qué es.</b> Nabız es un vigilante pequeño y de código abierto para servidores Linux. Un solo binario en Go, solo con la biblioteca estándar, sin servidor central y sin telemetría.</li>
 <li><b>Qué vigila.</b> CPU, memoria, swap, espacio en disco e inodos, ancho de banda, servicios de systemd, presión de recursos, montajes faltantes y errores de red. Chequeos opcionales de SMART/NVMe, GPU NVIDIA, temperatura y ECC.</li>
 <li><b>Cómo avisa.</b> Slack, webhooks JSON, correo e informs SNMPv3 en la versión 0.3; colas independientes, Teams y traps SNMPv3 opcionales en la rama 0.4. Un receptor externo de heartbeat HTTPS permite detectar la ausencia del servidor.</li>
 <li><b>Tranquilo por diseño.</b> Las advertencias de utilización esperan tres lecturas seguidas por defecto; las críticas se notifican de inmediato. La recuperación exige un valor más bajo.</li>
-<li><b>Alertas post-cuánticas.</b> HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</li>
+<li><b>Alertas poscuánticas.</b> HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</li>
 </ul>
 
 <p>Todas las caídas que recuerdo empezaron en silencio. Un disco que se llenó durante el fin de semana, un log que creció un poco más rápido de lo normal, un servicio que se murió a las 3 de la mañana y nadie lo notó hasta que lo notaron los clientes. La máquina lo sabía. Solo que no tenía cómo decírselo a nadie.</p>
@@ -309,7 +487,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 
 <figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>por defecto</span></div><p>Ofrece primero ML-KEM híbrido. Si el webhook no lo soporta, vuelve a TLS 1.3 clásico y te avisa localmente.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Nunca por debajo de TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>el más seguro</span></div><p>Ofrece solo los tres grupos híbridos. Si el handshake no es híbrido, se detiene antes de que salga un solo byte de la alerta.</p><div class="nbz-lock"><span>Híbrido o nada</span><span>La alerta queda en cola y reintenta</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>el más silencioso</span></div><p>Sigue ofreciendo híbridos, pero acepta TLS 1.3 clásico sin advertir. Para endpoints que no puedes cambiar.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Sin aviso al volver a clásico</span></div></div></div><figcaption>Las tres opciones de <code>pq_mode</code>. Todas exigen TLS 1.3, verifican el certificado y el nombre del host, y rechazan redirecciones y proxies.</figcaption></figure>
 
-<p>Puedes revisar tu propio endpoint con <code>nabiz pq</code>. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son post-cuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados post-cuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.</p>
+<p>Puedes revisar tu propio endpoint con <code>nabiz pq</code>. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son poscuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados poscuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.</p>
 
 <h2>Lo que todavía no tiene</h2>
 <p>La versión de desarrollo 0.3 en la rama principal incluye predicción de agotamiento de disco e inodos, presión de recursos en Linux, errores y pérdidas de red, chequeos de hardware, medición acotada del crecimiento de directorios, salida textfile para Prometheus, SMTP e informs SNMPv3. Un receptor externo de heartbeat HTTPS debe avisar si deja de recibir señales. Los chequeos de hardware dependen del sistema, permisos y herramientas opcionales.</p>
@@ -355,6 +533,8 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 
 <p>Ese día yo estaba en Culpeper, Virginia. En la primera página, al lado de mi nombre, aparecen las letras <b>CA</b>. Significan Ceremony Administrator. Me correspondió dirigir la primera ceremonia de ICANN para generar la clave de firma de claves (KSK) que se usaría en producción en la raíz del DNS.</p>
 
+<figure class="photo"><picture><source type="image/webp" srcset="/assets/photos/dns-root-key-ceremony-2010-640.webp 640w, /assets/photos/dns-root-key-ceremony-2010.webp 1024w" sizes="(max-width: 760px) 100vw, 760px"><img src="/assets/photos/dns-root-key-ceremony-2010.jpg" alt="Mehmet Akcin, con camisa roja y corbata negra, en la mesa del frente durante la primera ceremonia de la clave raíz del DNS, ante el público, en Culpeper, Virginia, 16 de junio de 2010" width="1024" height="683" loading="lazy" decoding="async"></picture><figcaption>Culpeper, Virginia, 16 de junio de 2010. Soy el de camisa roja y corbata negra, en la mesa del frente.</figcaption></figure>
+
 <h2>Cómo llegué a esa sala</h2>
 
 <p>Cuando entré a ICANN en 2006, L-root, uno de los 13 servidores raíz del DNS, operaba desde un solo lugar. Formé parte del equipo que desplegó anycast por primera vez en L-root. Empezamos con <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Ángeles y Miami</a>. Podíamos responder desde dos ciudades a consultas dirigidas a la misma dirección IP. Si una sede quedaba fuera de servicio, el tráfico podía llegar a la otra.</p>
@@ -394,16 +574,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>DEHA es un juego de lógica gratuito para niños en el navegador: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas, sin reloj ni rastreo.</description>
-    <content:encoded><![CDATA[<p><i>Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.</i></p><h2>En pocas palabras</h2>
-<ul>
-<li><b>Qué es.</b> DEHA es un juego de lógica gratuito que se juega en el navegador: veinte acertijos dentro de una historia sobre un observatorio en una isla que se quedó en silencio y cuatro investigadores que hay que traer de vuelta a casa.</li>
-<li><b>Por qué existe.</b> Lo hice para mis hijos. El objetivo es sencillo: ponerlos a pensar.</li>
-<li><b>Qué pide.</b> Encontrar patrones, deducir, planear con anticipación, un poco de binario y leer unas líneas de pseudocódigo. Nada más allá de las cuentas de todos los días.</li>
-<li><b>Qué hace con una respuesta equivocada.</b> La trata como una pista. Hay dos pistas por acertijo, un botón para saltar y no hay reloj.</li>
-<li><b>Privado desde el diseño.</b> Sin cuenta, sin anuncios, sin rastreo. Nada de lo que escribes sale de tu navegador.</li>
-</ul>
-
-<p>Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego en el que eso es todo el punto.</p>
+    <content:encoded><![CDATA[<p><i>Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin rastreo. Lo hice para mis hijos, y también pone a sudar a los adultos.</i></p><p>Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego que trata justo de eso. No pide nada más allá de las cuentas de todos los días, y cada acertijo tiene dos pistas y un botón para saltarlo.</p>
 
 <p><a class="btn primary" href="/games/deha/">Jugar DEHA</a></p>
 
@@ -445,20 +616,12 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Kalkan es una herramienta de código abierto para endurecer servidores Linux y BSD: auditoría de SSH y firewall, un plan revisable y cambios solo desde la consola, con respaldo y reversión.</description>
-    <content:encoded><![CDATA[<p><i>Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.</i></p><h2>En resumen</h2>
-<ul>
-<li><b>Por qué existen estas herramientas.</b> Hace años guardo una carpeta de scripts y programas pequeños que corro en mis propios servidores. Los estoy organizando y publicando, gratis y de código abierto, para que nadie más tenga que escribirlos desde cero.</li>
-<li><b>La más nueva es Kalkan,</b> una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa tu configuración de SSH y de firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.</li>
-<li><b>Ya son ocho,</b> cada una hace un solo trabajo y cada una lleva un nombre de la historia otomana. En mi <a href="/es/">página principal</a> puedes ver dónde va cada una en el camino de una solicitud.</li>
-<li><b>Kalkan está empezando.</b> La versión 0.1 es experimental. Pruébala en una máquina de pruebas antes de usarla en algo importante.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Estoy publicando los scripts y las herramientas pequeñas que he usado por años en mis propios servidores. La más nueva es Kalkan, una herramienta cuidadosa que revisa el SSH y el firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.</i></p><p>Todo el que ha administrado servidores por un tiempo tiene esa carpeta: los scripts que copias en cada máquina nueva antes de confiar en ella. La mía ha crecido durante muchos años de operar redes y servidores. Algo es ingenioso, casi todo es aburrido, y cada pieza existe porque algo se dañó alguna vez.</p>
 
-<p>Todo el que ha administrado servidores por un tiempo tiene esa carpeta: los scripts que copias en cada máquina nueva antes de confiar en ella. La mía ha crecido durante muchos años de operar redes y servidores. Algo es ingenioso, casi todo es aburrido, y cada pieza existe porque algo se dañó alguna vez.</p>
-
-<p>Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva.</p>
+<p>Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva. En mi <a href="/es/">página principal</a> puedes ver dónde va cada una en el camino de una solicitud.</p>
 
 <h2>Por qué el nombre</h2>
-<p><i>Kalkan</i> significa escudo en turco. Un escudo no gana nada por sí solo. Recibe el primer golpe para que la persona que está detrás pueda seguir trabajando. Ese es el trabajo: cerrar las puertas fáciles de un servidor antes de que alguien intente abrirlas.</p>
+<p><i>Kalkan</i> significa escudo en turco. Un escudo no gana nada por sí solo. Recibe el primer golpe para que la persona que está detrás pueda seguir trabajando. Kalkan cierra las puertas fáciles de un servidor antes de que alguien intente abrirlas.</p>
 
 <h2>Qué hace</h2>
 <ol>
@@ -472,7 +635,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 <p>La regla de firewall funciona igual. Va en su propia tabla, no toca tus reglas actuales, dura hasta el próximo reinicio y solo el propio recibo de Kalkan permite quitar esa tabla.</p>
 
 <h2>¿Está lista para los computadores cuánticos?</h2>
-<p>Kalkan no hace criptografía ni abre conexiones de red, así que no tiene nada que un computador cuántico pueda romper. Lo que todavía no hace es revisar si tu servidor SSH ofrece intercambio de claves post-cuántico, como <code>mlkem768x25519-sha256</code> en las versiones recientes de OpenSSH. Ese es el próximo chequeo que voy a agregar.</p>
+<p>Kalkan no hace criptografía ni abre conexiones de red, así que no tiene nada que un computador cuántico pueda romper. Lo que todavía no hace es revisar si tu servidor SSH ofrece intercambio de claves poscuántico, como <code>mlkem768x25519-sha256</code> en las versiones recientes de OpenSSH. Ese es el próximo chequeo que voy a agregar.</p>
 
 <h2>Pruébala</h2>
 <pre><code>git clone https://github.com/mhmtkcn/kalkan
@@ -488,12 +651,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>piri es un mapa abierto, gratuito y listo para la era poscuántica con 715 cables submarinos, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, hecho con datos de PeeringDB, TeleGeography y AfTerFibre.</description>
-    <content:encoded><![CDATA[<p><i>Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin base de datos ni necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.</i></p><h2>En pocas palabras</h2>
+    <content:encoded><![CDATA[<p><i>Hace años fundé Infrapedia para mapear la capa física de internet. piri retoma la idea sin necesidad de cuenta, armada por completo con datos abiertos que se actualizan solos cada semana.</i></p><h2>En pocas palabras</h2>
 <ul>
 <li><b>Qué es.</b> piri es un mapa abierto y gratuito de la capa física de internet: 715 cables submarinos, 1.930 estaciones de aterrizaje, 144 redes de fibra terrestre en África, 5.305 centros de datos y 1.167 puntos de intercambio, todo en un solo mapa en el que puedes buscar.</li>
 <li><b>Por qué existe.</b> Hace años fundé Infrapedia para mapear la infraestructura de internet del mundo. piri retoma esa idea con un enfoque muy distinto.</li>
-<li><b>Qué cambia.</b> Sin base de datos, sin necesidad de cuenta, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
-<li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y el mapa incorpora los nuevos sismos y tormentas dos veces al día, siempre revisados antes de publicarse. Todo el sitio son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
+<li><b>Qué cambia.</b> Sin necesidad de cuenta, sin editores a los que mantener contentos. piri se arma solo a partir de fuentes abiertas que la industria ya mantiene al día, y publica el resultado como archivos simples.</li>
+<li><b>Cómo se mantiene al día.</b> Los datos de infraestructura se actualizan cada semana, y el mapa incorpora los nuevos sismos y tormentas cada 30 minutos, siempre revisados antes de publicarse. El mapa en sí son unos pocos archivos estáticos que puedes copiar, bifurcar o alojar tú mismo.</li>
 <li><b>Lista para la era poscuántica.</b> Cada conexión que hace tu navegador para cargar el mapa usa intercambio de claves poscuántico.</li>
 </ul>
 
@@ -516,7 +679,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>AfTerFibre</b> para la fibra terrestre en África. Steve Song mantiene vivo este mapa comunitario desde 2011 y lo comparte con una licencia abierta.</li>
 </ul>
 
-<p>Un pequeño script en Python descarga las tres fuentes, las limpia y genera unos cuantos archivos de mapa. Una tarea programada en GitHub lo ejecuta cada semana. El sitio es una sola página sin código de servidor detrás. No hay dónde iniciar sesión ni base de datos que se caiga, y si yo desapareciera mañana, cualquiera podría bifurcar el repositorio y seguir.</p>
+<p>Un pequeño script en Python descarga las tres fuentes, las limpia y genera unos cuantos archivos de mapa. Una tarea programada en GitHub lo ejecuta cada semana. El mapa es una sola página que lee esos archivos, así que no necesita base de datos ni cuenta. Hoy lo acompañan dos piezas pequeñas: una tarea que trae sismos y eventos naturales cada 30 minutos y un inicio de sesión opcional para funciones que más adelante lo van a necesitar. Si yo desapareciera mañana, cualquiera podría bifurcar el repositorio y seguir.</p>
 
 <p>Ese era el intercambio que buscaba: menos control sobre los datos, mucho menos mantenimiento y un mapa que se mantiene al día sin mí.</p>
 
@@ -549,53 +712,11 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>Qué ha cambiado</h2>
+<p>Aquí están las tres últimas versiones. Todas las anteriores están en el <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de cambios en GitHub</a> (en inglés).</p>
 <ul>
 <li><b>1.1.5, 21 de diciembre de 2026.</b> piri sigue funcionando cuando falla algo de lo que depende. Si no carga el mapa base, los cables, los sitios y la búsqueda aparecen sobre un fondo liso con una nota. Sin WebGL, el menú explica por qué el mapa no arranca. Los valores de enlace que no sirven se quitan de la dirección.</li>
 <li><b>1.1.4, 20 de diciembre de 2026.</b> piri ahora se abre con el tema Día y el mapa plano, ajustado para que todo el mundo quepa en la ventana. El tema o la vista que elegiste antes sigue mandando.</li>
 <li><b>1.1.3, 20 de diciembre de 2026.</b> piri tiene un logo nuevo: una «p» cuyo aro es el núcleo de un cable. Los botones seleccionados (Día y Noche, las vistas del mapa y las pestañas de la lista) ahora se ven igual. En el móvil el botón de minimizar apunta hacia abajo, y las casillas y el cursor de texto usan el verde azulado de piri.</li>
-<li><b>1.1.2, 19 de diciembre de 2026.</b> Ya nadie puede dejarte fuera de tu cuenta. Antes, ocho contraseñas incorrectas para un mismo usuario, enviadas desde cualquier lugar, lo bloqueaban durante 15 minutos. Ahora el navegador desde el que ya has iniciado sesión tiene su propio límite. Si llegan muchos intentos a la vez, los que sobran reciben enseguida un aviso de que el servicio está ocupado.</li>
-<li><b>1.1.1, 19 de diciembre de 2026.</b> El perfil de una red sigue a la vista al abrirla, aunque tengas desplegada la lista de lo que hay en el mapa. Y si eliges el mapa plano nada más cargar la página, el globo inicial ya no deshace tu elección.</li>
-<li><b>1.1.0, 19 de diciembre de 2026.</b> Al abrir una red o un país se quita el sitio que tenías elegido, y Borrar deja el enlace limpio. El mapa se abre como globo desde el principio y lo sigue siendo al cambiar entre Día y Noche. El panel de una red indica cuántos de sus sitios declarados están en el mapa, por ejemplo 274 de 287. La capa de población se desvanece al acercarte a una ciudad, la barra de escala ya no sale cortada y South American Crossing figura con Cirion Technologies como propietario.</li>
-<li><b>1.0.16, 19 de diciembre de 2026.</b> El botón Atrás vuelve a funcionar: al abrir una red, un país o un cable se añade un paso al historial del navegador, así que Atrás te lleva a lo que estabas viendo antes. La búsqueda de redes ya no se queda con resultados viejos, encuentra números AS escritos con ceros a la izquierda y trata los acentos igual que la búsqueda principal.</li>
-<li><b>1.0.15, 18 de diciembre de 2026.</b> La búsqueda, los contadores y los filtros están listos antes. Hasta ahora esperaban a que terminara de cargar el mapa de fondo, aunque sus datos ya hubieran llegado. Con una conexión lenta eso ahorra unos segundos.</li>
-<li><b>1.0.14, 18 de diciembre de 2026.</b> El mapa aparece mucho más rápido. Los cables, los centros de datos y los puntos de intercambio solo se dibujaban cuando el mapa de fondo había terminado de cargar. Ahora se dibujan primero, en cuanto la página está lista: en una prueba con una conexión de 10 Mbps aparecieron en unos 1,5 segundos en lugar de 6. El archivo que alimenta la búsqueda y los filtros también pesa cerca de un 40% menos.</li>
-<li><b>1.0.13, 18 de diciembre de 2026.</b> Dos novedades. La nueva opción “Population density”, en “Map views”, colorea la tierra según los habitantes por km², con la estimación para 2025 del GHSL de la Comisión Europea. Queda por debajo de los cables y los centros de datos, así que se ve dónde está la infraestructura respecto a dónde vive la gente. Además, piri ya tiene inicio de sesión opcional, pensado para funciones que más adelante necesitarán una cuenta. Hoy nada en el mapa la pide. Las cuentas se crean con un código de invitación o con aprobación, y piri solo guarda el nombre de usuario y un hash de la contraseña, sin correo electrónico.</li>
-<li><b>1.0.12, 17 de diciembre de 2026.</b> Una actualización de seguridad. La biblioteca del mapa, MapLibre GL JS, pasó de la versión 5.6.0 a la 5.24.2 para cerrar un fallo publicado en la forma en que limpia los créditos del mapa. En piri el riesgo era bajo, porque la política de seguridad de contenido del sitio ya bloqueaba el ataque. Ahora una revisión semanal audita las bibliotecas incluidas.</li>
-<li><b>1.0.11, 16 de diciembre de 2026.</b> Los números de “On the map now” son correctos desde que se abre el mapa. A veces se calculaban justo antes de que el mapa plano se convirtiera en globo y seguían mal hasta que lo movías.</li>
-<li><b>1.0.10, 16 de diciembre de 2026.</b> Una tanda de correcciones. La lista “On the map now” se dejaba muchos cables en la vista de globo (en una vista de África mostraba 58 de 351) y ahora los cuenta bien. Lo que eliges en la búsqueda se dibuja aunque su capa esté desactivada, los filtros de cables también se aplican a los cables resaltados de un país, las fichas abiertas ya no se cierran al cambiar un filtro que no tiene que ver, y las ventanas de satélites y terremotos se cierran al desactivar sus puntos.</li>
-<li><b>1.0.9, 16 de diciembre de 2026.</b> Terremotos y fenómenos naturales más al día. Ahora el propio servidor de piri los consulta en el USGS y la NASA cada 30 minutos, en lugar de esperar a una tarea programada en GitHub que muchas veces solo se ejecutaba una o dos veces al día.</li>
-<li><b>1.0.8, 16 de diciembre de 2026.</b> Vuelven los satélites. Se ocultaban cuando el archivo de posiciones tenía más de tres horas, y resultó que eso pasaba casi todo el día. Ahora el archivo incluye la órbita de cada satélite y es tu navegador el que calcula dónde está, más o menos una vez por minuto. Galileo y GLONASS tienen su propia entrada en el filtro, la búsqueda ya no distingue acentos (“dusseldorf” encuentra Düsseldorf), al desactivar los cables submarinos también desaparecen los que había resaltado la vista de un país, y al pasar de una ciudad en 3D al globo el mapa vuelve a alejarse.</li>
-<li><b>1.0.7, 14 de diciembre de 2026.</b> El pie del menú enlaza ahora con el historial completo de cambios en GitHub.</li>
-<li><b>1.0.6, 14 de diciembre de 2026.</b> El mapa de día se ve más claro: los cables llevan un fino contorno oscuro para que los colores pálidos destaquen sobre tierra y mar, y el cable seleccionado se dibuja en tinta oscura en vez de blanco. Los símbolos del menú son ahora pequeños iconos dibujados que se ven igual en cualquier dispositivo, la ficha de detalle muestra primero el nombre y el texto crece con el tamaño de letra de tu navegador.</li>
-<li><b>1.0.5, 14 de diciembre de 2026.</b> Probado en un móvil emulado con pantalla táctil: al seleccionar algo, su ficha se abre arriba del todo en el panel inferior y el mapa lo encuadra en la zona visible de encima; la cabecera del menú ya no se come el panel, y la escala y la atribución del mapa ya no estorban. En el modo noche, el enlace para saltar a la búsqueda y la atribución del mapa se leen sin esfuerzo. Las páginas de créditos de datos y de “página no encontrada” por fin tienen el aspecto de piri, en claro y en oscuro, y el mapa, los marcadores y la leyenda comparten una sola paleta de colores.</li>
-<li><b>1.0.4, 14 de diciembre de 2026.</b> La lista <i>On the map now</i> solo cuenta los cables y rutas de fibra que el mapa dibuja de verdad en tu vista, así que en Londres ya no aparecen cables que solo pasan cerca, y los tipos sin nada a la vista se ocultan. Las secciones del menú ahora son encabezados entre los que se puede saltar con un lector de pantalla, los símbolos de los botones ya no se leen en voz alta y el tabulador llega al menú antes que a los controles del mapa. Una dirección mal escrita muestra ahora una página de “no encontrada” en condiciones.</li>
-<li><b>1.0.3, 14 de diciembre de 2026.</b> El mapa ya tiene una versión en texto: la sección <i>On the map now</i> enumera los cables, estaciones de amarre, centros de datos, puntos de intercambio y rutas de fibra que se ven, y respeta tus capas y filtros. Los enlaces compartidos de redes y países dibujan sus resaltados al instante, y los resaltados conservan su forma, así que el color nunca es la única pista. La búsqueda, los resultados de los filtros y un nuevo enlace para saltar a la búsqueda funcionan con lectores de pantalla, y en el móvil la página ya no se amplía al tocar el cuadro de búsqueda.</li>
-<li><b>1.0.2, 14 de diciembre de 2026.</b> Una versión de pulido. Los filtros que nunca podían dar resultados quedan ocultos hasta que los datos puedan responderlos. Con el mapa alejado, los centros de datos y puntos de intercambio que se superponen se apartan para que se vean los cables y los nombres de lugares. El texto pequeño se lee mejor, los filtros de desastres naturales usan muestras de color que coinciden con el mapa, las filas de capas son más fáciles de tocar en el móvil y ya puedes añadir piri a tu pantalla de inicio.</li>
-<li><b>1.0.1, 14 de diciembre de 2026.</b> Todo lo que encuentres tiene ahora su propio enlace para compartir: un cable, un centro de datos, la huella de una red o un país entero. Las fichas de detalle conectan el mapa: un cable muestra sus estaciones de amarre agrupadas por país y una estación de amarre, los centros de datos y puntos de intercambio cercanos. Con el mapa del mundo entero a la vista, todo se ve más despejado y los cables destacan.</li>
-<li><b>1.0.0, 13 de diciembre de 2026.</b> La primera versión estable. Cables submarinos, estaciones de amarre, centros de datos, puntos de intercambio de internet y fibra africana en un solo mapa, con búsqueda por red, empresa o país, posiciones de satélites con sus detalles y comprobaciones automáticas de que el sitio en vivo funciona como debe.</li>
-<li><b>0.15.0, 13 de diciembre de 2026.</b> Los países se asignan ahora con cuidado: cada sitio lleva un código de país estándar tomado de su fuente, y los países de un cable salen de las estaciones de amarre a las que de verdad se conecta. Los cables que cruzan la línea de cambio de fecha en el Pacífico ya no muestran el mundo entero al acercarse, sino el Pacífico.</li>
-<li><b>0.14.0, 13 de diciembre de 2026.</b> Las vistas del mapa (globo, plano, perspectiva, imágenes de la Tierra, relieve y ciudades en 3D) aparecen ahora abiertas arriba del todo en el menú. Si falla la actualización de los satélites, el mapa conserva las últimas posiciones buenas en lugar de perderlas.</li>
-<li><b>0.13.0, 13 de diciembre de 2026.</b> Datos más frescos sin reconstruir el sitio. Los terremotos, los fenómenos naturales y las posiciones de los satélites se revisan cada dos horas, el catálogo de redes dos veces al día y los datos de infraestructura a diario. Cada archivo se comprueba antes de publicarse, y nunca un dato más viejo reemplaza a uno más nuevo.</li>
-<li><b>0.12.0, 13 de diciembre de 2026.</b> Más rápido en el móvil y con conexiones lentas. Al buscar una red ya no se descarga el catálogo entero, sino un pequeño índice de nombres; la búsqueda en el mapa ya no se traba mientras escribes y los móviles usan menos memoria.</li>
-<li><b>0.11.0, 13 de diciembre de 2026.</b> Cada cable, estación de amarre, centro de datos y punto de intercambio tiene ahora un identificador permanente, que no cambia aunque cambien su nombre o su posición. Cada registro indica además de dónde salió su información y cuándo.</li>
-<li><b>0.10.0, 13 de diciembre de 2026.</b> Actualizaciones más seguras: cada versión nueva del sitio entra de una sola vez y se comprueba, y si algo falla vuelve sola la anterior. Si una capa no carga, las demás siguen apareciendo, y la lista de fuentes bajo el menú pasó a ser un único enlace a los créditos de datos.</li>
-<li><b>0.9.0, 13 de diciembre de 2026.</b> Un menú más limpio que pone la infraestructura primero, con un botón de Actualizar arriba. Las estaciones de aterrizaje ahora son anclas turquesa. Se quitaron las capas de aviones y barcos: piri se concentra en internet.</li>
-<li><b>0.8.1, 13 de diciembre de 2026.</b> Elige una red o una empresa y el mapa se acerca a su huella, resalta cada sitio que declara y atenúa todo lo demás.</li>
-<li><b>0.8.0, 13 de diciembre de 2026.</b> Busca cualquier red por su número de AS o por el nombre de la empresa y mira todos los centros de datos y puntos de intercambio donde declara presencia. Abre un punto de intercambio para ver quién está conectado, o elige un país para ver un perfil de sus centros de datos, puntos de intercambio, cables y redes.</li>
-<li><b>0.7.1, 13 de diciembre de 2026.</b> En el celular, el menú ahora empieza plegado, así que lo primero que ves es el mapa. Por dentro, cada publicación comprueba que las teselas del mapa realmente se estén sirviendo.</li>
-<li><b>0.7.0, 13 de diciembre de 2026.</b> La capa de satélites ahora abarca todo el catálogo activo, no solo Starlink, y la mayoría de los satélites muestra su operador y su hardware. Por dentro, piri ya puede cargar el mapa por partes en teselas vectoriales, para que el navegador descargue solo la zona que estás mirando. Ese modo se activó el mismo día.</li>
-<li><b>0.6.7, 13 de diciembre de 2026.</b> Más espacio para el mapa: oculta el menú y el mapa ocupa toda la pantalla; en el celular, el menú se convierte en un panel que sube desde abajo. Los controles están agrupados en secciones que se pueden plegar, la búsqueda queda arriba, <kbd>/</kbd> te lleva directo a ella y el mapa se dibuja más rápido.</li>
-<li><b>0.6.6, 13 de diciembre de 2026.</b> Marcadores que se distinguen de un vistazo: cuadrados azules para los centros de datos, rombos violeta para los puntos de intercambio y un ícono de onda sísmica para los sismos. Una sola capa de satélites con filtros por constelación, operador, tipo de hardware y año de lanzamiento, y además densidad histórica de tráfico aéreo y marítimo.</li>
-<li><b>0.6.5, 13 de diciembre de 2026.</b> Dueños para 40 cables, frente a 12: más anuncios de operadores y una actualización semanal desde Wikidata donde no hay anuncio. Las estimaciones de posición de Starlink ahora se recopilan solas, pero solo aparecen cuando activas la capa. Quien vuelve al sitio siempre ve los datos más recientes.</li>
-<li><b>0.6.4, 13 de diciembre de 2026.</b> Cada capa de Tierra y espacio ahora indica con claridad si sus datos faltan, están desactualizados o fallaron, con un botón para reintentar. Por detrás, cada compilación comprueba que el mapa no supere un presupuesto de descarga, y solo se publica una lista explícita de archivos.</li>
-<li><b>0.6.3, 13 de diciembre de 2026.</b> Vuela en 3D sobre 23 ciudades, con los edificios de OpenStreetMap a su altura real alrededor de los centros de datos. piri también es ahora más fácil de leer para buscadores y asistentes de IA, con una imagen para compartir dibujada con sus propios datos y un <code>llms.txt</code>.</li>
-<li><b>0.6.2, 13 de diciembre de 2026.</b> De quién es cada cable: los detalles ahora muestran los dueños reportados, el tipo de evidencia y su fecha, con una nota cuando la información es parcial o antigua. Por ahora hay 12 cables con propiedad documentada, a partir de anuncios públicos de Google Cloud, Meta, Telxius, Seaborn Networks y Global Cloud Xchange.</li>
-<li><b>0.6.1, 13 de diciembre de 2026.</b> Instantáneas semanales confiables: si una fuente llega vacía, rota o con muchos menos registros que la semana anterior, se descarta y se conserva la última copia buena. El pie de página muestra qué tan reciente es cada fuente. El globo ya aparece al abrir la página, y las vistas Blue Marble y de relieve funcionan. Cada fuente ahora tiene su crédito en el propio mapa.</li>
-<li><b>0.6, 13 de diciembre de 2026.</b> Primero la infraestructura: los eventos de la Tierra, los satélites y las capas de tráfico quedan apagados hasta que los activas, y solo entonces se cargan. Las imágenes de la NASA y el relieve se instalan en el propio servidor de piri.</li>
-<li><b>0.5, 13 de diciembre de 2026.</b> Vistas de globo, plana y en perspectiva. Sismos del USGS y eventos naturales de la NASA, actualizados cada 30 minutos. Estimaciones opcionales de posición de satélites.</li>
-<li><b>0.4, 13 de diciembre de 2026.</b> Mapas de día y de noche, filtros de cables por dueño, proveedor y estado, un botón para dejar comentarios, y la versión y la fecha de compilación en el pie de página.</li>
-<li><b>13 de diciembre de 2026.</b> Fibra terrestre en toda África gracias a AfTerFibre, líneas de cada punto de intercambio a sus centros de datos y refuerzo poscuántico.</li>
-<li><b>12 de diciembre de 2026.</b> Primera versión pública: cables submarinos, estaciones de aterrizaje, centros de datos y puntos de intercambio, con búsqueda.</li>
 </ul>
 
 <h2>Créditos de los datos</h2>
@@ -755,21 +876,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Hekim mantiene tus servidores Linux al día frente a CVE críticas: cve.now y CISA KEV, apt/dnf/zypper/apk/pacman, parchar o solo notificar, MOTD, correo y SNMP.</description>
-    <content:encoded><![CDATA[<p><i>Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Post-cuántica por defecto.</i></p><h2>En pocas palabras</h2>
-<ul>
-<li><b>Qué es.</b> Hekim es un programa pequeño y de código abierto que mantiene los servidores Linux al día frente a vulnerabilidades críticas. Un solo binario, sin dependencias y gratis.</li>
-<li><b>Qué hace.</b> Dos veces al día revisa las fuentes de CVE críticas, instala las actualizaciones de seguridad de tu distribución y luego verifica su propio trabajo.</li>
-<li><b>Tú decides en cada servidor.</b> Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando. Recién instalado, solo te avisa.</li>
-<li><b>Cuando necesita a una persona,</b> te enteras por tres vías: un aviso al iniciar sesión, un correo y un trap SNMP a tu sistema de monitoreo.</li>
-<li><b>Post-cuántica por defecto.</b> Cada conexión que abre usa ML-KEM o cifrado simétrico fuerte, y rechaza cualquier cosa más débil.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Poscuántico por defecto.</i></p><p>La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.</p>
 
-<p>La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.</p>
-
-<p>Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim.</p>
+<p>Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim: un solo binario, sin dependencias y gratis.</p>
 
 <h2>Por qué el nombre</h2>
-<p><i>Hekim</i> significa médico en turco. El palacio otomano tenía un <i>hekimbaşı</i>, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Ese es el trabajo aquí. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.</p>
+<p><i>Hekim</i> significa médico en turco. El palacio otomano tenía un <i>hekimbaşı</i>, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.</p>
 
 <h2>Qué pasa en cada visita</h2>
 <ol>
@@ -791,7 +903,7 @@ sudo ./kalkan audit</code></pre>
 
 <h2>¿Está listo para las computadoras cuánticas?</h2>
 <p>Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con <a href="https://pq.akcin.net">PQ Ready</a> y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.</p>
-<p>Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados post-cuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.</p>
+<p>Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados poscuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.</p>
 
 <h2>Pruébalo</h2>
 <pre><code>git clone https://github.com/mhmtkcn/hekim
@@ -800,52 +912,44 @@ sudo hekim -dry-run run</code></pre>
 <p>La última línea muestra todo lo que haría sin cambiar nada. Tiene licencia BSD y está en <a href="https://github.com/mhmtkcn/hekim">github.com/mhmtkcn/hekim</a>. Lo probé de punta a punta en Ubuntu. Si lo corres en RHEL, SUSE, Alpine o Arch, me encantaría saber cómo te fue. Abre un issue o escríbeme por <a href="https://x.com/mhmdatx">X</a> o <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a>.</p>]]></content:encoded>
   </item>
   <item>
-    <title>Los 5 skills de IA que uso cada semana</title>
+    <title>Las 5 skills de IA que uso cada semana</title>
     <link>https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/</link>
     <guid isPermaLink="true">https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Los cinco skills de IA que más uso: una junta asesora de IA, primeros principios, humanizer, asistente en el navegador y el creador de skills. Cómo uso cada uno.</description>
-    <content:encoded><![CDATA[<p><i>Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y el skill que escribe skills. Qué hace cada uno y la regla que no negocio: la IA discute, yo decido.</i></p><h2>En pocas palabras</h2>
-<ul>
-<li><b>Qué es un skill.</b> Una carpeta con instrucciones que le enseña a el asistente de IA a hacer un tipo de trabajo tal como yo lo quiero. el asistente de IA lo carga solo cuando ese trabajo aparece.</li>
-<li><b>Por qué importa.</b> Sin skills, yo repetía las mismas preferencias en cada conversación. Con ellos, mi forma de trabajar queda escrita una vez y se usa siempre.</li>
-<li><b>Los cinco que más uso.</b> Dos los escribí yo (una junta asesora y una rutina de primeros principios), uno hace que el texto de la IA suene humano, uno trabaja en mi navegador y otro escribe skills nuevos.</li>
-<li><b>La regla que no negocio.</b> La IA discute; yo decido. Ninguno de estos skills toma una decisión por mí.</li>
-</ul>
+    <description>Las cinco skills de IA que más uso: una junta asesora de IA, primeros principios, humanizer, asistente en el navegador y el creador de skills. Cómo uso cada una.</description>
+    <content:encoded><![CDATA[<p><i>Una junta asesora, una rutina de primeros principios, un humanizer, un asistente en el navegador y la skill que escribe skills. Qué hace cada una y la regla que no negocio: la IA discute, yo decido.</i></p><p>Cuando cuento que uso un asistente de IA todos los días, la pregunta siempre es la misma: ¿y para qué lo usas exactamente? La respuesta honesta es: skills. El modelo es el motor. Las skills son los hábitos que le he enseñado.</p>
 
-<p>Cuando cuento que uso el asistente de IA todos los días, la pregunta siempre es la misma: ¿y para qué lo usa exactamente? La respuesta honesta es: skills. El modelo es el motor. Los skills son los hábitos que le he enseñado.</p>
+<p>Una skill es simplemente una carpeta con instrucciones por escrito, a veces acompañadas de scripts o plantillas. Cuando una solicitud coincide con aquello para lo que sirve la skill, el asistente la lee y la sigue. Cuando no, la skill no estorba. Eso último importa más de lo que parece: puedo tener decenas instaladas sin que las conversaciones se vuelvan más lentas o más enredadas.</p>
 
-<p>Un skill es simplemente una carpeta con instrucciones por escrito, a veces acompañadas de scripts o plantillas. Cuando una solicitud coincide con aquello para lo que sirve el skill, el asistente de IA lo lee y lo sigue. Cuando no, el skill no estorba. Eso último importa más de lo que parece: puedo tener decenas instalados sin que las conversaciones se vuelvan más lentas o más enredadas.</p>
-
-<p>Estos son los cinco que más uso, en el orden en que los instalaría si empezara de cero.</p>
+<p>Estas son las cinco que más uso, en el orden en que las instalaría si empezara de cero.</p>
 
 <h2>1. Mi junta asesora</h2>
 <p>Escribo "Board:" antes de una pregunta difícil y seis asesores de IA responden, cada uno desde un ángulo distinto. Uno solo se fija en el riesgo y en el precio. Otro reduce la pregunta a lo que es cierto en lo físico y en lo financiero. Otro pregunta qué jugada más grande me estoy perdiendo. Otro lo mira como lo vería un cliente. Otro pregunta quién es el dueño y para cuándo. Y otro pregunta qué le hace esto a la confianza y a las personas involucradas. Una presidenta, a quien llamé Zulai, reúne primero los hechos y separa lo que se sabe de lo que se supone.</p>
 <p>No hay votación. La junta cierra con el desacuerdo más fuerte y con la única pregunta que tengo que responder antes de decidir. Cada decisión queda registrada y, 90 días después, comparo lo que pasó con lo que la junta predijo. Si solo pudiera quedarme con un paso, me quedaría con ese. Me muestra en qué temas mi criterio es confiable y en cuáles no.</p>
 
 <h2>2. Primeros principios</h2>
-<p>Cuando escribo "first principles:", el asistente de IA enumera cada supuesto en la forma en que planteé el problema, marca cada uno como hecho o inferencia y verifica los hechos contra mi correo y mis archivos. Lo que no puede confirmar lo marca como "no lo puedo ver", nunca como "no pasó". Después reconstruye la respuesta con lo que queda: máximo dos opciones, cada una con su costo, su riesgo principal y su nivel de confianza.</p>
-<p>La mayoría de las malas decisiones que he tomado empezaron con un supuesto que nunca escribí. Este skill me obliga a escribirlos.</p>
+<p>Cuando escribo "first principles:", el asistente enumera cada supuesto en la forma en que planteé el problema, marca cada uno como hecho o inferencia y verifica los hechos contra mi correo y mis archivos. Lo que no puede confirmar lo marca como "no lo puedo ver", nunca como "no pasó". Después reconstruye la respuesta con lo que queda: máximo dos opciones, cada una con su costo, su riesgo principal y su nivel de confianza.</p>
+<p>La mayoría de las malas decisiones que he tomado empezaron con un supuesto que nunca escribí. Esta skill me obliga a escribirlos.</p>
 
 <h2>3. Humanizer</h2>
-<p>La escritura de la IA se delata: "no es solo X, es Y", frases que anuncian una idea en vez de decirla, todo en grupos de tres, guiones por todas partes. Este skill se basa en la guía de Wikipedia para detectar textos escritos por IA y reescribe el texto para que suene como si lo hubiera escrito una persona, sin cambiar lo que dice. Todo lo que sale con mi nombre pasa por ahí. También lo usé con este sitio web.</p>
+<p>La escritura de la IA se delata: "no es solo X, es Y", frases que anuncian una idea en vez de decirla, todo en grupos de tres, guiones por todas partes. Esta skill se basa en la guía de Wikipedia para detectar textos escritos por IA y reescribe el texto para que suene como si lo hubiera escrito una persona, sin cambiar lo que dice. Todo lo que sale con mi nombre pasa por ahí. También lo usé con este sitio web.</p>
 
-<h2>4. asistente en el navegador</h2>
-<p>Con este skill el asistente de IA trabaja en mi navegador de verdad: hace clic, llena formularios, lee páginas. En los últimos días actualizó mi titular de LinkedIn, verificó este sitio en Google Search Console y en Bing, y agregó un registro DNS para uno de mis proyectos.</p>
-<p>Le tengo confianza precisamente por sus límites. Nunca escribe mis contraseñas ni mis códigos de verificación; eso lo hago yo. Pregunta antes de enviar, comprar o borrar cualquier cosa. Piénselo como un asistente capaz sentado en su escritorio, no como un script.</p>
+<h2>4. Asistente en el navegador</h2>
+<p>Con esta skill el asistente trabaja en mi navegador de verdad: hace clic, llena formularios, lee páginas. En los últimos días actualizó mi titular de LinkedIn, verificó este sitio en Google Search Console y en Bing, y agregó un registro DNS para uno de mis proyectos.</p>
+<p>Le tengo confianza precisamente por sus límites. Nunca escribe mis contraseñas ni mis códigos de verificación; eso lo hago yo. Pregunta antes de enviar, comprar o borrar cualquier cosa. Piénsalo como un asistente capaz sentado en tu escritorio, no como un script.</p>
 
 <h2>5. Creador de skills</h2>
-<p>El skill que escribe skills. Usted describe cómo quiere que se haga algo y él redacta las instrucciones, las prueba y le ayuda a afinarlas. Si se lleva una sola cosa de este artículo, que sea esta: los skills más útiles son los que describen cómo trabaja <i>usted</i>, y nadie más los puede escribir por usted.</p>
+<p>La skill que escribe skills. Describes cómo quieres que se haga algo y ella redacta las instrucciones, las prueba y te ayuda a afinarlas. Si te llevas una sola cosa de este artículo, que sea esta: las skills más útiles son las que describen cómo trabajas <i>tú</i>, y nadie más las puede escribir por ti.</p>
 
 <h2>Lo que he aprendido</h2>
 <ul>
-<li><b>Escriba cómo piensa.</b> Mis dos skills más valiosos no son prompts ingeniosos. Son mis propios hábitos para decidir, escritos con la claridad suficiente para que una máquina los pueda seguir.</li>
+<li><b>Escribe cómo piensas.</b> Mis dos skills más valiosas no son prompts ingeniosos. Son mis propios hábitos para decidir, escritos con la claridad suficiente para que una máquina los pueda seguir.</li>
 <li><b>La IA discute; yo decido.</b> La junta puede llevarme la contraria, y muchas veces debería. La decisión sigue siendo mía, y la responsabilidad también.</li>
-<li><b>Primero los hechos, y diga lo que no puede ver.</b> "No lo puedo ver" es la frase más útil de todo mi sistema. Evita que una suposición termine pasando por un hecho.</li>
-<li><b>No ponga secretos en las instrucciones.</b> Un skill es un archivo. Escríbalo pensando que algún día otra persona lo podría leer.</li>
+<li><b>Primero los hechos, y di lo que no puedes ver.</b> "No lo puedo ver" es la frase más útil de todo mi sistema. Evita que una suposición termine pasando por un hecho.</li>
+<li><b>No pongas secretos en las instrucciones.</b> Una skill es un archivo. Escríbela pensando que algún día otra persona la podría leer.</li>
 </ul>
-<p>Si usted también está creando sus propios skills, me gustaría saber cuáles le han funcionado. Me encuentra en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> o en <a href="https://x.com/mhmdatx">X</a>.</p>]]></content:encoded>
+<p>Si tú también estás creando tus propias skills, me gustaría saber cuáles te han funcionado. Me encuentras en <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> o en <a href="https://x.com/mhmdatx">X</a>.</p>]]></content:encoded>
   </item>
   <item>
     <title>La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.</title>
@@ -858,7 +962,7 @@ sudo hekim -dry-run run</code></pre>
 <ul>
 <li><b>Qué pasó.</b> El 2 de diciembre la NSA pidió a los responsables de sistemas de seguridad nacional acelerar la migración a la criptografía poscuántica, y ocho de las mayores empresas tecnológicas dijeron que todos los demás también deberían hacerlo.</li>
 <li><b>Qué significa.</b> No hay evidencia pública de una ruptura práctica. El riesgo son los datos grabados hoy y descifrados después, y el hardware comprado ahora que no se pueda actualizar.</li>
-<li><b>Mi recomendación.</b> No espere más detalles. Empiece este mes: nombre un responsable, haga el inventario de lo que está expuesto a internet, active TLS 1.3 con intercambio de claves híbrido donde su software ya lo soporte y exija requisitos poscuánticos en cada nueva orden de compra.</li>
+<li><b>Mi recomendación.</b> No esperes más detalles. Empieza este mes: nombra un responsable, haz el inventario de lo que está expuesto a internet, activa TLS 1.3 con intercambio de claves híbrido donde tu software ya lo soporte y exige requisitos poscuánticos en cada nueva orden de compra.</li>
 <li><b>Lo que voy a hacer en EdgeUno.</b> Esta semana nombro a un responsable de la migración, con presupuesto y mi respaldo. En 30 días ese equipo me trae un plan con fechas hecho por ellos. Desde enero no compramos equipos de red ni de seguridad sin una hoja de ruta poscuántica por escrito del proveedor. Y compartiremos nuestro plan con los clientes que lo pidan.</li>
 </ul>
 <p>Cuando la NSA publicó <i>Immediate Actions to Push Toward Post-Quantum</i>, mi línea de tiempo en X se dividió en dos. La mitad decía que el cifrado está roto. La otra mitad decía que no hay nada nuevo. Ninguna de las dos tiene toda la razón, y el trabajo de verdad está en medio.</p>
@@ -876,41 +980,41 @@ sudo hekim -dry-run run</code></pre>
 <p>Entonces: no hay algoritmo nuevo, no hay fecha nueva y no hay evidencia pública de una ruptura práctica. Lo que cambió es el tono. El mensaje pasó de "planeen" a "háganlo". Nadie fuera de esas reuniones sabe exactamente qué se informó. El ingeniero de criptografía Filippo Valsorda lee el aviso como una señal de que las curvas elípticas comunes de 256 bits (P-256, X25519, Ed25519) podrían ser mucho más débiles de lo que se creía, posiblemente incluso sin un computador cuántico. La NSA no lo ha confirmado, y otros criptógrafos no están de acuerdo: la NSA exige P-384 en sus propios sistemas desde hace cerca de una década, así que dejar por fuera las curvas de 256 bits no es nuevo. No voy a adivinar. No hace falta saberlo para actuar.</p>
 <h2>Por qué moverse ahora</h2>
 <ul>
-<li><b>Cosechar ahora, descifrar después.</b> Cualquiera puede grabar hoy su tráfico cifrado y esperar. Si sus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.</li>
-<li><b>El hardware dura mucho tiempo.</b> Un router, firewall o HSM que compre en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compró un problema.</li>
+<li><b>Cosechar ahora, descifrar después.</b> Cualquiera puede grabar hoy tu tráfico cifrado y esperar. Si tus datos deben seguir siendo privados dentro de diez años, el reloj ya empezó a correr.</li>
+<li><b>El hardware dura mucho tiempo.</b> Un router, firewall o HSM que compres en 2027 seguirá en el rack en 2034. Si no soporta criptografía poscuántica, compraste un problema.</li>
 <li><b>La IA está acelerando la investigación en criptoanálisis.</b> Los artículos sobre retículos de esta semana se hicieron con ayuda de IA. Los nuevos ataques pueden aparecer más rápido de lo que nadie había previsto.</li>
 </ul>
 <h2>Las seis acciones, en lenguaje sencillo</h2>
 <ol>
-<li><b>Hacer el inventario de dónde se usa criptografía.</b> TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anote producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.</li>
-<li><b>Llevar TLS a la versión 1.3.</b> Active las opciones poscuánticas donde el producto las tenga. Si necesita híbrido, siga el RFC 10024. Elimine curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerce TLS 1.2 y déjelo registrado.</li>
-<li><b>Contar con autoridades de certificación y raíces de confianza poscuánticas.</b> Si un tercero opera su PKI, pídale su fecha.</li>
-<li><b>Reemplazar certificados y volver a firmar software.</b> Reemita lo que dependa de algoritmos obsoletos, vuelva a firmar firmware y paquetes de actualización, y anote qué equipo es dueño de cada certificado.</li>
-<li><b>Actualizar software y firmware.</b> Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Pruebe, actualice y luego quite los valores antiguos por defecto. Si no hay actualización, pregúntele al proveedor por escrito.</li>
-<li><b>Clasificar lo que no se puede actualizar.</b> Aíslelo, segméntelo, vigile el tráfico en vivo para detectar criptografía débil y póngale fecha de reemplazo.</li>
+<li><b>Hacer el inventario de dónde se usa criptografía.</b> TLS, IPsec, SSH, certificados, firma de código, Wi-Fi, identidad. Para cada sistema anota producto, nivel de parche, responsable y algoritmo. No se puede arreglar lo que no se puede listar.</li>
+<li><b>Llevar TLS a la versión 1.3.</b> Activa las opciones poscuánticas donde el producto las tenga. Si necesitas híbrido, sigue el RFC 10024. Elimina curvas débiles y grupos Diffie-Hellman antiguos. Si un servidor no soporta 1.3, refuerza TLS 1.2 y déjalo registrado.</li>
+<li><b>Contar con autoridades de certificación y raíces de confianza poscuánticas.</b> Si un tercero opera tu PKI, pídele su fecha.</li>
+<li><b>Reemplazar certificados y volver a firmar software.</b> Reemite lo que dependa de algoritmos obsoletos, vuelve a firmar firmware y paquetes de actualización, y anota qué equipo es dueño de cada certificado.</li>
+<li><b>Actualizar software y firmware.</b> Mucho soporte poscuántico ya viene en las versiones de los fabricantes, apagado. Prueba, actualiza y luego quita los valores antiguos por defecto. Si no hay actualización, pregúntale al proveedor por escrito.</li>
+<li><b>Clasificar lo que no se puede actualizar.</b> Aíslalo, segméntalo, vigila el tráfico en vivo para detectar criptografía débil y ponle fecha de reemplazo.</li>
 </ol>
 <h2>Lo que yo haría primero</h2>
-<p><b>Intercambio de claves antes que firmas.</b> El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregle primero el intercambio de claves en todo lo que esté expuesto a internet y deje firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compre ahora, revise primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.</p>
-<p><b>Use híbrido donde pueda.</b> El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evite intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vende a ese mercado, lea las preguntas frecuentes de la NSA antes de elegir.</p>
-<p><b>Arregle la orden de compra.</b> Pídale a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsela.</p>
-<p><b>Seamos honestos con la infraestructura de internet.</b> RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderle "enrutamiento seguro contra lo cuántico". Hágale seguimiento. No finja que ya está resuelto.</p>
-<p><b>Diseñe para la agilidad.</b> Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.</p>
+<p><b>Intercambio de claves antes que firmas.</b> El tráfico grabado se puede descifrar más adelante. Una firma no se puede falsificar en el pasado. Por eso, arregla primero el intercambio de claves en todo lo que esté expuesto a internet y deja firmas y certificados para la segunda fase. Las fechas federales siguen ese mismo orden. Una excepción: en el hardware que compres ahora, revisa primero las firmas y las raíces de confianza, porque eso no se puede corregir después de la entrega.</p>
+<p><b>Usa híbrido donde puedas.</b> El modo híbrido combina un intercambio clásico de curva elíptica con ML-KEM y sigue siendo seguro mientras uno de los dos resista. Después de la investigación sobre retículos de esta semana, esa cobertura me parece sensata. Importa todavía más si las curvas de 256 bits resultan débiles: ML-KEM sigue protegiendo la conexión. Evita intercambios de claves que dependan solo de una curva de 256 bits. El RFC 10024 define tres opciones, y X25519MLKEM768 es la más desplegada. Una advertencia: los sistemas de seguridad nacional de Estados Unidos siguen CNSA 2.0, que tiene reglas propias y más estrictas. Si le vendes a ese mercado, lee las preguntas frecuentes de la NSA antes de elegir.</p>
+<p><b>Arregla la orden de compra.</b> Pídele a cada proveedor una hoja de ruta poscuántica por escrito antes de firmar. El ACSC de Australia, CISA y la NSA publicaron una lista de preguntas para proveedores. Úsala.</p>
+<p><b>Seamos honestos con la infraestructura de internet.</b> RPKI todavía depende de firmas RSA, y DNSSEC de firmas RSA y de curva elíptica. Las firmas poscuánticas son mucho más grandes, lo cual es un problema real para el DNS, y los estándares siguen en desarrollo. Hoy nadie debería venderte "enrutamiento seguro contra lo cuántico". Hazle seguimiento. No finjas que ya está resuelto.</p>
+<p><b>Diseña para la agilidad.</b> Esta semana demostró que los algoritmos recomendados pueden volver a cambiar. El diseño ganador es aquel donde cambiar un algoritmo es un cambio de configuración y no un reemplazo completo de equipos.</p>
 <h2>Qué significa esto para Latinoamérica</h2>
-<p>El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si usted opera un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no lo obliga. Úselo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarle cuestionarios.</p>
+<p>El aviso está escrito para los sistemas de seguridad nacional de Estados Unidos. Si operas un banco en São Paulo, un ISP en Bogotá o una nube en Ciudad de México, no te obliga. Úsalo de todas formas. Es la mejor lista de verificación gratuita que existe, y los clientes que le venden a Estados Unidos van a empezar a enviarte cuestionarios.</p>
 <p>Las grandes nubes y CDN van adelante. La brecha en nuestra región está en el medio: VPN de sitio a sitio, firewalls antiguos, balanceadores de carga e interfaces de gestión que nadie ha tocado en años. Ahí miraría primero.</p>
 <h2>Un plan de 30 días</h2>
 <ul>
-<li><b>Semana 1.</b> Nombre un responsable de la migración. Una persona, no un comité.</li>
-<li><b>Semanas 1 y 2.</b> Haga el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.</li>
-<li><b>Semanas 2 y 3.</b> Active TLS 1.3 e intercambio de claves híbrido donde su software actual ya lo soporte.</li>
-<li><b>Semana 3.</b> Envíe las preguntas a sus diez proveedores principales y agregue requisitos poscuánticos a las nuevas órdenes de compra.</li>
-<li><b>Semana 4.</b> Publique la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísela cada mes con la dirección.</li>
+<li><b>Semana 1.</b> Nombra un responsable de la migración. Una persona, no un comité.</li>
+<li><b>Semanas 1 y 2.</b> Haz el inventario de todo lo que esté expuesto a internet. Los sistemas internos vienen después.</li>
+<li><b>Semanas 2 y 3.</b> Activa TLS 1.3 e intercambio de claves híbrido donde tu software actual ya lo soporte.</li>
+<li><b>Semana 3.</b> Envía las preguntas a tus diez proveedores principales y agrega requisitos poscuánticos a las nuevas órdenes de compra.</li>
+<li><b>Semana 4.</b> Publica la lista de sistemas que no se pueden actualizar, con medidas de aislamiento y fechas de reemplazo. Revísala cada mes con la dirección.</li>
 </ul>
 <h2>Preguntas frecuentes</h2>
 <p><b>¿Qué es la criptografía poscuántica?</b> Algoritmos de cifrado y firma diseñados para resistir ataques de computadores cuánticos. Los principales estándares del NIST son ML-KEM para intercambio de claves y ML-DSA para firmas.</p>
 <p><b>¿Qué es CNSA 2.0?</b> La lista de algoritmos aprobados por la NSA para los sistemas de seguridad nacional de Estados Unidos. Las nuevas compras para esos sistemas deben soportarla desde 2027.</p>
 <p><b>¿Esto aplica fuera de Estados Unidos?</b> Legalmente no. En la práctica, los mismos pasos protegen a cualquier organización, y el NCSC del Reino Unido dijo que la advertencia refuerza la necesidad de acelerar la migración, a un ritmo medido.</p>
-<p><i>Si usted también está en esta migración, cuénteme qué lo está frenando. Leo las respuestas.</i></p>]]></content:encoded>
+<p><i>Si tú también estás en esta migración, cuéntame qué te está frenando. Leo las respuestas.</i></p>]]></content:encoded>
   </item>
 </channel>
 </rss>

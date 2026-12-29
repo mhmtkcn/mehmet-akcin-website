@@ -13,19 +13,7 @@ Veinte acertijos dentro de una historia de rescate, con pistas, sin reloj y sin 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## En pocas palabras
-
-- **Qué es.** DEHA es un juego de lógica gratuito que se juega en el navegador: veinte acertijos dentro de una historia sobre un observatorio en una isla que se quedó en silencio y cuatro investigadores que hay que traer de vuelta a casa.
-
-- **Por qué existe.** Lo hice para mis hijos. El objetivo es sencillo: ponerlos a pensar.
-
-- **Qué pide.** Encontrar patrones, deducir, planear con anticipación, un poco de binario y leer unas líneas de pseudocódigo. Nada más allá de las cuentas de todos los días.
-
-- **Qué hace con una respuesta equivocada.** La trata como una pista. Hay dos pistas por acertijo, un botón para saltar y no hay reloj.
-
-- **Privado desde el diseño.** Sin cuenta, sin anuncios, sin rastreo. Nada de lo que escribes sale de tu navegador.
-
-Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego en el que eso es todo el punto.
+Hoy los niños consiguen la respuesta a casi cualquier cosa en un segundo. Eso sirve y no estoy en contra. Pero lo que más me importa para mis propios hijos pasa antes de la respuesta: mirar un problema, intentar algo, equivocarse y entender por qué. Ese es el músculo que quería entrenar, así que hice un juego que trata justo de eso. No pide nada más allá de las cuentas de todos los días, y cada acertijo tiene dos pistas y un botón para saltarlo.
 
 [Jugar DEHA](https://mehmet.akcin.net/games/deha/)
 

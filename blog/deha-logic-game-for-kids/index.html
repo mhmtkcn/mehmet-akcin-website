@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/blog/deha-logic-game-for-kids/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-deha-en.png",
       "keywords": "logic puzzles for kids, critical thinking, browser game, puzzle adventure, computational thinking, no tracking, free game",
-      "wordCount": 767,
+      "wordCount": 672,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -209,6 +209,9 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
@@ -313,16 +316,7 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="the-short-version">The short version</h2>
-<ul>
-<li><b>What it is.</b> DEHA is a free logic game that runs in your browser: twenty puzzles inside a story about a silent island observatory and four researchers who need to be brought home.</li>
-<li><b>Why it exists.</b> I built it for my kids. The goal is simple: make them think.</li>
-<li><b>What it asks for.</b> Spotting patterns, deduction, planning ahead, a little binary and reading a few lines of pseudo-code. Nothing beyond everyday arithmetic.</li>
-<li><b>How it treats a wrong answer.</b> As a clue. There are two hints per puzzle, a skip button and no timer.</li>
-<li><b>Private by design.</b> No account, no ads, no tracking. Nothing you type leaves your browser.</li>
-</ul><figure class="post-visual"><figcaption>Four chapters · five puzzles each</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Discovery</summary><p>Patterns, hidden words and switches.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Reconstruction</summary><p>Planning a route, deducing labels and rules.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Rescue</summary><p>Budgeting, star charts and planning ahead.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Afterimage</summary><p>Binary, tracing code and logic.</p></details></div></figure>
-
-<p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point.</p>
+<p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point. It needs nothing beyond everyday arithmetic, and every puzzle has two hints and a skip button.</p><figure class="post-visual"><figcaption>Four chapters · five puzzles each</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Discovery</summary><p>Patterns, hidden words and switches.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Reconstruction</summary><p>Planning a route, deducing labels and rules.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Rescue</summary><p>Budgeting, star charts and planning ahead.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Afterimage</summary><p>Binary, tracing code and logic.</p></details></div></figure>
 
 <p><a class="btn primary" href="/games/deha/">Play DEHA</a></p>
 
@@ -363,7 +357,7 @@
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/deha-logic-game-for-kids/&text=DEHA%3A%20A%20Logic%20Game%20I%20Built%20to%20Make%20My%20Kids%20Think" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/deha-logic-game-for-kids/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="On this page"><div class="k">On this page</div><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#whats-inside">What’s inside</a></li><li><a href="#built-to-make-them-think-not-to-grade-them">Built to make them think, not to grade them</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#safe-for-kids-to-use">Safe for kids to use</a></li></ol></aside>
+      <aside class="toc" aria-label="On this page"><div class="k">On this page</div><ol><li><a href="#whats-inside">What’s inside</a></li><li><a href="#built-to-make-them-think-not-to-grade-them">Built to make them think, not to grade them</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#safe-for-kids-to-use">Safe for kids to use</a></li></ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -396,7 +390,7 @@
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-26T18:04+00:00">2026-12-26 18:04 UTC</time> · v1.222</span>
+    <span class="buildinfo">updated <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

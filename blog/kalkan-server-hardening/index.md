@@ -13,23 +13,13 @@ I’m publishing the scripts and small tools I’ve run on my own servers for ye
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## The short version
-
-- **Why these tools exist.** For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.
-
-- **The newest one is Kalkan,** a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.
-
-- **There are eight now,** each doing one job, and each named after something from Ottoman history. My [homepage](https://mehmet.akcin.net/) shows where each one sits on the path a request takes.
-
-- **Kalkan is early.** Version 0.1 is experimental. Try it on a test machine before anything that matters.
-
 Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.
 
-A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.
+A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest. My [homepage](https://mehmet.akcin.net/) shows where each one sits on the path a request takes.
 
 ## Why the name
 
-*Kalkan* is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.
+*Kalkan* is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. Kalkan closes the easy doors on a server before someone tries them.
 
 ## What it does
 

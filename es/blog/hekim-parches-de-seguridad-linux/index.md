@@ -9,29 +9,17 @@ canonical: https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/
 
 # Hekim: una visita médica diaria para cada servidor Linux
 
-Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Post-cuántica por defecto.
+Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Poscuántico por defecto.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-10
 
-## En pocas palabras
-
-- **Qué es.** Hekim es un programa pequeño y de código abierto que mantiene los servidores Linux al día frente a vulnerabilidades críticas. Un solo binario, sin dependencias y gratis.
-
-- **Qué hace.** Dos veces al día revisa las fuentes de CVE críticas, instala las actualizaciones de seguridad de tu distribución y luego verifica su propio trabajo.
-
-- **Tú decides en cada servidor.** Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando. Recién instalado, solo te avisa.
-
-- **Cuando necesita a una persona,** te enteras por tres vías: un aviso al iniciar sesión, un correo y un trap SNMP a tu sistema de monitoreo.
-
-- **Post-cuántica por defecto.** Cada conexión que abre usa ML-KEM o cifrado simétrico fuerte, y rechaza cualquier cosa más débil.
-
 La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.
 
-Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim.
+Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim: un solo binario, sin dependencias y gratis.
 
 ## Por qué el nombre
 
-*Hekim* significa médico en turco. El palacio otomano tenía un *hekimbaşı*, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Ese es el trabajo aquí. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.
+*Hekim* significa médico en turco. El palacio otomano tenía un *hekimbaşı*, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.
 
 ## Qué pasa en cada visita
 
@@ -63,7 +51,7 @@ Hekim es software gratuito, entregado tal cual, sin ninguna garantía. Si activa
 
 Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con [PQ Ready](https://pq.akcin.net) y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.
 
-Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados post-cuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.
+Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados poscuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.
 
 ## Pruébalo
 
