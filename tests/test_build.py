@@ -228,6 +228,42 @@ class SiteBuildTest(unittest.TestCase):
         self.assertNotIn(".cmap{width:", text)
         self.assertIn("User-agent: *\nAllow: /", (self.site / "robots.txt").read_text())
 
+    def test_istanbul_guide_recommendations(self):
+        """Ten distinct categories, direct Maps links and machine-readable picks in all languages."""
+        import json
+        import re
+        guide = next(p for p in self.posts if p["id"] == "2026-12-28-istanbul-local-guide")
+        for lang in LANGS:
+            data = guide["langs"][lang]
+            page = (self.site / data["path"].lstrip("/") / "index.html").read_text(encoding="utf-8")
+            with self.subTest(lang=lang):
+                links = set(re.findall(r'https://www.google.com/maps/search/\?api=1&amp;query=[^"]+', page))
+                self.assertEqual(len(links), 11)
+                self.assertEqual(len(re.findall(r'<h2 id="[^"]+">[0-9]+\.', page)), 10)
+                self.assertNotRegex(page, r"\bYPO\b")
+                blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
+                items = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "ItemList")
+                self.assertEqual(items["numberOfItems"], 10)
+                self.assertEqual(len({x["url"] for x in items["itemListElement"]}), 10)
+                self.assertTrue(all(x["item"]["@type"] in {"Restaurant", "Bakery"} and x["item"]["hasMap"] for x in items["itemListElement"]))
+                self.assertEqual(sum(x["item"]["@type"] == "Bakery" for x in items["itemListElement"]), 2)
+                selected = {x["item"]["name"] for x in items["itemListElement"]}
+                self.assertTrue({"Pelit Pastanesi Etiler", "Tarihi Karagümrük Simit Fırını", "Ciğerci Bahattin Levent", "Sinop Mantı", "Şehzade Cağ Kebap", "Haçapuri Karadeniz Pidesi", "Tarihi Merkezefendi Köftecisi"} <= selected)
+                hotels = [x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "Hotel"]
+                self.assertEqual(len(hotels), 1)
+                self.assertEqual(hotels[0]["name"], "Four Seasons Hotel Istanbul at the Bosphorus")
+                self.assertNotIn('src="/assets/istanbul-guide/bosphorus.jpg"', page)
+                self.assertNotIn("Kılıç Ali Paşa", page)
+                self.assertNotIn("Rahmi M.", page)
+                self.assertNotIn('id="sources"', page)
+                article = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "BlogPosting")
+                self.assertNotIn("citation", article)
+                self.assertNotIn("Vedat Milor", page)
+                self.assertNotIn("Michelin", page)
+                md = (self.site / data["path"].lstrip("/") / "index.md").read_text(encoding="utf-8")
+                self.assertNotIn("Vedat Milor", md)
+                self.assertNotIn("## " + {"en":"Sources", "tr":"Kaynaklar", "es":"Fuentes", "pt":"Fontes"}[lang], md)
+
     def test_no_third_party_assets(self):
         """Scripts, styles, fonts and images load only from this site (no trackers, no CDNs)."""
         import re

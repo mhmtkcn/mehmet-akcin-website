@@ -1,17 +1,9 @@
-<h2>Kısaca</h2>
-<ul>
-<li><b>Bu araçlar neden var?</b> Yıllardır kendi sunucularımda çalıştırdığım betik ve küçük programlarla dolu bir klasör tutuyorum. Şimdi onları toparlayıp ücretsiz ve açık kaynak olarak yayımlıyorum, başkaları sıfırdan yazmak zorunda kalmasın diye.</li>
-<li><b>En yenisi Kalkan.</b> Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı kurulumunuzu kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeyi değiştirmez.</li>
-<li><b>Artık sekiz araç var.</b> Her biri tek bir iş yapıyor ve adını Osmanlı tarihinden alıyor. <a href="/tr/">Ana sayfamda</a> her birinin bir isteğin yolunda nerede durduğunu görebilirsiniz.</li>
-<li><b>Kalkan henüz çok yeni.</b> 0.1 sürümü deneysel. Önemli bir sistemden önce bir test makinesinde deneyin.</li>
-</ul>
-
 <p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
 
-<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi.</p>
+<p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi. Her birinin bir isteğin yolunda nerede durduğunu <a href="/tr/">ana sayfamda</a> görebilirsiniz.</p>
 
 <h2>Neden bu isim?</h2>
-<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Bu aracın işi de bu: biri denemeden önce sunucudaki kolay kapıları kapatmak.</p>
+<p>Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Kalkan da biri denemeden önce sunucudaki kolay kapıları kapatır.</p>
 
 <h2>Ne yapıyor?</h2>
 <ol>
@@ -25,7 +17,7 @@
 <p>Güvenlik duvarı kuralı da aynı mantıkla çalışır. Kendi tablosunda durur, mevcut kurallarınıza dokunmaz, bir sonraki yeniden başlatmaya kadar geçerlidir ve o tabloyu ancak Kalkan’ın kendi makbuzu tekrar kaldırabilir.</p>
 
 <h2>Kuantum bilgisayarlara hazır mı?</h2>
-<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun post-kuantum anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
+<p>Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki <code>mlkem768x25519-sha256</code>. Eklediğim sıradaki kontrol bu.</p>
 
 <h2>Deneyin</h2>
 <pre><code>git clone https://github.com/mhmtkcn/kalkan

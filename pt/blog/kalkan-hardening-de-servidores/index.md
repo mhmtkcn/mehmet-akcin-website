@@ -13,23 +13,13 @@ Estou publicando os scripts e as ferramentas pequenas que uso há anos nos meus 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## Resumindo
-
-- **Por que essas ferramentas existem.** Há anos mantenho uma pasta de scripts e programas pequenos que rodo nos meus próprios servidores. Estou organizando tudo e publicando, de graça e em open source, para que ninguém mais precise escrever do zero.
-
-- **A mais nova é o Kalkan,** uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ele verifica a configuração de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console.
-
-- **Já são oito,** cada uma faz um único trabalho e cada uma leva um nome da história otomana. Na minha [página inicial](https://mehmet.akcin.net/pt/) dá para ver onde cada uma fica no caminho de uma requisição.
-
-- **O Kalkan ainda está no começo.** A versão 0.1 é experimental. Teste numa máquina de testes antes de usar em algo importante.
-
 Todo mundo que administra servidores há algum tempo tem essa pasta: os scripts que você copia para cada máquina nova antes de confiar nela. A minha cresceu ao longo de muitos anos operando redes e servidores. Uma parte é engenhosa, quase tudo é sem graça, e cada pedaço existe porque alguma coisa quebrou um dia.
 
-Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova.
+Uma pasta de scripts só ajuda quem escreveu. Nos últimos tempos venho transformando os meus em ferramentas de verdade: um programa cada, documentado, testado e com licença, para que qualquer pessoa possa usar. Ferman e Peyk cuidam do DNS, Zamantp marca a hora, Sancak anuncia as rotas, Menzil desenha o caminho, PQ Ready confere o cadeado, Hekim mantém os servidores atualizados e Bekchi vigia a rede de casa. O Kalkan é a mais nova. Na minha [página inicial](https://mehmet.akcin.net/pt/) dá para ver onde cada uma fica no caminho de uma requisição.
 
 ## Por que esse nome
 
-*Kalkan* quer dizer escudo em turco. Um escudo não ganha nada sozinho. Ele recebe o primeiro golpe para que a pessoa atrás dele possa continuar trabalhando. É esse o trabalho: fechar as portas fáceis de um servidor antes que alguém tente abri-las.
+*Kalkan* quer dizer escudo em turco. Um escudo não ganha nada sozinho. Ele recebe o primeiro golpe para que a pessoa atrás dele possa continuar trabalhando. O Kalkan fecha as portas fáceis de um servidor antes que alguém tente abri-las.
 
 ## O que ele faz
 

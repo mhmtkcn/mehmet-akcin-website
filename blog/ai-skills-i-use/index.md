@@ -13,19 +13,9 @@ An advisory board, a first-principles routine, a humanizer, a browser assistant 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-08
 
-## The short version
+People keep asking me the same question after I mention I use an AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.
 
-- **What a skill is.** A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. the AI assistant loads it only when the job comes up.
-
-- **Why it matters.** Without skills, I explained the same preferences in every conversation. With them, the way I work is written down once and used every time.
-
-- **The five I use most.** Two I wrote myself (an advisory board and a first-principles routine), one that makes AI text sound human, one that works in my browser, and one that writes new skills.
-
-- **The rule I keep.** AI argues, I decide. None of these skills makes a call for me.
-
-People keep asking me the same question after I mention I use the AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.
-
-A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the AI assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.
+A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.
 
 Here are the five I use most, in the order I'd install them if I started again.
 
@@ -37,7 +27,7 @@ There is no vote. The board closes with the sharpest disagreement and the one qu
 
 ## 2. First principles
 
-When I write "first principles:" the AI assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.
+When I write "first principles:", the assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.
 
 Most bad decisions I've made started with an assumption I never wrote down. This skill makes me write them down.
 
@@ -47,7 +37,7 @@ AI writing has tells: "it's not just X, it's Y", sentences that announce a point
 
 ## 4. Browser assistant
 
-This lets the AI assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.
+This lets the assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.
 
 The limits are the reason I trust it. It never types my passwords or verification codes; I do. It asks before it sends, buys or deletes anything. Treat it like a capable assistant sitting at your desk, not like a script.
 

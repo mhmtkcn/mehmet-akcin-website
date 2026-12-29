@@ -101,9 +101,7 @@ Da expansão do sistema raiz do DNS com anycast à distribuição de conteúdo e
 
 Parte do que construirmos para a IA ficará ociosa. Alguns dos lugares que hoje passam despercebidos serão justamente aqueles em que mais precisávamos de capacidade.
 
-Depois de mais de duas décadas no setor, acordo cedo para escrever código e testar coisas que não conseguia fazer há poucos meses. Só isso já me diz que algo importante está acontecendo.
-
-**A internet tornou a informação acessível no mundo inteiro. A IA tem o potencial de fazer o mesmo pela inteligência.**
+Depois de mais de duas décadas no setor, acordo cedo para escrever código e testar coisas que não conseguia fazer há poucos meses.
 
 E em algum lugar alguém ainda precisa encontrar uma segunda maneira de atravessar o rio.
 

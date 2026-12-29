@@ -23,7 +23,7 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-13
 
 - **Tranquilo por diseño.** Las advertencias de utilización esperan tres lecturas seguidas por defecto; las críticas se notifican de inmediato. La recuperación exige un valor más bajo.
 
-- **Alertas post-cuánticas.** HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
+- **Alertas poscuánticas.** HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
 
 Todas las caídas que recuerdo empezaron en silencio. Un disco que se llenó durante el fin de semana, un log que creció un poco más rápido de lo normal, un servicio que se murió a las 3 de la mañana y nadie lo notó hasta que lo notaron los clientes. La máquina lo sabía. Solo que no tenía cómo decírselo a nadie.
 
@@ -95,7 +95,7 @@ Híbrido cuando se puedeSin aviso al volver a clásico
 
 Las tres opciones de `pq_mode`. Todas exigen TLS 1.3, verifican el certificado y el nombre del host, y rechazan redirecciones y proxies.
 
-Puedes revisar tu propio endpoint con `nabiz pq`. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son post-cuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados post-cuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.
+Puedes revisar tu propio endpoint con `nabiz pq`. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son poscuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados poscuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.
 
 ## Lo que todavía no tiene
 

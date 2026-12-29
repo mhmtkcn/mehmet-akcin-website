@@ -13,7 +13,7 @@ What a real routing interoperability test taught me about engineering judgment, 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Over the past few weeks, I’ve been using AI to accelerate my open-source software development. The biggest lesson hasn’t been how much code AI can write. It’s how important engineering judgment becomes when writing code is no longer the bottleneck.
+For the past few weeks I’ve been using AI to speed up my open-source work. Writing code is no longer the slow part. Deciding what to accept is.
 
 I started my career in engineering and eventually became a CEO. Spending more time building software again has reminded me of something I learned a long time ago: the Internet doesn’t care how impressive your implementation looks. It cares whether it works when something goes wrong.
 
@@ -49,9 +49,7 @@ For an infrastructure company, the cost of a wrong decision often shows up somew
 
 I want us to use AI aggressively where it makes us better. But I also want the people accountable for the systems to have more time to think, not less.
 
-My goal for 2027 isn’t to produce the most code. It’s to build useful things, make them more reliable and earn the trust of the people who depend on them.
-
-AI can write code. The responsibility for what we ship is still ours.
+In 2027 I want to build useful things, make them more reliable and earn the trust of the people who depend on them.
 
 ## Sources
 

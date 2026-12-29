@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/",
       "image": "https://mehmet.akcin.net/og/2026-12-10-hekim-es.png",
       "keywords": "parches de seguridad Linux, actualizaciones automáticas, CVE, CISA KEV, cve.now, trap SNMP, código abierto",
-      "wordCount": 1139,
+      "wordCount": 1009,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/es/blog/#blog",
@@ -205,6 +205,9 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
@@ -296,7 +299,7 @@
     <div class="crumbs"><a href="/es/">mehmet.akcin.net</a> / <a href="/es/blog/">blog</a></div>
     <header class="post-head">
       <h1>Hekim: una visita médica diaria para cada servidor Linux</h1>
-      <p class="dek">Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Post-cuántica por defecto.</p>
+      <p class="dek">Una herramienta pequeña y de código abierto que revisa las fuentes de CVE críticas dos veces al día, parcha tus servidores o solo te dice qué está pendiente, y avisa cuando necesita a una persona. Poscuántico por defecto.</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/es/"><b>Mehmet Akcin</b></a><br>
         <time datetime="2026-12-10">10 de diciembre de 2026</time> · Actualizado <time datetime="2026-12-12">12 de diciembre de 2026</time> · 5 min de lectura</span></div>
     </header>
@@ -309,21 +312,12 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="en-pocas-palabras">En pocas palabras</h2>
-<ul>
-<li><b>Qué es.</b> Hekim es un programa pequeño y de código abierto que mantiene los servidores Linux al día frente a vulnerabilidades críticas. Un solo binario, sin dependencias y gratis.</li>
-<li><b>Qué hace.</b> Dos veces al día revisa las fuentes de CVE críticas, instala las actualizaciones de seguridad de tu distribución y luego verifica su propio trabajo.</li>
-<li><b>Tú decides en cada servidor.</b> Puede parchar solo, o puede limitarse a decirte qué está pendiente para que lo instales con un solo comando. Recién instalado, solo te avisa.</li>
-<li><b>Cuando necesita a una persona,</b> te enteras por tres vías: un aviso al iniciar sesión, un correo y un trap SNMP a tu sistema de monitoreo.</li>
-<li><b>Post-cuántica por defecto.</b> Cada conexión que abre usa ML-KEM o cifrado simétrico fuerte, y rechaza cualquier cosa más débil.</li>
-</ul><figure class="post-visual"><figcaption>Cómo funciona Hekim</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Leer</summary><p>Lee alertas dos veces al día y revisa el software instalado.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Parchear o avisar</summary><p>Usa actualizaciones de la distribución o avisa sin instalar.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Verificar</summary><p>Revisa pendientes y reinicios necesarios.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Informar</summary><p>Aviso de inicio de sesión, correo y SNMP trap.</p></details></div></figure>
+<p>La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.</p><figure class="post-visual"><figcaption>Cómo funciona Hekim</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Leer</summary><p>Lee alertas dos veces al día y revisa el software instalado.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Parchear o avisar</summary><p>Usa actualizaciones de la distribución o avisa sin instalar.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Verificar</summary><p>Revisa pendientes y reinicios necesarios.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Informar</summary><p>Aviso de inicio de sesión, correo y SNMP trap.</p></details></div></figure>
 
-<p>La mayoría de los ataques no necesita una técnica nueva e ingeniosa. Aprovechan un error que se corrigió hace semanas en un servidor que nadie alcanzó a actualizar. Parchar es la tarea menos emocionante de la operación, y es la que en silencio decide qué tan malo va a ser tu año.</p>
-
-<p>Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim.</p>
+<p>Quería algo que hiciera esa parte aburrida todos los días sin que nadie se lo pidiera, y que avisara con claridad cuando no pudiera. Primero busqué, porque prefiero usar una buena herramienta que escribir una nueva. Las piezas existen: unattended-upgrades y dnf-automatic instalan actualizaciones, cada uno en una sola familia de distribuciones; Vuls encuentra vulnerabilidades pero no las corrige; y Foreman o Uyuni parchan flotas completas si estás dispuesto a operar otro servidor y otra base de datos. No encontré un programa pequeño que hiciera todo el ciclo en cada máquina. Así que escribí Hekim: un solo binario, sin dependencias y gratis.</p>
 
 <h2 id="por-qu-el-nombre">Por qué el nombre</h2>
-<p><i>Hekim</i> significa médico en turco. El palacio otomano tenía un <i>hekimbaşı</i>, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Ese es el trabajo aquí. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.</p>
+<p><i>Hekim</i> significa médico en turco. El palacio otomano tenía un <i>hekimbaşı</i>, un médico jefe cuyo trabajo era revisar la salud de la casa todos los días, no esperar a que alguien se enfermara. Hekim acompaña a mis otras herramientas pequeñas, que llevan nombres con la misma lógica: Ferman, Peyk, Zamantp y Sancak.</p>
 
 <h2 id="qu-pasa-en-cada-visita">Qué pasa en cada visita</h2>
 <ol>
@@ -345,7 +339,7 @@
 
 <h2 id="est-listo-para-las-computadoras-cunticas">¿Está listo para las computadoras cuánticas?</h2>
 <p>Sí, en todo lo que depende de Hekim, y viene activado por defecto. Solo se comunica con las fuentes de CVE y con tu servidor de correo por TLS 1.3 con el intercambio de claves híbrido X25519 + ML-KEM-768, así que el tráfico que alguien grabe hoy no se podrá descifrar mañana. Si un servidor no lo soporta, Hekim rechaza la conexión y te avisa, en vez de volver en silencio a lo clásico. Antes revisé las dos fuentes con <a href="https://pq.akcin.net">PQ Ready</a> y ambas lo soportan. Los traps SNMP salen por SNMPv3, firmados con SHA-512 y cifrados con AES-256. Son algoritmos simétricos, que las computadoras cuánticas no rompen.</p>
-<p>Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados post-cuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.</p>
+<p>Hay dos cosas que todavía faltan y ninguna está en manos de Hekim. Los servidores siguen demostrando quiénes son con certificados clásicos hasta que las autoridades de certificación emitan certificados poscuánticos. Y tu distribución todavía firma sus paquetes con claves clásicas.</p>
 
 <h2 id="prubalo">Pruébalo</h2>
 <pre><code>git clone https://github.com/mhmtkcn/hekim
@@ -359,7 +353,7 @@ sudo hekim -dry-run run</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/&text=Hekim%3A%20una%20visita%20m%C3%A9dica%20diaria%20para%20cada%20servidor%20Linux" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copiar enlace</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="En esta página"><div class="k">En esta página</div><ol><li><a href="#en-pocas-palabras">En pocas palabras</a></li><li><a href="#por-qu-el-nombre">Por qué el nombre</a></li><li><a href="#qu-pasa-en-cada-visita">Qué pasa en cada visita</a></li><li><a href="#parcha-o-solo-avsame">Parcha, o solo avísame</a></li><li><a href="#actualizacin-seguro-por-defecto-versin-1-3">Actualización: seguro por defecto (versión 1.3)</a></li><li><a href="#est-listo-para-las-computadoras-cunticas">¿Está listo para las computadoras cuánticas?</a></li><li><a href="#prubalo">Pruébalo</a></li></ol></aside>
+      <aside class="toc" aria-label="En esta página"><div class="k">En esta página</div><ol><li><a href="#por-qu-el-nombre">Por qué el nombre</a></li><li><a href="#qu-pasa-en-cada-visita">Qué pasa en cada visita</a></li><li><a href="#parcha-o-solo-avsame">Parcha, o solo avísame</a></li><li><a href="#actualizacin-seguro-por-defecto-versin-1-3">Actualización: seguro por defecto (versión 1.3)</a></li><li><a href="#est-listo-para-las-computadoras-cunticas">¿Está listo para las computadoras cuánticas?</a></li><li><a href="#prubalo">Pruébalo</a></li></ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -392,7 +386,7 @@ sudo hekim -dry-run run</code></pre>
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-26T18:04+00:00">2026-12-26 18:04 UTC</time> · v1.222</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

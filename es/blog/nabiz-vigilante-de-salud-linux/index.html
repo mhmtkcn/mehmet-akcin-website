@@ -22,7 +22,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Nabız: vigilante de salud para Linux, de código abierto | Mehmet Akcin">
-<meta property="og:description" content="Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.">
+<meta property="og:description" content="Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS poscuántico.">
 <meta property="og:url" content="https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/">
 <meta property="og:locale" content="es_CO">
 <meta property="og:locale:alternate" content="en_US">
@@ -44,7 +44,7 @@
 <meta property="article:tag" content="watchdog">
 <meta property="article:tag" content="systemd">
 <meta property="article:tag" content="alertas en Slack">
-<meta property="article:tag" content="TLS post-cuántico">
+<meta property="article:tag" content="TLS poscuántico">
 <link rel="alternate" type="text/markdown" title="Markdown" href="https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/index.md">
 <link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
@@ -65,7 +65,7 @@
       "@id": "https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/#post",
       "headline": "Nabız: tomarle el pulso a un servidor",
       "alternativeHeadline": "Nabız: vigilante de salud para Linux, de código abierto | Mehmet Akcin",
-      "description": "Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.",
+      "description": "Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS poscuántico.",
       "inLanguage": "es-CO",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -97,7 +97,7 @@
       "mainEntityOfPage": "https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/",
       "url": "https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/",
       "image": "https://mehmet.akcin.net/og/2026-12-13-nabiz-es.png",
-      "keywords": "monitoreo de servidores, chequeo de salud Linux, watchdog, systemd, alertas en Slack, TLS post-cuántico, ML-KEM, código abierto",
+      "keywords": "monitoreo de servidores, chequeo de salud Linux, watchdog, systemd, alertas en Slack, TLS poscuántico, ML-KEM, código abierto",
       "wordCount": 1470,
       "isPartOf": {
         "@type": "Blog",
@@ -206,6 +206,9 @@
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
@@ -316,8 +319,8 @@
 <li><b>Qué vigila.</b> CPU, memoria, swap, espacio en disco e inodos, ancho de banda, servicios de systemd, presión de recursos, montajes faltantes y errores de red. Chequeos opcionales de SMART/NVMe, GPU NVIDIA, temperatura y ECC.</li>
 <li><b>Cómo avisa.</b> Slack, webhooks JSON, correo e informs SNMPv3 en la versión 0.3; colas independientes, Teams y traps SNMPv3 opcionales en la rama 0.4. Un receptor externo de heartbeat HTTPS permite detectar la ausencia del servidor.</li>
 <li><b>Tranquilo por diseño.</b> Las advertencias de utilización esperan tres lecturas seguidas por defecto; las críticas se notifican de inmediato. La recuperación exige un valor más bajo.</li>
-<li><b>Alertas post-cuánticas.</b> HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</li>
-</ul><figure class="post-visual"><figcaption>Cómo funciona Nabız</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Medir</summary><p>Leer CPU, memoria, discos, ancho de banda y servicios del kernel, una vez por minuto.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Decidir</summary><p>Tres lecturas sobre 80% para advertencia; 95% es crítico de inmediato.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Avisar</summary><p>Slack o webhook con TLS post-cuántico, con un recordatorio cada hora.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Recuperar</summary><p>Un solo aviso de “todo bien” cuando baja del 75%.</p></details></div></figure>
+<li><b>Alertas poscuánticas.</b> HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3. El modo estricto lo exige; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</li>
+</ul><figure class="post-visual"><figcaption>Cómo funciona Nabız</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Medir</summary><p>Leer CPU, memoria, discos, ancho de banda y servicios del kernel, una vez por minuto.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Decidir</summary><p>Tres lecturas sobre 80% para advertencia; 95% es crítico de inmediato.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Avisar</summary><p>Slack o webhook con TLS poscuántico, con un recordatorio cada hora.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Recuperar</summary><p>Un solo aviso de “todo bien” cuando baja del 75%.</p></details></div></figure>
 
 <p>Todas las caídas que recuerdo empezaron en silencio. Un disco que se llenó durante el fin de semana, un log que creció un poco más rápido de lo normal, un servicio que se murió a las 3 de la mañana y nadie lo notó hasta que lo notaron los clientes. La máquina lo sabía. Solo que no tenía cómo decírselo a nadie.</p>
 
@@ -398,7 +401,7 @@
 
 <figure class="nbz-fig"><div class="nbz-modes"><div class="nbz-mode pref"><div class="nbz-mhead"><code>preferred</code><span>por defecto</span></div><p>Ofrece primero ML-KEM híbrido. Si el webhook no lo soporta, vuelve a TLS 1.3 clásico y te avisa localmente.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Nunca por debajo de TLS 1.3</span></div></div><div class="nbz-mode strict"><div class="nbz-mhead"><code>strict</code><span>el más seguro</span></div><p>Ofrece solo los tres grupos híbridos. Si el handshake no es híbrido, se detiene antes de que salga un solo byte de la alerta.</p><div class="nbz-lock"><span>Híbrido o nada</span><span>La alerta queda en cola y reintenta</span></div></div><div class="nbz-mode compat"><div class="nbz-mhead"><code>compatible</code><span>el más silencioso</span></div><p>Sigue ofreciendo híbridos, pero acepta TLS 1.3 clásico sin advertir. Para endpoints que no puedes cambiar.</p><div class="nbz-lock"><span>Híbrido cuando se puede</span><span>Sin aviso al volver a clásico</span></div></div></div><figcaption>Las tres opciones de <code>pq_mode</code>. Todas exigen TLS 1.3, verifican el certificado y el nombre del host, y rechazan redirecciones y proxies.</figcaption></figure>
 
-<p>Puedes revisar tu propio endpoint con <code>nabiz pq</code>. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son post-cuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados post-cuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.</p>
+<p>Puedes revisar tu propio endpoint con <code>nabiz pq</code>. Hace un handshake real, no envía nada y reporta el intercambio de claves que realmente obtuvo, aparte de los algoritmos del certificado. Dos cosas todavía no son poscuánticas: las firmas de los certificados, hasta que las autoridades certificadoras emitan certificados poscuánticos, y lo que pase después de que tu proveedor de webhook descifre el mensaje. El intercambio híbrido protege el viaje, no el destino.</p>
 
 <h2 id="lo-que-todava-no-tiene">Lo que todavía no tiene</h2>
 <p>La versión de desarrollo 0.3 en la rama principal incluye predicción de agotamiento de disco e inodos, presión de recursos en Linux, errores y pérdidas de red, chequeos de hardware, medición acotada del crecimiento de directorios, salida textfile para Prometheus, SMTP e informs SNMPv3. Un receptor externo de heartbeat HTTPS debe avisar si deja de recibir señales. Los chequeos de hardware dependen del sistema, permisos y herramientas opcionales.</p>
@@ -450,7 +453,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-26T18:04+00:00">2026-12-26 18:04 UTC</time> · v1.222</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

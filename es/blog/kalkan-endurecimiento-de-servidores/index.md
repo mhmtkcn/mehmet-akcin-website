@@ -13,23 +13,13 @@ Estoy publicando los scripts y las herramientas pequeñas que he usado por años
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## En resumen
-
-- **Por qué existen estas herramientas.** Hace años guardo una carpeta de scripts y programas pequeños que corro en mis propios servidores. Los estoy organizando y publicando, gratis y de código abierto, para que nadie más tenga que escribirlos desde cero.
-
-- **La más nueva es Kalkan,** una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa tu configuración de SSH y de firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola.
-
-- **Ya son ocho,** cada una hace un solo trabajo y cada una lleva un nombre de la historia otomana. En mi [página principal](https://mehmet.akcin.net/es/) puedes ver dónde va cada una en el camino de una solicitud.
-
-- **Kalkan está empezando.** La versión 0.1 es experimental. Pruébala en una máquina de pruebas antes de usarla en algo importante.
-
 Todo el que ha administrado servidores por un tiempo tiene esa carpeta: los scripts que copias en cada máquina nueva antes de confiar en ella. La mía ha crecido durante muchos años de operar redes y servidores. Algo es ingenioso, casi todo es aburrido, y cada pieza existe porque algo se dañó alguna vez.
 
-Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva.
+Una carpeta de scripts solo le sirve a quien la escribió. Últimamente he estado convirtiendo los míos en herramientas de verdad: un programa cada una, documentada, probada y con licencia, para que cualquiera la pueda usar. Ferman y Peyk se encargan del DNS, Zamantp lleva la hora, Sancak anuncia las rutas, Menzil dibuja el camino, PQ Ready revisa el candado, Hekim mantiene los servidores al día y Bekchi vigila la red de la casa. Kalkan es la más nueva. En mi [página principal](https://mehmet.akcin.net/es/) puedes ver dónde va cada una en el camino de una solicitud.
 
 ## Por qué el nombre
 
-*Kalkan* significa escudo en turco. Un escudo no gana nada por sí solo. Recibe el primer golpe para que la persona que está detrás pueda seguir trabajando. Ese es el trabajo: cerrar las puertas fáciles de un servidor antes de que alguien intente abrirlas.
+*Kalkan* significa escudo en turco. Un escudo no gana nada por sí solo. Recibe el primer golpe para que la persona que está detrás pueda seguir trabajando. Kalkan cierra las puertas fáciles de un servidor antes de que alguien intente abrirlas.
 
 ## Qué hace
 
@@ -47,7 +37,7 @@ La regla de firewall funciona igual. Va en su propia tabla, no toca tus reglas a
 
 ## ¿Está lista para los computadores cuánticos?
 
-Kalkan no hace criptografía ni abre conexiones de red, así que no tiene nada que un computador cuántico pueda romper. Lo que todavía no hace es revisar si tu servidor SSH ofrece intercambio de claves post-cuántico, como `mlkem768x25519-sha256` en las versiones recientes de OpenSSH. Ese es el próximo chequeo que voy a agregar.
+Kalkan no hace criptografía ni abre conexiones de red, así que no tiene nada que un computador cuántico pueda romper. Lo que todavía no hace es revisar si tu servidor SSH ofrece intercambio de claves poscuántico, como `mlkem768x25519-sha256` en las versiones recientes de OpenSSH. Ese es el próximo chequeo que voy a agregar.
 
 ## Pruébala
 

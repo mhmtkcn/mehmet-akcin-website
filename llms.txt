@@ -10,7 +10,7 @@ The site is published in four languages with the same content:
 
 ## Summary
 
-Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in eight countries in the Americas: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
+Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in the United States, Mexico, Brazil, Colombia, Argentina, Chile, Peru, Ecuador and Türkiye. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
 ## Open-source projects (what he is building now)
 
@@ -103,11 +103,13 @@ Only pull requests already merged by upstream maintainers are listed here. See h
 - [atoonk/teraplane #59](https://github.com/atoonk/teraplane/pull/59): memif, vhostuser: require stable shared memory sizes
 - [atoonk/teraplane #60](https://github.com/atoonk/teraplane/pull/60): dataplane: bound DNAT and policy session tables
 - [hyperglass-community/hyperglass #829](https://github.com/hyperglass-community/hyperglass/pull/829): fix(rpki): expire external validation results per prefix and origin
+- [hyperglass-community/hyperglass #830](https://github.com/hyperglass-community/hyperglass/pull/830): feat(api): make query cache renewal on hit configurable
 - [hyperglass-community/hyperglass #831](https://github.com/hyperglass-community/hyperglass/pull/831): fix(traceroute): separate standard responders and count every probe
+- [librenms/librenms #21852](https://github.com/librenms/librenms/pull/21852): Add an index for port MAC address lookups
 
-Public GitHub snapshot (2026-12-26): 21 merged contributions across 5 upstream projects. Each record links to the original pull request.
+Public GitHub snapshot (2026-12-28): 23 merged contributions across 5 upstream projects. Each record links to the original pull request.
 
-As of 2026-12-26: 28 open pull requests across 19 upstream repositories, including drafts. These are proposals, not merged contributions.
+As of 2026-12-28: 26 open pull requests across 18 upstream repositories, including drafts. These are proposals, not merged contributions.
 
 Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
 
@@ -156,8 +158,12 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 Each post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt . Every post also has a Markdown copy at the same address plus index.md, in every language.
 
+- [Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers](https://mehmet.akcin.net/blog/why-ssh-is-port-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/blog/why-ssh-is-port-22/index.md): SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/, Español https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/, Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
 - [AI Can Write Code. It Cannot Own the Consequences.](https://mehmet.akcin.net/blog/ai-engineering-accountability/) (2026-12-28; Markdown: https://mehmet.akcin.net/blog/ai-engineering-accountability/index.md): What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/, Español https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/, Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
+- [Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel](https://mehmet.akcin.net/blog/istanbul-local-guide/) (2026-12-28; Markdown: https://mehmet.akcin.net/blog/istanbul-local-guide/index.md): Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.
+  Translations: Türkçe https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/, Español https://mehmet.akcin.net/es/blog/guia-local-estambul/, Português https://mehmet.akcin.net/pt/blog/guia-local-istambul/
 - [My Favorite Claude Skills as an Engineer and CEO](https://mehmet.akcin.net/blog/my-favorite-claude-skills/) (2026-12-20; Markdown: https://mehmet.akcin.net/blog/my-favorite-claude-skills/index.md): From choosing a city for a GPU cluster to checking a website before launch, here are five skills I’d put in Claude.
   Translations: Türkçe https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/, Español https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/, Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
 - [If AI Accelerates 10x, What Happens to the Internet?](https://mehmet.akcin.net/blog/ai-10x-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/blog/ai-10x-internet/index.md): Elad Gil’s predictions for 2027 got me thinking about fiber, power, the geography of inference and the first customer who may never visit your website.

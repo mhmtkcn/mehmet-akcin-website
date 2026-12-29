@@ -73,33 +73,33 @@ PRIVACY = {
 """),
 "es": dict(
   path="/es/privacidad/", link="Privacidad", title="Privacidad", meta_title="Privacidad | Mehmet Akcin",
-  desc="Cómo maneja sus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.",
-  dek="En este sitio uso estadísticas respetuosas de la privacidad, no publicidad. A continuación explico qué guarda su navegador y qué información reciben los servicios que hacen posible el sitio.",
+  desc="Cómo maneja tus datos mehmet.akcin.net: estadísticas sin cookies, hosting, servicios integrados y contacto.",
+  dek="En este sitio uso estadísticas respetuosas de la privacidad, no publicidad. A continuación explico qué guarda tu navegador y qué información reciben los servicios que hacen posible el sitio.",
   body="""
 <h2>Quién está detrás de este sitio</h2>
-<p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puede escribirme a %%EMAIL%%.</p>
+<p>Este es mi sitio web personal. Soy Mehmet Akcin y soy el responsable. No es un sitio de EdgeUno. Puedes escribirme a %%EMAIL%%.</p>
 
 <h2>Qué datos recojo</h2>
-<p>En el sitio principal no hay formularios, cuentas, comentarios ni publicidad. Uso GoatCounter en la página de inicio y el blog para conocer el tráfico agregado, incluidas las páginas visitadas, las referencias, el país aproximado y los datos del navegador y dispositivo. También lleva algunos totales anónimos, como cuántas veces se copia un comando de instalación o se abre un enlace de contacto, sin nada sobre quién lo hizo. GoatCounter no utiliza cookies de visitantes ni almacena de forma persistente las direcciones IP o los agentes de usuario completos. Procesa temporalmente la IP y datos del navegador para contar visitas repetidas. No vendo datos de visitantes. Consulte la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidad de GoatCounter</a>. No se carga la analítica en los juegos ni cuando están activados Do Not Track o Global Privacy Control.</p>
+<p>En el sitio principal no hay formularios, cuentas, comentarios ni publicidad. Uso GoatCounter en la página de inicio y el blog para conocer el tráfico agregado, incluidas las páginas visitadas, las referencias, el país aproximado y los datos del navegador y dispositivo. También lleva algunos totales anónimos, como cuántas veces se copia un comando de instalación o se abre un enlace de contacto, sin nada sobre quién lo hizo. GoatCounter no utiliza cookies de visitantes ni almacena de forma persistente las direcciones IP o los agentes de usuario completos. Procesa temporalmente la IP y datos del navegador para contar visitas repetidas. No vendo datos de visitantes. Consulta la <a href="https://www.goatcounter.com/help/privacy" rel="noopener">política de privacidad de GoatCounter</a>. No se carga la analítica en los juegos ni cuando están activados Do Not Track o Global Privacy Control.</p>
 
-<h2>Lo que guarda su navegador</h2>
-<p>Si cambia entre el modo día y el modo noche o elige un idioma, su navegador recuerda esa preferencia en el almacenamiento local. Se queda en su dispositivo, nunca me llega y puede borrarla cuando quiera desde la configuración del navegador.</p>
+<h2>Lo que guarda tu navegador</h2>
+<p>Si cambias entre el modo día y el modo noche o eliges un idioma, tu navegador recuerda esa preferencia en el almacenamiento local. Se queda en tu dispositivo, nunca me llega y puedes borrarla cuando quieras desde la configuración del navegador.</p>
 
 <h2>Hosting</h2>
-<p>El sitio está alojado en GitHub Pages, de GitHub, Inc., en Estados Unidos. Como cualquier proveedor de hosting, GitHub registra las direcciones IP de los visitantes por seguridad. Yo no tengo acceso a esos registros. Consulte la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
+<p>El sitio está alojado en GitHub Pages, de GitHub, Inc., en Estados Unidos. Como cualquier proveedor de hosting, GitHub registra las direcciones IP de los visitantes por seguridad. Yo no tengo acceso a esos registros. Consulta la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaración de privacidad de GitHub</a>.</p>
 
 <h2>Contenido de otros servicios</h2>
 <ul>
-<li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando usted llega a ella; en ese momento TradingView recibe su dirección IP y puede usar sus propias cookies. Consulte la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
-<li><b>PQ Ready y Menzil.</b> Las dos casillas de la parte superior de la página de inicio envían el dominio o host que usted escribe a PQ Ready (pq.akcin.net) o a Menzil (miami.akcin.net). Yo opero ambos. Usan lo que escribe solo para hacer la revisión y guardan los resultados unos minutos para que las revisiones repetidas sean rápidas.</li>
-<li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios lo llevan a servicios con sus propias políticas de privacidad.</li>
+<li><b>TradingView.</b> La cotización de AIB Data Centers en la página de inicio viene de TradingView. Se carga cuando llegas a ella; en ese momento TradingView recibe tu dirección IP y puede usar sus propias cookies. Consulta la <a href="https://www.tradingview.com/privacy-policy/" rel="noopener">política de privacidad de TradingView</a>.</li>
+<li><b>PQ Ready y Menzil.</b> Las dos casillas de la parte superior de la página de inicio envían el dominio o host que escribes a PQ Ready (pq.akcin.net) o a Menzil (miami.akcin.net). Yo opero ambos. Usan lo que escribes solo para hacer la revisión y guardan los resultados unos minutos para que las revisiones repetidas sean rápidas.</li>
+<li><b>Enlaces.</b> Los enlaces a LinkedIn, X, mi página de citas y otros sitios te llevan a servicios con sus propias políticas de privacidad.</li>
 </ul>
 
-<h2>Si me escribe</h2>
-<p>Uso su correo solo para responderle y no lo agrego a ninguna lista.</p>
+<h2>Si me escribes</h2>
+<p>Uso tu correo solo para responderte y no lo agrego a ninguna lista.</p>
 
-<h2>Sus derechos</h2>
-<p>Según dónde viva, normas como la Ley 1581 de 2012 de Colombia (habeas data), el RGPD (Unión Europea y Reino Unido), la LGPD (Brasil), la KVKK (Turquía) y la CCPA (California) le dan derecho a saber qué datos suyos tengo, a corregirlos o a pedir que los borre. Escríbame a %%EMAIL%% y le respondo en un máximo de 30 días.</p>
+<h2>Tus derechos</h2>
+<p>Según dónde vivas, normas como la Ley 1581 de 2012 de Colombia (habeas data), el RGPD (Unión Europea y Reino Unido), la LGPD (Brasil), la KVKK (Turquía) y la CCPA (California) te dan derecho a saber qué datos tuyos tengo, a corregirlos o a pedir que los borre. Escríbeme a %%EMAIL%% y te respondo en un máximo de 30 días.</p>
 
 <h2>Cambios</h2>
 <p>Si algo de esto cambia, actualizo esta página y la fecha de abajo.</p>

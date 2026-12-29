@@ -1,6 +1,6 @@
 {
   "date": "2026-12-12",
-  "updated": "2026-12-12",
+  "updated": "2026-12-29",
   "sources": [
     [
       "IANA · Root KSK Ceremony 1 · Recordings",
@@ -65,7 +65,8 @@
         "KSK",
         "Ferman"
       ],
-      "card": "The day we generated the DNS root key"
+      "card": "The day we generated the DNS root key",
+      "hero_image": "/assets/photos/dns-root-key-ceremony-2010.jpg"
     },
     "tr": {
       "slug": "dns-kok-anahtarini-urettigimiz-gun",
@@ -80,7 +81,8 @@
         "KSK",
         "Ferman"
       ],
-      "card": "DNS kök anahtarını ürettiğimiz gün"
+      "card": "DNS kök anahtarını ürettiğimiz gün",
+      "hero_image": "/assets/photos/dns-root-key-ceremony-2010.jpg"
     },
     "es": {
       "slug": "el-dia-que-generamos-la-clave-raiz-del-dns",
@@ -95,7 +97,8 @@
         "KSK",
         "Ferman"
       ],
-      "card": "El día que generamos la clave raíz del DNS"
+      "card": "El día que generamos la clave raíz del DNS",
+      "hero_image": "/assets/photos/dns-root-key-ceremony-2010.jpg"
     },
     "pt": {
       "slug": "o-dia-em-que-geramos-a-chave-raiz-do-dns",
@@ -110,7 +113,8 @@
         "KSK",
         "Ferman"
       ],
-      "card": "O dia em que geramos a chave raiz do DNS"
+      "card": "O dia em que geramos a chave raiz do DNS",
+      "hero_image": "/assets/photos/dns-root-key-ceremony-2010.jpg"
     }
   }
 }

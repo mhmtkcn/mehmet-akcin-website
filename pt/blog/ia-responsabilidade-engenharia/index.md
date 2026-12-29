@@ -13,7 +13,7 @@ O que um teste real de interoperabilidade de roteamento me ensinou sobre discern
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Nas últimas semanas, tenho usado inteligência artificial para acelerar meu trabalho com software de código aberto. A principal lição não foi quanto código a IA consegue escrever. Foi perceber o quanto o discernimento de engenharia se torna importante quando escrever código deixa de ser o gargalo.
+Nas últimas semanas, tenho usado inteligência artificial para acelerar meu trabalho com software de código aberto. Escrever código já não é a parte demorada. Decidir o que aceitar é.
 
 Comecei minha carreira como engenheiro e, com o tempo, me tornei CEO. Voltar a dedicar mais tempo ao desenvolvimento de software me lembrou de algo que aprendi há muitos anos: a internet não se importa com o quanto sua implementação parece impressionante. Ela se importa com o fato de funcionar quando algo dá errado.
 
@@ -49,9 +49,7 @@ Em uma empresa de infraestrutura, o custo de uma decisão errada costuma aparece
 
 Quero que usemos a IA com intensidade onde ela nos torna melhores. Mas também quero que as pessoas responsáveis pelos sistemas tenham mais tempo para pensar, não menos.
 
-Minha meta para 2027 não é produzir a maior quantidade de código. É construir coisas úteis, torná-las mais confiáveis e conquistar a confiança de quem depende delas.
-
-A IA pode escrever código. A responsabilidade pelo que entregamos continua sendo nossa.
+Em 2027 quero construir coisas úteis, torná-las mais confiáveis e conquistar a confiança de quem depende delas.
 
 ## Fontes
 

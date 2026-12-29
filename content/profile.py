@@ -31,6 +31,7 @@ CSS = """
 .profile .pat{padding:0;list-style:none}
 .profile .pat li{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .profile .pat .yr{margin-left:auto}
+.profile .pat .note{flex-basis:100%;max-width:68ch;color:var(--muted)}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
 .profile summary{cursor:pointer;font-weight:700}
 .profile blockquote{margin:0 0 2.4rem;padding:0;font-size:clamp(1.9rem,4.4vw,3rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:var(--ink);max-width:22ch;text-wrap:balance}
@@ -57,6 +58,54 @@ def downstream_adoption(lang):
         "Em 21 de dezembro de 2026, <a href=\"https://github.com/opengeoip/geoip-builder/pull/117\">OpenGeoIP #117</a> integrou uma atualização de sua dependência para <a href=\"https://github.com/bgpkit/bgpkit-parser/releases/tag/v0.25.2\">BGPKIT Parser v0.25.2</a>. As notas da versão incluem minhas três correções de codificação BGP/MRT (#393, #394 e #395).",
     ))
     return f'<section id="downstream-adoption" class="entry"><h2>{heading}</h2><p>{message}</p></section>'
+
+
+# One plain sentence per patent family, summarized from the published abstracts.
+PATENT_NOTES = {
+    "US9621577B2": (
+        "When a site is hit by a denial-of-service attack, a gateway works with the internet provider or exchange to pull the attack traffic toward itself and filter it there.",
+        "Bir site hizmet engelleme saldırısı aldığında, bir ağ geçidi internet sağlayıcısı veya değişim noktasıyla anlaşıp saldırı trafiğini kendine çeker ve orada süzer.",
+        "Cuando un sitio recibe un ataque de denegación de servicio, un gateway coordina con el proveedor de internet o el punto de intercambio para atraer ese tráfico y filtrarlo ahí.",
+        "Quando um site sofre um ataque de negação de serviço, um gateway combina com o provedor ou o ponto de troca de tráfego para atrair esse tráfego e filtrá-lo ali."),
+    "US9769193B2": (
+        "Checks security records on both the old and the new name servers before a domain can be moved, so a hijacker who doesn’t control the original server can be stopped.",
+        "Bir alan adı taşınmadan önce hem eski hem yeni ad sunucusundaki güvenlik kayıtlarını kontrol eder; böylece asıl sunucuyu yönetmeyen bir saldırgan durdurulabilir.",
+        "Revisa los registros de seguridad en el servidor de nombres anterior y en el nuevo antes de mover un dominio, para frenar a quien intente robarlo sin controlar el servidor original.",
+        "Confere os registros de segurança no servidor de nomes antigo e no novo antes de mover um domínio, para barrar quem tenta sequestrá-lo sem controlar o servidor original."),
+    "US9894041B2": (
+        "Hides the name you are looking up inside an encrypted one, so a DNS server you don’t trust can pass the question along without reading or changing it.",
+        "Sorguladığınız adı şifreli başka bir adın içine gizler; böylece güvenmediğiniz bir DNS sunucusu soruyu okuyamadan ve değiştiremeden iletir.",
+        "Esconde el nombre que consultas dentro de otro cifrado, para que un servidor DNS en el que no confías pueda pasar la pregunta sin leerla ni cambiarla.",
+        "Esconde o nome que você consulta dentro de outro criptografado, para que um servidor DNS em que você não confia repasse a pergunta sem ler nem alterar."),
+    "US10270806B2": (
+        "Some internet providers answer a mistyped name with their own page. This lets an app ask a DNS server it trusts instead, so it can tell when a name really doesn’t exist.",
+        "Bazı internet sağlayıcıları yanlış yazılan bir ada kendi sayfalarıyla yanıt verir. Bu yöntemle uygulama güvendiği bir DNS sunucusuna sorar ve adın gerçekten var olmadığını anlayabilir.",
+        "Algunos proveedores de internet responden a un nombre mal escrito con su propia página. Esto permite que la aplicación consulte un servidor DNS de confianza y sepa cuándo un nombre de verdad no existe.",
+        "Alguns provedores respondem a um nome digitado errado com a própria página. Isto permite que o aplicativo consulte um servidor DNS de confiança e saiba quando um nome realmente não existe."),
+    "US9887956B2": (
+        "Lets a device tell a DNS cache to drop some or all of its stored answers and fetch fresh ones.",
+        "Bir cihazın DNS önbelleğine kayıtlı yanıtların bir kısmını ya da tamamını silip yenilerini almasını söyleyebilmesini sağlar.",
+        "Permite que un dispositivo le pida a una caché DNS que borre algunas o todas las respuestas guardadas y traiga otras nuevas.",
+        "Permite que um dispositivo peça a um cache DNS que apague algumas ou todas as respostas guardadas e busque novas."),
+    "US10298539B2": (
+        "Keeps a standby name server on record, used only when every active one for the domain is unreachable.",
+        "Alan adının etkin ad sunucularının hiçbirine ulaşılamadığında devreye giren yedek bir ad sunucusunu kayıtta tutar.",
+        "Mantiene registrado un servidor de nombres de reserva que solo se usa cuando ninguno de los activos del dominio responde.",
+        "Mantém registrado um servidor de nomes reserva, usado só quando nenhum dos ativos do domínio responde."),
+    "US9819760B2": (
+        "Speeds up large downloads such as videos and software updates by keeping a copy on a device already on your local network.",
+        "Video ve yazılım güncellemesi gibi büyük indirmeleri, yerel ağınızdaki bir cihazda kopya tutarak hızlandırır.",
+        "Acelera descargas grandes, como videos y actualizaciones de software, al guardar una copia en un equipo que ya está en tu red local.",
+        "Acelera downloads grandes, como vídeos e atualizações de software, guardando uma cópia em um dispositivo que já está na sua rede local."),
+}
+
+
+def with_patent_notes(patents, lang):
+    for number, notes in PATENT_NOTES.items():
+        patents, n = re.subn(rf'(<li>(?:(?!</li>).)*?/patent/{number}/(?:(?!</li>).)*)</li>',
+                             lambda m: f'{m[1]}<span class="note">{local(lang, notes)}</span></li>', patents, flags=re.S)
+        assert n == 1, number
+    return patents
 
 
 def render(l, prefix, home, posts, root):
@@ -109,12 +158,19 @@ def render(l, prefix, home, posts, root):
                      "Dinleyici grubunu, tarihi, dili ve ele almamı istediğiniz bir soruyu belirtin.",
                      "Indica el público, la fecha, el idioma y una pregunta para discutir.",
                      "Indique o público, a data, o idioma e uma pergunta para discutirmos.")
+    def post_link(key):
+        item = next(p for p in posts if p["id"].endswith("-" + key))["langs"][l]
+        return f'<a href="{item["path"]}">{html.escape(item["title"].rstrip("."))}</a>'
+
+    before = t("To prepare:", "Hazırlık için:", "Para prepararse:", "Para se preparar:")
+    reading = (f'<a href="{prefix}tools/menzil/">Menzil</a>', post_link("ceremony"), post_link("latam-data-centers"),
+               link(prefix, l, "story"), f'<a href="{prefix}tools/derbent/">Derbent</a>')
     pages["teaching"] = (
         t("I offer guest lectures for universities without a speaking fee. Pick a question and we’ll work through it together.",
           "Üniversitelerde konuk eğitmen olarak ücret almadan ders veriyorum. Bir soru seçin, birlikte yanıtlayalım.",
           "Ofrezco clases invitadas en universidades sin cobrar honorarios. Elijan una pregunta y la resolvemos juntos.",
           "Dou aulas como convidado em universidades sem cobrar cachê. Escolham uma pergunta e vamos resolvê-la juntos."),
-        "".join(row(*x) for x in topics) + f"<p>{instructions}</p>",
+        "".join(row(a, b + f" {before} {ref}" + ("" if ref.endswith("?</a>") else ".")) for (a, b), ref in zip(topics, reading)) + f"<p>{instructions}</p>",
         button(t("Invite me to teach", "Derse davet et", "Invítame a clase", "Convide-me para uma aula")))
     bio = take(r'<div id="biotext">(.*?)</div>')
     short = t("Mehmet Akcin is the founder and CEO of EdgeUno. He helped deploy anycast for L-root at ICANN, worked on DNS at Microsoft and still builds open-source tools to help people understand the internet.",
@@ -133,13 +189,13 @@ def render(l, prefix, home, posts, root):
     pages["speaker"] = (
         t("For conference organizers, podcast hosts and university faculty.", "Etkinlik düzenleyenler, podcast sunucuları ve öğretim üyeleri için.",
           "Para organizadores de eventos, presentadores de podcasts y docentes.", "Para organizadores de eventos, apresentadores de podcasts e professores."),
-        '<img src="/mehmet-akcin.jpg" alt="Mehmet Akcin">' + row("Mehmet Akcin", short) +
+        '<img src="/mehmet-akcin.jpg" alt="Mehmet Akcin" width="104" height="104">' + row("Mehmet Akcin", short) +
         f'<details><summary>{t("Full bio","Biyografi","Biografía","Biografia")}</summary>{bio}</details>' +
         ''.join(f'<details><summary>{a}</summary><p>{b}</p></details>' for a,b in topics) +
         f'<p><a href="{prefix}talks/">{t("Past talks","Geçmiş konuşmalar","Charlas anteriores","Palestras anteriores")} →</a></p><p>{instructions}</p>',
         button(t("Bio, photo and topics","Biyografi, fotoğraf ve konular","Biografía, foto y temas","Biografia, foto e temas") + " (.zip)", kit) + button(invite))
     patents = take(r'id="patents">.*?<details>.*?</summary>(.*?)</details>')
-    pages["patents"] = (take(r'id="patents">.*?<p class="meta">(.*?)</p>'), patents, "")
+    pages["patents"] = (take(r'id="patents">.*?<p class="meta">(.*?)</p>'), with_patent_notes(patents, l), "")
     upstream = take(r'<section id="contributions">(.*?)</section>')
     pulls = re.findall(r'https://github.com/[^"]+/pull/\d+', upstream)
     stats = [
@@ -187,12 +243,12 @@ def render(l, prefix, home, posts, root):
               t("By then I had spent more than ten years on parts of the internet most people never see. At ICANN I helped bring anycast to L-root and ran the first DNS root key ceremony. At Microsoft I worked on DNS, and at Yahoo on interconnection strategy for its global network. I had also founded IX.PR, the first internet exchange point in the Caribbean. Slow, expensive connectivity was a problem I knew how to work on.",
                 "O zamana kadar on yılı aşkın süredir internetin çoğu insanın hiç görmediği kısımlarında çalışmıştım. ICANN’de L-root’a anycast getirilmesine yardım ettim ve ilk DNS kök anahtarı törenini yönettim. Microsoft’ta DNS üzerinde, Yahoo’da ise küresel ağın ara bağlantı stratejisi üzerinde çalıştım. Karayipler’in ilk internet değişim noktası IX.PR’ı da kurmuştum. Yavaş ve pahalı bağlantı, üzerinde nasıl çalışılacağını bildiğim bir sorundu.",
                 "Para entonces llevaba más de diez años trabajando en partes de internet que casi nadie ve. En ICANN ayudé a llevar anycast a L-root y dirigí la primera ceremonia de la clave raíz del DNS. En Microsoft trabajé en DNS y en Yahoo, en la estrategia de interconexión de su red global. También había fundado IX.PR, el primer punto de intercambio de internet del Caribe. Una conectividad lenta y cara era un problema que sabía cómo atacar.",
-                "Naquela época eu já tinha mais de dez anos de trabalho em partes da internet que quase ninguém vê. Na ICANN ajudei a levar anycast para o L-root e conduzi a primeira cerimônia da chave raiz do DNS. Na Microsoft trabalhei com DNS e, na Yahoo, com a estratégia de interconexão da rede global. Também tinha fundado o IX.PR, o primeiro ponto de troca de tráfego do Caribe. Conectividade lenta e cara era um problema que eu sabia como atacar."))
+                "Naquela época eu já tinha mais de dez anos de trabalho em partes da internet que quase ninguém vê. Na ICANN ajudei a levar anycast para o L-root e conduzi a primeira cerimônia da chave raiz do DNS. Na Microsoft trabalhei com DNS e, no Yahoo, com a estratégia de interconexão da rede global. Também tinha fundado o IX.PR, o primeiro ponto de troca de tráfego do Caribe. Conectividade lenta e cara era um problema que eu sabia como atacar."))
         + row(t("Starting EdgeUno", "EdgeUno’yu kurmak", "Fundar EdgeUno", "Fundar a EdgeUno"),
-              t(f"I founded EdgeUno in 2018 to build a network for Latin America first. We grew through four acquisitions and partnerships. Today EdgeUno sells connectivity, edge compute and security in eight countries: the United States, Mexico, Brazil, Colombia, Chile, Peru, Argentina and Ecuador. As of December 2026 our network, AS7195, ranks #19 worldwide in {rank}, the highest of any Latin American network.",
-                f"EdgeUno’yu 2018’de, önce Latin Amerika için bir ağ kurmak üzere başlattım. Dört satın alma ve ortaklıklarla büyüdük. Bugün EdgeUno sekiz ülkede bağlantı, edge bilişim ve güvenlik hizmeti sunuyor: ABD, Meksika, Brezilya, Kolombiya, Şili, Peru, Arjantin ve Ekvador. Aralık 2026 itibarıyla ağımız AS7195, {rank} sıralamasında dünyada 19. sırada. Bu, Latin Amerikalı ağlar arasındaki en yüksek sıra.",
-                f"Fundé EdgeUno en 2018 para construir una red pensando primero en Latinoamérica. Crecimos con cuatro adquisiciones y alianzas. Hoy EdgeUno vende conectividad, edge computing y seguridad en ocho países: Estados Unidos, México, Brasil, Colombia, Chile, Perú, Argentina y Ecuador. A diciembre de 2026, nuestra red, AS7195, ocupa el puesto 19 del mundo en el {rank}, el más alto de cualquier red latinoamericana.",
-                f"Fundei a EdgeUno em 2018 para construir uma rede pensando primeiro na América Latina. Crescemos com quatro aquisições e parcerias. Hoje a EdgeUno vende conectividade, edge computing e segurança em oito países: Estados Unidos, México, Brasil, Colômbia, Chile, Peru, Argentina e Equador. Em dezembro de 2026, nossa rede, AS7195, ocupa o 19º lugar no mundo no {rank}, a melhor posição entre as redes latino-americanas."))
+              t(f"I founded EdgeUno in 2018 to build a network for Latin America first. We grew through four acquisitions and partnerships. Today EdgeUno sells connectivity, edge compute and security in the United States, Mexico, Brazil, Colombia, Argentina, Chile, Peru, Ecuador and Türkiye. As of December 2026 our network, AS7195, ranks #19 worldwide in {rank}, the highest of any Latin American network.",
+                f"EdgeUno’yu 2018’de, önce Latin Amerika için bir ağ kurmak üzere başlattım. Dört satın alma ve ortaklıklarla büyüdük. Bugün EdgeUno ABD, Meksika, Brezilya, Kolombiya, Arjantin, Şili, Peru, Ekvador ve Türkiye’de bağlantı, edge bilişim ve güvenlik hizmeti sunuyor. Aralık 2026 itibarıyla ağımız AS7195, {rank} sıralamasında dünyada 19. sırada. Bu, Latin Amerikalı ağlar arasındaki en yüksek sıra.",
+                f"Fundé EdgeUno en 2018 para construir una red pensando primero en Latinoamérica. Crecimos con cuatro adquisiciones y alianzas. Hoy EdgeUno vende conectividad, edge computing y seguridad en Estados Unidos, México, Brasil, Colombia, Argentina, Chile, Perú, Ecuador y Turquía. A diciembre de 2026, nuestra red, AS7195, ocupa el puesto 19 del mundo en el {rank}, el más alto de cualquier red latinoamericana.",
+                f"Fundei a EdgeUno em 2018 para construir uma rede pensando primeiro na América Latina. Crescemos com quatro aquisições e parcerias. Hoje a EdgeUno vende conectividade, edge computing e segurança nos Estados Unidos, México, Brasil, Colômbia, Argentina, Chile, Peru, Equador e Turquia. Em dezembro de 2026, nossa rede, AS7195, ocupa o 19º lugar no mundo no {rank}, a melhor posição entre as redes latino-americanas."))
         + row(t("Back to where it started", "Başladığı yere dönmek", "Volver al principio", "De volta ao começo"),
               t("This all started with my eyes, so this part matters to me.",
                 "Her şey gözlerimle başladı, bu yüzden bu kısım benim için çok önemli.",

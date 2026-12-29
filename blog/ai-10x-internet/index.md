@@ -101,9 +101,7 @@ From the expansion of the DNS root system through anycast to content delivery an
 
 Some of what we build for AI will sit idle. Some of the places we overlook today will turn out to be exactly where we needed capacity.
 
-After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago. That alone tells me something important is happening.
-
-**The Internet made information globally accessible. AI has the potential to do the same for intelligence.**
+After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago.
 
 And somewhere, someone still has to find a second way across the river.
 

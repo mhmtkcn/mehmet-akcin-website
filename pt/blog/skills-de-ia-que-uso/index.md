@@ -13,16 +13,6 @@ Um conselho consultivo, uma rotina de primeiros princípios, um humanizer, um as
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-08
 
-## Resumo
-
-- **O que é uma skill.** Uma pasta com instruções que ensina o assistente de IA a fazer um tipo de trabalho do jeito que eu quero. O assistente de IA só carrega essa pasta quando aquele trabalho aparece.
-
-- **Por que isso importa.** Sem skills, eu repetia as mesmas preferências em toda conversa. Com elas, meu jeito de trabalhar fica escrito uma vez e é usado sempre.
-
-- **As cinco que eu mais uso.** Duas eu mesmo escrevi (um conselho consultivo e uma rotina de primeiros princípios), uma deixa o texto da IA com cara de humano, uma trabalha no meu navegador e outra escreve novas skills.
-
-- **A regra que eu não abro mão.** A IA argumenta, eu decido. Nenhuma dessas skills toma decisão por mim.
-
 Quando conto que uso o assistente de IA todo dia, a pergunta é sempre a mesma: mas você usa para quê, exatamente? A resposta sincera é: skills. O modelo é o motor. As skills são os hábitos que eu ensinei a ele.
 
 Uma skill é só uma pasta com instruções escritas, às vezes acompanhadas de scripts ou modelos. Quando um pedido bate com o propósito da skill, o assistente de IA lê e segue. Quando não bate, a skill fica fora do caminho. Isso importa mais do que parece: posso ter dezenas instaladas sem que as conversas fiquem mais lentas ou mais confusas.

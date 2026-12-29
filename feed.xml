@@ -6,7 +6,112 @@
   <atom:link href="https://mehmet.akcin.net/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notes on internet infrastructure, security, data centers and building a company in the Americas. Each post is in English, Turkish, Spanish and Portuguese.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers</title>
+    <link>https://mehmet.akcin.net/blog/why-ssh-is-port-22/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/why-ssh-is-port-22/</guid>
+    <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.</description>
+    <content:encoded><![CDATA[<p><i>SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.</i></p><p>In July 1995 a Finnish programmer named Tatu Ylonen needed a number. He had written a program to replace Telnet and FTP, and he was about to release it. Telnet lived on port 23. FTP lived on port 21. He <a href="https://ssh.com/ssh/port">emailed IANA</a> and asked for 22.</p>
+
+<p>Going by the email headers, he had his answer in just under 14 hours. There was no committee or fee. Joyce Reynolds wrote back that 22 was his.</p>
+
+<p>An IP address gets a packet to the right machine. The port number tells that machine which program should get it. We type these numbers into firewalls every week, and most of us never ask who picked them. I went back to the old lists to find out. Some numbers have a wonderful story. For others the reason was never written down, and I’ll say so.</p>
+
+<h2>First, there was a czar</h2>
+
+<p>In May 1972 Jon Postel, then at UCLA, <a href="https://www.rfc-editor.org/rfc/rfc349.txt">proposed</a> that somebody keep an official list of socket numbers, the ancestors of today’s ports. He called the job "czar" and volunteered with two words and a question mark: "me ?"</p>
+
+<p>By December the list opened by calling him <a href="https://datatracker.ietf.org/doc/rfc433/">"the czar of socket numbers"</a>. Telnet was 1. File transfer was 3. Remote job entry was 5, echo 7, discard 9.</p>
+
+<p>Notice that they’re all odd. Connections on the early ARPANET ran in one direction only, so a conversation needed <a href="https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html">two of them, on a pair of neighboring numbers</a>. TCP connections go both ways, so the second number was no longer needed. The gaps stayed.</p>
+
+<h2>21: FTP</h2>
+
+<p>FTP began on 3. When the protocol was redesigned, both versions had to live side by side, so the new one got its own number. A <a href="https://www.rfc-editor.org/rfc/rfc739.txt">1977 list</a> has "Old File Transfer" on 3 and "New File Transfer" on 21. The old one died and nobody moved the new one back.</p>
+
+<h2>23: Telnet</h2>
+
+<p>Telnet has the same history. "Old Telnet" was 1, the first number on the list. "New Telnet" was 23. If you’ve ever wondered why the oldest login protocol on the internet doesn’t have the lowest number, it used to.</p>
+
+<h2>25: Email</h2>
+
+<p>Email had a different port first. In 1980 the Mail Transfer Protocol was <a href="https://www.rfc-editor.org/rfc/rfc772.txt">assigned 57</a>. A year later Postel published its simpler replacement, SMTP, <a href="https://www.rfc-editor.org/rfc/rfc788.txt">on port 25</a>. That number was secondhand too. In 1977 it belonged to something called the Distributed Programming System.</p>
+
+<p>By 1983, 57 was listed for <a href="https://www.rfc-editor.org/rfc/rfc870.txt">"any private terminal access"</a>, and email has been on 25 ever since.</p>
+
+<h2>53: DNS</h2>
+
+<p>This is the one I’ve spent the most time with. The <a href="https://www.rfc-editor.org/rfc/rfc870.txt">October 1983 list</a> already shows 53 as the Domain Name Server. Paul Mockapetris’s <a href="https://www.rfc-editor.org/rfc/rfc883.txt">DNS specification</a> is dated November 1983, so the port made it into print a month before the protocol did.</p>
+
+<p>An older name service was sitting on 42. I haven’t found a note explaining why DNS got 53.</p>
+
+<h2>123: Time</h2>
+
+<p>In 1983 everything from 109 to 123 was unassigned, and a simpler time service was on 37. Two years later David Mills published <a href="https://www.rfc-editor.org/rfc/rfc958.txt">NTP on 123</a>.</p>
+
+<p>In Britain you dial 123 for the speaking clock. I’d love that to be the reason, but I found nothing from Mills that says so.</p>
+
+<h2>110 and 143: Reading your email</h2>
+
+<p>POP2 had 109. When Marshall Rose wrote <a href="https://www.rfc-editor.org/rfc/rfc1081.html">POP3</a> in 1988, it went next door to 110. IMAP was on 143 by the <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">1990 list</a>. If you set up an email client in the nineties, you probably still know both by heart.</p>
+
+<h2>179: BGP</h2>
+
+<p>In 1989 Kirk Lougheed and Len Bosack of Cisco sat down with Yakov Rekhter of IBM in a cafeteria at an IETF meeting. They sketched a new routing protocol <a href="https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html">on napkins</a>, in one afternoon. The napkins ended up in a landfill, though Cisco kept photocopies.</p>
+
+<p>The <a href="https://datatracker.ietf.org/doc/html/rfc1105/">spec came out that June</a> with TCP port 179 in it. We know what they had for paper but not why they got 179. The networks that make up the internet still tell each other what they can reach over that port.</p>
+
+<h2>80: The web</h2>
+
+<p>The web’s first port was 2784. <a href="https://adactio.medium.com/2f2e2224eace">According to Jeremy Keith</a>, those were the last four digits of Tim Berners-Lee’s parents’ phone number. Early CERN code still had a line telling the browser to try the old port if nothing answered on 80.</p>
+
+<p>Why 80? In the <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">March 1990 list</a>, 79 is taken by Finger, 81 by a name server, and 80 isn’t there at all. It was free, and it’s easier to remember than somebody else’s parents’ phone number.</p>
+
+<h2>443: The secure web</h2>
+
+<p>HTTPS shows up in the <a href="https://www.rfc-editor.org/rfc/rfc1700.txt">October 1994 list</a> next to the name Kipp Hickman and an address at mcom.com. That was Mosaic Communications, the company we came to know as Netscape. Hickman was working on SSL.</p>
+
+<p>The popular guess is that 443 was simply the next number available. I couldn’t confirm it. Today it’s probably the port your browser used to load this page.</p>
+
+<h2>22: SSH</h2>
+
+<p>Back to Tatu. He was already using 22 in his beta. It was empty, it sat between the two protocols he wanted to replace, and he thought a number like that might give the software some "aura of credibility."</p>
+
+<p>He also admitted that he found writing to Postel scary. This was the man behind the core internet RFCs. He sent the email anyway, and two days later SSH 1.0 was out.</p>
+
+<h2>465 and 587: The port that came back</h2>
+
+<p>Port 465 was registered for encrypted email in the nineties. Then the registration was revoked, and the number went to an unrelated Cisco protocol. Everyone was supposed to send mail through 587 and switch on encryption after connecting.</p>
+
+<p>A lot of mail software never got the message and kept using 465. In 2018 the IETF gave in. <a href="https://www.rfc-editor.org/rfc/rfc8314.html">RFC 8314</a> made 465 official again and called the double registration a "wart."</p>
+
+<h2>666: Doom</h2>
+
+<p>Look up 666 in the <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666">official IANA registry</a> and you’ll find "doom Id Software." It shares the number with an older service called mdqs. The registry doesn’t give a reason. I don’t think it needs to.</p>
+
+<h2>8080: The spare</h2>
+
+<p>On Unix, ports below 1024 belonged to the administrator. If you wanted to try a web server without root, you needed a higher number. The <a href="https://www.w3.org/Daemon/User/Installation/PrivilegedPorts">CERN server manual</a> suggested a few, including 8080 and the old 2784. 8080 looks like 80 written twice, and that’s the one that stuck.</p>
+
+<h2>5353: DNS for your living room</h2>
+
+<p>When your laptop finds a printer without anyone configuring it, it’s often using multicast DNS on 5353, which is 53 twice. The authors, both at Apple, <a href="https://www.rfc-editor.org/rfc/rfc6762.txt">explained why they didn’t use 53</a>. Some VPN software sends all port 53 traffic to a remote server, and your printer isn’t there.</p>
+
+<h2>6379: Redis</h2>
+
+<p>On a phone keypad, 6379 spells MERZ, after Alessia Merz, an Italian showgirl. Redis creator Salvatore Sanfilippo has <a href="https://news.ycombinator.com/item?id=35893871">explained</a> that people read it as an insult and got it wrong. He and a friend liked how lightly she answered questions on TV, and it reminded them of programming for fun.</p>
+
+<!--benchmark-->
+
+<h2>Try it yourself</h2>
+
+<p>I later worked at ICANN, which runs IANA, so I have a soft spot for these lists. For years this one was looked after by two people, Jon Postel and Joyce Reynolds, who answered their email.</p>
+
+<p>If you’re on a Mac or Linux, open a terminal and type <code>less /etc/services</code>. Most of these numbers are in there. If you know why BGP got 179 or DNS got 53, and you can show me where it’s written down, please tell me. I’ll add it here.</p>]]></content:encoded>
+  </item>
   <item>
     <title>AI Can Write Code. It Cannot Own the Consequences.</title>
     <link>https://mehmet.akcin.net/blog/ai-engineering-accountability/</link>
@@ -14,7 +119,7 @@
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</description>
-    <content:encoded><![CDATA[<p><i>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</i></p><p>Over the past few weeks, I’ve been using AI to accelerate my open-source software development. The biggest lesson hasn’t been how much code AI can write. It’s how important engineering judgment becomes when writing code is no longer the bottleneck.</p>
+    <content:encoded><![CDATA[<p><i>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</i></p><p>For the past few weeks I’ve been using AI to speed up my open-source work. Writing code is no longer the slow part. Deciding what to accept is.</p>
 <p>I started my career in engineering and eventually became a CEO. Spending more time building software again has reminded me of something I learned a long time ago: the Internet doesn’t care how impressive your implementation looks. It cares whether it works when something goes wrong.</p>
 <h2>Fifteen pull requests, and one more interesting test</h2>
 <p>In a recent AI-assisted maintenance sweep, we inventoried 44 repositories under my GitHub account, including forks. Fifteen security and hardening pull requests were merged. That’s a count of changes, not a count of distinct vulnerabilities or a claim that every repository is now secure.</p>
@@ -34,8 +139,83 @@
 <p>I think this applies to the way we run companies, too. AI reduces the cost of producing a proposal, an analysis, a change to a system or a decision memo. It does not remove the need to understand the assumptions, challenge the evidence or assign clear ownership.</p>
 <p>For an infrastructure company, the cost of a wrong decision often shows up somewhere else: a customer who cannot connect, an engineer on call at three in the morning or a network that takes longer to recover than it should.</p>
 <p>I want us to use AI aggressively where it makes us better. But I also want the people accountable for the systems to have more time to think, not less.</p>
-<p>My goal for 2027 isn’t to produce the most code. It’s to build useful things, make them more reliable and earn the trust of the people who depend on them.</p>
-<p>AI can write code. The responsibility for what we ship is still ours.</p>]]></content:encoded>
+<p>In 2027 I want to build useful things, make them more reliable and earn the trust of the people who depend on them.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>Istanbul Food Guide: My 10 Favorite Restaurants and One Hotel</title>
+    <link>https://mehmet.akcin.net/blog/istanbul-local-guide/</link>
+    <guid isPermaLink="true">https://mehmet.akcin.net/blog/istanbul-local-guide/</guid>
+    <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
+    <dc:creator>Mehmet Akcin</dc:creator>
+    <description>Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.</description>
+    <content:encoded><![CDATA[<p><i>Istanbul-born, Miami-based Mehmet Akcin shares ten places for döner, mantı, kebabs, pide, simit, ciğer, köfte, seafood and cakes, plus his favorite hotel.</i></p><p>I was just in Türkiye, and I felt like sharing something a little different from what I normally write about. I was born and raised in Istanbul. I live in Miami now, but Istanbul is still home in a way no other city can be. Every time I go back, I’m reminded that the best experiences aren&#x27;t always the most expensive, and the best food isn&#x27;t necessarily in the places with the best views.</p>
+<p>Friends often ask me where to eat when they visit. These are my ten personal food recommendations, one for each category, followed by the one hotel I would book. Istanbul has incredible food at every price point, and these are the places I would send my friends.</p>
+<div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">Ten places to eat in Istanbul</p><ol style="margin:0;padding-left:1.5em">
+<li><strong>Best döner:</strong> Bayramoğlu Döner · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best mantı:</strong> Sinop Mantı · <a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best kebab with family:</strong> Günaydın Kebap Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best Black Sea pide:</strong> Haçapuri Karadeniz Pidesi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best cağ kebab:</strong> Şehzade Cağ Kebap · <a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best seafood:</strong> Balıkçı Kahraman · <a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best simit:</strong> Tarihi Karagümrük Simit Fırını · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best ciğer (liver):</strong> Ciğerci Bahattin Levent · <a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best köfte:</strong> Tarihi Merkezefendi Köftecisi · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+<li><strong>Best desserts and cakes:</strong> Pelit Pastanesi Etiler · <a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener">Google Maps</a></li>
+</ol></div>
+<h2>1. Best döner: Bayramoğlu Döner</h2>
+<p><strong>Kavacık, Beykoz</strong></p>
+<p><strong>What to order:</strong> Yaprak döner, fresh tandır lavash, ayran and sütlaç.</p>
+<p>I would make the trip to Kavacık just for this lunch. Thin slices of döner, crisp edges, fresh bread and ayran: keep it simple. Go before the lunch rush.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bayramo%C4%9Flu%20D%C3%B6ner%20Kavac%C4%B1k%20R%C3%BCzgarl%C4%B1bah%C3%A7e%20Cumhuriyet%20Cd%20No%202%20Beykoz%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/bayramogludonerkavacik/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>2. Best mantı: Sinop Mantı</h2>
+<p><strong>Çiftehavuzlar, Kadıköy</strong></p>
+<p><strong>What to order:</strong> Karışık mantı: Sinop-style dumplings with walnuts, yogurt and butter.</p>
+<p>My pick is the Çiftehavuzlar branch on Bağdat Avenue. The mixed mantı with walnuts and yogurt is the combination I would order. A comforting Black Sea classic.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sinop%20Mant%C4%B1%20%C3%87iftehavuzlar%20G%C3%B6ztepe%20Ba%C4%9Fdat%20Caddesi%20203%20B%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://sinopmantikadikoy.com/lezzetlerimiz/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>3. Best kebab with family: Günaydın Kebap Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>What to order:</strong> Adana kebabı, with lahmacun and içli köfte to share.</p>
+<p>This is the right kind of table for multiple generations. For a proper Turkish kebab dinner with family, I would book the Etiler branch.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=G%C3%BCnayd%C4%B1n%20Kebap%20Etiler%20Sehery%C4%B1ld%C4%B1z%C4%B1%20Sok%206%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://gunaydinet.com/kebap-steak-menu/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>4. Best Black Sea pide: Haçapuri Karadeniz Pidesi</h2>
+<p><strong>Hasanpaşa, Kadıköy</strong></p>
+<p><strong>What to order:</strong> Round cheese-and-egg pide (yuvarlak peynirli yumurtalı pide).</p>
+<p>This is my choice for Black Sea pide. Eat it hot, tearing the crisp edges into the cheese and egg.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ha%C3%A7apuri%20Karadeniz%20Pidesi%20Hasanpa%C5%9Fa%20Fahrettin%20Kerim%20G%C3%B6kay%20Caddesi%2011%20Kad%C4%B1k%C3%B6y%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/hacapuripide/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>5. Best cağ kebab: Şehzade Cağ Kebap</h2>
+<p><strong>Hocapaşa, Sirkeci</strong></p>
+<p><strong>What to order:</strong> Erzurum-style lamb cağ kebabı, sliced onto skewers, with lavaş and onions.</p>
+<p>Erzurum-style cağ kebab is different from döner and Adana kebab: the lamb cooks on a horizontal spit and is carved onto individual skewers. Order them hot off the fire.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Eehzade%20Ca%C4%9F%20Kebap%20Hocapa%C5%9Fa%20Camii%20Sokak%20No%206%20D%204%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.instagram.com/sehzadecagkebap/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>6. Best seafood: Balıkçı Kahraman</h2>
+<p><strong>Rumeli Kavağı, Sarıyer</strong></p>
+<p><strong>What to order:</strong> Tandır kalkan (tandoor-roasted turbot), with tomato salad.</p>
+<p>This is the seafood restaurant I would recommend for a long lunch. Order the turbot when it is in season, and make sure to book ahead.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bal%C4%B1k%C3%A7%C4%B1%20Kahraman%20Rumeli%20Kava%C4%9F%C4%B1%20%C4%B0skele%20Cd%20No%2015%20Sar%C4%B1yer%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.balikcikahraman.com/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>7. Best simit: Tarihi Karagümrük Simit Fırını</h2>
+<p><strong>Karagümrük, Fatih</strong></p>
+<p><strong>What to order:</strong> Fresh stone-oven simit, with Turkish tea.</p>
+<p>For a proper Istanbul simit, I recommend this traditional neighborhood bakery. Get a freshly baked, crisp simit and a glass of tea.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Karag%C3%BCmr%C3%BCk%20Simit%20F%C4%B1r%C4%B1n%C4%B1%20Prof%20Naci%20%C5%9Eensoy%20Caddesi%20No%2060%20Fatih%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>8. Best ciğer (liver): Ciğerci Bahattin Levent</h2>
+<p><strong>Levent, Beşiktaş</strong></p>
+<p><strong>What to order:</strong> Kuzu ciğer şiş (lamb liver skewers), with lavaş, herbs and onions.</p>
+<p>My choice is specifically the Levent branch, next to the metro on Büyükdere Avenue. Get the hot liver skewers, with plenty of herbs and onions.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ci%C4%9Ferci%20Bahattin%20Levent%20B%C3%BCy%C3%BCkdere%20Caddesi%20No%20140%201%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a></p>
+<h2>9. Best köfte: Tarihi Merkezefendi Köftecisi</h2>
+<p><strong>Merkezefendi, Zeytinburnu</strong></p>
+<p><strong>What to order:</strong> Grilled Merkezefendi köfte, piyaz and ayran.</p>
+<p>For me, köfte is about the traditional combination of meatballs, bean salad and ayran. This is the place I recommend for that simple, satisfying lunch.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tarihi%20Merkezefendi%20K%C3%B6ftecisi%20Dere%20Sokak%20No%2014%20Zeytinburnu%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://tarihimerkezefendikoftecisi.com.tr/tr/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>10. Best desserts and cakes: Pelit Pastanesi Etiler</h2>
+<p><strong>Etiler, Beşiktaş</strong></p>
+<p><strong>What to order:</strong> Roz Çilekli (classic strawberry cream cake), with tea or coffee.</p>
+<p>Pelit is my pick for desserts and cakes. Try the classic strawberry cream cake and enjoy it with tea or coffee.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Pelit%20Pastanesi%20Etiler%20Aytar%20Caddesi%20Erd%C3%B6len%20%C4%B0%C5%9F%20Merkezi%2038%205%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.pelit.com.tr/pelit-subesi/etiler/" rel="noopener" class="pbtn">Official website / photos</a></p>
+<h2>Best luxury hotel: Four Seasons Hotel Istanbul at the Bosphorus</h2>
+<p><strong>Beşiktaş, Bosphorus waterfront</strong></p>
+<p>If I had to recommend just one luxury hotel in Istanbul, I’d choose Four Seasons Bosphorus for its waterfront setting and classic hospitality. Book a Bosphorus-facing room if you can.</p>
+<p style="display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 26px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Four%20Seasons%20Hotel%20Istanbul%20at%20the%20Bosphorus%20Be%C5%9Fikta%C5%9F%20Istanbul%20T%C3%BCrkiye" rel="noopener" class="pbtn primary">Google Maps</a> <a href="https://www.fourseasons.com/bosphorus/" rel="noopener" class="pbtn">Hotel&#x27;s official website</a></p>]]></content:encoded>
   </item>
   <item>
     <title>My Favorite Claude Skills as an Engineer and CEO</title>
@@ -69,7 +249,6 @@
 <p>Before discussing cities, I want to understand where demand originates, what latency actually matters, how much power is available, what connectivity costs and who will pay for the capacity.</p>
 <p>This skill makes me separate what I know from what I believe. One of my favorite instructions is surprisingly simple.</p>
 <blockquote>If you can’t find evidence that something happened, tell me you couldn’t find the evidence. Don’t conclude that it never happened.</blockquote>
-<p>That distinction matters enormously when you’re running a business.</p>
 <h2>4. Web App Testing</h2>
 <p>I’ve been spending more time writing software again. Projects like <a href="https://piri.akcin.net/">Piri</a> and <a href="https://miami.akcin.net/mtr/">Menzil</a> have reminded me how much I enjoy building things. They’ve also reminded me how much I dislike discovering that something works perfectly on my computer and fails for someone else.</p>
 <p>For anyone building a web app, I’d recommend looking at Anthropic’s <a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Web App Testing</a> skill. It uses Playwright to interact with a local application. Here’s what I’d ask it to check before a release.</p>
@@ -146,8 +325,7 @@
 <h2>What keeps me curious</h2>
 <p>From the expansion of the DNS root system through anycast to content delivery and cloud computing, I’ve seen each generation create demand for infrastructure that was hard to justify a few years earlier.</p>
 <p>Some of what we build for AI will sit idle. Some of the places we overlook today will turn out to be exactly where we needed capacity.</p>
-<p>After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago. That alone tells me something important is happening.</p>
-<p><strong>The Internet made information globally accessible. AI has the potential to do the same for intelligence.</strong></p>
+<p>After more than two decades in this industry, I’m waking up early to write code and try things I couldn’t do a few months ago.</p>
 <p>And somewhere, someone still has to find a second way across the river.</p>
 <p><em>Thank you to Elad Gil for writing <a href="https://x.com/eladgil/status/2133665154470683001">AI 10X acceleration in 2027</a> and inspiring these reflections.</em></p>]]></content:encoded>
   </item>
@@ -360,6 +538,8 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 
 <p>I was in Culpeper, Virginia, that day. If you open the first page of the script, you’ll see my name next to two letters, <b>CA</b>. They stand for Ceremony Administrator. I ran ICANN’s first production key ceremony for the DNS root.</p>
 
+<figure class="photo"><picture><source type="image/webp" srcset="/assets/photos/dns-root-key-ceremony-2010-640.webp 640w, /assets/photos/dns-root-key-ceremony-2010.webp 1024w" sizes="(max-width: 760px) 100vw, 760px"><img src="/assets/photos/dns-root-key-ceremony-2010.jpg" alt="Mehmet Akcin, in a red shirt and black tie, at the front table during the first DNS root key ceremony, facing a seated audience in Culpeper, Virginia, June 16, 2010" width="1024" height="683" loading="lazy" decoding="async"></picture><figcaption>Culpeper, Virginia, June 16, 2010. I’m at the front table, in the red shirt and black tie.</figcaption></figure>
+
 <h2>How I got to that room</h2>
 
 <p>I joined ICANN in 2006. Back then, L-root, one of the internet’s 13 named DNS root servers, operated from a single location. I was on the team that first deployed anycast for L-root, starting with <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles and Miami</a>. Two sites could answer queries sent to the same IP address. If one went offline, routing could take the traffic to the other.</p>
@@ -399,16 +579,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>DEHA is a free browser logic game for kids: 20 puzzles on patterns, deduction, planning, binary and code tracing, with hints, no timer and no tracking.</description>
-    <content:encoded><![CDATA[<p><i>Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What it is.</b> DEHA is a free logic game that runs in your browser: twenty puzzles inside a story about a silent island observatory and four researchers who need to be brought home.</li>
-<li><b>Why it exists.</b> I built it for my kids. The goal is simple: make them think.</li>
-<li><b>What it asks for.</b> Spotting patterns, deduction, planning ahead, a little binary and reading a few lines of pseudo-code. Nothing beyond everyday arithmetic.</li>
-<li><b>How it treats a wrong answer.</b> As a clue. There are two hints per puzzle, a skip button and no timer.</li>
-<li><b>Private by design.</b> No account, no ads, no tracking. Nothing you type leaves your browser.</li>
-</ul>
-
-<p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point.</p>
+    <content:encoded><![CDATA[<p><i>Twenty puzzles inside a rescue story, with hints, no timer and no tracking. Built for my kids, and it gets adults stuck too.</i></p><p>Kids today can get an answer to almost anything in a second. That’s useful, and I’m not against it. But the part I care about most for my own kids happens before the answer: looking at a problem, trying something, being wrong, and working out why. That’s the muscle I wanted to train, so I built a game where it’s the whole point. It needs nothing beyond everyday arithmetic, and every puzzle has two hints and a skip button.</p>
 
 <p><a class="btn primary" href="/games/deha/">Play DEHA</a></p>
 
@@ -450,20 +621,12 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Kalkan is an open-source hardening tool for Linux and BSD servers: SSH and firewall audit, a reviewable plan, console-only changes with backup and rollback.</description>
-    <content:encoded><![CDATA[<p><i>I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.</i></p><h2>The short version</h2>
-<ul>
-<li><b>Why these tools exist.</b> For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.</li>
-<li><b>The newest one is Kalkan,</b> a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.</li>
-<li><b>There are eight now,</b> each doing one job, and each named after something from Ottoman history. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</li>
-<li><b>Kalkan is early.</b> Version 0.1 is experimental. Try it on a test machine before anything that matters.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>I’m publishing the scripts and small tools I’ve run on my own servers for years. The newest is Kalkan, a careful hardening tool that checks SSH and the firewall, writes a plan, and changes nothing until you approve it from the console.</i></p><p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
 
-<p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
-
-<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.</p>
+<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</p>
 
 <h2>Why the name</h2>
-<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.</p>
+<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. Kalkan closes the easy doors on a server before someone tries them.</p>
 
 <h2>What it does</h2>
 <ol>
@@ -493,12 +656,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.</description>
-    <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
+    <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no account needed, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>
 <li><b>Why it exists.</b> Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.</li>
-<li><b>What’s different.</b> No database, no account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
-<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.</li>
+<li><b>What’s different.</b> No account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.</li>
+<li><b>How it stays current.</b> Infrastructure data refreshes every week and the map picks up new earthquakes and storms every 30 minutes, all checked before they go live. The map itself is a handful of static files you can copy, fork or host yourself.</li>
 <li><b>Post-quantum ready.</b> Every connection your browser makes to load the map uses post-quantum key exchange.</li>
 </ul>
 
@@ -521,7 +684,7 @@ sudo ./kalkan audit</code></pre>
 <li><b>AfTerFibre</b> for terrestrial fibre across Africa. Steve Song has kept this community map going since 2011, and it’s shared under an open licence.</li>
 </ul>
 
-<p>A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The site itself is a single page with no server code behind it. There’s nothing to log in to and no database to fall over, and if I disappeared tomorrow anyone could fork the repository and carry on.</p>
+<p>A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The map itself is a single page that reads those files, so it doesn’t need a database or an account. Two small things now run beside it: a job that fetches earthquakes and natural events every 30 minutes, and an optional sign-in for features that will need one later. If I disappeared tomorrow, anyone could fork the repository and carry on.</p>
 
 <p>That’s the trade I wanted: less control over the data, much less upkeep, and a map that stays current without me.</p>
 
@@ -554,53 +717,11 @@ sudo ./kalkan audit</code></pre>
 </ul>
 
 <h2>What’s changed</h2>
+<p>The last three releases are below. Every earlier one is in the <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">full changelog on GitHub</a>.</p>
 <ul>
 <li><b>1.1.5, December 21, 2026.</b> piri keeps working when something it depends on fails. If the base map can't load, cables, sites and search appear on a plain background with a note. Without WebGL, the menu says why the map can't start. Link values that can't be used are dropped from the address.</li>
 <li><b>1.1.4, December 20, 2026.</b> piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.</li>
 <li><b>1.1.3, December 20, 2026.</b> piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.</li>
-<li><b>1.1.2, December 19, 2026.</b> Nobody can lock you out of your account any more. Eight wrong passwords for a username, sent from anywhere, used to block it for 15 minutes. A browser you have signed in from before now has its own limit. When many sign-ins arrive at once, the extra ones get a quick "busy, try again" answer.</li>
-<li><b>1.1.1, December 19, 2026.</b> A network's profile stays in view when you open it, even with the list of what is on the map open. Choosing Flat right after the page loads is no longer undone by the opening globe.</li>
-<li><b>1.1.0, December 19, 2026.</b> Opening a network or country now replaces the site you had picked before, and Clear leaves a clean link. The map opens as a globe straight away and stays one when you switch between Day and Night. A network's panel now says how many of its reported sites are on the map, for example 274 of 287. Population shading fades as you zoom into a city, the scale bar is no longer cut off, and South American Crossing lists Cirion Technologies as its owner.</li>
-<li><b>1.0.16, December 19, 2026.</b> The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.</li>
-<li><b>1.0.15, December 18, 2026.</b> Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.</li>
-<li><b>1.0.14, December 18, 2026.</b> The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.</li>
-<li><b>1.0.13, December 18, 2026.</b> Two additions. A new “Population density” option in “Map views” shades the land by people per km², using the European Commission’s GHSL estimate for 2025. It sits under the cables and data centers, so you can see where the infrastructure is against where people live. piri also has optional sign-in now, for features that will need an account later. Nothing on the map needs one today. Accounts are by invite or approval, and piri keeps only a username and a password hash, with no email address.</li>
-<li><b>1.0.12, December 17, 2026.</b> A security update. The map library, MapLibre GL JS, went from 5.6.0 to 5.24.2 to close a published flaw in how it cleans map credits. The risk on piri was low, because the site’s content security policy already blocked the attack. A weekly check now audits the bundled libraries.</li>
-<li><b>1.0.11, December 16, 2026.</b> The “On the map now” counts are now right as soon as the map opens. Sometimes they were made just before the flat map turned into a globe, and stayed wrong until you moved it.</li>
-<li><b>1.0.10, December 16, 2026.</b> A round of bug fixes. The “On the map now” list missed many cables on the globe (in one view of Africa it showed 58 of 351) and now counts them properly. Anything you pick from search is drawn even if its layer is off, cable filters also apply to a country’s highlighted cables, open cards no longer close when you change an unrelated filter, and satellite and earthquake pop-ups close when you switch their dots off.</li>
-<li><b>1.0.9, December 16, 2026.</b> Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.</li>
-<li><b>1.0.8, December 16, 2026.</b> Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.</li>
-<li><b>1.0.7, December 14, 2026.</b> The menu footer now links to the full changelog on GitHub.</li>
-<li><b>1.0.6, December 14, 2026.</b> The Day map is clearer: cables get a thin dark outline so pale colours stand out over land and sea, and a selected cable is drawn in dark ink instead of white. The menu’s symbols are now small drawn icons that look the same on every device, a detail card shows the name first, and text grows with your browser’s font size.</li>
-<li><b>1.0.5, December 14, 2026.</b> Tested on an emulated phone with touch: selecting something now opens its card at the top of the bottom sheet and frames it in the map above, the menu header no longer eats the sheet, and the map scale and attribution stay out of the way. In Night mode the skip link and the map attribution are now easy to read. The data credits and “page not found” pages finally look like piri, in light and dark, and the map, markers and legend all share one set of colours.</li>
-<li><b>1.0.4, December 14, 2026.</b> The <i>On the map now</i> list counts only cables and fibre routes the map actually draws in your view, so a London view no longer lists cables that merely pass nearby, and types with nothing in view are hidden. Menu sections are now headings that screen readers can jump between, button symbols are no longer read aloud, and Tab reaches the menu before the map controls. A mistyped address now shows a proper “page not found” page.</li>
-<li><b>1.0.3, December 14, 2026.</b> The map now has a text version: an <i>On the map now</i> section lists the cables, landing stations, data centers, exchanges and fibre routes in view, and follows your layers and filters. Shared network and country links draw their highlights straight away, and highlights keep their shapes so colour is never the only clue. Search, filter results and a new skip link work with screen readers, and on phones the page no longer zooms when you tap the search box.</li>
-<li><b>1.0.2, December 14, 2026.</b> A polish release. Filters that could never match anything are hidden until the data can answer them. Zoomed out, overlapping data centers and exchanges step aside so the cables and place names show through. Small text is easier to read, the natural-hazard filters use colour swatches that match the map, layer rows are easier to tap on phones, and you can add piri to your home screen.</li>
-<li><b>1.0.1, December 14, 2026.</b> Anything you find now has its own link to share: a cable, a data center, a network&#8217;s footprint or a whole country. Detail cards link the map together, so a cable lists its landing stations by country and a landing station shows the data centers and exchanges nearby. At world zoom the map is calmer, so the cables stand out.</li>
-<li><b>1.0.0, December 13, 2026.</b> The first stable release. Subsea cables, landing stations, data centers, internet exchanges and African fibre on one map, searchable by network, company or country, with satellite positions and their details, and automatic checks that the live site works as it should.</li>
-<li><b>0.15.0, December 13, 2026.</b> Countries are now matched carefully: every site carries a standard country code taken from its source, and a cable's countries come from the landing stations it actually connects. Cables that cross the Pacific date line now zoom to the Pacific instead of the whole world.</li>
-<li><b>0.14.0, December 13, 2026.</b> Map views (globe, flat, perspective, Earth imagery, terrain and 3D cities) now open at the top of the menu. If a satellite refresh fails, the map keeps the last good positions instead of losing them.</li>
-<li><b>0.13.0, December 13, 2026.</b> Fresher data without rebuilding the site. Earthquakes, natural events and satellite positions are checked for updates every two hours, the network catalogue twice a day and the infrastructure data daily. Every file is checked before it goes live, and older data can never replace newer data.</li>
-<li><b>0.12.0, December 13, 2026.</b> Faster on phones and slow connections. Searching for a network now downloads a small name index instead of the whole catalogue, map search no longer stutters while you type, and phones use less memory.</li>
-<li><b>0.11.0, December 13, 2026.</b> Every cable, landing station, data center and exchange now has a permanent ID that stays the same if its name or position changes, and each record notes where its information came from and when.</li>
-<li><b>0.10.0, December 13, 2026.</b> Safer updates: each new version of the site is switched in all at once and checked, and the old one comes back automatically if something is wrong. If one layer fails to load, the rest still appear, and the list of sources under the menu became a single Data credits link.</li>
-<li><b>0.9.0, December 13, 2026.</b> A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.</li>
-<li><b>0.8.1, December 13, 2026.</b> Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.</li>
-<li><b>0.8.0, December 13, 2026.</b> Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.</li>
-<li><b>0.7.1, December 13, 2026.</b> On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.</li>
-<li><b>0.7.0, December 13, 2026.</b> The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.</li>
-<li><b>0.6.7, December 13, 2026.</b> More room for the map: hide the menu and the map fills the screen, and on phones it becomes a drawer at the bottom. The controls are grouped into sections you can fold away, search sits at the top, <kbd>/</kbd> jumps to it, and the map draws faster.</li>
-<li><b>0.6.6, December 13, 2026.</b> Markers you can tell apart at a glance: blue squares for data centers, violet diamonds for exchanges and a seismic-wave icon for earthquakes. One satellite layer with filters by constellation, operator, hardware type and launch year, plus historical aircraft and shipping density.</li>
-<li><b>0.6.5, December 13, 2026.</b> Owners for 40 cables, up from 12: more operator disclosures, plus a weekly refresh from Wikidata where no disclosure exists. Starlink position estimates are now collected automatically, and still only appear when you switch the layer on. Returning visitors always get the latest data.</li>
-<li><b>0.6.4, December 13, 2026.</b> Each Earth &amp; space layer now says clearly whether its data is missing, stale or failed, with a Retry button. Behind the scenes, every build checks that the map stays within a download budget, and only an explicit list of files is ever published.</li>
-<li><b>0.6.3, December 13, 2026.</b> Fly into 23 cities in 3D, with OpenStreetMap buildings at their real heights around the data centers. piri also became easier for search engines and AI assistants to read, with a share image drawn from its own data and an <code>llms.txt</code>.</li>
-<li><b>0.6.2, December 13, 2026.</b> Who owns a cable: details now show reported owners, the kind of evidence and its date, with a note when a disclosure is partial or old. Twelve cables have curated ownership so far, from public disclosures by Google Cloud, Meta, Telxius, Seaborn Networks and Global Cloud Xchange.</li>
-<li><b>0.6.1, December 13, 2026.</b> Weekly snapshots you can trust: a source that comes back empty, broken or with far fewer records than last week is rejected, and the last good copy stays. The footer shows how fresh each source is. The globe now appears on first load, and the Blue Marble and terrain views work. Every source is now credited on the map itself.</li>
-<li><b>0.6, December 13, 2026.</b> Infrastructure first: Earth events, satellites and traffic layers are off until you switch them on, and load only then. NASA imagery and terrain are installed on piri’s own server.</li>
-<li><b>0.5, December 13, 2026.</b> Globe, flat and perspective views. Earthquakes from USGS and natural events from NASA, refreshed every 30 minutes. Optional satellite position estimates.</li>
-<li><b>0.4, December 13, 2026.</b> Day and night maps, cable filters by owner, supplier and status, a feedback button, and the version and build date in the footer.</li>
-<li><b>December 13, 2026.</b> Terrestrial fibre across Africa from AfTerFibre, lines from each internet exchange to its data centers, and post-quantum hardening.</li>
-<li><b>December 12, 2026.</b> First public version: subsea cables, landing stations, data centers and internet exchanges, with search.</li>
 </ul>
 
 <h2>Data credits</h2>
@@ -760,21 +881,12 @@ sudo ./kalkan audit</code></pre>
     <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>Hekim keeps Linux servers patched against critical CVEs: cve.now and CISA KEV, apt/dnf/zypper/apk/pacman, patch or notify-only, MOTD, email and SNMP traps.</description>
-    <content:encoded><![CDATA[<p><i>A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What it is.</b> Hekim is a small open-source program that keeps Linux servers patched against critical vulnerabilities. One binary, no dependencies, free.</li>
-<li><b>What it does.</b> Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.</li>
-<li><b>Your choice per server.</b> Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it. Out of the box, it only tells you.</li>
-<li><b>When it needs a person,</b> you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.</li>
-<li><b>Post-quantum by default.</b> Every connection it makes uses ML-KEM or strong symmetric crypto, and it refuses anything weaker.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>A small open-source tool that reads the critical CVE feeds twice a day, patches your servers or just tells you what’s waiting, and speaks up when it needs a person. Post-quantum by default.</i></p><p>Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.</p>
 
-<p>Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.</p>
-
-<p>I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim.</p>
+<p>I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim: one binary, no dependencies, free.</p>
 
 <h2>Why the name</h2>
-<p><i>Hekim</i> is Turkish for physician. The Ottoman palace kept a <i>hekimbaşı</i>, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. That’s the job here. It sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.</p>
+<p><i>Hekim</i> is Turkish for physician. The Ottoman palace kept a <i>hekimbaşı</i>, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. Hekim sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.</p>
 
 <h2>What happens at each visit</h2>
 <ol>
@@ -811,17 +923,9 @@ sudo hekim -dry-run run</code></pre>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
     <description>The five AI skills I use most: an AI advisory board, first principles, a humanizer, Browser assistant and skill creator. How I use each one.</description>
-    <content:encoded><![CDATA[<p><i>An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.</i></p><h2>The short version</h2>
-<ul>
-<li><b>What a skill is.</b> A folder of instructions that teaches the AI assistant how to do one kind of job the way I want it done. the AI assistant loads it only when the job comes up.</li>
-<li><b>Why it matters.</b> Without skills, I explained the same preferences in every conversation. With them, the way I work is written down once and used every time.</li>
-<li><b>The five I use most.</b> Two I wrote myself (an advisory board and a first-principles routine), one that makes AI text sound human, one that works in my browser, and one that writes new skills.</li>
-<li><b>The rule I keep.</b> AI argues, I decide. None of these skills makes a call for me.</li>
-</ul>
+    <content:encoded><![CDATA[<p><i>An advisory board, a first-principles routine, a humanizer, a browser assistant and the skill that writes skills. What each one does, and the rule I keep: AI argues, I decide.</i></p><p>People keep asking me the same question after I mention I use an AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.</p>
 
-<p>People keep asking me the same question after I mention I use the AI assistant every day: what do you actually use it for? The honest answer is skills. The model is the engine. Skills are the habits I've taught it.</p>
-
-<p>A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the AI assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.</p>
+<p>A skill is just a folder with a written set of instructions, sometimes with scripts or templates next to it. When a request matches what the skill is for, the assistant reads it and follows it. When it doesn't, the skill stays out of the way. That last part matters more than it sounds: I can have dozens installed without every conversation getting slower or noisier.</p>
 
 <p>Here are the five I use most, in the order I'd install them if I started again.</p>
 
@@ -830,14 +934,14 @@ sudo hekim -dry-run run</code></pre>
 <p>There is no vote. The board closes with the sharpest disagreement and the one question I have to answer before I decide. Every decision gets logged, and 90 days later I compare what happened with what the board predicted. That last step is the one I'd keep if I could keep only one. It shows me where my judgment is reliable and where it isn't.</p>
 
 <h2>2. First principles</h2>
-<p>When I write "first principles:" the AI assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.</p>
+<p>When I write "first principles:", the assistant lists every assumption in how I framed the problem, marks each one as fact or inference, and checks the facts against my email and files. Anything it can't confirm is labeled "not visible to me", never "didn't happen". Then it rebuilds the answer from what's left, with at most two options, each with a cost, a main risk and a confidence level.</p>
 <p>Most bad decisions I've made started with an assumption I never wrote down. This skill makes me write them down.</p>
 
 <h2>3. Humanizer</h2>
 <p>AI writing has tells: "it's not just X, it's Y", sentences that announce a point instead of making it, everything in threes, dashes everywhere. This skill is built on Wikipedia's guide to spotting AI writing and rewrites text so it reads like a person wrote it, without changing what it says. Anything that goes out under my name goes through it. I ran it over this website, too.</p>
 
 <h2>4. Browser assistant</h2>
-<p>This lets the AI assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.</p>
+<p>This lets the assistant work in my actual browser: click, fill in forms, read pages. In the last few days it updated my LinkedIn headline, verified this site with Google Search Console and Bing, and added a DNS record for one of my projects.</p>
 <p>The limits are the reason I trust it. It never types my passwords or verification codes; I do. It asks before it sends, buys or deletes anything. Treat it like a capable assistant sitting at your desk, not like a script.</p>
 
 <h2>5. Skill creator</h2>

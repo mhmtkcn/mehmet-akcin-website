@@ -101,11 +101,9 @@ DNS kök sisteminin anycast ile yaygınlaşmasından içerik dağıtımına ve b
 
 Yapay zekâ için kurduklarımızın bir kısmı atıl kalacak. Bugün gözden kaçırdığımız bazı yerlerde ise tam da ihtiyacımız olan kapasitenin eksikliğini hissedeceğiz.
 
-Bu sektörde yirmi yılı geride bıraktım. Hâlâ sabah erkenden kalkıp kod yazıyor, birkaç ay önce yapamadığım şeyleri deniyorum. Bu bile bana önemli bir değişim yaşadığımızı söylüyor.
+Bu sektörde yirmi yılı geride bıraktım. Hâlâ sabah erkenden kalkıp kod yazıyor, birkaç ay önce yapamadığım şeyleri deniyorum.
 
-**İnternet, bilgiyi dünyanın her yerinden erişilebilir kıldı. Yapay zekâ aynı şeyi zekâ için yapabilir.**
-
-Bir yerlerde birinin hâlâ nehri geçmek için ikinci bir yol bulması gerekiyor.
+Ve bir yerlerde birinin hâlâ nehri geçmek için ikinci bir yol bulması gerekiyor.
 
 *Bu yazıya ilham veren [AI 10X acceleration in 2027](https://x.com/eladgil/status/2133665154470683001) makalesi için Elad Gil’e teşekkür ederim.*
 

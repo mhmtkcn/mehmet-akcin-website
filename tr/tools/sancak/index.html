@@ -5,8 +5,8 @@
 <!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc=' 'sha256-gibF9SnqwEWP3NoktsdssfMGlD7kLueXubAqykDJqrs=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk=' 'sha256-z0hX2AA+lyfDfQi8g/7qLUkVBV+amJBFo37Hw6LCcRw='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sancak: Anycast için yalnızca duyuru yapan BGP konuşmacısı</title>
-<meta name="description" content="Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler…">
+<title>Sancak: Anycast için yalnızca duyuru yapan BGP speaker’ı</title>
+<meta name="description" content="Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler…">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/tools/sancak/">
@@ -21,8 +21,8 @@
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akcin">
-<meta property="og:title" content="Sancak: Anycast için yalnızca duyuru yapan BGP konuşmacısı | Mehmet Akcin">
-<meta property="og:description" content="Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler…">
+<meta property="og:title" content="Sancak: Anycast için yalnızca duyuru yapan BGP speaker’ı | Mehmet Akcin">
+<meta property="og:description" content="Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler…">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/tools/sancak/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -54,7 +54,7 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Sancak",
-      "description": "Anycast için yalnızca duyuru yapan BGP konuşmacısı",
+      "description": "Anycast için yalnızca duyuru yapan BGP speaker’ı",
       "url": "https://mehmet.akcin.net/tr/tools/sancak/",
       "inLanguage": "tr",
       "applicationCategory": "DeveloperApplication",
@@ -303,11 +303,11 @@
 <nav class="crumbs" aria-label="breadcrumb"><a href="/tr/">mehmet.akcin.net</a> / <a href="/tr/tools/">araçlar</a> / sancak</nav>
 <header class="post-head">
   <h1><code>Sancak</code></h1>
-  <p class="dek">Anycast için yalnızca duyuru yapan BGP konuşmacısı</p>
+  <p class="dek">Anycast için yalnızca duyuru yapan BGP speaker’ı</p>
   <p class="origin"><span>Adın anlamı:</span> sancak: bir vilayetin üzerine dikilen bayrak</p>
   <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Kaynak kodu<span class="vh"> (Sancak)</span></a></div>
 </header>
-<section class="tsec about"><p>Yalnızca duyuru yapan bir BGP konuşmacısı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.</p><p>Otomatik bir laboratuvar testi artık BIRD 2 ile IPv6 BGP oturumlarını, duyurulan sonraki atlamayı ve çok atlamalı BFD ile arıza algılama ve toparlanmayı doğruluyor. Test, yalıtılmış bir Linux ağ ad alanında çalışıyor.</p></section>
+<section class="tsec about"><p>Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.</p><p>Otomatik bir laboratuvar testi artık BIRD 2 ile IPv6 BGP oturumlarını, duyurulan sonraki atlamayı ve çok atlamalı BFD ile arıza algılama ve toparlanmayı doğruluyor. Test, yalıtılmış bir Linux ağ ad alanında çalışıyor.</p></section>
 <section class="tsec"><h2>Kurulum</h2>
   <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
 </section>
@@ -342,7 +342,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-28T14:56+00:00">2026-12-28 14:56 UTC</time> · v1.226</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

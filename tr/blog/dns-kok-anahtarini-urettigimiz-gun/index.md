@@ -3,7 +3,7 @@ title: "DNS kök anahtarını ürettiğimiz gün"
 author: Mehmet Akcin
 language: tr
 published: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-29
 canonical: https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/
 ---
 
@@ -18,6 +18,8 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 Sekiz saniye. O gün adım adım izlediğimiz [tören metni](https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf) ise 35 sayfa.
 
 O gün Virginia eyaletinin Culpeper kentindeydim. İlk sayfada adımın yanında iki harf göreceksiniz. **CA**, yani Ceremony Administrator. ICANN’in DNS kök bölgesinde kullanılacak ilk anahtar imzalama anahtarını (KSK) ürettiğimiz töreni ben yönettim.
+
+Culpeper, Virginia, 16 Haziran 2010. Ön masada, kırmızı gömlek ve siyah kravatlı olan benim.
 
 ## O odaya nasıl geldim?
 
