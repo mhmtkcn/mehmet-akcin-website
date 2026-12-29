@@ -73,7 +73,24 @@ The Chrome check in CI loads every page and fails on any policy violation.
 
 Every blog post is also published as Markdown at `<post URL>index.md` and linked
 from the page with `rel="alternate" type="text/markdown"`, for AI assistants and
-readers who prefer plain text.
+readers who prefer plain text. Each language also has its own `llms.txt`
+and `llms-full.txt` under the language prefix (English at the root).
+Project descriptions, limitations, dates, FAQs and links in these files
+are generated from `content/projects.json` and `content/project-dates.json`,
+not a parallel manually maintained list.
+
+The five localized technical topic hubs and their directory live under
+`/topics/` (or the language prefix) and draw from the articles and
+tools already maintained on the site. Edit `content/topics.py` to curate
+them. Search titles and descriptions have editorial limits of 65 and 160
+characters respectively; authors should write complete descriptions
+instead of relying on automated truncation. These are editorial limits,
+not guaranteed search-result display lengths.
+
+Bekchi is retired. Its old public installer and signed update manifest
+are no longer published from the current branch. The historical route
+redirects to DeviceHawk’s private-preview information. This does not
+rewrite repository history or revoke copies that were downloaded earlier.
 
 ## Verification
 

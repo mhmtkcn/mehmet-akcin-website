@@ -11,7 +11,7 @@ const { minify } = require("terser");
 const CleanCSS = require("clean-css");
 
 const here = new URL(".", import.meta.url).pathname;
-const [src = here + "deha.src.html", out = here + "../../../games/deha/index.html"] = process.argv.slice(2);
+const [src = here + "deha.src.html", out = here + "../../../games/deha/classic/index.html"] = process.argv.slice(2);
 const html = readFileSync(src, "utf8");
 
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];

@@ -353,6 +353,270 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/story/"/>
   </url>
   <url>
+    <loc>https://mehmet.akcin.net/topics/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/topics/dns/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/dns/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/dns/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/dns/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/dns/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/dns/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/dns/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/dns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/dns/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/topics/bgp/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/bgp/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/bgp/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/bgp/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/bgp/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/bgp/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/bgp/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/bgp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/bgp/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/topics/post-quantum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/post-quantum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/post-quantum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/post-quantum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/post-quantum/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/post-quantum/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/topics/latin-america/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/latin-america/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/latin-america/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/latin-america/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/latin-america/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/latin-america/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/latin-america/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/latin-america/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/latin-america/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/topics/ai-infrastructure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/tr/topics/ai-infrastructure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/es/topics/ai-infrastructure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/pt/topics/ai-infrastructure/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/topics/ai-infrastructure/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/topics/ai-infrastructure/"/>
+  </url>
+  <url>
     <loc>https://mehmet.akcin.net/talks/</loc>
     <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/talks/"/>
@@ -1895,5 +2159,8 @@
   <url>
     <loc>https://mehmet.akcin.net/games/deha/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://mehmet.akcin.net/mx480/</loc>
   </url>
 </urlset>

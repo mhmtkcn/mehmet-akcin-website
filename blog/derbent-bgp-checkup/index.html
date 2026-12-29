@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derbent: Free, Open-Source BGP and RPKI Checkup | Mehmet Akcin</title>
-<meta name="description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from…">
+<meta name="description" content="Learn how Derbent checks BGP visibility, AS paths, neighbors, IRR consistency and RPKI origin validation with RIPE RIS evidence.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/blog/derbent-bgp-checkup/">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Derbent: Free, Open-Source BGP and RPKI Checkup | Mehmet Akcin">
-<meta property="og:description" content="Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.">
+<meta property="og:description" content="Learn how Derbent checks BGP visibility, AS paths, neighbors, IRR consistency and RPKI origin validation with RIPE RIS evidence.">
 <meta property="og:url" content="https://mehmet.akcin.net/blog/derbent-bgp-checkup/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="tr_TR">
@@ -65,7 +65,7 @@
       "@id": "https://mehmet.akcin.net/blog/derbent-bgp-checkup/#post",
       "headline": "Derbent: A BGP Checkup That Shows Its Evidence",
       "alternativeHeadline": "Derbent: Free, Open-Source BGP and RPKI Checkup | Mehmet Akcin",
-      "description": "Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.",
+      "description": "Learn how Derbent checks BGP visibility, AS paths, neighbors, IRR consistency and RPKI origin validation with RIPE RIS evidence.",
       "inLanguage": "en",
       "datePublished": "2026-12-13",
       "dateModified": "2026-12-13",
@@ -246,7 +246,7 @@
     <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menu</button>
     <nav id="section-links" class="nav" aria-label="Main">
       <a href="/tools/">Tools</a>
-      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
+      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/topics/">Technical topics</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
       <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
       <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/story/">Why I built EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
@@ -378,7 +378,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 <h2 id="data-credits">Data credits</h2>
 <p>Every routing, registry and RPKI result in Derbent comes from <a href="https://stat.ripe.net/">RIPEstat</a>, run by RIPE NCC, and the route collector data behind it comes from RIPE NCC’s <a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/">Routing Information Service</a>. That service only works because hundreds of networks around the world share their BGP feeds with it. Derbent uses the data under the <a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/">RIPEstat terms and conditions</a>, for non-commercial use, and every report links each figure back to its source and retrieval time. Thank you to RIPE NCC and to every network that peers with RIS.</p>
         <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://bgp.akcin.net/" rel="noopener">Derbent, live at bgp.akcin.net</a></li><li><a href="https://github.com/mhmtkcn/derbent" rel="noopener">Derbent on GitHub</a></li><li><a href="https://stat.ripe.net/docs/data-api/ripestat-data-api" rel="noopener">RIPEstat Data API, the source of Derbent’s routing data</a></li><li><a href="https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/" rel="noopener">RIPE NCC Routing Information Service (RIS)</a></li><li><a href="https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/" rel="noopener">RIPEstat service terms and conditions</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc6811" rel="noopener">RFC 6811: BGP prefix origin validation with RPKI</a></li><li><a href="https://pq.akcin.net" rel="noopener">PQ Ready, a post-quantum readiness checker</a></li></ol></section>
-        <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.</a></li><li><a href="/blog/kalkan-server-hardening/">Kalkan, and the Toolbox I’ve Kept for Years</a></li></ul></nav>
+        <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.</a></li><li><a href="/blog/kalkan-server-hardening/">Kalkan, and the Toolbox I’ve Kept for Years</a></li></ul></nav><nav class="topic-links" aria-label="Browse topics"><h2>Browse topics</h2><ul><li><a href="/topics/bgp/">BGP, routing and interconnection</a></li></ul></nav>
         <div class="alsoin"><span>Also available in:</span><a href="/tr/blog/derbent-bgp-kontrolu/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/derbent-chequeo-bgp/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/derbent-check-up-bgp/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="/blog/">More articles →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/derbent-bgp-checkup/&text=Derbent%3A%20A%20BGP%20Checkup%20That%20Shows%20Its%20Evidence" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/derbent-bgp-checkup/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
@@ -415,9 +415,9 @@ cd derbent &amp;&amp; go run .</code></pre>
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
-    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/topics/">Technical topics</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
+    <span class="buildinfo">updated <time datetime="2026-12-29T19:50+00:00">2026-12-29 19:50 UTC</time> · v1.233</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
