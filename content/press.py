@@ -13,6 +13,11 @@ LABELS = {
         "2019’dan bu yana EdgeUno ve benim hakkımda çıkan yazılar, Forbes için yazdığım makale ve iş ortaklarımızla yayımladığımız basın bültenleri. Podcast’ler ve sözlü röportajlar konuşmalar sayfasında.",
         "Artículos sobre EdgeUno y sobre mí, la columna que escribí para Forbes y los comunicados que hemos publicado con nuestros socios desde 2019. Los pódcast y las entrevistas están en la página de charlas.",
         "Matérias sobre a EdgeUno e sobre mim, o artigo que escrevi para a Forbes e os comunicados que publicamos com parceiros desde 2019. Podcasts e entrevistas em áudio ou vídeo ficam na página de palestras."),
+    "search_description": (
+        "Explore press coverage of Mehmet Akcin and EdgeUno, his Forbes column, and partner press releases since 2019.",
+        "2019’dan bu yana Mehmet Akcin ve EdgeUno hakkında çıkan haberleri, Forbes makalesini ve iş ortaklarıyla yayımlanan basın bültenlerini inceleyin.",
+        "Consulta la cobertura de Mehmet Akcin y EdgeUno, su columna de Forbes y los comunicados publicados con socios desde 2019.",
+        "Veja a cobertura de Mehmet Akcin e EdgeUno, seu artigo na Forbes e os comunicados publicados com parceiros desde 2019."),
     "talks": ("Talks and interviews", "Konuşmalar ve röportajlar", "Charlas y entrevistas", "Palestras e entrevistas"),
     "search": ("Search outlet, partner or topic", "Yayın, iş ortağı veya konu ara", "Buscar medio, socio o tema", "Buscar veículo, parceiro ou tema"),
     "type": ("All types", "Tüm türler", "Todos los tipos", "Todos os tipos"),

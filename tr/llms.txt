@@ -1,0 +1,230 @@
+# Mehmet Akcin
+
+> EdgeUno kurucusu ve CEO’su Mehmet Akcin’in DNS, küresel ağlar, veri merkezleri ve yapay zekâ altyapısı üzerine yazıları, araçları ve konuşmaları.
+
+- EdgeUno’yu neden kurdum: https://mehmet.akcin.net/tr/story/
+- Konuşmacı dosyası: https://mehmet.akcin.net/tr/speaker/
+- Açık kaynak katkıları: https://mehmet.akcin.net/tr/impact/
+- Patentler: https://mehmet.akcin.net/tr/patents/
+- Araçlar: https://mehmet.akcin.net/tr/tools/
+- Blog: https://mehmet.akcin.net/tr/blog/
+- RSS akışı: https://mehmet.akcin.net/tr/feed.xml
+
+## Proje dizini
+
+### PQ Ready
+
+https://mehmet.akcin.net/tr/tools/pq/
+Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar.
+Kuantum sonrası durum: Kuantum sonrasına hazır. TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.
+Son güncelleme: 2026-12-18
+- PQ Ready’yi aç: https://pq.akcin.net/
+- Kaynak kodu: https://github.com/mhmtkcn/pq
+- PQ Ready diğer kuantum sonrası denetleyicilerden nasıl ayrılıyor? — Birçok denetleyici yalnızca tek bir ana makinenin HTTPS el sıkışmasını sınar. PQ Ready ayrıca alan adının arkasındaki diğer sunucuları, alt alan adlarını, e-postayı, üçüncü taraf betikleri ve DNS’i de denetler, tüm alan adına 0 ile 100 arasında puan verir ve her eksik için çözüm sunar. Ücretsiz ve açık kaynaklıdır.
+- PQ Ready gerçekte neyi test eder? — Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın.
+- PQ Ready ücretsiz mi? — Evet. Tarayıcınızda pq.akcin.net üzerinde çalışır; komut satırı sürümü GitHub’da Apache-2.0 lisansıyla açık kaynaktır. Hesap, ücret yok.
+- Ne sıklıkla çalıştırmalıyım? — TLS sonlandırmayı değiştirdiğinizde, alt alan adı eklediğinizde veya sunucuları taşıdığınızda çalıştırın. Puan; anahtar değişimi, e-posta veya DNS yapılandırması değiştiğinde hareket eder; altyapı değişikliklerinden hemen sonra en faydalıdır.
+
+### Menzil
+
+https://mehmet.akcin.net/tr/tools/menzil/
+Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir.
+Kuantum sonrası durum: Kendi şifrelemesi yok. Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.
+Son güncelleme: 2026-12-18
+- Menzil’i aç: https://miami.akcin.net/mtr/
+- Kaynak kodu: https://github.com/mhmtkcn/menzil
+- Menzil sıradan bir traceroute’tan nasıl ayrılıyor? — Sıradan bir traceroute IP adreslerini ve gecikmeleri listeler. Menzil mtr çalıştırır, her sıçramayı değişim noktası kayıtları, yönlendirici adları ve RIPE ölçümleriyle haritaya yerleştirir, gidiş-dönüş süresinin fiziksel olarak imkânsız kıldığı konumları eler ve her yerleştirmenin kanıtını gösterir. Neyi izlediğinizi kaydetmez.
+- Menzil yönlendiricileri haritada nasıl konumlandırır? — Her geçidin konumunu, IP kayıt adresine güvenmek yerine gecikme ve kamu altyapı verilerinden tahmin eder; her geçit onu yerleştiren yöntemi gösterir. Coğrafi konumlandırma bir tahmindir, sınırları vardır; kesin gerçek değildir.
+- İzlemem gizli mi? — Kendi IP’nizi izlemek varsayılan olarak gizlidir: izleme genel bağlantı olarak kaydedilmez. Genel izlemeler yalnızca paylaştığınızda kısa bir kimlik ve kalıcı bağlantı alır.
+- Sınır geçişi süre tahmini ne anlama gelir? — Her geçidin gidiş-dönüş süresini, haritalanan mesafenin ışık hızına göre tahminiyle karşılaştırır; fiziğin öngördüğünden çok daha yavaş yanıtlayan geçitler daha dikkatli incelenmek için işaretlenir. Bu, ölçümlerden çıkarımdır, kablonun kendisinin ölçümü değildir.
+
+### Derbent
+
+https://mehmet.akcin.net/tr/tools/derbent/
+BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.
+Son güncelleme: 2026-12-13
+- Derbent’i aç: https://bgp.akcin.net/
+- Devamını oku: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/
+- Kaynak kodu: https://github.com/mhmtkcn/derbent
+- Derbent’in verisi nereden geliyor? — RIPE NCC’nin RIPEstat ve RIS hizmetlerinden. Derbent bir ön ekin kim tarafından duyurulduğunu, komşularını, gözlenen AS yollarını, yönlendirme kayıt defteri tutarlılığını ve RPKI köken doğrulamasını, her kaynak ve zaman damgasıyla birlikte gösterir. Ücretsizdir ve BSD-3-Clause ile açık kaynaklıdır.
+- Derbent ile ne kontrol edebilirim? — Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu veriler yalnızca RIPE bölgesini değil, dünyanın her yerindeki ağları kapsar.
+- Hesap veya API anahtarı gerekiyor mu? — Hayır. bgp.akcin.net üzerindeki canlı site ücretsizdir ve kaynağı GitHub’da BSD-3-Clause lisansıyla açıktır. Betikler için küçük bir JSON API’si de vardır.
+- Derbent trafiğimin geçtiği her yolu gösterir mi? — Hayır. RIPE RIS platformunun gözlemlediği BGP durumunu gösterir; bu, internet yönlendirmesinin bir örneğidir, paketlerinizin geçtiği kesin yol değildir. Onu trafiğinizin kaydı değil, araştırılacak bir kanıt olarak görün.
+
+### piri
+
+https://mehmet.akcin.net/tr/tools/piri/
+İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor.
+Kuantum sonrası durum: Kuantum sonrasına hazır. TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor; güvenlik politikası da sayfanın yalnızca aynısını kullanan sunuculara bağlanmasına izin veriyor. Henüz değil: sertifika imzası, herkese açık sertifika otoriteleri kuantum sonrası sertifika verene kadar.
+Son güncelleme: 2026-12-21
+- piri’yi aç: https://piri.akcin.net/
+- Devamını oku: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/
+- Kaynak kodu: https://github.com/mhmtkcn/piri
+- piri’nin haritası ne kadar büyük? — Aralık 2026 itibarıyla 715 denizaltı kablosunu, 144 Afrika karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını kapsar; kablo sahipliği kanıtları ile ağ (ASN) veya ülke aramaları sunar. Ücretsiz, açık kaynaklı ve kuantum sonrasına hazırdır.
+- piri hangi verileri gösteriyor? — Sahiplik kanıtı olan denizaltı kablosunu, veri merkezlerini, internet noktalarını ve karasal fiberi; PeeringDB, TeleGeography, RIPE ve diğer kamu kaynaklarından derler; her birinin kendi lisansı ve künyesi vardır. Ağ varlığı, çıkarılmış fiziksel yollar değil, bildirilen tesisleri yansıtır.
+- piri’yi ticari işlerde kullanabilir miyim? — Önce künyeyi okuyun. TeleGeography kablo rotaları gibi bazı katmanlar ticari olmayan kullanım için lisanslıdır; bu yüzden ticari yeniden kullanım lisanslı bir kaynak gerektirir. Harita kodunun kendisi MIT’tir.
+- Veriler ne kadar güncel? — Veri kümesi kaynaklarından zamanında yenilenir; her sürüm neyin değiştiğini not eder. Lisansa duyarlı alanlar için, yeniden yayımlamadan önce künye sayfasındaki kaynak şartlarını kontrol edin.
+
+### DEHA
+
+https://mehmet.akcin.net/tr/tools/deha/
+Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme.
+Kuantum sonrası durum: Mantık oyunu. Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.
+Son güncelleme: 2026-12-12
+- DEHA’yı oyna: https://mehmet.akcin.net/games/deha/
+- Neden yaptım?: https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/
+- DEHA kaç yaş için? — Mehmet’in çocukları için yapıldı; günlük aritmetiğin ötesine geçen hiçbir şey kullanmıyor: örüntü görme, çıkarım yapma ve planlama. Yetişkinler de takılıyor; asıl amaç buydu.
+- DEHA oyuncuları takip ediyor mu? — Hayır. Hesap, reklam ve oyun üzerinde analitik yok. Yazdığınız hiçbir şey tarayıcınızdan çıkmıyor.
+- DEHA ücretsiz mi? — Evet, tamamen ücretsiz, ücret duvarı yok. Tarayıcıda mehmet.akcin.net/games/deha/ üzerinde herhangi bir cihazda çalışır.
+
+### Ferman DNS
+
+https://mehmet.akcin.net/tr/tools/ferman/
+DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı anahtar geçiş aracı yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/ferman-dns
+Kurulum: brew install mhmtkcn/tap/ferman
+- Ferman ne için? — Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir.
+- Çalıştırmak ne kadar yer? — Go standart kitaplığının dışındaki bağımlılığı olmayan, yaklaşık 2 MB’lık tek bir statik ikili. Boşta bellek yaklaşık 8 MB; bu yüzden küçük sunuculara ve konteynerlere sığar.
+- Nasıl kurarım? — En güncel GitHub sürümünden sisteminize uygun paketi indirin veya Homebrew tap’ını kullanın: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL ve ARM64 paketleri, sağlama toplamaları ve yapım kanıtıyla birlikte gelir.
+
+### Peyk DNS
+
+https://mehmet.akcin.net/tr/tools/peyk/
+Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir.
+Kuantum sonrası durum: Kuantum sonrasına hazır. DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.
+Son güncelleme: 2026-12-18
+- Kaynak kodu: https://github.com/mhmtkcn/peyk-dns
+Kurulum: brew install mhmtkcn/tap/peyk
+- Peyk ne için? — Kendi istemcileriniz için DNS sorgularını yanıtlamak için. Kök sunuculardan başlar, yetkilendirmeleri takip eder, DNSSEC’yi doğrular ve öğrendiklerini önbelleğe alır; kendi bölgesini tutmaz ve kimseye iletmez. Kara listeleri veya yerel bölgeler olan bir çözümleyici için Unbound veya Knot Resolver kullanın.
+- Peyk DNSSEC doğrular mı? — Evet, -dnssec validate ile: yanıtlar kök güven çapasından aşağıya doğru kontrol edilir; doğrulandığında AD işaretlenir, doğrulanmadığında SERVFAIL ve açıklayıcı bir Extended DNS Error verilir. NSEC, NSEC3, jokerler ve Ed25519 desteklenir.
+- İstemciler şifreli DNS kullanabilir mi? — Evet. 853 portunda DNS over TLS ve /dns-query üzerinde DNS over HTTPS; yalnızca TLS 1.3, kuantum sonrası X25519+ML-KEM-768 anahtar değişimi tercih edilir veya -pq-only ile zorunlu tutulur.
+
+### Zamantp
+
+https://mehmet.akcin.net/tr/tools/zamantp/
+Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/zamantp
+Kurulum: brew install mhmtkcn/tap/zamantp
+- Zamantp ne için? — Sunucunuzun saatinden NTP istemcilerine zaman vermek için (RFC 5905, sürüm 1-4). Sistem saatini ayarlamaz veya yönetmez; bu yüzden saat disiplini için chrony veya ntpd ile kullanın. Açık internet için genel NTP havuzlarının yerine geçmez.
+- Network Time Security destekliyor mu? — Evet, isteğe bağlı NTS ve kuantum sonrası anahtar kurulumu; istemciler sunucuyu doğrulayıp aktarımı şifreleyebilir. NTS yoksa düz NTP’dır.
+- Ne kadar küçük? — Yaklaşık 2.5 MB’lık tek statik ikili, tek kaynak dosya, Go standart kitaplığının dışında bağımlılık yok, yaklaşık 3 MB bellek kullanır. Sürüm paketiyle veya brew install mhmtkcn/tap/zamantp ile kurun.
+
+### Sancak
+
+https://mehmet.akcin.net/tr/tools/sancak/
+Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/sancak
+Kurulum: brew install mhmtkcn/tap/sancak
+- Sancak ne için? — Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir.
+- Sancak neden yalnızca duyuru yapar? — Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez.
+- Yapılandırmasını oturumları düşürmeden değiştirebilir miyim? — Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır.
+
+### Kalkan
+
+https://mehmet.akcin.net/tr/tools/kalkan/
+Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. kalkan audit ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin.
+Kuantum sonrası durum: Kendi şifrelemesi yok. Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.
+Son güncelleme: 2026-12-17
+- Devamını oku: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/
+- Kaynak kodu: https://github.com/mhmtkcn/kalkan
+- Kalkan sunucumda çalıştırmak için güvenli mi? — Salt okunur başlayın. audit ve plan komutları bir JSON plan üretir ve hiçbir şey değiştirmez; sihirbaz kimlik varsayımlarına dokunmadan önce sorar. Değişiklikleri yalnızca planı gözden geçirdikten sonra uygulayın ve önce tüketilebilir bir kopyada test edin.
+- Kalkan hangi sistemleri destekler? — Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD. Bağımlılıksız bir Go CLI, Apache-2.0 lisanslı ve 0.1.0-dev sürümü deneyseldir.
+- Kalkan sıkılaştırmayı otomatikleştirir mi? — Varsayılan olarak hayır. Etkileşimli ve temkinlidir: gözden geçireceğiniz bir plan üretir; otomasyon vardır ama siz açana kadar kapalıdır. Üretimde bir şey açmadan önce projenin kendi rehberini okuyun.
+
+### Hekim
+
+https://mehmet.akcin.net/tr/tools/hekim/
+Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. hekim scan ile deneyin: root gerekmez, hiçbir şeyi değiştirmez.
+Kuantum sonrası durum: Kuantum sonrasına hazır. CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.
+Son güncelleme: 2026-12-17
+- Bu hafta istismar edilenler: https://mhmtkcn.github.io/hekim/exploited/
+- Kaynak kodu: https://github.com/mhmtkcn/hekim
+- Hekim kurulumda sunucumu değiştirir mi? — Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır.
+- Hekim ne sıklıkla kontrol eder? — Günde iki kez, 06:00 ve 18:00’de; systemd zamanlayıcısı veya cron kaydıyla kritik ve aktif olarak sömürülen CVE beslemelerini okur ve sunucu için bir not verir.
+- Hekim uyarı yığınıma uyabilir mi? — Evet. Slack, Teams, Discord, PagerDuty ve Prometheus’a rapor verir; her sürüm sağlama toplamaları, Sigstore imzaları ve yapım kanıtıyla .deb, .rpm, .apk ve Arch paketleri taşır.
+
+### Nabız
+
+https://mehmet.akcin.net/tr/tools/nabiz/
+Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. nabiz check salt okunurdur, bildirim göndermez. Deneysel yazılım.
+Kuantum sonrası durum: Kuantum sonrasına hazır. HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+Son güncelleme: 2026-12-13
+- Devamını oku: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/
+- Kaynak kodu: https://github.com/mhmtkcn/nabiz
+- Nabız neyi izler? — Yapılandırdığınız yollarda CPU, bellek, swap, disk ve inode’ları; arayüz başına RX ve TX bant genişliği; arayüz durumu ve seçilen systemd birimlerini. Başarısız bir ölçüm sağlıklı değil, kritik arıza olarak bildirilir.
+- Nabız dışarıya veri gönderir mi? — Hayır. Merkezî sunucusu ve üretici telemetrisi yoktur. Yalnızca açıkça yapılandırdığınız uyarı ve heartbeat hedeflerine rapor verir; check modu hiçbir şey değiştirmez ve hiçbir şey göndermez.
+- Nabız sadece uyar mı, harekete de geçer mi? — Kasıtlı yapılandırdığınız kısıtlı onarım eylemleri ve ölen bir bekçinin fark edilmesi için dış heartbeat’i vardır. Dış izlemenin yerine geçmez; önce simüle arızalarla kurtarmayı test edin.
+
+### DeviceHawk
+
+https://mehmet.akcin.net/tr/tools/bekchi/
+Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.
+Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.
+DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez.
+Kuantum sonrası durum: Kapalı test. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
+Son güncelleme: 2026-12-19
+- Projenin geçmişi: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/
+- DeviceHawk nedir? — Eskiden Bekchi denilen, insanların ev ağlarındaki cihazları tanımalarına ve çalıştırdıkları yazılım sürümlerini kontrol etmelerine yardımcı olan bir Mac uygulaması. Özel testte; erişim davetle.
+- Bekchi neden yeniden adlandırıldı? — Proje ilk kapsamının ötesine geçerken DeviceHawk oldu; eski Bekchi sürümü emekliye ayrıldı. Proje geçmişi sitenin blogunda.
+- DeviceHawk açık kaynak mı? — Projenin kamusal kaydı blog yazısı ve bu sayfadır. DeviceHawk test sırasında özel dağıtılır; emekli Bekchi sürümü artık mevcut değil.
+
+
+## Site dilleri
+
+- English: https://mehmet.akcin.net/ | https://mehmet.akcin.net/llms.txt | https://mehmet.akcin.net/llms-full.txt
+- Türkçe: https://mehmet.akcin.net/tr/ | https://mehmet.akcin.net/tr/llms.txt | https://mehmet.akcin.net/tr/llms-full.txt
+- Español: https://mehmet.akcin.net/es/ | https://mehmet.akcin.net/es/llms.txt | https://mehmet.akcin.net/es/llms-full.txt
+- Português: https://mehmet.akcin.net/pt/ | https://mehmet.akcin.net/pt/llms.txt | https://mehmet.akcin.net/pt/llms-full.txt
+
+## Teknik konular
+
+- [DNS ve DNSSEC](https://mehmet.akcin.net/tr/topics/dns/): DNS’in nasıl çalıştığı, kök anahtarının nasıl yönetildiği ve DNSSEC ile yetkili ve özyinelemeli servislerin nasıl çalıştırıldığı.
+- [BGP, yönlendirme ve bağlantı](https://mehmet.akcin.net/tr/topics/bgp/): BGP yollarını, RPKI doğrulamasını, traceroute kanıtlarını ve anycast’i inceleyin. Mühendislik notlarını okuyun, araçları deneyin.
+- [Kuantum sonrası kriptografi ve güvenlik](https://mehmet.akcin.net/tr/topics/post-quantum/): Kuantum sonrası hazırlığı, hibrit anahtar değişiminin sınırlarını ve internet altyapısını korumaya yönelik pratik adımları öğrenin.
+- [Latin Amerika internet altyapısı](https://mehmet.akcin.net/tr/topics/latin-america/): Latin Amerika’daki denizaltı kablolarını, veri merkezlerini, internet değişim noktalarını ve talebin coğrafyasını keşfedin.
+- [Yapay zekâ altyapısı ve mühendislik](https://mehmet.akcin.net/tr/topics/ai-infrastructure/): Yerel yapay zekâ donanımını, çıkarımın ağları ve veri merkezlerini nasıl değiştirdiğini ve mühendislik sorumluluğunu inceleyin.
+- [Etkileşimli Juniper MX480 kasası (İngilizce)](https://mehmet.akcin.net/mx480/): Etkileşimli kasa görselleştirmesinde ağ kartlarını, güç kaynaklarını ve yönlendirme motorlarını inceleyin.
+
+## Yazılar
+
+- [SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi](https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/) (2026-12-29; Markdown: https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/index.md): SSH neden 22 numaralı portu kullanıyor? SSH, HTTP, BGP ve internetin diğer bilinen protokollerinin port numaralarının ardındaki hikâyeler.
+  English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Español https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
+- [Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez.](https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/) (2026-12-28; Markdown: https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/index.md): Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.
+  English https://mehmet.akcin.net/blog/ai-engineering-accountability/; Español https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/; Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
+- [İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel](https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/) (2026-12-28; Markdown: https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/index.md): İstanbul doğumlu Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık ve tatlı için 10 mekân ve tek otel tavsiyesi.
+  English https://mehmet.akcin.net/blog/istanbul-local-guide/; Español https://mehmet.akcin.net/es/blog/guia-local-estambul/; Português https://mehmet.akcin.net/pt/blog/guia-local-istambul/
+- [Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri](https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/) (2026-12-20; Markdown: https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/index.md): GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.
+  English https://mehmet.akcin.net/blog/my-favorite-claude-skills/; Español https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/; Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
+- [Yapay zekâ 10 kat hızlanırsa internete ne olur?](https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/index.md): Elad Gil’in 2027 öngörüleri beni fiber güzergâhları, enerji, çıkarımın nerede yapılacağı ve sitenize hiç uğramayacak müşteriler üzerine düşündürdü.
+  English https://mehmet.akcin.net/blog/ai-10x-internet/; Español https://mehmet.akcin.net/es/blog/ia-10x-internet/; Português https://mehmet.akcin.net/pt/blog/ia-10x-internet/
+- [Derbent: Kanıtını Gösteren Bir BGP Check-up’ı](https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/) (2026-12-13; Markdown: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/index.md): Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.
+  English https://mehmet.akcin.net/blog/derbent-bgp-checkup/; Español https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/; Português https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
+- [Nabız: Sunucunun Nabzını Tutmak](https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/) (2026-12-13; Markdown: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/index.md): Nabız, açık kaynak Linux sağlık bekçisidir. Salt okunur kontroller, uyarılar, disk doluluk tahmini ve harici heartbeat hakkında bilgi edinin.
+  English https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/; Español https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/; Português https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/
+- [Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?](https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/index.md): 128 GB belleğe sahip iki bilgisayarda beş yerel dil modeli. Evde hangisini kurardım, kod yazarken hangisini seçerdim?
+  English https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/; Español https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/; Português https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/
+- [DNS kök anahtarını ürettiğimiz gün](https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/index.md): 2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.
+  English https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/; Español https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/; Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
+- [DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu](https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/index.md): DEHA ücretsiz bir mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.
+  English https://mehmet.akcin.net/blog/deha-logic-game-for-kids/; Español https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/; Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
+- [Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu](https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/index.md): Kalkan Linux ve BSD için açık kaynak sıkılaştırma aracıdır: SSH ve güvenlik duvarı denetimi, incelenebilir plan ve yedekli konsol değişiklikleri.
+  English https://mehmet.akcin.net/blog/kalkan-server-hardening/; Español https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/; Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
+- [piri: Infrapedia Geri Döndü, Bu Kez Tersinden Kurgulanarak](https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/index.md): piri, 715 denizaltı kablosu, 5.305 veri merkezi, 1.167 internet değişim noktası ve Afrika’daki 144 karasal fiber ağı için açık bir haritadır.
+  English https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/; Español https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/; Português https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
+- [Bekchi’den DeviceHawk’a](https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/) (2026-12-11; Markdown: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/index.md): Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
+  English https://mehmet.akcin.net/blog/bekchi-home-network-security/; Español https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/; Português https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
+- [Latin Amerika'nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?](https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/) (2026-12-11; Markdown: https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/index.md): Latin Amerika'nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031'e kadar kapasite görünümü.
+  English https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/; Español https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/; Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/
+- [Hekim: Her Linux Sunucusuna Günlük Vizite](https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/) (2026-12-10; Markdown: https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/index.md): Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.
+  English https://mehmet.akcin.net/blog/hekim-linux-security-patching/; Español https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/; Português https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/
+- [Her Hafta Kullandığım 5 Yapay Zekâ Skill’i](https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/) (2026-12-08; Markdown: https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/index.md): En sık kullandığım beş yapay zekâ becerisi: danışma kurulu, ilk prensipler, humanizer, tarayıcı asistanı ve skill oluşturucu.
+  English https://mehmet.akcin.net/blog/ai-skills-i-use/; Español https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/; Português https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/
+- [NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.](https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/) (2026-12-03; Markdown: https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/index.md): NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.
+  English https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/; Español https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/; Português https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/

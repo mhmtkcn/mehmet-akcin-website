@@ -1,0 +1,2012 @@
+# Mehmet Akcin
+
+> EdgeUno kurucusu ve CEO’su Mehmet Akcin’in DNS, küresel ağlar, veri merkezleri ve yapay zekâ altyapısı üzerine yazıları, araçları ve konuşmaları.
+
+- EdgeUno’yu neden kurdum: https://mehmet.akcin.net/tr/story/
+- Konuşmacı dosyası: https://mehmet.akcin.net/tr/speaker/
+- Açık kaynak katkıları: https://mehmet.akcin.net/tr/impact/
+- Patentler: https://mehmet.akcin.net/tr/patents/
+- Araçlar: https://mehmet.akcin.net/tr/tools/
+- Blog: https://mehmet.akcin.net/tr/blog/
+- RSS akışı: https://mehmet.akcin.net/tr/feed.xml
+
+## Proje dizini
+
+### PQ Ready
+
+https://mehmet.akcin.net/tr/tools/pq/
+Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar.
+Kuantum sonrası durum: Kuantum sonrasına hazır. TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.
+Son güncelleme: 2026-12-18
+- PQ Ready’yi aç: https://pq.akcin.net/
+- Kaynak kodu: https://github.com/mhmtkcn/pq
+- PQ Ready diğer kuantum sonrası denetleyicilerden nasıl ayrılıyor? — Birçok denetleyici yalnızca tek bir ana makinenin HTTPS el sıkışmasını sınar. PQ Ready ayrıca alan adının arkasındaki diğer sunucuları, alt alan adlarını, e-postayı, üçüncü taraf betikleri ve DNS’i de denetler, tüm alan adına 0 ile 100 arasında puan verir ve her eksik için çözüm sunar. Ücretsiz ve açık kaynaklıdır.
+- PQ Ready gerçekte neyi test eder? — Web sitenizi, örneklenen IP adreslerini, alt alan adlarını, e-postayı ve DNS’i kuantum sonrası anahtar değişimi desteği için test eder; her eksik için bir çözüm sunar. Bir rehberdir, uyum taraması değildir: hareket etmeden önce sonuçları kendi sunucu yapılandırmanızla karşılaştırın.
+- PQ Ready ücretsiz mi? — Evet. Tarayıcınızda pq.akcin.net üzerinde çalışır; komut satırı sürümü GitHub’da Apache-2.0 lisansıyla açık kaynaktır. Hesap, ücret yok.
+- Ne sıklıkla çalıştırmalıyım? — TLS sonlandırmayı değiştirdiğinizde, alt alan adı eklediğinizde veya sunucuları taşıdığınızda çalıştırın. Puan; anahtar değişimi, e-posta veya DNS yapılandırması değiştiğinde hareket eder; altyapı değişikliklerinden hemen sonra en faydalıdır.
+
+### Menzil
+
+https://mehmet.akcin.net/tr/tools/menzil/
+Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir.
+Kuantum sonrası durum: Kendi şifrelemesi yok. Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.
+Son güncelleme: 2026-12-18
+- Menzil’i aç: https://miami.akcin.net/mtr/
+- Kaynak kodu: https://github.com/mhmtkcn/menzil
+- Menzil sıradan bir traceroute’tan nasıl ayrılıyor? — Sıradan bir traceroute IP adreslerini ve gecikmeleri listeler. Menzil mtr çalıştırır, her sıçramayı değişim noktası kayıtları, yönlendirici adları ve RIPE ölçümleriyle haritaya yerleştirir, gidiş-dönüş süresinin fiziksel olarak imkânsız kıldığı konumları eler ve her yerleştirmenin kanıtını gösterir. Neyi izlediğinizi kaydetmez.
+- Menzil yönlendiricileri haritada nasıl konumlandırır? — Her geçidin konumunu, IP kayıt adresine güvenmek yerine gecikme ve kamu altyapı verilerinden tahmin eder; her geçit onu yerleştiren yöntemi gösterir. Coğrafi konumlandırma bir tahmindir, sınırları vardır; kesin gerçek değildir.
+- İzlemem gizli mi? — Kendi IP’nizi izlemek varsayılan olarak gizlidir: izleme genel bağlantı olarak kaydedilmez. Genel izlemeler yalnızca paylaştığınızda kısa bir kimlik ve kalıcı bağlantı alır.
+- Sınır geçişi süre tahmini ne anlama gelir? — Her geçidin gidiş-dönüş süresini, haritalanan mesafenin ışık hızına göre tahminiyle karşılaştırır; fiziğin öngördüğünden çok daha yavaş yanıtlayan geçitler daha dikkatli incelenmek için işaretlenir. Bu, ölçümlerden çıkarımdır, kablonun kendisinin ölçümü değildir.
+
+### Derbent
+
+https://mehmet.akcin.net/tr/tools/derbent/
+BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.
+Son güncelleme: 2026-12-13
+- Derbent’i aç: https://bgp.akcin.net/
+- Devamını oku: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/
+- Kaynak kodu: https://github.com/mhmtkcn/derbent
+- Derbent’in verisi nereden geliyor? — RIPE NCC’nin RIPEstat ve RIS hizmetlerinden. Derbent bir ön ekin kim tarafından duyurulduğunu, komşularını, gözlenen AS yollarını, yönlendirme kayıt defteri tutarlılığını ve RPKI köken doğrulamasını, her kaynak ve zaman damgasıyla birlikte gösterir. Ücretsizdir ve BSD-3-Clause ile açık kaynaklıdır.
+- Derbent ile ne kontrol edebilirim? — Bir ASN, bir IP adresi veya bir prefix: kimi duyurduğunu, komşularını, gözlemlenen AS yollarını, yönlendirme kayıt tutarlılığını ve RPKI köken doğrulamalarını. RIPE NCC RIS ve RIPEstat verilerini okur; bu veriler yalnızca RIPE bölgesini değil, dünyanın her yerindeki ağları kapsar.
+- Hesap veya API anahtarı gerekiyor mu? — Hayır. bgp.akcin.net üzerindeki canlı site ücretsizdir ve kaynağı GitHub’da BSD-3-Clause lisansıyla açıktır. Betikler için küçük bir JSON API’si de vardır.
+- Derbent trafiğimin geçtiği her yolu gösterir mi? — Hayır. RIPE RIS platformunun gözlemlediği BGP durumunu gösterir; bu, internet yönlendirmesinin bir örneğidir, paketlerinizin geçtiği kesin yol değildir. Onu trafiğinizin kaydı değil, araştırılacak bir kanıt olarak görün.
+
+### piri
+
+https://mehmet.akcin.net/tr/tools/piri/
+İnternetin fiziksel katmanının haritası: denizaltı kabloları, karaya çıkış istasyonları, Afrika’daki karasal fiber, veri merkezleri ve internet değişim noktaları, hepsi içinde arama yapılabilen tek bir haritada. PeeringDB, TeleGeography ve AfTerFibre verileriyle kuruluyor ve her hafta yenileniyor. Eski Infrapedia fikrimi, veritabanı olmadan geri getiriyor.
+Kuantum sonrası durum: Kuantum sonrasına hazır. TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor; güvenlik politikası da sayfanın yalnızca aynısını kullanan sunuculara bağlanmasına izin veriyor. Henüz değil: sertifika imzası, herkese açık sertifika otoriteleri kuantum sonrası sertifika verene kadar.
+Son güncelleme: 2026-12-21
+- piri’yi aç: https://piri.akcin.net/
+- Devamını oku: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/
+- Kaynak kodu: https://github.com/mhmtkcn/piri
+- piri’nin haritası ne kadar büyük? — Aralık 2026 itibarıyla 715 denizaltı kablosunu, 144 Afrika karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını kapsar; kablo sahipliği kanıtları ile ağ (ASN) veya ülke aramaları sunar. Ücretsiz, açık kaynaklı ve kuantum sonrasına hazırdır.
+- piri hangi verileri gösteriyor? — Sahiplik kanıtı olan denizaltı kablosunu, veri merkezlerini, internet noktalarını ve karasal fiberi; PeeringDB, TeleGeography, RIPE ve diğer kamu kaynaklarından derler; her birinin kendi lisansı ve künyesi vardır. Ağ varlığı, çıkarılmış fiziksel yollar değil, bildirilen tesisleri yansıtır.
+- piri’yi ticari işlerde kullanabilir miyim? — Önce künyeyi okuyun. TeleGeography kablo rotaları gibi bazı katmanlar ticari olmayan kullanım için lisanslıdır; bu yüzden ticari yeniden kullanım lisanslı bir kaynak gerektirir. Harita kodunun kendisi MIT’tir.
+- Veriler ne kadar güncel? — Veri kümesi kaynaklarından zamanında yenilenir; her sürüm neyin değiştiğini not eder. Lisansa duyarlı alanlar için, yeniden yayımlamadan önce künye sayfasındaki kaynak şartlarını kontrol edin.
+
+### DEHA
+
+https://mehmet.akcin.net/tr/tools/deha/
+Çocuklarımı düşündürmek için yaptığım bir mantık oyunu. Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, sonunda da dürüst bir değerlendirme.
+Kuantum sonrası durum: Mantık oyunu. Tarayıcınızda oynayın. Kurulum veya hesap gerekmez.
+Son güncelleme: 2026-12-12
+- DEHA’yı oyna: https://mehmet.akcin.net/games/deha/
+- Neden yaptım?: https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/
+- DEHA kaç yaş için? — Mehmet’in çocukları için yapıldı; günlük aritmetiğin ötesine geçen hiçbir şey kullanmıyor: örüntü görme, çıkarım yapma ve planlama. Yetişkinler de takılıyor; asıl amaç buydu.
+- DEHA oyuncuları takip ediyor mu? — Hayır. Hesap, reklam ve oyun üzerinde analitik yok. Yazdığınız hiçbir şey tarayıcınızdan çıkmıyor.
+- DEHA ücretsiz mi? — Evet, tamamen ücretsiz, ücret duvarı yok. Tarayıcıda mehmet.akcin.net/games/deha/ üzerinde herhangi bir cihazda çalışır.
+
+### Ferman DNS
+
+https://mehmet.akcin.net/tr/tools/ferman/
+DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı anahtar geçiş aracı yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/ferman-dns
+Kurulum: brew install mhmtkcn/tap/ferman
+- Ferman ne için? — Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir.
+- Çalıştırmak ne kadar yer? — Go standart kitaplığının dışındaki bağımlılığı olmayan, yaklaşık 2 MB’lık tek bir statik ikili. Boşta bellek yaklaşık 8 MB; bu yüzden küçük sunuculara ve konteynerlere sığar.
+- Nasıl kurarım? — En güncel GitHub sürümünden sisteminize uygun paketi indirin veya Homebrew tap’ını kullanın: brew install mhmtkcn/tap/ferman. Debian, Ubuntu, Fedora, RHEL ve ARM64 paketleri, sağlama toplamaları ve yapım kanıtıyla birlikte gelir.
+
+### Peyk DNS
+
+https://mehmet.akcin.net/tr/tools/peyk/
+Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir.
+Kuantum sonrası durum: Kuantum sonrasına hazır. DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.
+Son güncelleme: 2026-12-18
+- Kaynak kodu: https://github.com/mhmtkcn/peyk-dns
+Kurulum: brew install mhmtkcn/tap/peyk
+- Peyk ne için? — Kendi istemcileriniz için DNS sorgularını yanıtlamak için. Kök sunuculardan başlar, yetkilendirmeleri takip eder, DNSSEC’yi doğrular ve öğrendiklerini önbelleğe alır; kendi bölgesini tutmaz ve kimseye iletmez. Kara listeleri veya yerel bölgeler olan bir çözümleyici için Unbound veya Knot Resolver kullanın.
+- Peyk DNSSEC doğrular mı? — Evet, -dnssec validate ile: yanıtlar kök güven çapasından aşağıya doğru kontrol edilir; doğrulandığında AD işaretlenir, doğrulanmadığında SERVFAIL ve açıklayıcı bir Extended DNS Error verilir. NSEC, NSEC3, jokerler ve Ed25519 desteklenir.
+- İstemciler şifreli DNS kullanabilir mi? — Evet. 853 portunda DNS over TLS ve /dns-query üzerinde DNS over HTTPS; yalnızca TLS 1.3, kuantum sonrası X25519+ML-KEM-768 anahtar değişimi tercih edilir veya -pq-only ile zorunlu tutulur.
+
+### Zamantp
+
+https://mehmet.akcin.net/tr/tools/zamantp/
+Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/zamantp
+Kurulum: brew install mhmtkcn/tap/zamantp
+- Zamantp ne için? — Sunucunuzun saatinden NTP istemcilerine zaman vermek için (RFC 5905, sürüm 1-4). Sistem saatini ayarlamaz veya yönetmez; bu yüzden saat disiplini için chrony veya ntpd ile kullanın. Açık internet için genel NTP havuzlarının yerine geçmez.
+- Network Time Security destekliyor mu? — Evet, isteğe bağlı NTS ve kuantum sonrası anahtar kurulumu; istemciler sunucuyu doğrulayıp aktarımı şifreleyebilir. NTS yoksa düz NTP’dır.
+- Ne kadar küçük? — Yaklaşık 2.5 MB’lık tek statik ikili, tek kaynak dosya, Go standart kitaplığının dışında bağımlılık yok, yaklaşık 3 MB bellek kullanır. Sürüm paketiyle veya brew install mhmtkcn/tap/zamantp ile kurun.
+
+### Sancak
+
+https://mehmet.akcin.net/tr/tools/sancak/
+Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.
+Kuantum sonrası durum: Kuantum sonrasına hazır. Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.
+Son güncelleme: 2026-12-17
+- Kaynak kodu: https://github.com/mhmtkcn/sancak
+Kurulum: brew install mhmtkcn/tap/sancak
+- Sancak ne için? — Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir.
+- Sancak neden yalnızca duyuru yapar? — Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez.
+- Yapılandırmasını oturumları düşürmeden değiştirebilir miyim? — Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır.
+
+### Kalkan
+
+https://mehmet.akcin.net/tr/tools/kalkan/
+Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. kalkan audit ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin.
+Kuantum sonrası durum: Kendi şifrelemesi yok. Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.
+Son güncelleme: 2026-12-17
+- Devamını oku: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/
+- Kaynak kodu: https://github.com/mhmtkcn/kalkan
+- Kalkan sunucumda çalıştırmak için güvenli mi? — Salt okunur başlayın. audit ve plan komutları bir JSON plan üretir ve hiçbir şey değiştirmez; sihirbaz kimlik varsayımlarına dokunmadan önce sorar. Değişiklikleri yalnızca planı gözden geçirdikten sonra uygulayın ve önce tüketilebilir bir kopyada test edin.
+- Kalkan hangi sistemleri destekler? — Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD. Bağımlılıksız bir Go CLI, Apache-2.0 lisanslı ve 0.1.0-dev sürümü deneyseldir.
+- Kalkan sıkılaştırmayı otomatikleştirir mi? — Varsayılan olarak hayır. Etkileşimli ve temkinlidir: gözden geçireceğiniz bir plan üretir; otomasyon vardır ama siz açana kadar kapalıdır. Üretimde bir şey açmadan önce projenin kendi rehberini okuyun.
+
+### Hekim
+
+https://mehmet.akcin.net/tr/tools/hekim/
+Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. hekim scan ile deneyin: root gerekmez, hiçbir şeyi değiştirmez.
+Kuantum sonrası durum: Kuantum sonrasına hazır. CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.
+Son güncelleme: 2026-12-17
+- Bu hafta istismar edilenler: https://mhmtkcn.github.io/hekim/exploited/
+- Kaynak kodu: https://github.com/mhmtkcn/hekim
+- Hekim kurulumda sunucumu değiştirir mi? — Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır.
+- Hekim ne sıklıkla kontrol eder? — Günde iki kez, 06:00 ve 18:00’de; systemd zamanlayıcısı veya cron kaydıyla kritik ve aktif olarak sömürülen CVE beslemelerini okur ve sunucu için bir not verir.
+- Hekim uyarı yığınıma uyabilir mi? — Evet. Slack, Teams, Discord, PagerDuty ve Prometheus’a rapor verir; her sürüm sağlama toplamaları, Sigstore imzaları ve yapım kanıtıyla .deb, .rpm, .apk ve Arch paketleri taşır.
+
+### Nabız
+
+https://mehmet.akcin.net/tr/tools/nabiz/
+Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. nabiz check salt okunurdur, bildirim göndermez. Deneysel yazılım.
+Kuantum sonrası durum: Kuantum sonrasına hazır. HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+Son güncelleme: 2026-12-13
+- Devamını oku: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/
+- Kaynak kodu: https://github.com/mhmtkcn/nabiz
+- Nabız neyi izler? — Yapılandırdığınız yollarda CPU, bellek, swap, disk ve inode’ları; arayüz başına RX ve TX bant genişliği; arayüz durumu ve seçilen systemd birimlerini. Başarısız bir ölçüm sağlıklı değil, kritik arıza olarak bildirilir.
+- Nabız dışarıya veri gönderir mi? — Hayır. Merkezî sunucusu ve üretici telemetrisi yoktur. Yalnızca açıkça yapılandırdığınız uyarı ve heartbeat hedeflerine rapor verir; check modu hiçbir şey değiştirmez ve hiçbir şey göndermez.
+- Nabız sadece uyar mı, harekete de geçer mi? — Kasıtlı yapılandırdığınız kısıtlı onarım eylemleri ve ölen bir bekçinin fark edilmesi için dış heartbeat’i vardır. Dış izlemenin yerine geçmez; önce simüle arızalarla kurtarmayı test edin.
+
+### DeviceHawk
+
+https://mehmet.akcin.net/tr/tools/bekchi/
+Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.
+Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.
+DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez.
+Kuantum sonrası durum: Kapalı test. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
+Son güncelleme: 2026-12-19
+- Projenin geçmişi: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/
+- DeviceHawk nedir? — Eskiden Bekchi denilen, insanların ev ağlarındaki cihazları tanımalarına ve çalıştırdıkları yazılım sürümlerini kontrol etmelerine yardımcı olan bir Mac uygulaması. Özel testte; erişim davetle.
+- Bekchi neden yeniden adlandırıldı? — Proje ilk kapsamının ötesine geçerken DeviceHawk oldu; eski Bekchi sürümü emekliye ayrıldı. Proje geçmişi sitenin blogunda.
+- DeviceHawk açık kaynak mı? — Projenin kamusal kaydı blog yazısı ve bu sayfadır. DeviceHawk test sırasında özel dağıtılır; emekli Bekchi sürümü artık mevcut değil.
+
+
+## Site dilleri
+
+- English: https://mehmet.akcin.net/ | https://mehmet.akcin.net/llms.txt | https://mehmet.akcin.net/llms-full.txt
+- Türkçe: https://mehmet.akcin.net/tr/ | https://mehmet.akcin.net/tr/llms.txt | https://mehmet.akcin.net/tr/llms-full.txt
+- Español: https://mehmet.akcin.net/es/ | https://mehmet.akcin.net/es/llms.txt | https://mehmet.akcin.net/es/llms-full.txt
+- Português: https://mehmet.akcin.net/pt/ | https://mehmet.akcin.net/pt/llms.txt | https://mehmet.akcin.net/pt/llms-full.txt
+
+## Teknik konular
+
+- [DNS ve DNSSEC](https://mehmet.akcin.net/tr/topics/dns/): DNS’in nasıl çalıştığı, kök anahtarının nasıl yönetildiği ve DNSSEC ile yetkili ve özyinelemeli servislerin nasıl çalıştırıldığı.
+- [BGP, yönlendirme ve bağlantı](https://mehmet.akcin.net/tr/topics/bgp/): BGP yollarını, RPKI doğrulamasını, traceroute kanıtlarını ve anycast’i inceleyin. Mühendislik notlarını okuyun, araçları deneyin.
+- [Kuantum sonrası kriptografi ve güvenlik](https://mehmet.akcin.net/tr/topics/post-quantum/): Kuantum sonrası hazırlığı, hibrit anahtar değişiminin sınırlarını ve internet altyapısını korumaya yönelik pratik adımları öğrenin.
+- [Latin Amerika internet altyapısı](https://mehmet.akcin.net/tr/topics/latin-america/): Latin Amerika’daki denizaltı kablolarını, veri merkezlerini, internet değişim noktalarını ve talebin coğrafyasını keşfedin.
+- [Yapay zekâ altyapısı ve mühendislik](https://mehmet.akcin.net/tr/topics/ai-infrastructure/): Yerel yapay zekâ donanımını, çıkarımın ağları ve veri merkezlerini nasıl değiştirdiğini ve mühendislik sorumluluğunu inceleyin.
+- [Etkileşimli Juniper MX480 kasası (İngilizce)](https://mehmet.akcin.net/mx480/): Etkileşimli kasa görselleştirmesinde ağ kartlarını, güç kaynaklarını ve yönlendirme motorlarını inceleyin.
+
+## Yazılar
+
+- [SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi](https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/) (2026-12-29; Markdown: https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/index.md): SSH neden 22 numaralı portu kullanıyor? SSH, HTTP, BGP ve internetin diğer bilinen protokollerinin port numaralarının ardındaki hikâyeler.
+  English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Español https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
+- [Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez.](https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/) (2026-12-28; Markdown: https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/index.md): Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.
+  English https://mehmet.akcin.net/blog/ai-engineering-accountability/; Español https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/; Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
+- [İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel](https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/) (2026-12-28; Markdown: https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/index.md): İstanbul doğumlu Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık ve tatlı için 10 mekân ve tek otel tavsiyesi.
+  English https://mehmet.akcin.net/blog/istanbul-local-guide/; Español https://mehmet.akcin.net/es/blog/guia-local-estambul/; Português https://mehmet.akcin.net/pt/blog/guia-local-istambul/
+- [Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri](https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/) (2026-12-20; Markdown: https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/index.md): GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.
+  English https://mehmet.akcin.net/blog/my-favorite-claude-skills/; Español https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/; Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
+- [Yapay zekâ 10 kat hızlanırsa internete ne olur?](https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/index.md): Elad Gil’in 2027 öngörüleri beni fiber güzergâhları, enerji, çıkarımın nerede yapılacağı ve sitenize hiç uğramayacak müşteriler üzerine düşündürdü.
+  English https://mehmet.akcin.net/blog/ai-10x-internet/; Español https://mehmet.akcin.net/es/blog/ia-10x-internet/; Português https://mehmet.akcin.net/pt/blog/ia-10x-internet/
+- [Derbent: Kanıtını Gösteren Bir BGP Check-up’ı](https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/) (2026-12-13; Markdown: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/index.md): Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.
+  English https://mehmet.akcin.net/blog/derbent-bgp-checkup/; Español https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/; Português https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
+- [Nabız: Sunucunun Nabzını Tutmak](https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/) (2026-12-13; Markdown: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/index.md): Nabız, açık kaynak Linux sağlık bekçisidir. Salt okunur kontroller, uyarılar, disk doluluk tahmini ve harici heartbeat hakkında bilgi edinin.
+  English https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/; Español https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/; Português https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/
+- [Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?](https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/index.md): 128 GB belleğe sahip iki bilgisayarda beş yerel dil modeli. Evde hangisini kurardım, kod yazarken hangisini seçerdim?
+  English https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/; Español https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/; Português https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/
+- [DNS kök anahtarını ürettiğimiz gün](https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/index.md): 2010’da DNS kök bölgesinin ilk KSK’sını ürettiğimiz töreni yönettim. O günün görüntüleri, tören metni ve işlem kayıtları.
+  English https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/; Español https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/; Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
+- [DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu](https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/index.md): DEHA ücretsiz bir mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.
+  English https://mehmet.akcin.net/blog/deha-logic-game-for-kids/; Español https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/; Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
+- [Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu](https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/index.md): Kalkan Linux ve BSD için açık kaynak sıkılaştırma aracıdır: SSH ve güvenlik duvarı denetimi, incelenebilir plan ve yedekli konsol değişiklikleri.
+  English https://mehmet.akcin.net/blog/kalkan-server-hardening/; Español https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/; Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
+- [piri: Infrapedia Geri Döndü, Bu Kez Tersinden Kurgulanarak](https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/) (2026-12-12; Markdown: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/index.md): piri, 715 denizaltı kablosu, 5.305 veri merkezi, 1.167 internet değişim noktası ve Afrika’daki 144 karasal fiber ağı için açık bir haritadır.
+  English https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/; Español https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/; Português https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
+- [Bekchi’den DeviceHawk’a](https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/) (2026-12-11; Markdown: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/index.md): Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
+  English https://mehmet.akcin.net/blog/bekchi-home-network-security/; Español https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/; Português https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
+- [Latin Amerika'nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?](https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/) (2026-12-11; Markdown: https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/index.md): Latin Amerika'nın denizaltı kabloları ve 665 veri merkezinin haritası: São Paulo, Fortaleza, Pasifik kıyısı, Karayipler ve 2031'e kadar kapasite görünümü.
+  English https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/; Español https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/; Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/
+- [Hekim: Her Linux Sunucusuna Günlük Vizite](https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/) (2026-12-10; Markdown: https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/index.md): Hekim, Linux sunucuları kritik CVE’lere karşı güncel tutar: cve.now ve CISA KEV, apt/dnf/zypper/apk/pacman, yama ya da sadece bildirim, MOTD, e-posta ve SNMP.
+  English https://mehmet.akcin.net/blog/hekim-linux-security-patching/; Español https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/; Português https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/
+- [Her Hafta Kullandığım 5 Yapay Zekâ Skill’i](https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/) (2026-12-08; Markdown: https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/index.md): En sık kullandığım beş yapay zekâ becerisi: danışma kurulu, ilk prensipler, humanizer, tarayıcı asistanı ve skill oluşturucu.
+  English https://mehmet.akcin.net/blog/ai-skills-i-use/; Español https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/; Português https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/
+- [NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.](https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/) (2026-12-03; Markdown: https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/index.md): NSA, kuantum sonrası kriptografiye hemen geçilmesini istiyor. Altı adım sade bir dille, bu hafta neyin değiştiği ve ekibiniz için 30 günlük plan.
+  English https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/; Español https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/; Português https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/
+
+
+---
+
+# SSH neden 22 numaralı portta? İnternetin port numaralarının hikâyesi
+
+SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.
+
+Yazan: Mehmet Akcin, 29 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/
+
+Temmuz 1995’te Finlandiyalı programcı Tatu Ylonen’in bir numaraya ihtiyacı vardı. Telnet ile FTP’nin yerini alacak bir program yazmıştı ve yayımlamak üzereydi. Telnet 23 numaralı portu, FTP ise 21’i kullanıyordu. IANA’ya bir e-posta yazıp 22’yi istedi.
+
+E-postaların saatlerine bakılırsa yanıt 14 saatten kısa sürede geldi. Ne komisyon vardı ne de başvuru ücreti. Joyce Reynolds, 22’nin artık onun olduğunu yazdı.
+
+IP adresi paketi doğru makineye götürür. Port numarası da o makineye paketi hangi programa vereceğini söyler. Bu numaraları her hafta güvenlik duvarlarına yazıyoruz ama kimin seçtiğini pek sormuyoruz. Ben de eski listelere dönüp baktım. Bazılarının hikâyesi çok güzel. Bazılarının nedenini ise kimse yazmamış, onları da açıkça söyleyeceğim.
+
+## Önce bir "çar" vardı
+
+Mayıs 1972’de UCLA’de çalışan Jon Postel, bugünkü portların atası olan soket numaraları için birinin resmî bir liste tutmasını önerdi. Bu işi yapacak kişiye "çar" dedi ve iki kelimeyle gönüllü oldu: "me ?" Yani "ben mi?"
+
+Aralık ayında yayımlanan liste onu "soket numaralarının çarı" diye anıyordu. Telnet 1, dosya aktarımı 3, uzaktan iş gönderme 5, echo 7, discard 9 numaradaydı.
+
+Hepsi tek sayı, fark ettiniz mi? İlk ARPANET’te bağlantılar tek yönlüydü. Karşılıklı konuşmak için yan yana iki numara gerekiyordu. TCP iki yönde de çalıştığı için ikinci numaraya gerek kalmadı ama boşluklar listede durdu.
+
+## 21: FTP
+
+FTP işe 3 numarada başladı. Protokol yeniden tasarlanınca iki sürümün bir süre birlikte yaşaması gerekti, yenisine ayrı bir numara verildi. 1977 tarihli listede "Eski Dosya Aktarımı" 3’te, "Yeni Dosya Aktarımı" 21’de görünüyor. Eskisi kullanımdan kalktı, yenisini de kimse geri taşımadı.
+
+## 23: Telnet
+
+Telnet’in hikâyesi de aynı. "Eski Telnet" listenin ilk numarası olan 1’deydi, "Yeni Telnet" 23’e yerleşti. İnternetin en eski oturum açma protokolü neden en küçük numarada değil diye merak ettiyseniz, bir zamanlar öyleydi.
+
+## 25: E-posta
+
+E-postanın ilk portu 25 değildi. 1980’de Mail Transfer Protocol’e 57 numara verilmişti. Postel bir yıl sonra onun daha sade hâli olan SMTP’yi 25 numaralı portla yayımladı. O numara da ikinci eldi. 1977’de Distributed Programming System adlı başka bir işe ayrılmıştı.
+
+1983’e gelindiğinde 57, "özel terminal erişimi" için listelenmişti. E-posta o günden beri 25’te.
+
+## 53: DNS
+
+En çok vakit geçirdiğim port bu. Ekim 1983 listesinde 53’ün karşısında Domain Name Server yazıyor. Paul Mockapetris’in DNS belgesi ise Kasım 1983 tarihli. Yani port, protokolden bir ay önce basılmış.
+
+42’de daha eski bir isim servisi vardı. DNS’e neden 53 verildiğini anlatan bir not bulamadım.
+
+## 123: Saat
+
+1983’te 109 ile 123 arası boştu, daha basit bir saat servisi de 37’yi kullanıyordu. David Mills iki yıl sonra NTP’yi 123 numarayla yayımladı.
+
+İngiltere’de saati öğrenmek için telefonda 123 çevrilir. Keşke nedeni bu olsaydı ama Mills’in böyle bir şey söylediğine rastlamadım.
+
+## 110 ve 143: Gelen kutusu
+
+POP2’nin portu 109’du. Marshall Rose 1988’de POP3’ü yazınca bir yandaki kapıya, 110’a yerleşti. IMAP de 1990 listesinde 143’te. Doksanlarda e-posta programı kurduysanız ikisini de hâlâ ezbere biliyor olabilirsiniz.
+
+## 179: BGP
+
+1989’da Cisco’dan Kirk Lougheed ve Len Bosack, IBM’den Yakov Rekhter ile bir IETF toplantısının kafeteryasında oturdu. Bir öğleden sonra yeni bir yönlendirme protokolünü peçetelere çizdiler. Peçeteler çöpe gitti ama Cisco fotokopilerini sakladı.
+
+Belge o yılın haziranında TCP 179 portuyla çıktı. Kâğıt olarak ne kullandıklarını biliyoruz, neden 179 aldıklarını bilmiyoruz. İnterneti oluşturan ağlar, nerelere ulaşabildiklerini birbirlerine hâlâ bu port üzerinden anlatıyor.
+
+## 80: Web
+
+Web’in ilk portu 2784’tü. Jeremy Keith’in anlattığına göre bu, Tim Berners-Lee’nin anne ve babasının telefon numarasının son dört hanesiydi. CERN’deki eski kodda, 80’den yanıt gelmezse eski portu denemesini söyleyen bir satır bile duruyordu.
+
+Peki neden 80? Mart 1990 listesinde 79 Finger’ın, 81 bir isim sunucusunun. 80 ise listede hiç yok. Boştu, üstelik başkasının anne babasının telefonundan daha kolay akılda kalıyor.
+
+## 443: Güvenli web
+
+HTTPS, Ekim 1994 listesinde Kipp Hickman adıyla ve mcom.com uzantılı bir adresle karşımıza çıkıyor. Bu, sonradan Netscape olarak tanıdığımız Mosaic Communications’dı. Hickman orada SSL üzerinde çalışıyordu.
+
+Yaygın tahmin, 443’ün sıradaki boş numara olduğu yönünde. Bunu doğrulayamadım. Bugün tarayıcınız bu sayfayı büyük olasılıkla o port üzerinden açtı.
+
+## 22: SSH
+
+Tatu’ya dönelim. Beta sürümünde zaten 22’yi kullanıyordu. Numara boştu ve yerini almak istediği iki protokolün tam ortasındaydı. Böyle bir numaranın yazılıma biraz itibar kazandıracağını da düşünmüştü.
+
+Postel’e yazmaktan çekindiğini de itiraf ediyor. Karşısında internetin temel RFC’lerinin arkasındaki isim vardı. Yine de e-postayı gönderdi. İki gün sonra SSH 1.0 yayındaydı.
+
+## 465 ve 587: Geri dönen port
+
+465, doksanlarda şifreli e-posta için kaydedildi. Sonra kayıt iptal edildi ve numara, Cisco’nun ilgisiz bir protokolüne verildi. Herkesin 587’ye bağlanıp şifrelemeyi sonradan başlatması bekleniyordu.
+
+Pek çok e-posta yazılımı buna uymadı, 465’i kullanmaya devam etti. IETF 2018’de durumu kabullendi. RFC 8314 ile 465 yeniden resmî oldu. Belge, aynı numaranın iki işe kayıtlı olmasını "siğil" diye niteliyor.
+
+## 666: Doom
+
+IANA’nın resmî kaydında 666’yı ararsanız "doom Id Software" yazısını görürsünüz. Aynı numarada mdqs adlı daha eski bir servis de var. Kayıtta neden belirtilmemiş. Bence gerek de yok.
+
+## 8080: Yedek
+
+Unix’te 1024’ün altındaki portlar sistem yöneticisine ayrılmıştı. Root yetkisi olmadan bir web sunucusu denemek isterseniz daha büyük bir numara gerekiyordu. CERN’in sunucu kılavuzu aralarında 8080’in ve eski 2784’ün de olduğu birkaç numara öneriyordu. 8080, yan yana yazılmış iki 80 gibi. Akılda kalan da o oldu.
+
+## 5353: Evinizin DNS’i
+
+Dizüstü bilgisayarınız hiçbir ayar yapmadan yazıcıyı buluyorsa çoğu zaman 5353 üzerinden multicast DNS kullanıyordur. Yani iki kere 53. İkisi de Apple’da çalışan yazarlar neden 53’ü kullanmadıklarını anlatmış. Bazı VPN yazılımları 53 numaralı portun bütün trafiğini uzaktaki bir sunucuya gönderiyor. Yazıcınız ise orada değil.
+
+## 6379: Redis
+
+Telefon tuşlarında 6379, MERZ diye okunur. İtalyan televizyon yıldızı Alessia Merz’in soyadı. Redis’i yazan Salvatore Sanfilippo, bunun hakaret sanıldığını ama öyle olmadığını anlatmıştı. Bir arkadaşıyla birlikte Merz’in televizyonda sorulara verdiği rahat yanıtları seviyorlarmış. Bu hâli onlara keyif için kod yazmayı hatırlatıyormuş.
+
+## Kendiniz bakın
+
+Sonraki yıllarda IANA’yı yürüten ICANN’de çalıştım, bu listeleri o yüzden ayrı severim. Bu liste yıllarca iki kişiye emanetti. Jon Postel ile Joyce Reynolds, gelen e-postalara yanıt veriyordu.
+
+Mac ya da Linux kullanıyorsanız terminali açıp less /etc/services yazın. Bu numaraların çoğunu orada bulacaksınız. BGP’nin neden 179, DNS’in neden 53 aldığını biliyorsanız ve yazılı bir kaynak gösterebiliyorsanız lütfen bana iletin. Buraya eklerim.
+
+Önceki numaraları neydi?
+21 · FTP
+3’ten taşındı
+
+23 · Telnet
+1’den taşındı
+
+25 · SMTP
+E-postanın önceki protokolü 57’deydi
+
+80 · HTTP
+Web 2784’te başladı
+
+110 · POP3
+POP2’nin (109) kapı komşusu
+
+465 · Güvenli e-posta
+Verildi, iptal edildi, yeniden resmî oldu
+
+## Kaynaklar
+
+- RFC 349 · Proposed Standard Socket Numbers · 1972: https://www.rfc-editor.org/rfc/rfc349.txt
+- RFC 433 · Socket Number List · 1972: https://datatracker.ietf.org/doc/rfc433/
+- RFC 739 · Assigned Numbers · 1977: https://www.rfc-editor.org/rfc/rfc739.txt
+- J. B. Crawford · NCP, FTP: https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html
+- RFC 772 · Mail Transfer Protocol · 1980: https://www.rfc-editor.org/rfc/rfc772.txt
+- RFC 788 · SMTP · 1981: https://www.rfc-editor.org/rfc/rfc788.txt
+- RFC 870 · Assigned Numbers · 1983: https://www.rfc-editor.org/rfc/rfc870.txt
+- RFC 883 · Domain Names · 1983: https://www.rfc-editor.org/rfc/rfc883.txt
+- RFC 958 · NTP · 1985: https://www.rfc-editor.org/rfc/rfc958.txt
+- RFC 1081 · POP3 · 1988: https://www.rfc-editor.org/rfc/rfc1081.html
+- RFC 1060 · Assigned Numbers · 1990: https://www.rfc-editor.org/rfc/rfc1060.txt
+- Cisco · The Two-Napkin Protocol: https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html
+- RFC 1105 · BGP · 1989: https://datatracker.ietf.org/doc/html/rfc1105/
+- Jeremy Keith · 2784: https://adactio.medium.com/2f2e2224eace
+- RFC 1700 · Assigned Numbers · 1994: https://www.rfc-editor.org/rfc/rfc1700.txt
+- Tatu Ylonen · SSH Port: https://ssh.com/ssh/port
+- RFC 8314 · 465, 587 · 2018: https://www.rfc-editor.org/rfc/rfc8314.html
+- IANA · 666: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666
+- W3C · CERN httpd · Privileged Ports: https://www.w3.org/Daemon/User/Installation/PrivilegedPorts
+- RFC 6762 · Multicast DNS · 2013: https://www.rfc-editor.org/rfc/rfc6762.txt
+- Salvatore Sanfilippo (antirez) · Hacker News · MERZ: https://news.ycombinator.com/item?id=35893871
+
+
+---
+
+# Yapay zekâ kod yazabilir. Sonuçların sorumluluğunu üstlenemez.
+
+Gerçek bir yönlendirme testinin yapay zekâ çağında mühendislik muhakemesi, kanıt ve sorumluluk hakkında öğrettikleri.
+
+Yazan: Mehmet Akcin, 28 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/
+
+Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Kod yazmak artık işin yavaş kısmı değil. Yavaş olan, neyi kabul edeceğine karar vermek.
+
+Kariyerime mühendis olarak başladım, daha sonra CEO oldum. Yeniden yazılım geliştirmeye daha fazla zaman ayırmak bana yıllar önce öğrendiğim bir şeyi hatırlattı: İnternet, yazdığınız kodun ne kadar etkileyici göründüğüyle ilgilenmez. Bir şeyler ters gittiğinde çalışıp çalışmadığıyla ilgilenir.
+
+## On beş pull request ve daha ilginç bir test
+
+Yakın zamanda yapay zekâ destekli bir bakım çalışmasında GitHub hesabımdaki, fork’lar da dâhil olmak üzere, 44 deponun envanterini çıkardık. Güvenlik ve dayanıklılığı artırmaya yönelik 15 pull request birleştirildi. Bu sayı yapılan değişikliklerin sayısıdır; ayrı ayrı tespit edilmiş güvenlik açıklarının sayısı veya tüm depoların artık güvenli olduğu iddiası değildir.
+
+En ilginç çalışmalardan biri, açık kaynak yönlendirme yazılımım Sancak için ayrı bir birlikte çalışabilirlik testiydi. Bir fonksiyonun beklenen değeri döndürdüğünü gösteren birim testinden fazlasını istiyordum. Gerçek bir BIRD yönlendiricisinin kimlik doğrulamalı IPv6 BGP oturumu kurmasını, duyurulan prefix ve next hop bilgisini öğrenmesini, BGP hold timer dolmadan BFD aracılığıyla arızayı algılamasını görmek istiyordum. Ardından oturumun yeniden kurulmasını.
+
+İlk laboratuvar testi başarısız oldu. Beklenen arıza algılama kaydı, kontrol için ayrılan sürenin tam sonunda ortaya çıktı. Kontrol süresini hold timer’ın oldukça altında kalacak şekilde düzelttik ve arıza ile toparlanma testinin tamamını tekrar çalıştırdık. İzole BIRD laboratuvarı, Go testleri, race kontrolleri, vet ve bağımlılık denetimi pull request birleştirilmeden önce başarılı oldu. Bu çalışma, üretim yönlendirme sistemlerinde değil, geçici bir CI ortamında gerçekleştirildi.
+
+Gerçekten önemli davranışı sınamayan yüz başarılı birim testindense böyle bir örneği daha değerli buluyorum.
+
+## Yapay zekâ destekli mühendislikten beklentim
+
+Bir değişikliği kabul etmeden önce giderek daha sık sorduğum dört soru var:
+
+- Neyi düzeltiyoruz? Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımlayın.
+
+- Ne bozulabilir? Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anlayın. Problemi çözen en küçük düzeltmeyi yapın.
+
+- Çalıştığını nereden biliyoruz? Birleştirilecek sürümün test kanıtlarına bakın. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sınayın.
+
+- Sonuçların sorumluluğu kime ait? Projenin katkı kurallarına uyun, gerektiğinde yapay zekâ desteğini belirtin ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır olun.
+
+Bazen doğru sonuç, değişikliği birleştirmemektir. Bir bağımlılık için yayımlanmış düzeltme yoksa veya önemli bir platform testi tamamlanmadıysa, işi bitmiş gibi göstermektense pull request’i açık tutmayı tercih ederim. CI testlerinin yeşil olması tek başına üretime hazır olunduğunun belgesi değildir.
+
+## Mühendislikten liderliğe
+
+Bunun şirket yönetimi için de geçerli olduğunu düşünüyorum. Yapay zekâ bir teklif, analiz, sistem değişikliği veya karar notu hazırlamanın maliyetini azaltıyor. Ancak varsayımları anlamak, kanıtları sorgulamak ve sorumluluğu netleştirmek hâlâ gerekiyor.
+
+Bir altyapı şirketinde yanlış kararın bedeli çoğu zaman başka bir yerde ortaya çıkar: bağlantı kuramayan bir müşteri, sabahın üçünde görev başında olan bir mühendis veya olması gerekenden daha geç toparlanan bir ağ.
+
+Yapay zekâyı bizi daha iyi hâle getirdiği her yerde güçlü biçimde kullanmak istiyorum. Ama sistemlerin sorumluluğunu taşıyan insanların düşünmeye daha az değil, daha fazla zamanı olsun istiyorum.
+
+2027’de faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara güvenen insanların güvenini hak etmek istiyorum.
+
+Bir değişikliği kabul etmeden önce dört soru
+Problem
+Neyi düzeltiyoruz?
+
+Risk
+Ne bozulabilir?
+
+Kanıt
+Çalıştığını nereden biliyoruz?
+
+Sorumluluk
+Sonuçların sorumluluğu kime ait?
+
+## Kaynaklar
+
+- Sancak: https://github.com/mhmtkcn/sancak
+- BIRD interoperability lab and CI evidence: https://github.com/mhmtkcn/sancak/pull/12
+
+
+---
+
+# İstanbul Yeme İçme Rehberi: En Sevdiğim 10 Mekân ve Bir Otel
+
+İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.
+
+Yazan: Mehmet Akcin, 28 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/
+
+Daha yeni Türkiye’deydim ve bu kez alışılmış yazılarımdan biraz farklı bir şey paylaşmak istedim. İstanbul’da doğdum, büyüdüm. Artık Miami’de yaşıyorum ama İstanbul benim için hâlâ başka hiçbir şehrin olamayacağı şekilde evim. Her dönüşümde en güzel deneyimlerin her zaman en pahalı olmadığını, en iyi yemeklerin de mutlaka en iyi manzaralı yerlerde bulunmadığını hatırlıyorum.
+
+Arkadaşlarım İstanbul’a geldiklerinde sık sık nerede yemek yemeleri gerektiğini soruyor. Her kategoride tek bir yer olmak üzere on kişisel yemek tavsiyem ve ardından tercih edeceğim tek otel var. İstanbul’da her bütçeye uygun harika lezzetler bulunuyor; arkadaşlarımı göndereceğim adresler bunlar.
+
+İstanbul’da 10 lezzet durağı
+
+- En iyi döner: Bayramoğlu Döner · Google Maps
+
+- En iyi mantı: Sinop Mantı · Google Maps
+
+- Ailece en iyi kebap: Günaydın Kebap Etiler · Google Maps
+
+- En iyi Karadeniz pidesi: Haçapuri Karadeniz Pidesi · Google Maps
+
+- En iyi cağ kebabı: Şehzade Cağ Kebap · Google Maps
+
+- En iyi balık: Balıkçı Kahraman · Google Maps
+
+- En iyi simit: Tarihi Karagümrük Simit Fırını · Google Maps
+
+- En iyi ciğer: Ciğerci Bahattin Levent · Google Maps
+
+- En iyi köfte: Tarihi Merkezefendi Köftecisi · Google Maps
+
+- En iyi tatlı ve pasta: Pelit Pastanesi Etiler · Google Maps
+
+## 1. En iyi döner: Bayramoğlu Döner
+
+Kavacık, Beykoz
+
+Ne sipariş etmeli? Yaprak döner, taze tandır lavaşı, ayran ve sütlaç.
+
+Sadece bu öğle yemeği için Kavacık’a gitmeye değer. İncecik döner, çıtır kenarlar, taze ekmek ve ayran: fazla söze gerek yok. Öğle kalabalığından önce gidin.
+
+Google Maps Resmî site / fotoğraflar
+
+## 2. En iyi mantı: Sinop Mantı
+
+Çiftehavuzlar, Kadıköy
+
+Ne sipariş etmeli? Karışık Sinop mantısı: cevizli, yoğurtlu ve tereyağlı.
+
+Benim tercihim Bağdat Caddesi’ndeki Çiftehavuzlar şubesi. Cevizli ve yoğurtlu karışık mantı benim siparişim olurdu. Karadeniz mutfağının vazgeçilmezlerinden.
+
+Google Maps Resmî site / fotoğraflar
+
+## 3. Ailece en iyi kebap: Günaydın Kebap Etiler
+
+Etiler, Beşiktaş
+
+Ne sipariş etmeli? Adana kebabı; ortaya lahmacun ve içli köfte.
+
+Ailede her neslin keyif alabileceği bir sofra. Ailece güzel bir Türk kebap yemeği için Etiler şubesini tercih ederim.
+
+Google Maps Resmî site / fotoğraflar
+
+## 4. En iyi Karadeniz pidesi: Haçapuri Karadeniz Pidesi
+
+Hasanpaşa, Kadıköy
+
+Ne sipariş etmeli? Yuvarlak peynirli yumurtalı pide.
+
+Karadeniz pidesi için tercihim burası. Pide sıcakken çıtır kenarlarından koparıp peynir ve yumurtaya banın.
+
+Google Maps Resmî site / fotoğraflar
+
+## 5. En iyi cağ kebabı: Şehzade Cağ Kebap
+
+Hocapaşa, Sirkeci
+
+Ne sipariş etmeli? Erzurum usulü kuzu cağ kebabı, lavaş ve soğan.
+
+Erzurum usulü cağ kebabı dönerden ve Adana kebabından farklıdır: kuzu eti yatay şişte pişirilip cağlara kesilir. Cağları ocaktan sıcak geldikçe yiyin.
+
+Google Maps Resmî site / fotoğraflar
+
+## 6. En iyi balık: Balıkçı Kahraman
+
+Rumeli Kavağı, Sarıyer
+
+Ne sipariş etmeli? Tandırda kalkan, yanında domates salatası.
+
+Uzun bir balık öğle yemeği için tavsiyem burası. Mevsimindeyse kalkan sipariş edin; önceden rezervasyon yaptırmayı unutmayın.
+
+Google Maps Resmî site / fotoğraflar
+
+## 7. En iyi simit: Tarihi Karagümrük Simit Fırını
+
+Karagümrük, Fatih
+
+Ne sipariş etmeli? Taş fırından sıcak simit, yanında Türk çayı.
+
+Gerçek İstanbul simidi için bu geleneksel mahalle fırınını tavsiye ediyorum. Fırından yeni çıkmış çıtır simit ve bir bardak çay alın.
+
+Google Maps
+
+## 8. En iyi ciğer: Ciğerci Bahattin Levent
+
+Levent, Beşiktaş
+
+Ne sipariş etmeli? Kuzu ciğer şiş, lavaş, yeşillik ve soğan.
+
+Benim tercihim özellikle Büyükdere Caddesi’nde, metro girişinin yanındaki Levent şubesi. Sıcak ciğer şişi bol yeşillik ve soğanla yiyin.
+
+Google Maps
+
+## 9. En iyi köfte: Tarihi Merkezefendi Köftecisi
+
+Merkezefendi, Zeytinburnu
+
+Ne sipariş etmeli? Izgara Merkezefendi köftesi, piyaz ve ayran.
+
+Benim için köfte, piyaz ve ayran üçlüsüyle anlam kazanıyor. Böyle sade ve doyurucu bir öğle yemeği için bu adresi öneriyorum.
+
+Google Maps Resmî site / fotoğraflar
+
+## 10. En iyi tatlı ve pasta: Pelit Pastanesi Etiler
+
+Etiler, Beşiktaş
+
+Ne sipariş etmeli? Roz Çilekli yaş pasta, çay veya kahveyle.
+
+Tatlı ve pasta için tercihim Pelit. Klasik çilekli yaş pastayı çay veya kahveyle deneyin.
+
+Google Maps Resmî site / fotoğraflar
+
+## En iyi lüks otel: Four Seasons Hotel Istanbul at the Bosphorus
+
+Beşiktaş, Boğaz kıyısı
+
+İstanbul’da tek bir lüks otel tavsiye edecek olsam Boğaz kıyısındaki konumu ve klasik misafirperverliği nedeniyle Four Seasons Bosphorus’u seçerdim. Mümkünse Boğaz manzaralı oda ayırtın.
+
+Google Maps Otelin resmî sitesi
+
+
+
+
+---
+
+# Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri
+
+GPU kümesi için şehir seçerken de bir siteyi yayına hazırlarken de Claude’da kullanmak isteyeceğim beş skill var.
+
+Yazan: Mehmet Akcin, 20 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/
+
+Birçoğunuz gibi ben de Claude, ChatGPT, Gemini ve Grok arasında gidip geliyorum. Bazen aynı gün içinde birkaç kez. Dördünü de severek kullanıyorum. Birkaç haftada bir öyle bir yenilik geliyor ki çalışma şeklimi tekrar düşünüyorum.
+
+Hangisi en iyi diye düşünmeyi bıraktım. Artık her birinden nasıl daha iyi yararlanabileceğimi merak ediyorum.
+
+Bu ayın başında Her Hafta Kullandığım 5 Yapay Zekâ Skill’i hakkında yazdım. Şimdi de her platform için favorilerimi paylaşmak istiyorum. Claude ile başlayayım.
+
+## 1. Skill Creator
+
+Tek bir skill yükleyecekseniz buradan başlayın.
+
+Bir yapay zekâ asistanına aynı şeyi üçüncü kez anlatırken kendime soruyorum. Bunu bir kez yazıp saklasam? Bir iş teklifini nasıl değerlendiririm, kod incelemesinde nelere bakılmasını isterim, hatta e-postalarımı nasıl yazarım?
+
+Skill Creator bu talimatları tekrar kullanabileceğim bir hale getiriyor. Yirmi yılı aşkın mühendislik hayatımdan sonra kendi beynimin dokümantasyonunu yazıyor olmak biraz komiğime gidiyor.
+
+## 2. Kendi danışma kurulum
+
+Bunu kendim için hazırladım. Şirket yönetirken insan bazen yalnız kalıyor. Çevrenizdekilerin farklı düşünmek için çok iyi nedenleri olabilir. Karar vermeden önce hepsini duyma fırsatı her zaman olmuyor.
+
+Bu yüzden altı sanal danışmana ayrı görevler verdim.
+
+- Benjamin Graham finansal varsayımlarımı sorguluyor.
+
+- Mimar Sinan mühendislik sınırlarını inceliyor.
+
+- San Martín büyüme fırsatlarını arıyor.
+
+- Inca Garcilaso müşterinin gözünden bakıyor.
+
+- Juscelino Kubitschek bunu nasıl hayata geçireceğimizi soruyor.
+
+- Santander insanları, kültürü ve güveni düşünüyor.
+
+Farklı dönemlerden, disiplinlerden ve coğrafyalardan isimleri bilerek seçtim. Kendi aralarında anlaşamıyorlar. Bazen de hepsi birden bana karşı çıkıyor. Genellikle en ilginç sohbetler bunlar oluyor.
+
+## 3. İlk ilkelerden düşünmek
+
+Ağlar, veri merkezleri ve son zamanlarda yapay zekâ çıkarımı üzerine çok düşünüyorum. Altyapı tartışmalarının hemen hepsinde yıllar önce birinin yaptığı, diğerlerinin de devraldığı varsayımlar var.
+
+Latin Amerika’daki bir sonraki GPU kümemizi nereye kuralım?
+Şehirleri konuşmadan önce talebin nereden geldiğini, kaç milisaniyenin gerçekten fark yarattığını, ne kadar elektrik gücü bulunduğunu, bağlantı maliyetini ve kapasitenin parasını kimin ödeyeceğini bilmek istiyorum.
+
+Bu skill bildiklerimle inandıklarımı ayırmamı sağlıyor. En sevdiğim talimatlardan biri çok basit.
+
+Bir şeyin gerçekleştiğine dair kanıt bulamıyorsan bana kanıt bulamadığını söyle. Hiç gerçekleşmediği sonucuna varma.
+
+## 4. Web App Testing
+
+Yeniden yazılıma daha fazla zaman ayırıyorum. Piri ve Menzil gibi projeler üretmeyi ne kadar sevdiğimi hatırlattı. Benim bilgisayarımda kusursuz çalışan bir şeyin başkasında çalışmadığını öğrenmekten ne kadar hoşlanmadığımı da.
+
+Web uygulaması geliştirenlere Anthropic’in Web App Testing skill’ini incelemelerini öneririm. Yerelde çalışan uygulamayı Playwright ile test ediyor. Yayından önce şunlara bakmasını isterdim.
+
+- Küçük ekranda menüler çalışıyor mu?
+
+- API yanıtı 15 saniye gecikirse ne oluyor?
+
+- Uygulama faresiz kullanılabiliyor mu?
+
+- Gösterilecek veri yoksa ekranda ne çıkıyor?
+
+- Tarayıcının geri düğmesi beklendiği gibi çalışıyor mu?
+
+Yapay zekâ yazılım geliştirmeyi epey hızlandırdı. Testleri de aynı ölçüde hızlandırmak istiyorum.
+
+## 5. Website Security Check
+
+Bunu ben geliştirdiğim için biraz taraflıyım.
+
+İnsanların bir öğleden sonra içinde site yapıp yayına aldıklarını görüyorum. Harika bir şey. Aklınıza gelen fikri akşam yemeğinden önce çalışan bir ürüne dönüştürebiliyorsunuz. Peki yayından önce güvenliği kim kontrol ediyor?
+
+Bu soru aklıma takılınca ücretsiz ve açık kaynaklı Website Security Check skill’ini geliştirdim. HTTP güvenlik başlıklarını, çerez ayarlarını, özel sayfaları ve dağıtım sürecini gözden geçirmeye yardımcı oluyor.
+
+Sorunun nasıl giderileceğini, değişikliğin neyi bozabileceğini ve sonucunu nasıl doğrulayacağımızı anlatmasını istedim. Birine sorunu olduğunu söylemek işin kolay kısmı.
+
+Hem Claude hem OpenAI için hazırladım. Başlıkları kontrol eden araç yerel olarak çalışıyor ve API anahtarı gerektirmiyor. Claude için indir (ZIP)
+
+## Herkese bir önerim var
+
+En az bir skill’i kendiniz yazın.
+
+İyi yapmayı öğrenmek için on, belki yirmi yıl harcadığınız bir işi düşünün. Bugün neredeyse hiç düşünmeden yaptığınız bir şeyi. Şimdi tam olarak nasıl yaptığınızı yazmayı deneyin.
+
+Muhtemelen sandığınızdan çok daha fazlasını bildiğinizi ve bazı varsayımlarınıza tekrar bakmanız gerektiğini fark edeceksiniz.
+
+Bir yapay zekâ asistanına nasıl düşündüğümü öğretmek için skill’ler yazmaya başladım. Bu süreçte kendi düşünme şeklim hakkında epey şey öğrendim.
+
+Sırada en sevdiğim ChatGPT skill’leri var. Claude için yazdığınız ve gerçekten her gün kullandığınız bir skill varsa X veya LinkedIn üzerinden duymak isterim.
+
+Claude’a ne sorardım?
+Skill Creator
+Bunu bir skill’e dönüştürebilir miyiz?
+
+Danışma kurulu
+Kim bana karşı çıkardı, neden?
+
+İlk ilkeler
+Hangi varsayım kararımı değiştirir?
+
+Web App Testing
+API 15 saniyede yanıt verirse ne olur?
+
+Website Security Check
+Düzeltmeyi nasıl doğrularım?
+
+## Kaynaklar
+
+- Skill Creator: https://github.com/anthropics/skills/tree/main/skills/skill-creator
+- Web App Testing: https://github.com/anthropics/skills/tree/main/skills/webapp-testing
+- Website Security Check: https://github.com/mhmtkcn/site-launch-check
+
+
+---
+
+# Yapay zekâ 10 kat hızlanırsa internete ne olur?
+
+Bir sonraki müşteri bir yapay zekâ ajanı olursa ağlar ve veri merkezleri nasıl değişir? İnternet altyapısıyla geçen yirmi yılı aşkın sürenin ardından aklımdaki on soru.
+
+Yazan: Mehmet Akcin, 19 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/
+
+Bir veri merkezi projesinin haritasını önüme koyup iki ayrı fiber operatörü olduğunu söyleyin. Genellikle ilk sorum şu olur. “İkisi de aynı köprüden mi geçiyor?”
+
+Elad Gil’in AI 10X acceleration in 2027 yazısını okurken aklıma o köprü geldi. Bir model birkaç haftada gelişebilir. İkinci bir fiber güzergâhı açmak yıllar sürebilir. Elad’ın tahmini gerçeğe biraz olsun yakınsa bu hız farkıyla ne sıklıkta karşılaşacağız?
+
+Yirmi yılı aşkın süredir DNS, anycast, içerik dağıtımı ve küresel ağlarla uğraşıyorum. 2027’ye girerken aklımda on konu var.
+
+## 1. Müşteriler hiç uyumazsa yoğun saatler ne olur?
+
+Bir şehrin trafik grafiğine bakıp orada hayatın nasıl aktığını az çok anlayabiliyorduk. İnsanlar eve gelir, maç izler, oyun oynar, sonra uyurdu.
+
+Şimdi gece boyunca araştırma yapan, kod yazan, API çağıran ve birbirinin işini kontrol eden milyonlarca ajan düşünün. Bazı işler kapasitenin ucuz olduğu saatlere kayabilir. Bazıları da biri varsayılan saati gece yarısı seçtiği için aynı anda başlayabilir.
+
+En çok merak ettiğim, trafiğin zirve yaptığı saatin nasıl değişeceği. Çünkü ağın kapasitesini o saate göre planlıyoruz.
+
+## 2. Çıkarım nerede yapılmalı?
+
+Bir modeli kullanıcılarından binlerce kilometre ötede eğitebilirsiniz. Ama her cümleden sonra biraz fazla bekleyen bir sesli asistanla konuşmayı deneyin. İşlemin nerede yapıldığı bir anda önem kazanıyor.
+
+İçerik dağıtımında benzer bir sorunla karşılaştık. Popüler içeriği kullanıcıya yaklaştırdık. Önbellekteki video biri isteyene kadar diskte bekleyebilir. Çıkarım içinse talep geldiği anda işlem gücü gerekir.
+
+Büyük tesislerle küçük bölgesel merkezlerin birlikte çalışacağını düşünüyorum. GPU’yu kullanıcıya yaklaştırmadan önce bekleme süresinin ne kadarının ağdan, kuyruktan ve modelden kaynaklandığını ölçerim.
+
+## 3. İki operatör aynı noktada devre dışı kalabilir
+
+Köprüye dönelim. Farklı operatörlerden aldığınız iki devrenin kabloları aynı kanaldan geçebilir. Tek bir kazı ikisini de kesebilir. Aralarındaki mesafe yüzlerce kilometre olan iki bina bile aynı fiber hattının bir bölümüne bağımlı olabilir.
+
+Araziyi almadan önce gerçek güzergâhları, denizaltı kablolarının karaya çıktığı noktaları, internet değişim noktalarını, doğrudan trafik alışverişi yapabileceğim ağları ve bir hat kesilirse kalan kapasiteyi görmek isterim.
+
+## 4. Yeni veri merkezi pazarları bizi şaşırtabilir
+
+Elektrik, soğutma, arazi ve tesise enerji vermek için gereken süre, yatırımın nerede anlamlı olduğunu değiştirebilir. Latin Amerika, Orta Doğu, Afrika ve Orta Asya’da fırsatlar görüyorum.
+
+Ucuz elektrik dikkatimi çeker. Ardından elektriğin ne zaman sağlanacağını, tesisi kimin işleteceğini, kuralların ne kadar öngörülebilir olduğunu ve hangi ağların tesise ulaşabildiğini sorarım.
+
+Her ülke küresel yapay zekâ ekonomisinin hangi alanında özellikle iyi olabileceğini düşünmeli.
+
+## 5. Bir sonraki müşteriniz sitenize hiç uğramayabilir
+
+Bir geliştiricinin bir ajandan şunu istediğini düşünün.
+
+Uygulamamı beş ülkede devreye al. Gecikmeyi düşük tut. Bir merkez devre dışı kalırsa hizmet devam etsin. Aylık maliyet 10.000 doların altında kalsın.
+
+Ajan hangi sunucuların müsait olduğunu bulabilir mi? Gecikmeyi karşılaştırıp bant genişliği maliyetini hesaplayabilir ve onaylanan bütçeyle bir sunucu açabilir mi? Sunucuyu kapattığında ücretin de durduğunu doğrulayabilir mi?
+
+Yıllardır sitelerimizi insanların rahatça gezebileceği, arama motorlarının kolayca dizine ekleyebileceği şekilde tasarlıyoruz. Bugün bir ajana dokümantasyonu verip nerede takıldığını izlerdim.
+
+## 6. Kesintinin ilk dakikalarından başlardım
+
+Tek bir fiber kesintisi yüzlerce alarma, rota değişikliğine ve müşteri bildirimine yol açabilir. İyi bir asistan olayları zaman sırasına koyup etkilenen rotaları geçmiş vakalarla karşılaştırabilir ve en olası açıklamanın dayanaklarını mühendise gösterebilir.
+
+Önce çözdüğümüz olaylarla denerdim. Son raporu gizler, yalnızca ilk dakikalarda elimizdeki bilgileri verirdim. Nedeni ne sıklıkta doğru buluyor? Daha önemlisi, yanıldığında ne kadar ikna edici konuşuyor?
+
+Canlı bir ağda değişiklik yapmasına izin vermeden önce bu soruların yanıtını isterdim.
+
+## 7. Ajana kim yetki verdi?
+
+Yazılım üretme hızımız, onu inceleme ve bakımını yapma hızımızı geçebiliyor. Ajanlar, gece üçte telefonu çalan mühendisin işine yeni sorular ekliyor.
+
+Bir rota değiştiyse işlemi hangi kimliğin yaptığını, kimin yetki verdiğini, kararda hangi bilgilerin kullanıldığını ve erişimi nasıl iptal edeceğimi bilmek isterim. Olayı sonradan adım adım inceleyebileceğim bir kayıt da gerekir.
+
+## 8. Tecrübe sorduğunuz soruları değiştirir
+
+Son zamanlarda kod yazmaya, modelleri denemeye ve açık kaynak projelerine katkıda bulunmaya daha çok vakit ayırıyorum. Mühendisliği ne kadar sevdiğimi unutmuşum.
+
+Yapay zekâ bir öğleden sonra çok sayıda satır yazabilir. Büyük bir yönlendirme sorunu yaşamış mühendis hangi arızayı test edeceğini bilir. Veri merkezi işletmecisi fizibilite raporunda hangi tarihi sorgulayacağını bilir. Girişimci de teknik açıdan etkileyici bir ürünün ticari açıdan berbat olabileceğini bilir.
+
+Önümüzdeki on yılın en ilginç yapay zekâ girişimcilerinden bazıları bugün başka bir sektörde 20 veya 30 yıllık tecrübeye sahip olabilir.
+
+## 9. Yeniden acemi olmaya alışıyorum
+
+Elad’ın bir gözlemi aklımda kaldı. Yapay zekâyı her gün kullananlarla ara sıra deneyenlerin neyin mümkün olduğuna dair fikirleri birbirinden çok farklı olabiliyor.
+
+Bir model bir işi başaramadığında testi saklamak istiyorum. Birkaç ay sonra tekrar deneyebilirim.
+
+2027 planım basit. Her hafta bir şey üretmek, gerçek kullanıcılarla denemek, açık kaynağa katkıda bulunmak, sorunu anlamaya daha çok vakit ayırmak ve işe yaramayan denemeleri daha erken bırakmak.
+
+## 10. Yazılım ve inşaat farklı hızlarda ilerler
+
+Veri merkezi yatırımcısı hâlâ trafo beklerken bir ekip yeni bir model çıkarabilir. Denizaltı kablosu döşemek, iletim hattı kurmak veya büyük bir kampüse enerji vermek yıllar alabilir.
+
+Bence en ilginç mühendislik sorularından bazıları bu zaman farkından doğacak. Hangi işleri başka yere taşıyabiliriz? Bugün nerede boş kapasite var? Önce hangi fiziksel engeli kaldırmaya değer?
+
+## Merakım neden hâlâ canlı?
+
+DNS kök sisteminin anycast ile yaygınlaşmasından içerik dağıtımına ve bulut bilişime kadar her yeni dönemde, birkaç yıl önce yatırımını savunmanın zor olduğu altyapılara ihtiyaç doğduğunu gördüm.
+
+Yapay zekâ için kurduklarımızın bir kısmı atıl kalacak. Bugün gözden kaçırdığımız bazı yerlerde ise tam da ihtiyacımız olan kapasitenin eksikliğini hissedeceğiz.
+
+Bu sektörde yirmi yılı geride bıraktım. Hâlâ sabah erkenden kalkıp kod yazıyor, birkaç ay önce yapamadığım şeyleri deniyorum.
+
+Ve bir yerlerde birinin hâlâ nehri geçmek için ikinci bir yol bulması gerekiyor.
+
+Bu yazıya ilham veren AI 10X acceleration in 2027 makalesi için Elad Gil’e teşekkür ederim.
+
+Yer seçmeden önce soracağım üç soru
+Enerji
+İlk kabinetlere fiilen ne zaman elektrik verilebilir?
+
+Fiber
+İki operatör hangi noktalarda aynı güzergâhı kullanıyor?
+
+Gecikme
+Hedeflediğiniz ağlardaki kullanıcılar yanıt için ne kadar bekliyor?
+
+## Kaynaklar
+
+- Elad Gil, “AI 10X acceleration in 2027”: https://x.com/eladgil/status/2133665154470683001
+
+
+---
+
+# Derbent: Kanıtını Gösteren Bir BGP Check-up’ı
+
+Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, ona hangi yollardan ulaşıldığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.
+
+Yazan: Mehmet Akcin, 13 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/
+
+## Kısaca
+
+- Derbent ücretsiz bir BGP check-up aracı: bgp.akcin.net. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün.
+
+- Puan değil, kanıt gösterir. Her sayı RIPE NCC’nin Routing Information Service verisinden gelir ve yanında kaynağı ile alındığı zaman yazar. Bir kaynak cevap vermezse tahmin yürütmez, bunu açıkça söyler.
+
+- Kuantum sonrasına hazır. Tarayıcınız onunla HTTP/2 ve HTTP/3 üzerinden, hibrit X25519 + ML-KEM-768 kullanan TLS 1.3 ile konuşur. Kendi aracım PQ Ready de onu “Hazır” olarak değerlendiriyor.
+
+- Her ağa aynı gözle bakar, EdgeUno’nunki dahil. Kod, BSD lisansıyla açık kaynak.
+
+Ağ işleten herkes her hafta aynı birkaç soruyu sorar. Yeni prefix’im her yerden görünüyor mu, yoksa sadece bazı yerlerden mi? Az önce oluşturduğum ROA duyuruyla gerçekten eşleşiyor mu? Bu ağın komşuları kimler? Yönlendirme kayıtları BGP’nin söylediğiyle aynı şeyi mi söylüyor? Bunların hepsini cevaplayacak veri herkese açık, ama birkaç farklı API’ye dağılmış durumda. Gece ikide ham JSON okumak da pek keyifli değil.
+
+Derbent bu cevapları tek sayfada topluyor.
+
+## Neden bu isim?
+
+Osmanlı’da derbent, ana yollar üzerindeki korunan geçitlere verilen addı. Çevredeki köyler yolun güvenliğini sağlar, geçenleri gözler, karşılığında bazı vergilerden muaf tutulurdu. Her kervan mutlaka bir derbentten geçerdi. BGP rotaları da aynı türden bir yol: internetteki her şey onların üzerinden gider ve birinin, o yolu kimin kullandığına göz kulak olması gerekir.
+
+## Neler gösteriyor?
+
+- Bir ağ (ASN) için: sahibinin kim olduğu, dünyanın kaç IPv4 ve IPv6 prefix’ini gördüğü, RIPE’ın rota toplayıcılarından kaçının onu görebildiği, komşularından bir örneklemin grafiği ve duyurularının yönlendirme kayıtlarına (IRR) yazdıklarıyla tutup tutmadığı.
+
+- Bir IP adresi ya da prefix için: duyurulup duyurulmadığı, hangi ağların onu kaynak olarak duyurduğu ve her kaynak için bir RPKI kontrolü: geçerli, geçersiz ya da bir ROA kapsamında değil.
+
+- Bir prefix için izlediği yollar: Derbent, RIPE toplayıcılarının o prefix’e giderken gördüğü AS yollarından bir örneklem yükleyebilir; yolları gruplar ve her birinin kaç kez görüldüğüne göre sıralar. Böylece toplayıcılarla kaynak ağ arasında hangi ağların durduğunu görürsünüz. Sıralama BGP’nin duyurduğu sıradır; o ağlar arasındaki bir sözleşmeyi göstermez.
+
+- Hızlı kaynak kontrolü: bir ASN ile bir prefix verin, RPKI’nin bu ikiliye izin verip vermediğini söylesin.
+
+0.3 sürümü her raporu sekmelere ayırıyor: genel bakış, ilgili prefix’ler, yollar, yönlendirme güvenliği ve ham kanıtlar. Bir rapordaki herhangi bir ağa ya da prefix’e tıklayıp hemen onu sorgulayabilirsiniz. Son aramalarınız yalnızca kendi tarayıcınızda tutulur ve isterseniz silebilirsiniz. Sayfa Türkçe, İngilizce, İspanyolca ve Portekizce çalışıyor. Üzerindeki her şey JSON olarak da alınabiliyor, yani bir betikten de kullanabilirsiniz.
+
+## Neyi iddia etmiyor?
+
+Yönlendirme araçları tek bir “sağlık puanı” vermeyi sever. Derbent’in böyle bir puanı yok, çünkü dürüstçe hesaplamanın bir yolu yok. Onun yerine verinin ne anlama geldiği konusunda dikkatli davranıyor. RIS verisi canlı bir akış değil, bir anlık görüntü. İki ağın komşu olması kimin kime ödeme yaptığı hakkında bir şey söylemez. RPKI yolun tamamını değil, bir prefix’i kimin duyurmaya yetkili olduğunu kontrol eder. Bu yüzden Derbent hiçbir şeye “hijack” ya da “sızıntı” demez. Cevap vermeyen bir kaynak da asla sıfır olarak değil, “alınamadı” olarak gösterilir.
+
+## Kuantum bilgisayarlara hazır mı?
+
+Önemli olan yerde, evet. Tarayıcınızla Derbent arasındaki her şey, hem HTTP/2 hem HTTP/3’te, hibrit X25519 + ML-KEM-768 anahtar değişimi kullanan TLS 1.3 ile gidiyor. Eski TLS sürümleri kapalı. ML-KEM bilmeyen çok eski bir istemci yine de klasik X25519 ile bağlanabilir, ama güncel tarayıcıların hepsi hibrit olanı kullanır. PQ Ready ona 100 üzerinden 96 veriyor.
+
+Henüz değil: elimde olmayan iki şey. Sertifika, her web sitesinde olduğu gibi hâlâ klasik bir algoritmayla imzalı, çünkü kamu sertifika otoriteleri tarayıcılar için henüz kuantum sonrası sertifika veremiyor. Derbent’ten RIPE sunucularına giden bağlantı da hâlâ klasik anahtar değişimi kullanıyor, çünkü RIPE henüz ML-KEM sunmuyor. Sundukları gün Derbent kendiliğinden ona geçecek. Zaten oradan aldığı her şey herkese açık yönlendirme verisi.
+
+## Neler değişti?
+
+- Düzeltme, 13 Aralık 2026. Çok büyük ağların raporu artık daha eksiksiz yükleniyor. Cloudflare gibi bir ağ için RIPEstat’e yapılan ilk sorgu 15 saniyeyi aşıp 5 MB’tan büyük bir cevap döndürebiliyor ve Derbent eskiden bu noktada vazgeçiyordu. Artık daha uzun bekliyor ve daha büyük cevapları kabul ediyor. RIPEstat yine de zamanında cevap vermezse rapor bunu açıkça söylüyor; bir dakika sonra yeniden denemek genellikle hızlı sonuç veriyor.
+
+- Site güncellemesi, 13 Aralık 2026. Görünüm menüsü artık üst çubukta açıkça görünen bir gündüz/gece düğmesi: her tıklamada Otomatik, Gündüz ve Gece arasında geçiyor. Site artık arama motorlarına ve yapay zekâ asistanlarına ne olduğunu da anlatıyor: gerçek bir rapordan hazırlanmış paylaşım görseli, yapılandırılmış veri, bgp.akcin.net/llms.txt adresinde düz metin bir özet ve JavaScript çalışmayan tarayıcılar için kısa bir açıklama.
+
+- 0.4, 13 Aralık 2026. Daha hızlı. Sonuçlar artık en yavaş kaynağı beklemeden, her kaynak cevap verdikçe parça parça geliyor; bunu yeni akış uç noktası /api/v1/diagnose-stream sağlıyor. Aynı anda yapılan aynı sorgular RIPEstat’e tek bir istek olarak gidiyor, son cevaplar beş dakika önbellekte tutuluyor, sayfanın kendisi de daha küçük ve tarayıcınızda önbelleğe alınıyor. Çok büyük ağlarda ilk sorgu yine zaman alabilir, çünkü hızı RIPEstat’e bağlı.
+
+- 0.3.1, 13 Aralık 2026. Gündüz, gece ya da sistem görünümü; seçiminiz tarayıcınızda hatırlanır. Sayfa artık sürümünü, derlenme zamanını ve kod revizyonunu gösteriyor; aynı bilgi /api/v1/version adresinde de var. Geri bildirim formu, kendi e-posta uygulamanızda hazır bir e-posta açar; Derbent’in kendisi hiçbir şey göndermez ve saklamaz.
+
+- 0.3, 12 Aralık 2026. Raporlar sekmelere ayrıldı; herhangi bir ağa ya da prefix’e tıklayıp onu sorgulayabilirsiniz. Yeni /api/v1/paths ile bir prefix’in gözlemlenen AS yolları. İlgili prefix’ler, tek tek RPKI kontrolleri ve yalnızca tarayıcınızda tutulan son aramalar.
+
+- 0.2, 12 Aralık 2026. Yeni bir pano: öne çıkan sayılar, RIS görünürlük çubukları, kayıt tutarlılığı çubuğu, gözlemlenen komşuların grafiği ve filtrelenebilir prefix tablosu.
+
+- 0.1, 12 Aralık 2026. bgp.akcin.net’te ilk herkese açık sürüm: ağ, IP ve prefix raporları, RPKI kaynak kontrolü ve JSON API, dört dilde.
+
+## Deneyin
+
+bgp.akcin.net adresini açıp kendi ASN’nizi yazın. Terminalden:
+
+curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&prefix=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
+curl 'https://bgp.akcin.net/api/v1/version'
+Ya da kendi kopyanızı çalıştırın. Veritabanı gerektirmeyen, küçük tek bir Go programı:
+
+git clone https://github.com/mhmtkcn/derbent
+cd derbent && go run .
+Derbent erken aşamada, ticari olmayan bir sürüm. Veriler RIPE NCC’ye ait ve onların kullanım koşullarına tabi. Kod github.com/mhmtkcn/derbent adresinde. Ağınız hakkında yanlış bir şey gösterirse ya da henüz olmayan bir kontrol isterseniz bir issue açın ya da bana X veya LinkedIn üzerinden ulaşın.
+
+## Veri kaynakları ve teşekkür
+
+Derbent’teki her yönlendirme, kayıt ve RPKI sonucu RIPE NCC’nin işlettiği RIPEstat’ten gelir; arkasındaki rota toplayıcı verisi de RIPE NCC’nin Routing Information Service hizmetinden. Bu hizmet, dünyanın dört bir yanından yüzlerce ağın BGP akışlarını onunla paylaşması sayesinde var. Derbent bu veriyi RIPEstat kullanım koşulları çerçevesinde, ticari olmayan amaçla kullanıyor ve her rapor, her sayıyı kaynağına ve alındığı zamana bağlıyor. RIPE NCC’ye ve RIS ile eşleşen her ağa teşekkürler.
+
+Derbent neleri kontrol eder
+Görünürlük
+RIPE’ın rota toplayıcılarından kaçının ağı ya da prefix’i gördüğü, IPv4 ve IPv6 için ayrı ayrı.
+
+Komşular
+Gözlemlenen komşu ağlardan bir örneklem. Komşuluk ticari bir ilişki anlamına gelmez.
+
+Yollar
+Bir prefix’e giden, gözlemlenmiş AS yollarından bir örneklem; görülme sıklığına göre gruplanmış ve sıralanmış.
+
+Kayıtlar
+BGP duyurularının IRR’de kayıtlı rotalarla tutup tutmadığı.
+
+RPKI
+Her kaynak ağın bir ROA ile yetkili olup olmadığı: geçerli, geçersiz ya da kapsam dışı.
+
+## Kaynaklar
+
+- Derbent, live at bgp.akcin.net: https://bgp.akcin.net/
+- Derbent on GitHub: https://github.com/mhmtkcn/derbent
+- RIPEstat Data API, the source of Derbent’s routing data: https://stat.ripe.net/docs/data-api/ripestat-data-api
+- RIPE NCC Routing Information Service (RIS): https://www.ripe.net/analyse/internet-measurements/routing-information-service-ris/
+- RIPEstat service terms and conditions: https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/
+- RFC 6811: BGP prefix origin validation with RPKI: https://www.rfc-editor.org/rfc/rfc6811
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# Nabız: Sunucunun Nabzını Tutmak
+
+Hekim sunucularımı yamalı tutuyor. Nabız ise nabzı tutan el: işlemciyi, belleği, diskleri, bant genişliğini ve servisleri izleyen, bir şey ters gittiğinde ve düzeldiğinde Slack’ten haber veren küçük bir bekçi.
+
+Yazan: Mehmet Akcin, 13 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/
+
+## Kısaca
+
+- Nedir? Nabız, Linux sunucular için küçük, açık kaynak bir bekçi. Tek bir Go dosyası; yalnızca standart kütüphane, merkezi sunucu yok, telemetri yok.
+
+- Neyi izler? İşlemci, bellek, swap, disk alanı ve inode’lar, bant genişliği, systemd servisleri, kaynak baskısı, eksik bağlama noktaları ve ağ hataları. SMART/NVMe, NVIDIA GPU, sıcaklık ve ECC kontrolleri isteğe bağlıdır.
+
+- Nasıl haber verir? 0.3 sürümünde Slack, JSON webhook, e-posta ve SNMPv3 inform; 0.4 geliştirme dalında ayrı kuyruklar, Teams ve isteğe bağlı SNMPv3 trap. Bağımsız HTTPS heartbeat alıcısı sunucunun erişilemediğini fark edebilir.
+
+- Sakin olacak şekilde tasarlandı. Kullanım uyarıları varsayılan olarak üst üste üç ölçüm bekler; kritik durumlar hemen bildirilir. Düzelme için daha düşük bir değer gerekir.
+
+- Kuantum sonrası uyarılar. HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar. Katı mod bunu zorunlu kılar; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+
+Hatırladığım her kesinti sessizce başladı. Hafta sonu dolan bir disk, her zamankinden biraz hızlı büyüyen bir log, gece üçte ölen ve müşteriler fark edene kadar kimsenin görmediği bir servis. Makine biliyordu. Sadece kimseye söyleyecek yolu yoktu.
+
+Büyük izleme sistemleri bunu iyi çözüyor; zaten Zabbix, Nagios ya da Prometheus kullanıyorsanız kullanmaya devam edin. Ama hepsi merkezi bir sunucu istiyor ve küçük makineler, test sunucuları, tek seferlik sanal makineler çoğu zaman hiç eklenmiyor. Herhangi bir Linux sunucuya bir dakikada kurabileceğim, kendi hayati belirtilerini izleyen ve zaten okuduğum bir kanalda konuşan bir şey istedim. Barındırılacak bir şey yok, dışarıya veri gönderen bir şey yok. Ben de Nabız’ı yazdım.
+
+## Neden bu isim?
+
+Hekim, herhangi bir tahlilden önce ilk olarak nabza bakar; çünkü nabız birkaç saniyede ciddi bir sorun olup olmadığını söyler. Hekim zaten sunucularımı yamalı tutuyor. Nabız ise bileği tutan el. Ailenin geri kalanına katılıyor: Ferman, Peyk, Zamantp, Sancak, Hekim ve Kalkan.
+
+Bir diskin kötü bir saati. Tek bir sıçrama kimseyi uyandırmaz: uyarı için üst üste üç ölçümün %80’in üzerinde olması gerekir. %95’i geçmek anında kritiktir. “Düzeldi” mesajı ise değer %75’in altına inene kadar bekler; böylece çizginin etrafında gidip gelen bir değer kanalı doldurmaz.
+
+## Bir şeyin ters gittiğine nasıl karar verir?
+
+İzlemenin zor kısmı ölçmek değil, birini ne zaman rahatsız edeceğine karar vermek. Çok sık haber verirseniz insanlar kanalı sessize alır; çok geç verirseniz bir anlamı kalmaz. Nabız, hepsi ayar dosyasında duran üç sayı kullanır:
+
+- %80’de uyarı, ama ancak üst üste üç ölçümden sonra. İşlemciyi bir dakika dolduran bir yedekleme işi haber değildir.
+
+- %95’te kritik, hemen. %96 dolu bir disk ikinci bir görüşe ihtiyaç duymaz.
+
+- %75’in altında düzeldi. 75 ile 80 arasındaki boşluk bilerek bırakıldı. O olmasa %80 civarında gezinen bir değer bütün öğleden sonra “uyarı, düzeldi, uyarı, düzeldi” yazardı.
+
+Sorun sürdüğü sürece dakikada bir değil, saatte bir hatırlatma gelir. Bir ölçüm başarısız olursa, örneğin okunamayan bir disk varsa, bu sağlıklı değil arıza sayılır. Sessizlik “kontrol edemedim” değil, “her şey yolunda” anlamına gelmeli.
+
+# ops-alerts
+UYARI · edge-mia-01 üzerinde disk /disk / %86 dolu (üst üste 3 ölçüm ≥ %80) — 10:07
+
+KRİTİK · edge-mia-01 üzerinde disk /disk / %96 dolu — 10:09
+
+HATIRLATMA · hâlâ kritikdisk / %95 dolu, ilk uyarıdan bu yana 1 saat — 11:09
+
+DÜZELDİ · edge-mia-01 üzerinde disk /disk / %73 dolu — 11:24
+
+Kanalda nasıl göründüğü (örnektir). Başladığında bir mesaj, kötüleşirse bir mesaj, sürdüğü sürece saatte bir hatırlatma, bittiğinde bir mesaj.
+
+## İki çalışma şekli
+
+nabiz check yaklaşık bir saniye arayla iki ölçüm alır, bulduğunu yazar ve çıkar. Hiçbir şey göndermez, hiçbir şeyi değiştirmez; her makinede denemesi güvenlidir. nabiz watch ise sürekli çalışan hâli: yetkisiz bir systemd servisi olarak çalışır, her durum değişikliğini journal’a yazar ve uyarıları gönderir.
+
+O makinede neyin önemli olduğunu siz söylersiniz: hangi diskler, hangi ağ bağlantıları ve hızları, hangi servisler. Varsayılan olarak yalnızca kök dosya sistemini izler. Örneğin "interfaces_mbps": {"eth0": 10000} 10 Gbps’lik bir bağlantının iki yönünü de izler, "services": ["nginx.service"] ise nginx’i.
+
+## Düzeltebildiği tek şey ve neden kapalı?
+
+Sürekli çalışan bekçi yetkisizdir ve dosya silmez. Ayrı ve isteğe bağlı root yetkili systemd zamanlayıcısı, journal dosya sisteminin kritik dolulukta olduğunu doğrularsa 14 günden eski arşivlenmiş journal dosyalarını saatte en fazla bir kez temizleyebilir. Doluluğu yeniden ölçer ve sonucu bildirir. Rastgele dosya silmez, servisleri veya sunucuyu yeniden başlatmaz.
+
+Yardımcı servis varsayılan olarak kapalıdır ve deneme modunda çalışır. Gerçek temizliği açmadan önce denetim kayıtlarının saklama kurallarını kontrol edin ve geçici bir sanal makinede deneyin.
+
+## Kuantum bilgisayarlara hazır mı?
+
+HTTPS ve örtük TLS kullanan SMTP için anahtar değişimi kuantum sonrasına hazır olacak şekilde tasarlanmıştır; kimlik doğrulamanın tamamı için aynı şey söylenemez. Nabız üç hibrit grup sunar: X25519MLKEM768, SecP256r1MLKEM768 ve SecP384r1MLKEM1024. TLS 1.3 ve sertifika doğrulaması zorunludur. Klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
+
+preferredvarsayılan
+Önce hibrit ML-KEM önerir. Webhook desteklemiyorsa klasik TLS 1.3’e döner ve sizi yerel olarak uyarır.
+Mümkünse hibritAsla TLS 1.3’ün altına inmez
+
+stricten güvenli
+Yalnızca üç hibrit grubu önerir. El sıkışma hibrit değilse uyarının tek baytı bile çıkmadan durur.
+Ya hibrit ya hiçUyarı kuyrukta bekler, yeniden dener
+
+compatibleen sessiz
+Yine hibrit önerir ama klasik TLS 1.3’ü uyarı vermeden kabul eder. Değiştiremediğiniz uç noktalar için.
+Mümkünse hibritGeri dönüşte uyarı yok
+
+Üç pq_mode ayarı. Hepsi TLS 1.3 ister, sertifikayı ve alan adını doğrular, yönlendirmeleri ve proxy’leri reddeder.
+
+Kendi uç noktanızı nabiz pq ile kontrol edebilirsiniz. Gerçek bir el sıkışma yapar, hiçbir şey göndermez ve gerçekte hangi anahtar değişiminin kullanıldığını sertifikanın algoritmalarından ayrı olarak raporlar. İki şey henüz kuantum sonrasına hazır değil: sertifika imzaları (sertifika otoriteleri kuantum sonrası sertifika verene kadar) ve webhook sağlayıcınız mesajı çözdükten sonra olanlar. Hibrit anahtar değişimi yolculuğu korur, varış noktasını değil.
+
+## Henüz olmayanlar
+
+Ana daldaki deneysel 0.3 sürümü disk ve inode doluluk tahminleri, Linux kaynak baskısı, ağ hataları ve kayıpları, donanım kontrolleri, sınırlı dizin büyümesi ölçümleri, Prometheus textfile çıktısı, SMTP ve SNMPv3 inform bildirimlerini içeriyor. HTTPS heartbeat sinyalleri eksildiğinde bağımsız alıcı uyarı vermelidir. Donanım kontrolleri işletim sistemi, izinler ve isteğe bağlı araçlara bağlıdır.
+
+0.4 bildirim güncellemesi CI testlerinden geçti ve 2 numaralı pull request içinde yer alıyor: bağımsız kalıcı kuyruklar, önem derecesine göre yönlendirme, Teams Adaptive Cards, isteğe bağlı SNMPv3 trap, yapılandırılabilir MIB ve nabiz notify test / nabiz notify status. Slack çalışmazsa NOC’a giden SNMP bildirimi beklememeli.
+
+Her iki sürüm de deneysel. Gerçek donanım, canlı bildirim uç noktaları, MIB uyumluluğu ve dosya silen işlemler üretime benzer ortamlarda doğrulanmalı. HTTP servis kontrolleri hâlâ planlanıyor. Sunucu arızaları için harici izlemeyi sürdürün.
+
+## Deneyin
+
+git clone https://github.com/mhmtkcn/nabiz
+cd nabiz && CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
+./nabiz check
+Derlemek için Go 1.27.5 ya da daha yenisi gerekiyor. Apache lisanslı ve github.com/mhmtkcn/nabiz adresinde. Sunucularınızda çalıştırırsanız neyi yakaladığını duymak isterim. Bir issue açın ya da bana X veya LinkedIn üzerinden ulaşın.
+
+Nabız nasıl çalışır?
+01. Ölç
+İşlemci, bellek, disk, bant genişliği ve servisleri dakikada bir çekirdekten oku.
+
+02. Karar ver
+Uyarı için üst üste üç ölçüm %80’in üzerinde; %95’te anında kritik.
+
+03. Haber ver
+Kuantum sonrası TLS ile Slack’e ya da webhook’a; saatte bir hatırlatma.
+
+04. Düzeldi de
+Değer %75’in altına inince tek bir “her şey yolunda”.
+
+## Kaynaklar
+
+- Nabız on GitHub: https://github.com/mhmtkcn/nabiz
+- FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM): https://csrc.nist.gov/pubs/fips/203/final
+- IETF draft: hybrid ECDHE and ML-KEM key agreement for TLS 1.3: https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/
+- systemd journalctl manual, including --vacuum-time: https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
+- Hekim, the patching tool Nabız sits next to: https://github.com/mhmtkcn/hekim
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# Evde Yapay Zekâ: NVIDIA DGX Spark mı, Mac Studio mu?
+
+128 GB belleğe sahip iki bilgisayarda beş yerel dil modeli. Evde hangisini kurardım, kod yazarken hangisini seçerdim?
+
+Yazan: Mehmet Akcin, 12 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/
+
+Evde kendi yapay zekâmı çalıştırmak için hangi bilgisayara ihtiyacım var? Aile belgelerini, kodu ve özel konuşmaları kendi cihazımda tutma fikrini seviyorum. Ama her küçük sorunun cevabı bir dakika sürerse evde kimse kullanmaz.
+
+## İki bilgisayar için ilk beşim
+
+Mac Studio’da evde herkesin rahatça kullanabileceği bir asistan istiyorum. DGX Spark’ta ise kod yazıp yazılımı CUDA kullanan bir sunucuya taşımadan önce denemek istiyorum. İlk tercihim bu yüzden değişiyor. Sıralama hız ölçümüne değil, modeli ne için kullanacağıma dayanıyor.
+
+Model · Dosya | Mac Studio | DGX Spark
+GPT-OSS 120B · 65 GB — İki sigorta poliçesini karşılaştırıp farklı maddeleri göstermek. | #1 | #2
+Gemma 3 27B · 17 GB — Okuldan gelen duyurunun fotoğrafından önemli tarihleri çıkarmak. | #2 | #4
+Devstral 24B · 14 GB — Birden fazla dosyayı inceleyerek bir testin neden başarısız olduğunu bulmak ve küçük bir düzeltme önermek. | #3 | #1
+Llama 3.3 70B · 43 GB — İspanyolca bir toplantı dökümünü İngilizce özetlemek. | #4 | #3
+Qwen 3.8 Flash Next · 98 GB — Bilgisayarı tek bir işe ayırabildiğimde grafiklerle dolu bir raporu incelemek. | #5 | #5
+
+## Qwen neden son sırada?
+
+Nedeni bellek. Bir ekran görüntüsünü okumak için yaklaşık 98 GB’lık Qwen dosyasını yüklemeden önce 17 GB’lık Gemma’yı denerdim. Dosya boyutu toplam bellek tüketimini göstermez. İşletim sistemi, görüntü işleme ve sohbet geçmişi de yer kaplar. İki bilgisayarda da tek modelle ve 4.096 tokenlık bir bağlam penceresiyle başlardım.
+Tablodaki Qwen bağlantısı, aşağıdaki testte kullanılandan farklı olan IQ3_M sürümüne gidiyor. Aynı yayıncının Q4_K_M dosyası tek başına yaklaşık 131 GB. İndirmeden önce biçimi kontrol edin. Görüntüleri işlemek için uyumlu bir görsel izdüşüm dosyası da gerekiyor.
+
+## Hangi modellerin hızını karşılaştırabiliyoruz?
+
+Beş modelden ikisinin her iki bilgisayarda da denendiği bir test buldum: GPT-OSS 120B ve Alibaba’nın Qwen 3.8 Flash Next modelleri. Gemma, Devstral ve Llama için aynı koşullarda ölçülmüş sonuçlar elimde yok.
+
+40 çekirdekli GPU'lu M4 Max'in bellek bant genişliği 546 GB/s, Spark'ınki 273 GB/s. Mac iki kat veri taşıyabilir; her işte iki kat hızlı olduğu anlamına gelmez.
+AIMultiple'ın bağımsız testi iki modeli de llama.cpp ile, Mac'te Metal ve Spark'ta CUDA kullanarak çalıştırdı. Girdi 8.192, çıktı 1.024 token. Grafikler benim ölçümlerim değil, yayımlanan sonuçlar. GPT-OSS MXFP4, Qwen ise karma 4,27 bit ağırlıklarla, birer birer çalıştırıldı.
+
+## İşe göre değişen hız
+Mac, GPT-OSS raporunu saniyede 48,29 token (Spark: 41,20), Qwen raporunu 26,56 token (Spark: 23,36) hızla tamamladı. Spark ise özellikle uzun girdilerde ilk token'ı daha erken üretti. Farklı modellerin token hızları zekâ ölçüsü değildir; sonuçlar iş yüküne göre değişir. Linux ve CUDA ile veri merkezi yazılımı geliştirmek için Spark avantajlı.
+
+## Ben ne alırdım?
+Ev için 128 GB bellekli, en az 2 TB SSD'li M5 Max Mac Studio alır, önce GPT-OSS 120B kurardım. M5 Max 614 GB/s'ye kadar bant genişliği sunuyor; testteki Mac ise M4 Max. Fotoğraflar için önce Gemma’yı denerdim. Bir seferde tek büyük model, ölçülü bağlam uzunluğu.
+Asıl işim CUDA geliştirmek olsaydı Spark alırdım. Evde ise en önemli ölçü, ailenin gerçekten kullanmak istemesi.
+
+Rakamlar yan yana
+Bellek bant genişliği
+DGX Spark: 273 GB/s
+
+Mac Studio M4 Max: 546 GB/s
+
+GPT-OSS 120B · Tam yanıt
+DGX Spark: 41.2 tok/s
+
+Mac Studio M4 Max: 48.29 tok/s
+
+Qwen 3.8 Flash Next · Tam yanıt
+DGX Spark: 23.36 tok/s
+
+Mac Studio M4 Max: 26.56 tok/s
+
+Girdi uzunluğunu karşılaştır (ilk çıktı token’ına kadar saniye)
+2,048 girdi token’ı
+GPT-OSS 120B
+DGX Spark: 1.29 s
+
+Mac Studio M4 Max: 2.17 s
+
+Qwen 3.8 Flash Next
+DGX Spark: 2.34 s
+
+Mac Studio M4 Max: 3.41 s
+
+8,192 girdi token’ı
+GPT-OSS 120B
+DGX Spark: 4.64 s
+
+Mac Studio M4 Max: 9.14 s
+
+Qwen 3.8 Flash Next
+DGX Spark: 8.75 s
+
+Mac Studio M4 Max: 14.31 s
+
+Uzun çubuk daha yüksek bant genişliği veya saniyede daha çok çıktı demek; bekleme süresinde kısa çubuk daha iyi. Kaynak: AIMultiple, Kasım 2026; M5 Max testi değil.
+
+## Kaynaklar
+
+- AIMultiple – workstation benchmark and methodology (November 2026): https://aimultiple.com/dgx-spark-alternatives
+- NVIDIA – DGX Spark hardware specifications: https://docs.nvidia.com/dgx/dgx-spark/hardware.html
+- Apple – Mac Studio (2025) technical specifications: https://support.apple.com/en-us/122211
+- Apple – current Mac Studio technical specifications: https://www.apple.com/mac-studio/specs/
+- Ollama – Qwen3.8-Flash-Next: https://ollama.com/library/qwen3.8-flash-next
+- GPT-OSS 120B: https://ollama.com/library/gpt-oss:120b
+- Gemma 3 27B: https://ollama.com/library/gemma3:27b
+- Devstral 24B: https://ollama.com/library/devstral:24b
+- Llama 3.3 70B: https://ollama.com/library/llama3.3:70b
+- Qwen 3.8 Flash Next: https://huggingface.co/vultr/Qwen3.8-Flash-Next-GGUF
+
+
+---
+
+# DNS kök anahtarını ürettiğimiz gün
+
+Kayıtlarda sekiz saniye, elimizde 35 sayfalık bir yönerge. İlk kök anahtarı töreninde ne yaptım, bugün mühendis ve CEO olarak o günden ne öğrendim?
+
+Yazan: Mehmet Akcin, 12 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/
+
+16 Haziran 2010’dan kalan işlem kaydında iki satıra bakmanızı istiyorum. Makine saat 21:19:16 UTC’de anahtar çiftini üretmeye başladı. 21:19:24’te işlemin tamamlandığını bildirdi.
+
+Sekiz saniye. O gün adım adım izlediğimiz tören metni ise 35 sayfa.
+
+O gün Virginia eyaletinin Culpeper kentindeydim. İlk sayfada adımın yanında iki harf göreceksiniz. CA, yani Ceremony Administrator. ICANN’in DNS kök bölgesinde kullanılacak ilk anahtar imzalama anahtarını (KSK) ürettiğimiz töreni ben yönettim.
+
+Culpeper, Virginia, 16 Haziran 2010. Ön masada, kırmızı gömlek ve siyah kravatlı olan benim.
+
+## O odaya nasıl geldim?
+
+2006’da ICANN’e katıldığımda internetin 13 kök DNS sunucusundan biri olan L-root tek bir noktadan hizmet veriyordu. L-root’u ilk kez anycast’e geçiren ekipteydim. Los Angeles ve Miami ile başladık. Aynı IP adresine gelen sorguları iki farklı şehirden yanıtlayabiliyorduk. Biri devre dışı kalırsa trafik diğerine yönlenebiliyordu.
+
+Mart 2013’te Joe Abley 143 noktada 273 düğüm olduğunu yazdı. O yıl ICANN’den ayrıldım.
+
+Anycast yanıtın size ulaşmasını kolaylaştırdı. DNSSEC ise başka bir soruya çözüm arıyordu. Aldığınız yanıtın gerçekten yetkili kaynaktan geldiğini nasıl doğrulayacaktınız?
+
+## Culpeper’daki görevim
+
+Kök DNSSEC sistemini tasarlayan ilk ekipte yer aldım. ICANN ile VeriSign, ABD Ticaret Bakanlığına bağlı NTIA’nın desteğiyle tasarım üzerinde birlikte çalıştı. 16 Haziran’da tören yöneticisi olarak ilk KSK’yı üreten işlemleri ben yürüttüm. Anahtarın muhafazasından ICANN sorumluydu. Kripto görevlileri, tanıklar ve denetçiler yapılan işlemleri izliyordu.
+
+KSK, kök bölgenin açık anahtar kümesini imzalar. Bölgedeki verileri başka anahtarlar imzalar. DNS çözümleyicisi, güvendiği kök anahtarından başlayarak imzaları ve yetki devri kayıtlarını takip eder. Böylece imzalı bir alan adına kadar uzanan zinciri doğrulayabilir.
+
+İlk sayfadaki diğer isimler bu yüzden önemli. Kimin hangi görevi üstlendiğini görebilir, töreni üç ayrı kameradan izleyebilir ve her adımı metinle karşılaştırabilirsiniz. Aradan 16 yıl geçti. Yaptığım işi hâlâ denetleyebilirsiniz.
+
+Üç gün sonra Webrazzi’ye Türkçe bir röportaj verdim. 12 Temmuz’da Kaliforniya’nın El Segundo kentindeki ikinci töreni yönettim. 15 Temmuz’da kök güven çıpası yayımlandı.
+
+## DNS’ten içerik dağıtımına
+
+Microsoft’ta DNS ekibinin sunucuyu IETF standartlarına daha uyumlu hale getirmesine yardımcı oldum. Sonra DNS’in adresi verdiği andan sonrasını merak ettim. Büyük bir dosyayı binlerce kilometre ötedeki birine nasıl ulaştırırsınız? Bu soru beni içerik dağıtım ağlarına, daha sonra da Yahoo’nun küresel ağına götürdü.
+
+## Neden hâlâ kod yazıyorum?
+
+Bugün EdgeUno’nun CEO’suyum. Buraya mühendislikten geldim. Akşamları ve hafta sonları hâlâ kod yazıyorum.
+
+Örneğin, sunucumda yeni DNSSEC anahtarını görebiliyorum. Ama sizin çözümleyicinizin önbelleğinde hâlâ eski anahtar kümesi olabilir. Yalnızca yeni anahtarla imza atmaya başlarsam ne olur?
+
+Ferman için geliştirdiğim kontrol aracı bu soruyu değişiklik yayımlanmadan önce ele alıyor. Yeni bölge dosyasını mevcut dosya ve üst bölgenin DS kayıtlarıyla karşılaştırıyor. Operatörden eski anahtarların önbellekte kalabileceği süreyi hesaplamak için gereken bilgileri istiyor. Anahtarı kaldırma kararı insana ait.
+
+Şimdi ilk kayda dönüp 19036 sayısını arayın. Bu, o anahtarın etiketiydi. Culpeper’daki sekiz saniyeden birkaç hafta sonra dünyanın dört bir yanındaki DNS operatörleri anahtarımızı bu numaradan tanıyabiliyordu.
+
+İlk kök KSK töreni
+01. 16 Haziran 2010 · Culpeper
+İlk üretim kök KSK, tanıklar önünde oluşturuldu.
+
+02. 12 Temmuz · El Segundo
+İkinci tören Kaliforniya’da yapıldı.
+
+03. 15 Temmuz · Güven çapası
+Doğrulayıcı çözümleyiciler için kök güven çapası yayımlandı.
+
+## Kaynaklar
+
+- IANA · Root KSK Ceremony 1 · Recordings: https://www.iana.org/dnssec/ceremonies/1
+- ICANN · Ceremony 1 · PDF: https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf
+- IANA · kskgen · 2010-06-16: https://data.iana.org/ksk-ceremony/1/kskgen-20100616-211906.log
+- IANA · Root DNSSEC Launch Status Updates: https://www.iana.org/archive/root-dnssec-launch/launch-status-updates
+- IANA · Root KSK Ceremony 2: https://www.iana.org/dnssec/ceremonies/2
+- Webrazzi · Mehmet Akcin · 19.06.2010: https://webrazzi.com/2010/06/19/icann-turk-muhendis-ile-dnssec-ve-web-guvenligi-hakkinda-konustuk/
+- ICANN · Update on IANA · 2007, p. 13: https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13
+- J. Abley · L-Root Anycast Node Identification · March 2013: https://datatracker.ietf.org/doc/html/draft-jabley-dnsop-anycast-mapping-00#section-3
+- Ferman · DNSSEC: https://github.com/mhmtkcn/ferman-dns#automated-rollover-checks
+- IETF · RFC 7583 · DNSSEC Key Rollover Timing Considerations: https://www.rfc-editor.org/rfc/rfc7583.html
+- ICANN 37 · Root DNSSEC Design Team · Nairobi, 2010, p. 49: https://archive.icann.org/en/meetings/nairobi2010/bitcache/Signing%20the%20Root%20-%20Kim%20Davies%2C%20IANA-vid%3D9503%26disposition%3Dattachment%26op%3Ddownload.pdf#page=49
+- RFC 7108 · L-Root Anycast Nodes: https://www.rfc-editor.org/rfc/rfc7108.html
+
+
+---
+
+# DEHA: Çocuklarımı Düşündürmek İçin Yaptığım Mantık Oyunu
+
+Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok. Çocuklarım için yaptım, yetişkinleri de takıyor.
+
+Yazan: Mehmet Akcin, 12 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/
+
+Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım. Günlük hesabın ötesinde matematik istemiyor; her bulmacada iki ipucu ve bir atla düğmesi var.
+
+DEHA’yı oyna
+
+## İçinde neler var?
+
+Hikâye dört bölüme yayılıyor. Uzak bir adadaki araştırma istasyonu bir fırtınadan sonra susuyor. Oraya ulaşıyor, istasyonu ayağa kaldırıyor, ekibi kurtarıyor ve sonra eski sanal arşivinde hâlâ çalışan bir şey buluyorsunuz. Her bölümde beş bulmaca var ve her biri hikâyede bir iş görüyor:
+
+- Keşif. Bir sayı örüntüsüyle yanıp sönen bir işaret feneri, içinde bir kelime saklı bir not, alarmı çaldırmadan tek bir ışığı yakmanız gereken bir şalter paneli.
+
+- Yeniden kurulum. Hamle sayısı kısıtlı bir labirentte yönlendirilecek bir keşif aracı, etiketleri yanlış malzeme sandıkları, kuralını örneklerden çıkarmanız gereken bir makine.
+
+- Kurtarış. Ağırlık ve bütçe sınırı içinde en çok gücü toplamak, sayı ipuçlarından çizilen bir yıldız haritası ve tek fenerle karanlıkta köprüden geçmesi gereken dört kişi.
+
+- Ardıl görüntü. İkili sayı şalterleri, kısa bir programı elle takip etmek, bir ızgarada ters dönmüş tek biti bulmak ve her basışta komşularını da değiştiren bir ışık paneli.
+
+## Not vermek için değil, düşündürmek için
+
+Bazı tercihler bulmacaların kendisinden daha önemli.
+
+- Yanlış cevap oyunu bitirmiyor. Oyun “henüz değil” diyor ve başka bir yol denemeye çağırıyor. Pek çok bulmacada anlık göstergeler var; deneyip neyin değiştiğini izleyebiliyorsunuz.
+
+- İpuçları birer birer geliyor. İlki hafifçe yön gösteriyor, ikincisi neredeyse cevabı veriyor. Kullanmak serbest.
+
+- Puan düşünmeye, hıza değil. Her bulmaca en fazla 100 puan. İpuçları ve tekrar tekrar yanlış denemeler biraz puan götürüyor; zamanın bir bedeli yok.
+
+- Tahmin işe yaramıyor. Oyun art arda hızlı cevaplar ya da seçenekleri tek tek tıklayıp deneyen birini görürse bulmacayı sıfırlıyor, kısa bir düşünme molası veriyor ve bulmacanın türüne göre daha iyi bir başlangıç yolu öneriyor.
+
+- Anne babaya götürülecek bir ödül. Bir bölümü 500 üzerinden 300 ya da daha fazla puanla bitirince Altın, Gümüş ya da Bronz bir kod kazanılıyor. Anne babalar kodu oyunun ilk ekranında doğrulayabiliyor; yani uydurulamıyor. Ödülün ne olacağı size kalmış. Puan yetmezse bölüm yeniden oynanabiliyor.
+
+- Saat yok, sıralama yok. Hız düşünmek demek değil. En güzel anların bazıları, cevap yerine oturmadan önceki o uzun sessizlik.
+
+- Dürüst bir değerlendirme. Sonunda hangi bulmacaların tek başına, hangilerinin ipucuyla çözüldüğünü, hangilerinin atlandığını düşünme türüne göre gruplanmış hâlde görüyorsunuz. Bunun bir IQ testi olmadığını da açıkça söylüyor.
+
+- Sofrada konuşacak bir konu. Değerlendirme birkaç soruyla bitiyor: Hangi bulmaca düşünme şeklini değiştirdi? Bir dahaki sefere neyi farklı denerdin?
+
+## Neden bu isim?
+
+Diğer projelerim gibi bu da adını Türkçeden alıyor. Bu isim oynayan kimse için bir etiket değil. Net düşünmenin her seferinde bir problemle inşa edildiğini hatırlatıyor.
+
+## Çocukların kullanması için güvenli
+
+DEHA tek bir web sayfası. Hiçbir ağ isteği yapmıyor, başka sitelerden bir şey yüklemiyor, hiçbir şey saklamıyor ve üyelik istemiyor. Alttaki konsol bir hacker terminaline benziyor ama oyunun bir parçası; oyunun dışındaki hiçbir şeye dokunamıyor. Sayfa sıkı bir güvenlik politikası da taşıyor; tarayıcı yalnızca oyunun kendi kodunu çalıştırıyor. Değerlendirmeyi indirirseniz, kendi cihazınızda oluşturulan bir metin dosyası iniyor.
+
+Çocuklarınız denerse, hangi bulmacanın onları en çok uğraştırdığını duymayı çok isterim.
+
+DEHA’yı oyna
+
+Dört bölüm · her birinde beş bulmaca
+01. Keşif
+Örüntüler, gizli sözcükler ve anahtarlar.
+
+02. Yeniden kurma
+Rota planlama, etiket ve kural çıkarımı.
+
+03. Kurtarma
+Bütçe, yıldız haritası ve ileri planlama.
+
+04. Son görüntü
+İkili sayılar, kod takibi ve mantık.
+
+## Kaynaklar
+
+- Play DEHA: https://mehmet.akcin.net/games/deha/
+
+
+---
+
+# Kalkan ve Yıllardır Biriktirdiğim Araç Kutusu
+
+Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.
+
+Yazan: Mehmet Akcin, 12 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/
+
+Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.
+
+Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi. Her birinin bir isteğin yolunda nerede durduğunu ana sayfamda görebilirsiniz.
+
+## Neden bu isim?
+
+Kalkan tek başına bir savaşı kazanmaz. İlk darbeyi karşılar ki arkasındaki kişi işine devam edebilsin. Kalkan da biri denemeden önce sunucudaki kolay kapıları kapatır.
+
+## Ne yapıyor?
+
+- Bakar. kalkan audit, SSH sunucunuzun gerçekten kullandığı ayarları okur, bir güvenlik duvarının çalışıp çalışmadığına bakar ve ilgilenmeniz gerekenleri listeler. Sadece okur, hiçbir şeyi değiştirmez.
+
+- Planlar. Bir profil seçersiniz: dengeli, sıkı ya da küçük bir JSON dosyasındaki kendi ayarlarınız. Kalkan tam olarak neyi değiştireceğini yazar. Sunucuları yönettiğiniz ağları verirseniz, plana SSH’a sadece o ağlardan erişilmesine izin veren bir güvenlik duvarı kuralı da eklenir.
+
+- Sadece siz konsoldayken değiştirir. Uygulamak için root yetkisi, açık bir onay ve SSH’a bağlı olmayan bir konsolunuz olduğuna dair beyanınız gerekir. Kalkan SSH yapılandırmasının yedeğini alır, yenisini yazmadan önce sshd ile kontrol eder ve SSH’ı sizin yerinize asla yeniden başlatmaz. Geri almak tek komut.
+
+## Neden bu kadar temkinli?
+
+Bir sunucuyu kaybetmenin en hızlı yolu, SSH’ı bir SSH oturumunun içinden sıkılaştırmaktır. Klasik bir hatadır ve bunu kolaylaştıran bir sıkılaştırma aracı, hiç olmamasından daha kötüdür. Kalkan bu yüzden sizi dışarıda bırakmamak üzerine kurulu. Keyboard-interactive girişe dokunmaz, çünkü çok faktörlü kimlik doğrulama çoğu zaman onunla çalışır. Ayarlarını dosyanın başında açıkça işaretlenmiş tek bir blokta tutar, böylece görebilir ve kaldırabilirsiniz. Ve neyi kontrol etmediğini açıkça söyler; olduğundan daha kesin görünen bir puan vermez.
+
+Güvenlik duvarı kuralı da aynı mantıkla çalışır. Kendi tablosunda durur, mevcut kurallarınıza dokunmaz, bir sonraki yeniden başlatmaya kadar geçerlidir ve o tabloyu ancak Kalkan’ın kendi makbuzu tekrar kaldırabilir.
+
+## Kuantum bilgisayarlara hazır mı?
+
+Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz; yani içinde bir kuantum bilgisayarın kırabileceği bir şey yok. Henüz yapmadığı şey, SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmek; örneğin yeni OpenSSH sürümlerindeki mlkem768x25519-sha256. Eklediğim sıradaki kontrol bu.
+
+## Deneyin
+
+git clone https://github.com/mhmtkcn/kalkan
+cd kalkan && go build -trimpath -o kalkan ./cmd/kalkan
+sudo ./kalkan audit
+Son satır sadece okur. Kalkan; Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD ve OpenBSD’yi hedefliyor ve Apache-2.0 lisansıyla github.com/mhmtkcn/kalkan adresinde. 0.1 sürümü deneysel ve bu sistemlerin hepsinde henüz tam olarak test edilmedi; lütfen önce bir sunucunun kopyasında çalıştırın.
+
+Bunları yayımlamamın bütün amacı bu. Biri size bir hafta sonu kazandırırsa, değmiş demektir. Bir şey bozulursa ya da araç olmayı hak eden kendi betiğiniz varsa, bir issue açın veya bana X ya da LinkedIn üzerinden ulaşın.
+
+Daha güvenli sıkılaştırma adımları
+01. Denetle
+SSH ve güvenlik duvarı ayarlarını değiştirmeden oku.
+
+02. Planla
+Uygulamadan önce incelenebilir bir plan oluştur.
+
+03. Onayla
+Açık onay ve bağımsız konsol gerekir.
+
+04. Doğrula ve geri al
+Ayarları yedekle, doğrula ve geri alma yolunu koru.
+
+## Kaynaklar
+
+- Kalkan on GitHub: https://github.com/mhmtkcn/kalkan
+- OpenBSD manual: sshd_config, including Match blocks and authentication options: https://man.openbsd.org/sshd_config
+- nftables, the Linux packet filtering framework: https://netfilter.org/projects/nftables/
+- OpenBSD manual: pf.conf: https://man.openbsd.org/pf.conf
+- CIS Benchmarks, OS-specific hardening guidance: https://www.cisecurity.org/cis-benchmarks
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# piri: Infrapedia Geri Döndü, Bu Kez Tersinden Kurgulanarak
+
+Yıllar önce internetin fiziksel katmanını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri hesap gerektirmeden, tamamen her hafta kendini yenileyen açık verilerle yeniden hayata geçiriyor.
+
+Yazan: Mehmet Akcin, 12 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/
+
+## Kısaca
+
+- Ne bu? piri, internetin fiziksel katmanını gösteren ücretsiz ve açık bir harita: 715 denizaltı kablosu, 1.930 karaya çıkış istasyonu, Afrika genelinde 144 karasal fiber ağı, 5.305 veri merkezi ve 1.167 internet değişim noktası, hepsi içinde arama yapabileceğiniz tek bir haritada.
+
+- Neden var? Yıllar önce dünyanın internet altyapısını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri bambaşka bir yaklaşımla geri getiriyor.
+
+- Farkı ne? Hesap açmanız gerekmiyor, memnun edilmesi gereken editörler yok. piri kendini sektörün zaten güncel tuttuğu açık kaynaklardan kuruyor ve sonucu düz dosyalar olarak yayımlıyor.
+
+- Nasıl güncel kalıyor? Altyapı verisi her hafta, yeni depremler ve fırtınalar ise haritaya 30 dakikada bir ekleniyor; hepsi yayına girmeden önce kontrol ediliyor. Haritanın kendisi, kopyalayabileceğiniz, çatallayabileceğiniz ya da kendiniz barındırabileceğiniz birkaç statik dosyadan ibaret.
+
+- Kuantum sonrasına hazır. Tarayıcınızın haritayı yüklemek için kurduğu her bağlantı kuantum sonrası anahtar değişimi kullanıyor.
+
+piri’yi aç Ücretsiz · üyelik yok · kaynak kodu GitHub’da
+
+Çoğu insana internetin nerede olduğunu sorsanız yukarıyı, “bulutu” gösterir. Oysa internet aşağıda: okyanus tabanında yatan kablolarda, otoyol kavşaklarının yanındaki sunucu dolu binalarda ve yüzlerce ağın trafik alışverişi için aynı switch’e bağlandığı odalarda. Bunların nerede durduğu; bir sayfanın ne kadar hızlı açılacağını, bant genişliğinin kaça mal olacağını ve bir gemi çapasını sürüklediğinde neyin bozulacağını belirliyor.
+
+Kariyerimin büyük kısmını o binalarda ve o kabloların başında geçirdim. Hepsini bir arada gösteren tek bir harita hep istedim.
+
+## Infrapedia nereden çıktı?
+
+Infrapedia’yı bu isteğin peşinden kurdum. Amaç, dünyanın ağlarını ve veri merkezlerini gösteren bir atlastı; sektörün sürekli aradığı türden bir başvuru kaynağı. 2019’da ve ardından 2022’de São Paulo’daki IX Fórum’da bunu anlattım; aldığım tepkiler ihtiyacın gerçek olduğunu gösterdi.
+
+Onu kurmak bana başka bir şey de öğretti: Kendi derleyip düzenlediğiniz bir altyapı atlası taşıması ağır bir yük. Birinin veriyi toplaması, kontrol etmesi, saklaması, giriş ve yetkileri çalışır durumda tutması ve geçen ay ağı değişen her operatörün peşine düşmesi gerekiyor. Harita işin kolay kısmı. Asıl iş, onu ayakta tutmak.
+
+## Bambaşka bir yaklaşım
+
+piri, aynı fikre tersinden kurgulanmış bir dönüş. Veriyi kendim toplayıp düzenlemek yerine, piri sektörün zaten güncel tuttuğu kaynaklara dayanıyor:
+
+- Veri merkezleri ve internet değişim noktaları için PeeringDB. Ağlar kayıtlarını orada kendileri tutuyor, çünkü peering ilişkileri buna bağlı. Bu yüzden veri, dışarıdan bir ekibin tutabileceğinden çok daha taze kalıyor.
+
+- Denizaltı kabloları ve karaya çıktıkları istasyonlar için TeleGeography’nin Submarine Cable Map’i.
+
+- Afrika’daki karasal fiber için AfTerFibre. Steve Song bu topluluk haritasını 2011’den beri yaşatıyor ve açık bir lisansla paylaşıyor.
+
+Kısa bir Python betiği üçünü de indiriyor, temizliyor ve birkaç harita dosyası yazıyor. GitHub’daki zamanlanmış bir görev bunu her hafta çalıştırıyor. Haritanın kendisi bu dosyaları okuyan tek bir sayfa; çalışması için veritabanı da hesap da gerekmiyor. Artık yanında iki küçük parça daha var: depremleri ve doğa olaylarını 30 dakikada bir getiren bir görev ve ileride hesap isteyecek özellikler için isteğe bağlı giriş. Yarın ortadan kaybolsam bile herkes depoyu çatallayıp kaldığı yerden devam edebilir.
+
+İstediğim takas tam olarak buydu: Veri üzerinde daha az kontrol, çok daha az bakım ve ben olmadan da güncel kalan bir harita.
+
+## Neler yapabilirsiniz?
+
+- Her şeyi arayın. Bir kablo, değişim noktası, veri merkezi, operatör ya da şehir adı yazın; harita oraya uçsun.
+
+- Bir kabloyu takip edin. Tıkladığınızda tüm güzergâhı parlıyor; uzunluğunu, hizmete girdiği yılı ve açıklanmışsa kime ait olduğunu görüyorsunuz. Şimdilik 40 kablonun sahibi belli.
+
+- Karadaki fiberi izleyin. Afrika’da bir fiber güzergâhına tıklayın; kimin işlettiğini ve ne zaman devreye girdiğini görün. Planlanan ya da yapımı süren güzergâhlar kesikli çizgiyle gösteriliyor.
+
+- Nereye ne çıkıyor, görün. Bir karaya çıkış istasyonuna tıklayın; oraya çıkan bütün kablolar parlasın.
+
+- Bir değişim noktasının içine bakın. Bir internet değişim noktasına tıkladığınızda kaç ağın bağlı olduğunu görüyor, uzandığı her veri merkezine çizilen hatları izliyorsunuz. Örneğin DE-CIX Frankfurt, 26 binaya yayılmış 1.020 ağ gösteriyor.
+
+- Büyüklüğü bir bakışta anlayın. Veri merkezleri ve değişim noktaları, barındırdıkları ağ sayısı arttıkça daha büyük çiziliyor; böylece gerçekten önemli yerler hemen göze çarpıyor.
+
+- Dünyayı çevirin. piri bir küre olarak açılıyor. İsterseniz düz haritaya, eğik perspektife, NASA’nın Blue Marble görüntüsüne ya da araziye geçin; her birini gündüz ya da gece haritasıyla kullanabilirsiniz. 23 şehirde iyice yakınlaşıp binaları 3D görebilirsiniz.
+
+- Doğada neler olup bittiğini görün. Yer ve uzay katmanlarını açtığınızda son depremler, fırtınalar, orman yangınları, seller ve volkanlar, etkileyebilecekleri kablo ve binaların yanında beliriyor. Harita hızlı kalsın diye bu katmanlar varsayılan olarak kapalı.
+
+- Gökyüzüne bakın. Uyduları açın, aktif kataloğun şu an nerede olduğunu görün; sonra Starlink, OneWeb, Amazon Kuiper ya da Iridium’a daraltın veya operatöre, donanım tipine ve fırlatma yılına göre süzün.
+
+- Bir ağı arayın. AS13335 gibi bir AS numarası ya da Cloudflare gibi bir ad yazın; o ağın nerelerde olduğunu, yani bildirdiği veri merkezlerini ve değişim noktalarını haritada işaretli olarak görün. Bir değişim noktasını açıp oraya kimlerin bağlı olduğuna bakın ya da hızlı bir profil için bir ülke seçin.
+
+## Varsayılan olarak kuantum sonrası
+
+Yayımladığım diğer her şey gibi piri de kuantum sonrasına hazır. Site, TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor. Bu hibrit anahtar değişimi, bugün kaydedilen trafiğin ileride bir kuantum bilgisayarla çözülmesini engelliyor. Harita kütüphanesi bir CDN’den değil, doğrudan piri’nin kendisinden geliyor; temel harita ise aynı anahtar değişimini kullanan OpenFreeMap’ten. Sıkı bir güvenlik politikası sayfanın başka hiçbir yere bağlanmasına izin vermiyor; böylece yeni bir bağımlılık, kuantum sonrası olmayan bir bağlantıyı sessizce ekleyemiyor. Bunu PQ Ready ile kendiniz kontrol edebilirsiniz. Blue Marble görüntüsü, arazi verisi ve deprem ile fırtına verileri de önceden piri’ye kopyalanıyor; bunları açmak yeni bir bağlantı eklemiyor.
+
+Henüz kuantum sonrası olmayan tek şey sertifika imzası. O da herkese açık sertifika otoritelerinin kuantum sonrası sertifika vermeye başlamasını bekliyor.
+
+## Neden “piri”?
+
+Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli dünya haritası, bazıları o gün bile eski olan pek çok kaynağı bir araya getirip denizcilerin güvendiği kıyıları tek bir resimde topluyordu. piri de internetin kıyıları için benzer bir şey yapıyor.
+
+## Henüz neler yapmıyor?
+
+- Afrika dışındaki karasal fiber. Denizin altındaki kablolar iyi haritalanmış durumda. Yolların altındakiler ise, en azından açık veride, çoğunlukla haritalanmamış. AfTerFibre sayesinde Afrika bunun istisnası. Başka bölgeler için açık veri setleri çıktıkça onları da ekleyeceğim; yine de karadaki fiber her zaman denizaltı katmanından daha eksik kalacak.
+
+- Değişim noktalarının tam konumu. PeeringDB, bir değişim noktasının ulaştığı binaları listeliyor; haritada tek bir nokta vermiyor. piri her değişim noktasını en merkezdeki binasına yerleştiriyor. Hiç bina listelemeyenler için şehirlerindeki en yoğun veri merkezini kullanıyor ve konumu “yaklaşık” diye işaretliyor.
+
+- Kablo verisinin ticari kullanımı. TeleGeography kablo haritasını ticari olmayan bir lisansla paylaşıyor; piri’nin kablo katmanı da aynı koşullara tabi.
+
+## Neler değişti?
+
+Son üç sürüm aşağıda. Öncekilerin hepsi GitHub’daki değişiklik günlüğünde (İngilizce).
+
+- 1.1.5, 21 Aralık 2026. piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.
+
+- 1.1.4, 20 Aralık 2026. piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.
+
+- 1.1.3, 20 Aralık 2026. piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.
+
+## Veri kaynakları ve teşekkür
+
+piri, başkalarının verilerini paylaşması sayesinde var. Veri merkezleri, internet değişim noktaları ve ağ aramaları, ağların kendilerinin güncel tuttuğu PeeringDB’den, kabul edilebilir kullanım politikası çerçevesinde geliyor. Denizaltı kabloları ve karaya çıkış istasyonları © TeleGeography; CC BY-NC-SA 3.0 lisansıyla paylaşılıyor ve piri’nin ticari olmamasının nedeni de bu. Afrika’daki karasal fiber © AfTerFibre katkıcıları, CC BY 4.0. Altlık harita OpenFreeMap’ten; © OpenMapTiles ve © OpenStreetMap katkıcıları. Uydu görüntüsü NASA Earth Observatory ve NASA GIBS’ten gelen Blue Marble; arazi verisi Mapterhorn ve veri katkıcılarından, depremler USGS’ten, doğa olayları NASA EONET’ten. 12 kablonun sahiplik bilgisi Google Cloud, Meta Engineering, Telxius, Seaborn Networks ve Global Cloud Xchange’in kamuya açık açıklamalarından geliyor. Kablo sahipliği bilgisi ayrıca Wikidata katkıcılarından (CC0) geliyor. Uydu konumları CelesTrak verisinden tahmin ediliyor; uydu operatörleri ve donanımları Jonathan McDowell’ın GCAT kataloğundan (CC BY 4.0) geliyor. Yalnızca açıldığında kullanılan kaynaklar dahil tam liste piri’nin kaynaklar sayfasında. Hepsine teşekkürler.
+
+Haritada yanlış bir şey görürseniz, en iyi düzeltme genellikle kaynakta yapılır. PeeringDB kaydını güncelleyin; piri değişikliği bir sonraki hafta alır.
+
+piri her hafta kendini nasıl kuruyor?
+01. Topla
+Veri merkezlerini ve değişim noktalarını PeeringDB’den, kabloları ve karaya çıkış istasyonlarını TeleGeography’den, Afrika fiberini AfTerFibre’dan indir.
+
+02. Temizle
+Kablo parçalarını birleştir, her değişim noktasını en merkezdeki binasına yerleştir, konumu olmayan kayıtları ayıkla.
+
+03. Yayımla
+Düz harita dosyalarını yaz ve depoya işle; GitHub’daki haftalık görev bunu kendiliğinden tekrarlar.
+
+04. Keşfet
+Harita bu dosyaları kuantum sonrası TLS üzerinden yükler. Veritabanı yok, hesap da gerekmiyor.
+
+## Kaynaklar
+
+- piri, the live map: https://piri.akcin.net
+- piri source code on GitHub: https://github.com/mhmtkcn/piri
+- PeeringDB, the interconnection database: https://www.peeringdb.com
+- TeleGeography, Submarine Cable Map: https://www.submarinecablemap.com
+- AfTerFibre, African terrestrial fibre map: https://afterfibre.opentelecomdata.org
+- PQ Ready report for piri.akcin.net: https://pq.akcin.net/?d=piri.akcin.net
+- piri changelog: https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md
+- piri data credits: https://piri.akcin.net/web/credits.html
+- NASA GIBS, Blue Marble imagery: https://www.earthdata.nasa.gov/gibs
+- Mapterhorn terrain attribution: https://mapterhorn.com/attribution/
+- USGS earthquake feeds: https://earthquake.usgs.gov/
+- NASA EONET natural events: https://eonet.gsfc.nasa.gov/
+- OpenFreeMap base map: https://openfreemap.org/
+- IX Fórum 13 (2019), Infrapedia talk: https://forum.ix.br/2019/
+- IX Fórum 16 (2022), Infrapedia talk slides: https://forum.ix.br/files/apresentacao/arquivo/1545/18.pdf
+
+
+---
+
+# Bekchi’den DeviceHawk’a
+
+Eski adı Bekchi. İlk Mac sürümü kullanımdan kaldırıldı. DeviceHawk, macOS 13 veya üstünü çalıştıran Apple çipli Mac’lerde sınırlı bir grupla test ediliyor.
+
+Yazan: Mehmet Akcin, 11 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/
+
+Listede tanımadığınız cihaz televizyonunuz mu, yazıcınız mı, yoksa bir telefon mu? DeviceHawk ev ağınızda yanıt veren cihazları gösterir. Cihaza kolayca hatırlayacağınız bir ad verip modelini ve yazılım sürümünü Mac’inize kaydedebilirsiniz.
+
+devicehawk.app sitesini ziyaret edin
+
+Etkileşimli demoyu deneyin. 24 cihazın bağlı olduğu örnek bir evi keşfedin ve hangi üç cihazın dikkat gerektirdiğini görün. Demo örnek veriler kullanır ve Wi-Fi ağınızı taramaz.
+
+## Nasıl çalışır?
+
+- Cihazı seçin. Listeden bir cihaz seçip modelini televizyonun ayarlarında yazan modelle karşılaştırın.
+- Ad verin. Emin olduğunuzda Identify device düğmesine basın. “Salondaki televizyon” gibi bir ad seçin.
+- Sürümü kaydedin. Televizyonun ayarlarında yazan sürümü olduğu gibi girin. İsterseniz üreticinin HTTPS bağlantısını da kaydedin.
+- Yeniden kontrol edin. Scan Now ile yeni bir rapor oluşturun. Bir uyarı varsa güncellemeden önce model ve sürüm bilgilerini karşılaştırın.
+
+Cihaz listeniz ve tarama geçmişiniz Mac’inizde kalır. Uygulama cihaz listesini göndermeden herkese açık güvenlik duyurularını indirir. Hesap açmanız gerekmez.
+
+DeviceHawk, mevcut bilgileri NVD’nin yeni ve güncellenmiş kayıtlarıyla ve CISA’nın istismar edildiği bilinen güvenlik açıkları listesiyle karşılaştırır. Bazı cihazlar yeterli bilgi paylaşmaz. Raporda uyarı olmaması her şeyin güvenli olduğu anlamına gelmez.
+
+Bekchi 0.25.0 arşivi (kullanımdan kaldırıldı)
+
+## Kısaca
+
+- Ne işe yarar? Bekchi, evinizdeki ağa bağlı her cihazı, televizyondan kameraya, akıllı prizden hoparlöre ve buzdolabına kadar kontrol eden ücretsiz bir Mac uygulaması. Neyin güvensiz olduğunu ve nasıl düzeltileceğini sade bir dille anlatıyor.
+
+- Neye bakar? Saldırganların şu anda kullandığı açıklara, Telnet ya da Android hata ayıklama gibi açık kalmış kapılara, isterseniz fabrika şifrelerine, bekleyen yazılım güncellemelerine ve ne izlediğinizi raporlayan televizyonlara.
+
+- Nereden bilir? Cihaz izin veriyorsa tam modelini ve yazılım sürümünü okuyor, sonra resmi açık kayıtlarına tam o sürüm için bakıyor. Böylece yanlış alarmlar azalıyor.
+
+- Sonuçlar Mac’inizde kalır. Hesap yok, bulut yok, üyelik yok.
+
+- Ücretsiz ama açık kaynak değil. Diğer araçlarımın aksine bu, App Store sürümü üzerinde çalışırken şimdilik kapalı kaynak.
+
+Bugün sıradan bir evde Wi-Fi’a bağlı onlarca şey var. Çoğu bir kez kuruldu ve bir daha hiç güncellenmedi. Garajdaki kamera hâlâ kutudan çıktığı şifreyle çalışıyor, televizyon ne izlediğinizi sessizce bir reklam şirketine gönderiyor, modemde de belki saldırılarda kullanılan bir açık var. Hepsi dizüstü bilgisayarınızla ve çocukların iPad’leriyle aynı ağda. Ve hiçbirini göremiyorsunuz.
+
+Her gün bakan ve bana, bir güvenlik mühendisinden duymak isteyeceğim şekilde haber veren bir şey istedim: hangi cihaz, sorun ne, ne kadar ciddi ve tam olarak hangi ayar değişmeli. Önce piyasaya baktım. Fing cihazları listelemekte iyi, birkaç yeni uygulama da güvenlik puanı ekliyor. Baktıklarımın hiçbiri cihazın gerçek yazılım sürümünü bu hafta istismar edilen açıklarla karşılaştırdığını söylemiyor, kuantum sonrası hazırlıktan da söz etmiyor. Ben de Bekchi’yi yazdım.
+
+## Neden bu isim?
+
+Osmanlı şehirlerinde, bugün de Türkiye’nin mahallelerinde, bekçi herkes uyusun diye gece sokakları dolaşır. Kapınızı tamir etmez, açık kaldığını söyler. Bu uygulamanın işi de bu.
+
+## Neleri kontrol eder?
+
+- Ağınızda kimler var? Ağı tarıyor, cihazların kendileri hakkında duyurduğu isimleri dinliyor ve her birinin üreticisini buluyor.
+
+- Her cihaz tam olarak ne? Pek çok cihaz kibarca sorulduğunda modelini ve yazılım sürümünü söylüyor: aralarında Roku, Chromecast, Sonos, Philips Hue, Samsung ve Sony televizyonlar, Apple TV, Shelly ve Kasa prizler, ağ yazıcıları ve her eero cihazı var. Bekchi sadece okuyor; asla giriş yapmıyor, hiçbir şeyi değiştirmiyor.
+
+- Tam o sürümdeki bilinen açıklar. NIST’in açık veritabanına, resmi CVE kayıtlarına, Avrupa Birliği’nin açık veritabanına, ABD ve AB’nin şu anda istismar edilen açıklar listelerine bakıyor. Bir açık sizin çalıştırdığınız yazılımdan önce kapatılmışsa, sizi korkutmak yerine onu gizliyor.
+
+- Açık kalmış kapılar. Telnet, Android hata ayıklama, şifresiz kamera yayınları, düz HTTP üzerinden yönetim sayfaları, modeminizin size sormadan internete açtığı portlar.
+
+- Gizlilik. İsterseniz her cihazın hangi şirketlerle konuştuğunu da gösteriyor; akıllı televizyonların ekranda ne olduğunu raporlamak için kullandığı servisler ve bunu kapatan ayar dahil.
+
+Kontrol paneli tarayıcınızda açılıyor, dikkat isteyen şeyleri önem sırasına koyuyor ve her biri için çözümü gösteriyor. Yaptıklarınızı düzeltme listesinde işaretleyin; bir sonraki tarama her birinin gerçekten düzeldiğini doğruluyor. Tek tıkla yazdırabileceğiniz ya da PDF olarak kaydedebileceğiniz bir ev güvenliği raporu da alıyorsunuz. Wi-Fi ayarlarınıza ve Matter ile Thread akıllı ev cihazlarınıza da bakıyor.
+
+## Neleri yapamaz?
+
+Ağ taraması, bir cihazın ağa gösterdiği kadarını görür. Pek çok ev aleti hiç açık bilgisi yayımlamıyor; yani temiz bir sonuç “sorun yok” değil, “bilinen bir şey yok” demek. En iyi savunma hâlâ yazılım güncellemeleri. Bu aynı zamanda erken bir sürüm. Kendi ev ağımda test ettim ve daha çok evde çalıştıkça düzelteceğim şeyler çıkacağını biliyorum.
+
+## Kuantum bilgisayarlara hazır mı?
+
+Bekchi’nin kendi kurduğu bağlantılar için evet, hem de varsayılan olarak. Cihaz modellerinizi sorgularken sadece hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 kabul ediyor; yani gönderdiği bilgi bugün kaydedilip yarın çözülemez. Bir veritabanı bunu desteklemiyorsa Bekchi bunu söylüyor, karar sizin. Ayrıca ağınızdaki her cihazı kontrol edip hangilerinin hâlâ klasik şifreleme kullandığını gösteriyor.
+
+Güncellemeler kuantum sonrası imza standardı ML-DSA-65 (FIPS 204) ile imzalanıyor. Uygulama yalnızca Bekchi’nin kendi anahtarıyla imzalanmış bir sürümü kuruyor; bu sitedeki dosyayla biri oynarsa güncelleme reddediliyor. Henüz hazır olmayan tek şey: geliştirici hesabını kurana kadar uygulama Apple tarafından imzalı değil.
+
+## Kurulum
+
+Başka bir şey kurmanıza gerek yok; Bekchi kendi Python’unu içinde taşıyor.
+
+- İndirdiğiniz dosyayı açın ve Bekchi’yi Uygulamalar klasörüne sürükleyin.
+
+- İlk açtığınızda macOS, henüz imzalı olmadığı için uygulamayı engelleyecek. Sistem Ayarları › Gizlilik ve Güvenlik’e gidip Yine de Aç’a tıklayın. macOS ardından python3.13 için sorarsa onu da aynı şekilde onaylayın; Bekchi’nin içindeki Python bu.
+
+- macOS yerel ağınızdaki cihazları sorduğunda İzin Ver’e, ardından Scan now’a tıklayın.
+
+Güncellemeler size gelir. Bekchi’yi her açtığınızda, her taramadan sonra ve oturum açtığınızda bu sitede yeni sürüm olup olmadığına bakar. Varsa kontrol panelinde Update now düğmesi çıkar: tek tıkla indirir, özetini doğrular, eskisinin yerine koyar ve uygulamayı yeniden açar. Siteye gitmek ya da dosya silmek yok. Güncellemeleri kendisinin kurmasını isterseniz bekchi config --auto-update on yazın.
+
+## Yenilikler
+
+0.25.0 (12 Aralık 2026)
+
+- Terminal’e gerek yok. Bir cihazın adını değiştirmek, onu kontrol edildi olarak işaretlemek ya da size uymayan bir açığı gizlemek artık cihaz panelinden tek tıkla yapılıyor.
+
+- Ayarlar uygulamanın içinde. Günlük tarama, yeni cihaz uyarıları ve otomatik güncellemeyi bir işaretle açabiliyorsunuz.
+
+- Daha rahat bir ilk açılış. İlk tarama ne yaptığını ve macOS’un yerel ağ iznini neden sorduğunu gösteriyor. Bir tarama yarıda kalırsa, açık bir cümle ve Yeniden tara düğmesi çıkıyor.
+
+0.24.0 (11 Aralık 2026)
+
+- Kuantum sonrası imzalı güncellemeler. Her sürüm ML-DSA-65 (FIPS 204) ile imzalanıyor; Bekchi kendi anahtarıyla imzalanmamış hiçbir güncellemeyi kurmuyor.
+
+- Düzeltme listesi. Düzelttiklerinizi işaretleyin; bir sonraki tarama her birini doğruluyor ya da hâlâ durduğunu söylüyor.
+
+- Ev güvenliği raporu. Tek tıkla yazdırabileceğiniz ya da PDF olarak kaydedebileceğiniz temiz bir rapor.
+
+- Sürümünü söyleyen daha çok cihaz. Kasa prizler, Sony televizyonlar ve ağ yazıcıları artık tam modelini ve yazılım sürümünü bildiriyor. Bekchi, eero’nun her cihaz için bekleyen bir güncellemesi olduğunda da gösteriyor.
+
+0.23.1
+
+- Kodun geliştirici kopyası da bulunan Mac’lerde bekchi update komutunun çökmesi düzeltildi.
+
+Bekchi, sahibi olduğunuz ya da test etmeye yetkili olduğunuz ağlarda ücretsiz kullanılabilir. Olduğu gibi, herhangi bir garanti olmadan sunuluyor; tüm koşullar lisansta. Ağınızda ne bulduğunu ve neyi yanlış yaptığını duymayı çok isterim. Bana X ya da LinkedIn üzerinden ulaşabilirsiniz.
+
+Wi-Fi ağınızdaki cihazları tanıyın.
+Cihaz
+Salondaki televizyon
+
+Model
+TV’nin etiketini kontrol edin.
+
+Sürüm
+Ayarlar menüsüne bakın.
+
+## Kaynaklar
+
+- CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- NIST, National Vulnerability Database: https://nvd.nist.gov
+- CVE Program, official CVE records: https://www.cve.org
+- ENISA, European Vulnerability Database: https://euvd.enisa.europa.eu
+- FIRST, Exploit Prediction Scoring System (EPSS): https://www.first.org/epss/
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+
+
+---
+
+# Latin Amerika'nın İnterneti Birkaç Sahilden Giriyor. Sırada Gelen İçin Bu Yeterli mi?
+
+Latin Amerika'ya ulaşan denizaltı kablolarını ve 665 bağlantı veri merkezinin tamamını haritaladım. Ön kapı São Paulo, Pasifik ince ve kapasite 2031'e kadar iki katından fazlasına çıkabilir.
+
+Yazan: Mehmet Akcin, 11 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/
+
+## Kısaca
+
+- Bölgenin interneti büyük ölçüde denizden geliyor. Latin Amerika'ya ulaşan 31 denizaltı kablosunu haritaladım. Hepsi şaşırtıcı derecede kısa bir sahil listesinde karaya çıkıyor.
+
+- Ön kapı São Paulo. Hizmette olan yedi kablo şehrin kıyısına iniyor; Latin Amerika'nın en çok bağlantılı veri merkezine kısa bir mesafede. Fortaleza'ya daha da fazla kablo iniyor. Pasifik kıyısına ise çok daha az.
+
+- Veri merkezleri kabloların peşinden gidiyor. PeeringDB'de listelenen 665 bağlantı veri merkezinin 370'i Brezilya'da ve São Paulo yakınındaki tek bir binada 604 ağ var.
+
+- Önümüzdeki beş yıl bölgenin kapasitesini iki katından fazlasına çıkarabilir. Kaba tahminim bugün yaklaşık 1,4 GW, 2031'de 3,5 ila 4 GW. Bunun gerçekleşip gerçekleşmeyeceğini talep değil, enerji belirleyecek.
+
+İnsanlar interneti düşündüğünde ağırlığı olmayan bir şey hayal ediyor. Latin Amerika'da ise internet son derece fiziksel. Bir avuç sahilden, bir bahçe hortumu kalınlığındaki kablolarla geliyor ve bu sahillerin yakınındaki birkaç düzine binada yaşıyor. Bu kabloların nereye indiği ve bu binaların nerede durduğu; Lima'da bir sayfanın ne kadar hızlı açılacağını, Bogotá'da bir gigabitin kaça mal olacağını ve Şili açıklarında bir gemi çapasını sürüklediğinde ne olacağını belirliyor.
+
+Ben de ikisini tek bir haritaya koydum: denizaltı kabloları ve bölgedeki bütün bağlantı veri merkezleri.
+
+Latin Amerika'ya ulaşan denizaltı kabloları ve her birindeki ağ sayısına göre boyutlandırılmış 665 bağlantı veri merkezi. Kablo rotaları yaklaşıktır. Kaynaklar: TeleGeography Submarine Cable Map ve PeeringDB, Aralık 2026.
+
+Harita hakkında bir not. Kablo listesi ve iniş noktaları TeleGeography'nin Submarine Cable Map'inden. Her kabloyu gerçek iniş noktaları arasında açık denizden geçirerek çizdim; yani rotalar gerçeğe yakın ama birebir ölçülmüş güzergâhlar değil. "Bağlı ağ sayısı" PeeringDB'nin her veri merkezi için operatörlerin bildirimine dayanan kendi sayımı; bu yüzden bir alt sınır olarak okuyun.
+
+## Ön kapı São Paulo
+
+Hizmette olan yedi kablo São Paulo kıyısında, Santos ve Praia Grande'de karaya çıkıyor: ABD'ye giden Seabras-1 ve Monet, Uruguay ve Arjantin'e inen Malbec, Tannat ve Firmina, ve eski SAm-1 ile SAC halkaları. Sahilden şehrin batısındaki veri merkezlerine mesafe kısa. Trafik asıl olarak buradan giriyor. Barueri'deki Equinix SP4'te 604 ağ var; Latin Amerika'daki diğer tüm binalardan fazla. Büyük São Paulo bölgesi tek başına neredeyse bütün Arjantin kadar veri merkezi listeliyor.
+
+## Kavşak Fortaleza
+
+Brezilya'nın kuzeydoğu ucundaki Fortaleza, listemde en çok kablonun indiği yer: hizmette dokuz kablo. Avrupa'ya (EllaLink), Afrika'ya (Angola'ya SACS, Kamerun'a SAIL) ve ABD'nin doğu kıyısına en kısa sıçrama noktası. Brezilya dışında pek çok kişinin haritada gösteremeyeceği bir şehir, Tecto, AngoNAP ve Ascenty'nin faaliyet gösterdiği, yarım kürenin en önemli bağlantı noktalarından birine dönüştü. Hemen yanındaki Pecém'de tek bir müşteri için 200 MW'lık bir veri merkezi yükseliyor.
+
+## Pasifik ince kalıyor
+
+Batı kıyısı farklı bir hikâye anlatıyor. Peru'nun uluslararası kapasitesi Lima'nın güneyindeki Lurín'de, Şili'ninki ise Valparaíso ve Arica'da, bir avuç sistemle karaya çıkıyor: SAm-1, SAC, Mistral ve Google'ın Curie kablosu. Şili'nin kıyı boyunca uzanan kendi yurt içi kablosu Prat da var. Toplam nüfusu 50 milyonu aşan ve bulut pazarı büyüyen iki ülke için bu kısa bir liste. Pasifik tarafındaki tek bir arıza, Atlantik'tekinden daha fazla etki yaratır. 2028'de planlanan Alisios ve Pasifik'i geçecek Halaihai gibi yeni rotaların önemi de buradan geliyor.
+
+## Karayipler bir santral gibi
+
+Ekvatorun kuzeyinde harita bir ağa dönüşüyor. Cartagena, Barranquilla, Panama ve Porto Riko'nun her biri birkaç sistemin üzerinde ve neredeyse her şey sonunda Florida'ya, Boca Raton ya da Hollywood'a ulaşıyor. Menteşe Panama: Karayip tarafına inen kablolar Pasifik'e ulaşmak için kıstağı karadan geçiyor. Meksika ise istisna. En büyük veri merkezi pazarı Querétaro iç bölgede ve uluslararası trafiğinin önemli bir kısmı ABD'ye denizden değil karadan ulaşıyor.
+
+## Veri merkezleri nerede
+
+Her pazarın başı çeken bir ya da iki binası var:
+
+- Brezilya: 370 tesis; başta Equinix SP4 (604 ağ), SP2 (232) ve Rio'daki RJ2 (183).
+
+- Arjantin: 70; CABASE'in 27 şehirdeki değişim noktaları sayesinde ülkenin geneline yayılmış. CABASE Buenos Aires'te 159 ağ var.
+
+- Meksika: 54; merkez artık Querétaro. 69 ağla KIO Querétaro 1 önde.
+
+- Şili: 49; 32'si Santiago'da, başta Cirion SAN1 (71).
+
+- Kolombiya: 24; çoğu Bogotá'da, başta Equinix BG1 (82); kıyıdaki iniş noktası Barranquilla.
+
+- Peru: 15; pazar Cirion LIM1'den (67) geçiyor.
+
+## Önümüzdeki beş yıl
+
+Bugün ne kadar kapasite var ve ne kadarı geliyor? Dürüst cevap, kimin saydığına bağlı. JLL, bölgenin veri merkezi stokunu 2025 sonunda 1.105 MW olarak veriyor; 2019'da 384 MW'tı. BNEF yaklaşık 1.183 MW canlı kapasite izliyor. Özel kurumsal tesisleri de sayan bazı araştırmalar 2,5 GW'a ulaşıyor. Bugün için kullandığım sayı yaklaşık 1,4 GW.
+
+2031 için en olası aralığı 3,5 ila 4 GW olarak görüyorum; bugünün kabaca iki buçuk ila üç katı. Bu, şu tahminlerden yola çıkan kendi kaba tahminim:
+
+- Brezilya: JLL pazarın 2030'a kadar iki katına çıkmasını bekliyor; 660 MW şu an inşa hâlinde.
+
+- Meksika: Meksika Veri Merkezleri Birliği, 279 MW'tan 2030'da 1.516 MW'a çıkış öngörüyor. Bunun yalnızca bir kısmını sayıyorum, çünkü Meksika'da duyurulan projeler gerçekten çalışan kapasitenin epey önünde.
+
+- Şili: Colliers, 2031'e kadar planlanan 367,8 MW yeni kapasite sayıyor.
+
+- Kolombiya: çoğu Bogotá çevresinde 400 MW'tan fazla proje.
+
+Yalnızca inşa hâlindekiler tamamlanırsa bölge 2,5 GW civarında kalır. Rio, Porto Alegre, Querétaro ve Patagonya'da duyurulan yapay zekâ kampüsleri inşa edilirse 6 GW ve üzeri mümkün. Zaman zaman dile getirilen onlarca gigavatlık rakamlar tahmin değil, duyuru listeleri.
+
+## Sormaya devam ettiğim sorular
+
+- Kablolar binalara yetişebilecek mi? Listemde planlanan sekiz yeni sistem var, ama yapay zekâ kampüsleri gigavat ölçeğinde tasarlanıyor. 200 MW'lık bir kampüs, ona ulaşan rotalar kadar işe yarar.
+
+- Pasifik kıyısı bir krize sadece bir kötü hafta uzaklıkta mı? Şili ve Peru çok az sisteme bağlı. Oradaki yedeklilik bir lüks değil.
+
+- Enerjiyi kim alacak? Querétaro'da ve Santiago'da sınırı arazi ya da talep değil, şebeke belirliyor. Veri merkezlerini enerjiye en hızlı bağlayan ülkeler bir sonraki dalgayı alacak.
+
+- Bölge inşa mı edecek, yoksa sadece kiraya mı verecek? Yeni kapasitenin büyük kısmı birkaç küresel platform için inşa ediliyor. Asıl ilginç soru, bunun ne kadarının Latin Amerikalı şirketlere ve kullanıcılara hizmet edeceği.
+
+Bu konuda her gün EdgeUno'da çalışıyorum; bu binaların birçoğunu biz birbirine bağlıyoruz. Ama harita tek bir şirketten çok daha büyük. Kablolar ve kampüsler devreye girdikçe güncellemeye devam edeceğim. Yanlış bir şey görürseniz bana LinkedIn ya da X üzerinden yazın.
+
+Ara bağlantı merkezleri nerede?
+665 PeeringDB veri merkezi · Aralık 2026
+Brezilya: 370
+
+Latin Amerika’nın geri kalanı: 295
+
+Makalede kullanılan PeeringDB verileri; toplam kapasite değil, listelenen tesis sayısı.
+
+## Kaynaklar
+
+- TeleGeography, Submarine Cable Map: https://www.submarinecablemap.com/
+- PeeringDB, facility listings for Latin America and the Caribbean: https://www.peeringdb.com/
+- JLL via Bloomberg Línea, Latin America data center inventory 2019 to 2025: https://www.bloomberglinea.com/economia/centros-de-datos-se-expanden-a-ritmo-record-en-latinoamerica-y-estos-cuatro-paises-dominan/
+- JLL, Data Center Brasil 2026: https://www.jll.com/en-us/insights/brazil-data-center-report-shows-record-growth-in-2026
+- Mexico Business News, BNEF and MEXDC on Mexico's operating capacity: https://mexicobusiness.news/energy/news/ioa-data-center-race-depends-grid-not-generation
+- Mexico Business News, MEXDC capacity outlook to 2030: https://mexicobusiness.news/energy/news/powering-manufacturing-and-data-center-boom
+- Intelligent CIO, Colliers on Chile's 367.8 MW pipeline: https://www.intelligentcio.com/latam/?p=20083
+- Industrial Info Resources, Colombia's data center pipeline: https://www.industrialinfo.com/iirenergy/industry-news/article/colombias-us343-billion-data-center-pipeline-could-add-more-than-400-mw-in-new-capacity--364784
+- Industrial Info Resources, Latin American data center projects: https://www.industrialinfo.com/news/article/latin-american-data-center-projects-near-us200-billion--364354
+
+
+---
+
+# Hekim: Her Linux Sunucusuna Günlük Vizite
+
+Günde iki kez kritik CVE kaynaklarını okuyan, sunucularınızı yamalayan ya da sadece neyin beklediğini söyleyen ve bir insana ihtiyaç duyduğunda sesini yükselten küçük, açık kaynak bir araç. Varsayılan olarak kuantum sonrası.
+
+Yazan: Mehmet Akcin, 10 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/
+
+Saldırıların çoğu parlak yeni bir yönteme ihtiyaç duymaz. Haftalar önce düzeltilmiş bir hatayı, kimsenin güncellemeye fırsat bulamadığı bir sunucuda kullanır. Yama yapmak operasyonun en sıkıcı işi; ama yılınızın ne kadar kötü geçeceğine sessizce karar veren de o.
+
+Bu sıkıcı kısmı kimse söylemeden her gün yapan, yapamadığında da açıkça söyleyen bir şey istedim. Önce aradım, çünkü yenisini yazmaktansa iyi bir aracı kullanmayı tercih ederim. Parçalar zaten var: unattended-upgrades ve dnf-automatic her biri tek bir dağıtım ailesinde güncelleme kuruyor, Vuls açıkları buluyor ama düzeltmiyor, Foreman ya da Uyuni ise ayrı bir sunucu ve veritabanı işletmeyi göze alırsanız bütün filoyu yamıyor. Bütün döngüyü her sunucuda tek başına yapan küçük bir program bulamadım. Ben de Hekim’i yazdım: tek dosya, bağımlılık yok, ücretsiz.
+
+## Neden bu isim?
+
+Osmanlı sarayında bir hekimbaşı bulunurdu. Görevi birinin hastalanmasını beklemek değil, sarayın sağlığına her gün bakmaktı. Hekim, aynı mantıkla adlandırdığım diğer küçük araçlarımın yanında duruyor: Ferman, Peyk, Zamantp ve Sancak.
+
+## Her vizitede ne oluyor?
+
+- Haberleri okuyor. Hekim kritik kayıtları, CVE Listesi, NVD, GitHub, OSV, CISA’nın istismar edilen açıklar kataloğu ve EPSS’i tek yerde toplayan cve.now’dan alıyor. İkinci bir kaynak olarak CISA kataloğunu doğrudan da okuyor. Sonra bu kayıtlardan hangilerinin o sunucuda kurulu yazılımı etkilediğine bakıyor.
+
+- Ya tedavi ediyor ya da rapor veriyor. Yamaya ayarlı bir sunucuda, dağıtımınızın yayımladığı güvenlik güncellemelerini o sunucuda zaten ne varsa onunla kuruyor: apt, dnf, yum, zypper, apk ya da pacman. Düzeltmeler yalnızca sizin kendi depolarınızdan geliyor. Bildirime ayarlı bir sunucuda hiçbir şey kurmuyor.
+
+- Kendi işini kontrol ediyor. Hâlâ bekleyen her şey, dokunmamasını söylediğiniz her paket, dağıtımınızın henüz düzeltmediği her kritik hata ve gereken her yeniden başlatma açık bir madde oluyor.
+
+- Size söylüyor. Açık maddeler giriş mesajında, e-postada (yalnızca liste değiştiğinde; günde iki kontrol spama dönüşmesin diye) ve izleme aracınızın alarm verebileceği bir trap’te görünüyor. Her şey düzelince mesaj kayboluyor ve tek bir “her şey yolunda” e-postası geliyor.
+
+## Yamayı yap ya da sadece haber ver
+
+Otomatik yama bir denge meselesi. Bir güncelleme, veritabanını tam yanlış anda yeniden başlatabilir. Bu yüzden seçim her sunucu için tek satır: action = patch ya da action = notify. Kurulum sırasında size soruluyor. Bildirime ayarlı bir sunucuda mesajı gören kişi sudo hekim apply yazıyor, iş bitiyor.
+
+Benim kuralım şu: dakikalar içinde yeniden kurabileceğiniz makineleri bırakın kendisi yamasın; veri tutan ya da trafik taşıyan her şeyde döngüde bir insan olsun. Varsayılanlar da temkinli: sadece güvenlik güncellemelerini kuruyor, siz izin vermedikçe ve seçtiğiniz zaman aralığı dışında asla yeniden başlatmıyor, yapılandırma dosyalarınıza dokunmuyor.
+
+## Güncelleme: varsayılan olarak güvenli (sürüm 1.3)
+
+Bu yazıyı yayımladıktan birkaç saat sonra varsayılanları değiştirdim. Hekim artık kurulduğu haliyle hiçbir şeyi değiştirmiyor. Kaynakları okuyor ve bulduklarını size söylüyor. Otomatik yama, otomatik yeniden başlatma ve yeni gelen önlemler siz açana kadar kapalı; kurulum programı da kendi başına yama yapmadan önce sizden “yes” yazmanızı istiyor.
+
+Düzeltme gelene kadar geçen süre için önlemler. Bir açık aktif olarak istismar ediliyorsa ve dağıtımınızda henüz düzeltmesi yoksa, Hekim bir ayarı değiştirebilir, bir portu kendi ağlarınız dışındaki herkese kapatabilir, bir servisi durdurabilir ya da sizin yazdığınız bir komutu çalıştırabilir. Sadece o sunucuda root yetkisiyle yazılmış kuralları kullanıyor; bir kaynağın söylediği hiçbir şeyi uygulamıyor. SSH’ı, veritabanlarını, DNS’i, yönlendirmeyi ya da web sunucularını asla durdurmuyor, 22. portu asla kapatmıyor ve kendi oluşturmadığı bir dosyanın üzerine asla yazmıyor. Dağıtım düzeltmeyi yayımladığında her değişiklik otomatik olarak geri alınıyor. Başlangıç için örnek kurallar var.
+
+Geliştiricinin yayımladığı ama dağıtımınıza henüz gelmemiş düzeltmeler. Hekim üreticinin güvenlik bildirimini ya da yama bağlantısını ve CISA’nın önerdiği adımı gösteriyor; ama paket yöneticiniz dışından hâlâ hiçbir kod indirmiyor. Üreticinin kendi deposunu eklerseniz, Hekim onu da diğerleri gibi kullanıyor.
+
+Hekim ücretsiz bir yazılım; olduğu gibi, hiçbir garanti verilmeden sunuluyor. Otomatik bir özelliği açarsanız riski size ait. Lütfen önce sorumluluk reddi metnini okuyun.
+
+## Kuantum bilgisayarlara hazır mı?
+
+Evet; Hekim’in kontrolündeki her şey için hazır ve bu varsayılan olarak açık. CVE kaynaklarıyla ve e-posta sunucunuzla yalnızca hibrit X25519 + ML-KEM-768 anahtar değişimli TLS 1.3 üzerinden konuşuyor; yani bugün kaydedilen trafik yarın çözülemiyor. Bir sunucu bunu desteklemiyorsa Hekim sessizce eski yönteme dönmek yerine bağlantıyı reddediyor ve size haber veriyor. Önce iki kaynağı da PQ Ready ile kontrol ettim; ikisi de destekliyor. SNMP trap’leri SHA-512 ile imzalanıp AES-256 ile şifrelenen SNMPv3 olarak gidiyor. Bunlar simetrik algoritmalar ve kuantum bilgisayarlar onları kıramıyor.
+
+Henüz olmayan iki şey var ve ikisi de Hekim’in elinde değil. Sertifika otoriteleri kuantum sonrası sertifika verene kadar sunucular kimliklerini klasik sertifikalarla kanıtlamaya devam ediyor. Dağıtımınız da paketlerini hâlâ klasik anahtarlarla imzalıyor.
+
+## Deneyin
+
+git clone https://github.com/mhmtkcn/hekim
+cd hekim && make && sudo make install
+sudo hekim -dry-run run
+Son satır, hiçbir şeyi değiştirmeden yapacağı her şeyi gösteriyor. BSD lisanslı ve github.com/mhmtkcn/hekim adresinde. Ubuntu’da baştan sona test ettim. RHEL, SUSE, Alpine ya da Arch’ta çalıştırırsanız nasıl gittiğini gerçekten duymak isterim. Bir issue açın ya da bana X veya LinkedIn üzerinden ulaşın.
+
+Hekim nasıl çalışır?
+01. Oku
+Günde iki kez güvenlik açıklarını oku ve yazılımları denetle.
+
+02. Yama veya bildirim
+Yalnızca dağıtım güncellemelerini kullan veya bildirim gönder.
+
+03. Doğrula
+Kalan sorunları ve yeniden başlatma gereksinimini kontrol et.
+
+04. Raporla
+Giriş bildirimi, e-posta ve SNMP trap.
+
+## Kaynaklar
+
+- Hekim on GitHub: https://github.com/mhmtkcn/hekim
+- cve.now, a merged feed of CVE, NVD, GitHub, OSV, CISA KEV and EPSS data: https://cve.now
+- PQ Ready, a post-quantum readiness checker: https://pq.akcin.net
+- CISA, Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- Vuls, an agentless vulnerability scanner: https://github.com/future-architect/vuls
+
+
+---
+
+# Her Hafta Kullandığım 5 Yapay Zekâ Skill’i
+
+Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.
+
+Yazan: Mehmet Akcin, 8 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/
+
+Her gün bir yapay zekâ asistanı kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.
+
+Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda yapay zekâ asistanı onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.
+
+En çok kullandığım beş skill aşağıda. Sıfırdan başlasam onları bu sırayla kurardım.
+
+## 1. Danışma kurulum
+
+Zor bir sorunun başına "Board:" yazıyorum ve altı yapay zekâ danışmanı, her biri farklı bir açıdan cevap veriyor. Biri sadece riske ve fiyata bakıyor. Biri soruyu fiziksel ve finansal olarak neyin gerçekten doğru olduğuna kadar indiriyor. Biri kaçırdığım daha büyük hamleyi soruyor. Biri meseleye müşterinin gözünden bakıyor. Biri işin sahibinin kim olduğunu ve ne zamana kadar biteceğini soruyor. Biri de bunun güvene ve işin içindeki insanlara ne yapacağını soruyor. Adını Zulai koyduğum bir başkan önce gerçekleri topluyor ve bilinenle tahmin edileni birbirinden ayırıyor.
+
+Oylama yok. Kurul, en keskin görüş ayrılığıyla ve karar vermeden önce cevaplamam gereken tek soruyla kapanıyor. Her karar kayda geçiyor; 90 gün sonra olanları kurulun öngördükleriyle karşılaştırıyorum. Sadece bir adımı tutabilseydim bunu tutardım. Hangi konularda muhakememe güvenebileceğimi, hangilerinde güvenemeyeceğimi bana bu gösteriyor.
+
+## 2. İlk prensipler
+
+"first principles:" yazdığımda yapay zekâ asistanı, sorunu nasıl çerçevelediğimdeki her varsayımı listeliyor, her birini gerçek ya da çıkarım olarak işaretliyor ve gerçekleri e-postalarım ve dosyalarımla karşılaştırıyor. Doğrulayamadığı her şeye "bende görünmüyor" yazıyor, asla "olmadı" demiyor. Sonra cevabı geriye kalanlardan yeniden kuruyor: En fazla iki seçenek; her birinin maliyeti, ana riski ve güven seviyesi.
+
+Verdiğim kötü kararların çoğu, hiç yazıya dökmediğim bir varsayımla başladı. Bu skill bana onları yazdırıyor.
+
+## 3. Humanizer
+
+Yapay zekâ metninin ele veren işaretleri var: "Sadece X değil, aynı zamanda Y", bir şeyi söylemek yerine söyleyeceğini duyuran cümleler, her şeyin üçlü gelmesi, her yerde tire. Bu skill, Wikipedia’nın yapay zekâ yazısını tanıma rehberini temel alıyor ve metni, söylediğini değiştirmeden, bir insan yazmış gibi yeniden yazıyor. Adımla çıkan her şey bundan geçiyor. Bu web sitesini de bundan geçirdim.
+
+## 4. Tarayıcı asistanı
+
+Bu skill sayesinde yapay zekâ asistanı benim gerçek tarayıcımda çalışabiliyor: tıklıyor, form dolduruyor, sayfa okuyor. Son birkaç günde LinkedIn başlığımı güncelledi, bu siteyi Google Search Console ve Bing’de doğruladı ve projelerimden biri için bir DNS kaydı ekledi.
+
+Ona güvenmemin sebebi sınırları. Şifrelerimi ya da doğrulama kodlarımı asla kendisi yazmıyor; onları ben giriyorum. Bir şey göndermeden, satın almadan ya da silmeden önce soruyor. Onu bir betik gibi değil, masanızda oturan becerikli bir asistan gibi düşünün.
+
+## 5. Skill oluşturucu
+
+Skill yazan skill. Bir işin nasıl yapılmasını istediğinizi anlatıyorsunuz; o da talimatları yazıyor, test ediyor ve sıkılaştırmanıza yardım ediyor. Bu yazıdan tek bir şey alacaksanız bu olsun: En faydalı skill’ler sizin nasıl çalıştığınızı anlatanlardır ve onları sizin yerinize kimse yazamaz.
+
+## Öğrendiklerim
+
+- Nasıl düşündüğünüzü yazıya dökün. En değerli iki skill’im zekice yazılmış komutlar değil. Kendi karar alışkanlıklarım; bir makinenin takip edebileceği kadar sade yazılmış hâlleri.
+
+- Yapay zekâ tartışır, kararı ben veririm. Kurul bana itiraz edebilir, çoğu zaman da etmeli. Karar yine benim, sorumluluk da.
+
+- Önce gerçekler; göremediğinizi de söyleyin. "Bende görünmüyor", kurduğum sistemdeki en faydalı ifade. Tahminlerin gerçeğe dönüşmesini engelliyor.
+
+- Sırları talimatlara yazmayın. Skill bir dosyadır. Onu, bir gün başkası okuyacakmış gibi yazın.
+
+Siz de kendi skill’lerinizi yazıyorsanız hangilerinin kalıcı olduğunu duymak isterim. Bana LinkedIn ya da X üzerinden ulaşabilirsiniz.
+
+Her skill ne yapar?
+Danışma kurulu
+Kararı farklı açılardan sorgular.
+
+Temel ilkeler
+Olguları varsayımlardan ayırır.
+
+Doğal dil
+Anlamı değiştirmeden metni düzenler.
+
+Tarayıcı
+Tarayıcıdaki işlere yardımcı olur.
+
+Skill oluşturucu
+Tekrarlanan işleri yeniden kullanılabilir talimatlara dönüştürür.
+
+## Kaynaklar
+
+- Wikipedia, Signs of AI writing: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+
+
+---
+
+# NSA: Kuantum Sonrası Kriptografiye Geçişin Vakti Geldi. Ben Olsam İşe Buradan Başlardım.
+
+Altı acil adım sade bir dille, bu hafta gerçekte neyin değiştiği ve ağ, bulut ve güvenlik ekipleri için 30 günlük bir plan.
+
+Yazan: Mehmet Akcin, 3 Aralık 2026. URL: https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/
+
+## Yönetici özeti
+
+- Ne oldu. 2 Aralık’ta NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan kuantum sonrası kriptografiye geçişi hızlandırmalarını istedi; dünyanın en büyük sekiz teknoloji şirketi de herkesin aynısını yapması gerektiğini söyledi.
+
+- Ne anlama geliyor. Pratik bir kırılmaya dair kamuya açık bir kanıt yok. Risk, bugün kaydedilip ileride çözülecek veriler ve bugün satın alınıp güncellenemeyecek donanımlar.
+
+- Önerim. Daha fazla ayrıntı beklemeyin. Bu ay başlayın: tek bir sorumlu belirleyin, internete açık olan her şeyin envanterini çıkarın, yazılımınızın zaten desteklediği her yerde TLS 1.3’ü hibrit anahtar değişimiyle açın ve her yeni satın alma siparişine kuantum sonrası gereksinimler koyun.
+
+- EdgeUno’da ne yapıyorum. Bu hafta geçiş için bütçesi ve benim desteğimle tek bir sorumlu atıyorum. Bu ekip 30 gün içinde kendi hazırladığı, tarihli bir planı bana getirecek. Ocak ayından itibaren, tedarikçiden yazılı bir kuantum sonrası yol haritası almadan hiçbir ağ ya da güvenlik ekipmanı satın almıyoruz. Planımızı da isteyen müşterilerimizle paylaşacağız.
+
+NSA Immediate Actions to Push Toward Post-Quantum belgesini yayımlayınca X’teki akışım ikiye bölündü. Yarısına göre şifreleme kırılmıştı. Diğer yarısına göre ortada yeni bir şey yoktu. İkisi de tam olarak doğru değil; asıl yapılması gereken iş ikisinin ortasında bir yerde.
+
+## Bu konuya neden önem veriyorum
+
+2006–2013 yılları arasında ICANN’de çalıştım. İnternetin 13 kök sunucusundan biri olan L-root’u işleten ekibin bir parçasıydım; L-root, Ocak 2010’da DNSSEC verisi sunan ilk kök sunucu oldu. DNS kök bölgesini imzalayan özgün tasarım ekibindeydim; kök anahtar imzalama anahtarının (KSK) sahibi ICANN’di. Aynı zamanda ICANN’in KSK operasyonlarındaki Tören Yöneticisiydim. Bu, anahtar törenini yöneten kişidir: kök anahtarla ilgili her adım, topluluğun Kripto Görevlileri ve denetçiler önünde, Tören Yöneticisinin yönlendirmesiyle atılır. ICANN, kökün imzalanmasını DNS’in son yirmi yıldaki en büyük yapısal iyileştirmesi olarak tanımladı. O proje bana unutmadığım bir ders verdi. İnternette kriptografiyi değiştirmek nadiren bir matematik sorunudur. Matematik bizden çok önce hazırdı. Yıllar süren kısım, eski kriptografinin yaşadığı her yeri bulmak, üreticilerin teslim etmesini sağlamak ve kimsenin güncelleyemediği cihazlarla uğraşmaktır. Kök anahtar değişimi bunu bir kez daha kanıtladı: Ekim 2017 için planlandı, ertelendi ve Ekim 2018’de tamamlandı.
+
+Bu uyarı da tam olarak bununla ilgili. Kısa bir belge ve büyük kısmı envanter, tedarikçiler ve güncellenemeyen eski sistemler hakkında.
+
+## Gerçekte ne oldu, abartısız
+
+- 22 Haziran. 14412 sayılı Başkanlık Kararnamesi, ABD federal sistemleri için tarihler belirledi: en hassas sistemlerde kuantum sonrası anahtar oluşturma 2030 sonuna, kuantum sonrası dijital imzalar 2031 sonuna kadar.
+
+- Ağustos. IETF, TLS 1.3’te hibrit kuantum sonrası anahtar uzlaşması standardı olan RFC 10024’ü yayımladı.
+
+- 30 Kasım. Bir yapay zekâ araştırma ekibi, ML-KEM ve ML-DSA’nın altında yatan matematik olan kafes (lattice) kriptografisi üzerine dört araştırma makalesi yayımladı. Ana sonuç, belirli kafes problemleri için yeni bir kuantum algoritması. Şirket ve bağımsız kriptografi uzmanları, bunun bugünkü sistemler üzerinde pratik bir etkisi olmadığını söyledi. Bir uzman, saldırının galaksi büyüklüğünde bir bilgisayar gerektireceğini hesapladı. Her iki algoritma da önerilmeye devam ediyor.
+
+- 2 Aralık. NSA, ulusal güvenlik sistemlerinden sorumlu kurumlardan geçişi hızlandırmalarını istedi ve öncü yapay zekâ şirketlerinin, kullanımdaki bazı kriptografik sistemleri etkileyen son keşiflerine atıfta bulundu. Ayrıntıları yayımlamadı. Hükümetin ortak açıklaması, son gelişmelerin "acil ve yaygın bir tehdit oluşturmadığını" söyledi ve yapay zekâ ilerledikçe bunun değişebileceği uyarısında bulundu.
+
+- Yine 2 Aralık. Amazon, Apple, Google, Microsoft ve Oracle bu yönlendirmeyi kamuoyu önünde destekledi.
+
+Yani yeni bir algoritma yok, yeni bir son tarih yok ve pratik bir kırılmaya dair kamuya açık bir kanıt yok. Değişen şey ton. Mesaj "planlayın"dan "yapın"a döndü. O brifinglerin dışında kimse tam olarak neyin açıklandığını bilmiyor. Kriptografi mühendisi Filippo Valsorda’ya göre uyarı, yaygın 256 bit eliptik eğrilerin (P-256, X25519, Ed25519) sanıldığından çok daha zayıf olabileceğine, belki de bunun için kuantum bilgisayar bile gerekmediğine işaret ediyor. NSA bunu doğrulamadı ve başka kriptografi uzmanları buna karşı çıkıyor: NSA kendi sistemleri için yaklaşık on yıldır P-384 şartı arıyor, dolayısıyla 256 bit eğrilerin listede olmaması yeni bir şey değil. Tahmin yürütmeyeceğim. Harekete geçmek için bunu bilmenize gerek yok.
+
+## Neden şimdi harekete geçmeli
+
+- Şimdi topla, sonra çöz. Herhangi biri şifreli trafiğinizi bugün kaydedip bekleyebilir. Verilerinizin on yıl boyunca gizli kalması gerekiyorsa, saat çoktan işlemeye başladı.
+
+- Donanım uzun yaşar. 2027’de aldığınız bir yönlendirici, güvenlik duvarı ya da HSM 2034’te hâlâ rafta olacak. Kuantum sonrası kriptografiyi desteklemiyorsa, bir sorun satın almışsınız demektir.
+
+- Yapay zekâ kriptanaliz araştırmalarını hızlandırıyor. Bu haftaki kafes makaleleri yapay zekâ desteğiyle hazırlandı. Yeni saldırılar artık kimsenin öngördüğünden daha hızlı bulunabilir.
+
+## Altı adım, sade bir dille
+
+- Kriptografiyi nerede kullandığınızın envanterini çıkarın. TLS, IPsec, SSH, sertifikalar, kod imzalama, Wi-Fi, kimlik. Her sistem için ürünü, yama seviyesini, sorumluyu ve algoritmayı yazın. Listeleyemediğiniz şeyi düzeltemezsiniz.
+
+- TLS’i 1.3 sürümüne taşıyın. Ürünün sunduğu yerlerde kuantum sonrası ayarları açın. Hibrite ihtiyacınız varsa RFC 10024’ü izleyin. Zayıf eğrileri ve eski Diffie-Hellman gruplarını kaldırın. Bir sunucu 1.3’ü desteklemiyorsa TLS 1.2’yi sıkılaştırın ve bunu kayda geçirin.
+
+- Kuantum sonrası sertifika otoriteleri ve güven kökleri edinin. PKI’nizi başkası işletiyorsa, size bir tarih vermesini isteyin.
+
+- Sertifikaları yenileyin ve yazılımları yeniden imzalayın. Kullanımdan kaldırılan algoritmalara bağlı olanları yeniden çıkarın, firmware ve güncelleme paketlerini yeniden imzalayın ve her sertifikanın hangi ekibe ait olduğunu yazın.
+
+- Yazılım ve firmware’i güncelleyin. Kuantum sonrası desteğin önemli bir kısmı üreticilerin sürümlerinde zaten var, ama kapalı. Test edin, güncelleyin, sonra eski varsayılanları kaldırın. Güncelleme yoksa tedarikçiye yazılı olarak sorun.
+
+- Güncellenemeyenleri ayıklayın. Onları yalıtın, segmentlere ayırın, zayıf kriptografi için canlı trafiği izleyin ve bir değiştirme tarihi koyun.
+
+## Ben önce ne yapardım
+
+İmzalardan önce anahtar değişimi. Kaydedilen trafik ileride çözülebilir. Bir imzayı ise geriye dönük olarak sahteleyemezsiniz. Bu yüzden önce internete açık her şeyde anahtar değişimini düzeltin, imzaları ve sertifikaları ikinci aşamaya planlayın. Federal tarihler de aynı sırayı izliyor. Bir istisna: şimdi satın aldığınız donanımda önce imzaları ve güven köklerini kontrol edin, çünkü ürün teslim edildikten sonra bunları düzeltemezsiniz.
+
+Mümkün olan her yerde hibrit kullanın. Hibrit yöntem, klasik bir eliptik eğri değişimini ML-KEM ile birleştirir ve ikisinden biri dayandığı sürece güvenli kalır. Bu haftaki kafes araştırmasından sonra bu güvence bana mantıklı görünüyor. 256 bit eğrilerin zayıf çıkması durumunda daha da önemli hâle gelir: ML-KEM bağlantıyı korumaya devam eder. Yalnızca 256 bit bir eğriye dayanan anahtar değişiminden kaçının. RFC 10024 üç seçenek tanımlıyor ve en yaygın kullanılanı X25519MLKEM768. Bir uyarı: ABD ulusal güvenlik sistemleri, kendine özgü ve daha katı kuralları olan CNSA 2.0’ı izliyor. O pazara satış yapıyorsanız, seçim yapmadan önce NSA’nın sık sorulan sorularını okuyun.
+
+Satın alma siparişini düzeltin. İmzalamadan önce her tedarikçiden yazılı bir kuantum sonrası yol haritası isteyin. Avustralya’nın ACSC’si, CISA ve NSA tedarikçilere sorulacak soruların bir listesini yayımladı. Onu kullanın.
+
+İnternetin tesisatı konusunda dürüst olalım. RPKI hâlâ RSA imzalarına, DNSSEC ise RSA ve eliptik eğri imzalarına dayanıyor. Kuantum sonrası imzalar çok daha büyük; bu, DNS için gerçek bir sorun ve standart çalışmaları hâlâ sürüyor. Bugün kimse size "kuantuma dayanıklı yönlendirme" satmamalı. Takip edin. Bitmiş gibi davranmayın.
+
+Çeviklik için tasarlayın. Bu hafta, önerilen algoritmaların yeniden değişebileceğini gösterdi. İyi tasarımda algoritma değiştirmek, ekipman yenilemek değil, bir yapılandırma ayarını değiştirmektir.
+
+## Latin Amerika için ne anlama geliyor
+
+Uyarı, ABD ulusal güvenlik sistemleri için yazıldı. São Paulo’da bir banka, Bogotá’da bir internet servis sağlayıcısı ya da Mexico City’de bir bulut platformu işletiyorsanız sizi bağlamıyor. Yine de kullanın. Elinizdeki en iyi ücretsiz kontrol listesi bu ve ABD’ye satış yapan müşterileriniz size anketler göndermeye başlayacak.
+
+Büyük bulutlar ve CDN’ler önde. Bölgemizdeki asıl açık ara katmanda: siteden siteye VPN’ler, eski güvenlik duvarları, yük dengeleyiciler ve yıllardır kimsenin dokunmadığı yönetim arayüzleri. Ben ilk oraya bakardım.
+
+## 30 günlük plan
+
+- 1. hafta. Geçiş için tek bir sorumlu belirleyin. Bir komite değil, tek bir kişi.
+
+- 1. ve 2. haftalar. İnternete açık her şeyin envanterini çıkarın. İç sistemler sonra gelir.
+
+- 2. ve 3. haftalar. Mevcut yazılımınızın zaten desteklediği her yerde TLS 1.3’ü ve hibrit anahtar değişimini açın.
+
+- 3. hafta. Tedarikçi sorularını ilk on tedarikçinize gönderin ve yeni satın alma siparişlerine kuantum sonrası maddeler ekleyin.
+
+- 4. hafta. Güncellenemeyen sistemlerin listesini, yalıtım adımları ve değiştirme tarihleriyle birlikte yayımlayın. Her ay yönetimle birlikte gözden geçirin.
+
+## Sık sorulan sorular
+
+Kuantum sonrası kriptografi nedir? Kuantum bilgisayarların saldırılarına dayanacak şekilde tasarlanmış şifreleme ve imza algoritmaları. NIST’in ana standartları, anahtar değişimi için ML-KEM ve imzalar için ML-DSA.
+
+CNSA 2.0 nedir? NSA’nın ABD ulusal güvenlik sistemleri için onayladığı algoritmaların listesi. Bu sistemler için yapılan yeni alımların 2027’den itibaren bunu desteklemesi gerekiyor.
+
+Bu ABD dışında da geçerli mi? Hukuken hayır. Pratikte aynı adımlar her kurumu korur ve Birleşik Krallık’ın NCSC’si, uyarının geçişi ölçülü bir hızla da olsa hızlandırma ihtiyacını pekiştirdiğini söyledi.
+
+Siz de bu geçişin içindeyseniz, sizi neyin yavaşlattığını bana anlatın. Gelen her yanıtı okuyorum.
+
+30 günlük geçiş planı
+01. 1. hafta · Sorumlu
+Tek bir sorumlu belirleyin ve internete açık sistemleri bulun.
+
+02. 2. hafta · Envanter
+Kriptografinin kullanıldığı ve yükseltilebilen yerleri bulun.
+
+03. 3. hafta · Test
+Desteklenen yazılımlarda hibrit anahtar değişimini deneyin.
+
+04. 4. hafta · Plan
+Tarihleri ve tedarikçi şartlarını belirleyin.
+
+## Kaynaklar
+
+- NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956): https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF
+- ONCD, NSA, CISA joint statement, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/
+- NSA press release, December 2, 2026: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+- ICANN, DNSSEC deployment in the root zone begins, January 27, 2010: https://www.icann.org/en/announcements/details/dnssec-deployment-in-root-zone-of-dns-begins-at-icann-27-1-2010-en
+- VentureBeat, December 3, 2026 (Valsorda reading of the advisory): https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers
+- CSO Online, December 3, 2026 (Valsorda on P-256, X25519, Ed25519): https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html
+- IETF RFC 10024, hybrid key agreement for TLS 1.3: https://www.rfc-editor.org/rfc/rfc10024
+- Executive Order 14412: https://www.presidency.ucsb.edu/documents/executive-order-14412-securing-the-nation-against-advanced-cryptographic-attacks
+- ASD ACSC, CISA, NSA: Post-quantum questions to ask your vendors: https://www.cyber.gov.au/publication/post-quantum-questions-to-ask-your-vendors

@@ -42,7 +42,7 @@ def load():
         if t["pq"]["state"] not in ("ready", "none"):
             raise ValueError(f"{t['slug']}: pq.state must be ready or none")
         for lang in LANG_INDEX:
-            for field in (t["tagline"], t["origin"], t["about"], t["pq"]["label"], t["pq"]["detail"]):
+            for field in (t["tagline"], t["search_description"], t["origin"], t["about"], t["pq"]["label"], t["pq"]["detail"]):
                 if lang not in field or not field[lang]:
                     raise ValueError(f"{t['slug']}: missing {lang} text")
             for link in t["links"]:
