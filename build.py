@@ -581,6 +581,9 @@ def add_ids(body, l):
 # Lightweight, server-rendered graphics: all labels and values are real HTML.
 # Native details controls work without JavaScript and are keyboard accessible.
 VISUAL_CSS = """
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}

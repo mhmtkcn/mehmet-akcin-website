@@ -428,6 +428,8 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
 
 <p>Naquele dia eu estava em Culpeper, na Virgínia. Na primeira página, ao lado do meu nome, aparecem as letras <b>CA</b>, de Ceremony Administrator. Coube a mim conduzir a primeira cerimônia da ICANN para gerar a chave de assinatura de chaves (KSK) que seria usada em produção na raiz do DNS.</p>
 
+<figure class="photo"><picture><source type="image/webp" srcset="/assets/photos/dns-root-key-ceremony-2010-640.webp 640w, /assets/photos/dns-root-key-ceremony-2010.webp 1024w" sizes="(max-width: 760px) 100vw, 760px"><img src="/assets/photos/dns-root-key-ceremony-2010.jpg" alt="Mehmet Akcin, de camisa vermelha e gravata preta, na mesa da frente durante a primeira cerimônia da chave raiz do DNS, diante do público, em Culpeper, Virgínia, 16 de junho de 2010" width="1024" height="683" loading="lazy" decoding="async"></picture><figcaption>Culpeper, Virgínia, 16 de junho de 2010. Sou eu na mesa da frente, de camisa vermelha e gravata preta.</figcaption></figure>
+
 <h2>Como cheguei àquela sala</h2>
 
 <p>Quando entrei na ICANN em 2006, o L-root, um dos 13 servidores raiz do DNS, operava em um único local. Fiz parte da equipe que implantou anycast pela primeira vez no L-root. Começamos com <a href="https://archive.icann.org/en/meetings/losangeles2007/files/losangeles/presentation-ccnso-iana-updates-davies-30oct07.pdf#page=13">Los Angeles e Miami</a>. Duas cidades podiam responder a consultas enviadas ao mesmo endereço IP. Se uma das instalações saísse do ar, o tráfego podia seguir para a outra.</p>
