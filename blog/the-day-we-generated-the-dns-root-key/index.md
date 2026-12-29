@@ -3,7 +3,7 @@ title: "The Day We Generated the DNS Root Key"
 author: Mehmet Akcin
 language: en
 published: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-29
 canonical: https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/
 ---
 
@@ -18,6 +18,8 @@ There are two lines in a [log file from June 16, 2010](https://data.iana.org/ksk
 Eight seconds. The [script we followed](https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf) runs to 35 pages.
 
 I was in Culpeper, Virginia, that day. If you open the first page of the script, you’ll see my name next to two letters, **CA**. They stand for Ceremony Administrator. I ran ICANN’s first production key ceremony for the DNS root.
+
+Culpeper, Virginia, June 16, 2010. I’m at the front table, in the red shirt and black tie.
 
 ## How I got to that room
 

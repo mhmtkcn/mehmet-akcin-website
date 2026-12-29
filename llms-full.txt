@@ -947,6 +947,8 @@ Eight seconds. The script we followed runs to 35 pages.
 
 I was in Culpeper, Virginia, that day. If you open the first page of the script, you’ll see my name next to two letters, CA. They stand for Ceremony Administrator. I ran ICANN’s first production key ceremony for the DNS root.
 
+Culpeper, Virginia, June 16, 2010. I’m at the front table, in the red shirt and black tie.
+
 ## How I got to that room
 
 I joined ICANN in 2006. Back then, L-root, one of the internet’s 13 named DNS root servers, operated from a single location. I was on the team that first deployed anycast for L-root, starting with Los Angeles and Miami. Two sites could answer queries sent to the same IP address. If one went offline, routing could take the traffic to the other.

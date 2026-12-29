@@ -3,7 +3,7 @@ title: "El día que generamos la clave raíz del DNS"
 author: Mehmet Akcin
 language: es-CO
 published: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-29
 canonical: https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/
 ---
 
@@ -18,6 +18,8 @@ Hay dos líneas en el [registro del 16 de junio de 2010](https://data.iana.org/k
 Ocho segundos. El [guion que seguimos](https://data.iana.org/ksk-ceremony/1/ceremony1-script.pdf) tiene 35 páginas.
 
 Ese día yo estaba en Culpeper, Virginia. En la primera página, al lado de mi nombre, aparecen las letras **CA**. Significan Ceremony Administrator. Me correspondió dirigir la primera ceremonia de ICANN para generar la clave de firma de claves (KSK) que se usaría en producción en la raíz del DNS.
+
+Culpeper, Virginia, 16 de junio de 2010. Soy el de camisa roja y corbata negra, en la mesa del frente.
 
 ## Cómo llegué a esa sala
 
