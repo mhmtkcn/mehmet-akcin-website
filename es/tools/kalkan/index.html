@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkan: Endurecimiento cuidadoso para servidores Linux y BSD</title>
-<meta name="description" content="Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que…">
+<meta name="description" content="Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo…">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/es/tools/kalkan/">
@@ -22,7 +22,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Kalkan: Endurecimiento cuidadoso para servidores Linux y BSD | Mehmet Akcin">
-<meta property="og:description" content="Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que…">
+<meta property="og:description" content="Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo…">
 <meta property="og:url" content="https://mehmet.akcin.net/es/tools/kalkan/">
 <meta property="og:locale" content="es_CO">
 <meta property="og:locale:alternate" content="en_US">
@@ -101,7 +101,7 @@
           "name": "¿Es seguro ejecutar Kalkan en mi servidor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Empiece en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplique cambios solo tras revisar el plan, y pruebe primero en una copia desechable."
+            "text": "Empieza en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplica los cambios solo después de revisar el plan, y prueba primero en una copia desechable."
           }
         },
         {
@@ -117,7 +117,7 @@
           "name": "¿Kalkan automatiza el endurecimiento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No por defecto. Es interactivo y cauteloso: produce un plan que usted revisa, y la automatización existe pero está apagada hasta que usted la encienda. Lea la guía del propio proyecto antes de activar nada en producción."
+            "text": "No por defecto. Es interactivo y cauteloso: produce un plan que tú revisas, y la automatización existe pero está apagada hasta que la enciendas. Lee la guía del propio proyecto antes de activar nada en producción."
           }
         }
       ]
@@ -307,21 +307,21 @@
   <p class="origin"><span>El nombre:</span> kalkan: el escudo que recibe el primer golpe</p>
   <div class="plinks"><a class="btn primary" href="/es/blog/kalkan-endurecimiento-de-servidores/">Leer más<span class="vh"> (Kalkan)</span></a><a class="btn" href="https://github.com/mhmtkcn/kalkan">Código fuente<span class="vh"> (Kalkan)</span></a></div>
 </header>
-<section class="tsec about"><p>Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que usted lo apruebe desde la consola, con copia de respaldo y reversión en una sola línea. Empiece con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébela primero en una máquina de pruebas.</p></section>
+<section class="tsec about"><p>Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola, con copia de respaldo y reversión en una sola línea. Empieza con <code>kalkan audit</code>: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébala primero en una máquina de pruebas.</p></section>
 
 <section class="tsec"><h2>Estado poscuántico</h2>
-  <p class="pqbox na"><b>Sin criptografía propia</b><span>Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si su servidor SSH ofrece intercambio de claves post-cuántico. Ese es el próximo chequeo.</span></p>
+  <p class="pqbox na"><b>Sin criptografía propia</b><span>Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si tu servidor SSH ofrece intercambio de claves poscuántico. Ese es el próximo chequeo.</span></p>
   
 </section>
 <section class="tsec faq"><h2>Preguntas frecuentes</h2>
-<details><summary>¿Es seguro ejecutar Kalkan en mi servidor?</summary><p>Empiece en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplique cambios solo tras revisar el plan, y pruebe primero en una copia desechable.</p></details>
+<details><summary>¿Es seguro ejecutar Kalkan en mi servidor?</summary><p>Empieza en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplica los cambios solo después de revisar el plan, y prueba primero en una copia desechable.</p></details>
 <details><summary>¿Qué sistemas admite Kalkan?</summary><p>Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD y OpenBSD. Es una CLI de Go sin dependencias, con licencia Apache-2.0, y la versión 0.1.0-dev es experimental.</p></details>
-<details><summary>¿Kalkan automatiza el endurecimiento?</summary><p>No por defecto. Es interactivo y cauteloso: produce un plan que usted revisa, y la automatización existe pero está apagada hasta que usted la encienda. Lea la guía del propio proyecto antes de activar nada en producción.</p></details>
+<details><summary>¿Kalkan automatiza el endurecimiento?</summary><p>No por defecto. Es interactivo y cauteloso: produce un plan que tú revisas, y la automatización existe pero está apagada hasta que la enciendas. Lee la guía del propio proyecto antes de activar nada en producción.</p></details>
 </section>
 <p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-12">12 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
-          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
-          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
+          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
+          <li class="trow" id="p-nabiz"><a href="/es/tools/nabiz/"><code>Nabız</code><span>Vigilante de salud para servidores Linux</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
           <li class="trow" id="p-bekchi"><a href="/es/tools/bekchi/"><code>DeviceHawk</code><span>Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac</span></a><b class="led na" title="Prueba privada"><span class="vh">Prueba privada</span></b></li>
 </ul></section>
 </div>
@@ -340,7 +340,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

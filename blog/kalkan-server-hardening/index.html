@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/blog/kalkan-server-hardening/",
       "image": "https://mehmet.akcin.net/og/2026-12-12-kalkan-en.png",
       "keywords": "server hardening, SSH hardening, Linux security, FreeBSD, OpenBSD, nftables, PF firewall, open source, sysadmin tools",
-      "wordCount": 730,
+      "wordCount": 615,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/blog/#blog",
@@ -318,20 +318,12 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<h2 id="the-short-version">The short version</h2>
-<ul>
-<li><b>Why these tools exist.</b> For years I’ve kept a folder of scripts and small programs that I run on my own servers. I’m cleaning them up and publishing them, free and open source, so nobody else has to write them from scratch.</li>
-<li><b>The newest one is Kalkan,</b> a careful hardening tool for Linux and BSD servers. It checks your SSH and firewall setup, writes out a plan, and changes nothing until you approve it from the console.</li>
-<li><b>There are eight now,</b> each doing one job, and each named after something from Ottoman history. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</li>
-<li><b>Kalkan is early.</b> Version 0.1 is experimental. Try it on a test machine before anything that matters.</li>
-</ul><figure class="post-visual"><figcaption>A safer hardening workflow</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Audit</summary><p>Read the actual SSH and firewall settings without changing them.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Plan</summary><p>Produce a reviewable plan before applying anything.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Approve</summary><p>Require explicit approval and an independent console.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Validate and rollback</summary><p>Back up and validate configuration; keep a rollback path.</p></details></div></figure>
+<p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p><figure class="post-visual"><figcaption>A safer hardening workflow</figcaption><div class="visual-steps"><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">01</span>Audit</summary><p>Read the actual SSH and firewall settings without changing them.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">02</span>Plan</summary><p>Produce a reviewable plan before applying anything.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">03</span>Approve</summary><p>Require explicit approval and an independent console.</p></details><details class="visual-step" open><summary><span class="step-number" aria-hidden="true">04</span>Validate and rollback</summary><p>Back up and validate configuration; keep a rollback path.</p></details></div></figure>
 
-<p>Everyone who has run servers for a while has the folder. It’s the scripts you copy onto every new machine before you trust it. Mine has grown over many years of running networks and servers. Some of it is clever, most of it is boring, and every piece exists because something broke once.</p>
-
-<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest.</p>
+<p>A folder of scripts only helps the person who wrote it. Lately I’ve been turning mine into proper tools: one program each, documented, tested and licensed, so anyone can pick them up. Ferman and Peyk handle DNS, Zamantp keeps the time, Sancak announces the routes, Menzil draws the path, PQ Ready checks the lock, Hekim keeps servers patched, and Bekchi watches the home network. Kalkan is the newest. My <a href="/">homepage</a> shows where each one sits on the path a request takes.</p>
 
 <h2 id="why-the-name">Why the name</h2>
-<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. That’s the job: close the easy doors on a server before someone tries them.</p>
+<p><i>Kalkan</i> is Turkish for shield. A shield doesn’t win anything on its own. It takes the first blow so the person behind it can keep working. Kalkan closes the easy doors on a server before someone tries them.</p>
 
 <h2 id="what-it-does">What it does</h2>
 <ol>
@@ -360,7 +352,7 @@ sudo ./kalkan audit</code></pre>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/kalkan-server-hardening/&text=Kalkan%2C%20and%20the%20Toolbox%20I%E2%80%99ve%20Kept%20for%20Years" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/kalkan-server-hardening/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
         </div>
       </div>
-      <aside class="toc" aria-label="On this page"><div class="k">On this page</div><ol><li><a href="#the-short-version">The short version</a></li><li><a href="#why-the-name">Why the name</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#why-its-so-careful">Why it’s so careful</a></li><li><a href="#is-it-ready-for-quantum-computers">Is it ready for quantum computers?</a></li><li><a href="#try-it">Try it</a></li></ol></aside>
+      <aside class="toc" aria-label="On this page"><div class="k">On this page</div><ol><li><a href="#why-the-name">Why the name</a></li><li><a href="#what-it-does">What it does</a></li><li><a href="#why-its-so-careful">Why it’s so careful</a></li><li><a href="#is-it-ready-for-quantum-computers">Is it ready for quantum computers?</a></li><li><a href="#try-it">Try it</a></li></ol></aside>
     </div>
   </article>
   <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
@@ -393,7 +385,7 @@ sudo ./kalkan audit</code></pre>
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">updated <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

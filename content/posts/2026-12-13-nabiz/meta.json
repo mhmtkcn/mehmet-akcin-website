@@ -24,16 +24,16 @@
     "tr": {
       "slug": "nabiz-linux-saglik-bekcisi",
       "title": "Nabız: Sunucunun Nabzını Tutmak",
-      "seo_title": "Nabız: Post-Kuantum Uyarılı, Açık Kaynak Linux Sağlık Bekçisi | Mehmet Akcin",
+      "seo_title": "Nabız: Kuantum Sonrası Uyarılı, Açık Kaynak Linux Sağlık Bekçisi | Mehmet Akcin",
       "subtitle": "Hekim sunucularımı yamalı tutuyor. Nabız ise nabzı tutan el: işlemciyi, belleği, diskleri, bant genişliğini ve servisleri izleyen, bir şey ters gittiğinde ve düzeldiğinde Slack’ten haber veren küçük bir bekçi.",
-      "description": "Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar post-kuantum TLS ile Slack’e ya da webhook’a gider.",
+      "description": "Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar kuantum sonrası TLS ile Slack’e ya da webhook’a gider.",
       "keywords": [
         "sunucu izleme",
         "Linux sağlık kontrolü",
         "watchdog",
         "systemd",
         "Slack uyarıları",
-        "post-kuantum TLS",
+        "kuantum sonrası TLS",
         "ML-KEM",
         "açık kaynak"
       ],
@@ -44,14 +44,14 @@
       "title": "Nabız: tomarle el pulso a un servidor",
       "seo_title": "Nabız: vigilante de salud para Linux, de código abierto | Mehmet Akcin",
       "subtitle": "Hekim mantiene mis servidores parchados. Nabız es la mano que toma el pulso: un vigilante pequeño que revisa CPU, memoria, discos, ancho de banda y servicios, y te avisa por Slack cuando algo anda mal, y cuando vuelve a estar bien.",
-      "description": "Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS post-cuántico.",
+      "description": "Nabız es un vigilante de salud pequeño y de código abierto para servidores Linux: CPU, memoria, swap, discos, ancho de banda y servicios de systemd, con alertas por Slack o webhook enviadas con TLS poscuántico.",
       "keywords": [
         "monitoreo de servidores",
         "chequeo de salud Linux",
         "watchdog",
         "systemd",
         "alertas en Slack",
-        "TLS post-cuántico",
+        "TLS poscuántico",
         "ML-KEM",
         "código abierto"
       ],

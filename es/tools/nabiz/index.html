@@ -101,7 +101,7 @@
           "name": "¿Qué vigila Nabız?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
+            "text": "CPU, memoria, swap, disco e inodos en rutas que configuras, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano."
           }
         },
         {
@@ -109,7 +109,7 @@
           "name": "¿Nabız manda datos a afuera?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada."
+            "text": "No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que configuras explícitamente, y el modo check no cambia ni envía nada."
           }
         },
         {
@@ -117,7 +117,7 @@
           "name": "¿Nabız puede actuar, no solo alertar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero."
+            "text": "Tiene acciones de remediación restringidas que configuras a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; prueba la recuperación con fallos simulados primero."
           }
         }
       ]
@@ -310,18 +310,18 @@
 <section class="tsec about"><p>Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba <code>nabiz check</code>: solo lectura, sin alertas. Software experimental.</p></section>
 
 <section class="tsec"><h2>Estado poscuántico</h2>
-  <p class="pqbox"><b>Listo para la era post-cuántica</b><span>HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</span></p>
+  <p class="pqbox"><b>Listo para la era poscuántica</b><span>HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.</span></p>
   
 </section>
 <section class="tsec faq"><h2>Preguntas frecuentes</h2>
-<details><summary>¿Qué vigila Nabız?</summary><p>CPU, memoria, swap, disco e inodos en rutas que usted configura, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano.</p></details>
-<details><summary>¿Nabız manda datos a afuera?</summary><p>No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que usted configura explícitamente, y el modo check no cambia ni envía nada.</p></details>
-<details><summary>¿Nabız puede actuar, no solo alertar?</summary><p>Tiene acciones de remediación restringidas que usted configura a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; pruebe la recuperación con fallos simulados primero.</p></details>
+<details><summary>¿Qué vigila Nabız?</summary><p>CPU, memoria, swap, disco e inodos en rutas que configuras, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano.</p></details>
+<details><summary>¿Nabız manda datos a afuera?</summary><p>No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que configuras explícitamente, y el modo check no cambia ni envía nada.</p></details>
+<details><summary>¿Nabız puede actuar, no solo alertar?</summary><p>Tiene acciones de remediación restringidas que configuras a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; prueba la recuperación con fallos simulados primero.</p></details>
 </section>
 <p class="tdates"><small class="project-date">Publicado: <time datetime="2026-12-13">13 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-13">13 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-kalkan"><a href="/es/tools/kalkan/"><code>Kalkan</code><span>Endurecimiento cuidadoso para servidores Linux y BSD</span></a><b class="led na" title="Sin criptografía propia"><span class="vh">Sin criptografía propia</span></b></li>
-          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era post-cuántica"><span class="vh">Listo para la era post-cuántica</span></b></li>
+          <li class="trow" id="p-hekim"><a href="/es/tools/hekim/"><code>Hekim</code><span>Mantiene los servidores Linux al día contra CVE críticos</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
           <li class="trow" id="p-bekchi"><a href="/es/tools/bekchi/"><code>DeviceHawk</code><span>Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac</span></a><b class="led na" title="Prueba privada"><span class="vh">Prueba privada</span></b></li>
 </ul></section>
 </div>
@@ -340,7 +340,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

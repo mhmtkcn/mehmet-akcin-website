@@ -98,7 +98,7 @@
       "url": "https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/",
       "image": "https://mehmet.akcin.net/og/2026-12-28-ai-engineering-accountability-tr.png",
       "keywords": "Yapay zekâ, Açık kaynak, BGP, BFD, Mühendislik, Sorumluluk",
-      "wordCount": 510,
+      "wordCount": 485,
       "isPartOf": {
         "@type": "Blog",
         "@id": "https://mehmet.akcin.net/tr/blog/#blog",
@@ -306,7 +306,7 @@
     </div>
     <div class="post-wrap">
       <div class="prose">
-<p>Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Çıkardığım en önemli ders, yapay zekânın ne kadar çok kod yazabildiği değil. Kod yazmak artık darboğaz olmaktan çıktığında mühendislik muhakemesinin ne kadar önemli hâle geldiği.</p><figure class="post-visual"><figcaption>Bir değişikliği kabul etmeden önce dört soru</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Problem</summary><p>Neyi düzeltiyoruz?</p></details><details class="visual-step" open><summary>Risk</summary><p>Ne bozulabilir?</p></details><details class="visual-step" open><summary>Kanıt</summary><p>Çalıştığını nereden biliyoruz?</p></details><details class="visual-step" open><summary>Sorumluluk</summary><p>Sonuçların sorumluluğu kime ait?</p></details></div></figure>
+<p>Son birkaç haftadır açık kaynak yazılım geliştirme çalışmalarımı hızlandırmak için yapay zekâdan yararlanıyorum. Kod yazmak artık işin yavaş kısmı değil. Yavaş olan, neyi kabul edeceğine karar vermek.</p><figure class="post-visual"><figcaption>Bir değişikliği kabul etmeden önce dört soru</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Problem</summary><p>Neyi düzeltiyoruz?</p></details><details class="visual-step" open><summary>Risk</summary><p>Ne bozulabilir?</p></details><details class="visual-step" open><summary>Kanıt</summary><p>Çalıştığını nereden biliyoruz?</p></details><details class="visual-step" open><summary>Sorumluluk</summary><p>Sonuçların sorumluluğu kime ait?</p></details></div></figure>
 <p>Kariyerime mühendis olarak başladım, daha sonra CEO oldum. Yeniden yazılım geliştirmeye daha fazla zaman ayırmak bana yıllar önce öğrendiğim bir şeyi hatırlattı: İnternet, yazdığınız kodun ne kadar etkileyici göründüğüyle ilgilenmez. Bir şeyler ters gittiğinde çalışıp çalışmadığıyla ilgilenir.</p>
 <h2 id="on-be-pull-request-ve-daha-ilgin-bir-test">On beş pull request ve daha ilginç bir test</h2>
 <p>Yakın zamanda yapay zekâ destekli bir bakım çalışmasında GitHub hesabımdaki, fork’lar da dâhil olmak üzere, 44 deponun envanterini çıkardık. Güvenlik ve dayanıklılığı artırmaya yönelik 15 pull request birleştirildi. Bu sayı yapılan değişikliklerin sayısıdır; ayrı ayrı tespit edilmiş güvenlik açıklarının sayısı veya tüm depoların artık güvenli olduğu iddiası değildir.</p>
@@ -316,20 +316,19 @@
 <h2 id="yapay-zek-destekli-mhendislikten-beklentim">Yapay zekâ destekli mühendislikten beklentim</h2>
 <p>Bir değişikliği kabul etmeden önce giderek daha sık sorduğum dört soru var:</p>
 <ul>
-<li><strong>Neyi düzeltiyoruz?</strong> Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımla.</li>
-<li><strong>Ne bozulabilir?</strong> Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anla. Problemi çözen en küçük düzeltmeyi yap.</li>
-<li><strong>Çalıştığını nereden biliyoruz?</strong> Birleştirilecek sürümün test kanıtlarına bak. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sına.</li>
-<li><strong>Sonuçların sorumluluğu kime ait?</strong> Projenin katkı kurallarına uy, gerektiğinde yapay zekâ desteğini belirt ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır ol.</li>
+<li><strong>Neyi düzeltiyoruz?</strong> Kod yazmadan önce gerçek problemi ve değişiklikten sonra beklenen davranışı tanımlayın.</li>
+<li><strong>Ne bozulabilir?</strong> Bağımlılıkları, hata senaryolarını ve değişikliğin kapsamını anlayın. Problemi çözen en küçük düzeltmeyi yapın.</li>
+<li><strong>Çalıştığını nereden biliyoruz?</strong> Birleştirilecek sürümün test kanıtlarına bakın. Mümkün olduğunda gerçek bileşenleri ve işlerin ters gittiği senaryoları da sınayın.</li>
+<li><strong>Sonuçların sorumluluğu kime ait?</strong> Projenin katkı kurallarına uyun, gerektiğinde yapay zekâ desteğini belirtin ve değişikliği sürdürmeye, geri almaya veya onarmaya hazır olun.</li>
 </ul>
 <p>Bazen doğru sonuç, değişikliği birleştirmemektir. Bir bağımlılık için yayımlanmış düzeltme yoksa veya önemli bir platform testi tamamlanmadıysa, işi bitmiş gibi göstermektense pull request’i açık tutmayı tercih ederim. CI testlerinin yeşil olması tek başına üretime hazır olunduğunun belgesi değildir.</p>
 <h2 id="mhendislikten-liderlie">Mühendislikten liderliğe</h2>
 <p>Bunun şirket yönetimi için de geçerli olduğunu düşünüyorum. Yapay zekâ bir teklif, analiz, sistem değişikliği veya karar notu hazırlamanın maliyetini azaltıyor. Ancak varsayımları anlamak, kanıtları sorgulamak ve sorumluluğu netleştirmek hâlâ gerekiyor.</p>
 <p>Bir altyapı şirketinde yanlış kararın bedeli çoğu zaman başka bir yerde ortaya çıkar: bağlantı kuramayan bir müşteri, sabahın üçünde görev başında olan bir mühendis veya olması gerekenden daha geç toparlanan bir ağ.</p>
 <p>Yapay zekâyı bizi daha iyi hâle getirdiği her yerde güçlü biçimde kullanmak istiyorum. Ama sistemlerin sorumluluğunu taşıyan insanların düşünmeye daha az değil, daha fazla zamanı olsun istiyorum.</p>
-<p>2027’de hedefim en çok kodu üretmek değil. Faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara bağımlı insanların güvenini kazanmak.</p>
-<p>Yapay zekâ kod yazabilir. Yayımladığımız yazılımın sorumluluğu hâlâ bize aittir.</p>
+<p>2027’de faydalı şeyler geliştirmek, onları daha güvenilir kılmak ve onlara güvenen insanların güvenini hak etmek istiyorum.</p>
         <section class="srcs"><h2 id="sources">Kaynaklar</h2><ol><li><a href="https://github.com/mhmtkcn/sancak" rel="noopener">Sancak</a></li><li><a href="https://github.com/mhmtkcn/sancak/pull/12" rel="noopener">BIRD interoperability lab and CI evidence</a></li></ol></section>
-        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/favori-claude-skillerim/">Bir mühendis ve CEO olarak en sevdiğim Claude becerileri</a></li><li><a href="/tr/blog/kullandigim-yapay-zeka-skilleri/">Her Hafta Kullandığım 5 Yapay Zekâ Skill’i</a></li></ul></nav>
+        <nav aria-label="İlgili yazılar" class="srcs"><h2>İlgili yazılar</h2><ul><li><a href="/tr/blog/favori-claude-skillerim/">Bir mühendis ve CEO olarak en sevdiğim Claude skill’leri</a></li><li><a href="/tr/blog/kullandigim-yapay-zeka-skilleri/">Her Hafta Kullandığım 5 Yapay Zekâ Skill’i</a></li></ul></nav>
         <div class="alsoin"><span>Diğer diller:</span><a href="/blog/ai-engineering-accountability/" hreflang="en" lang="en" data-l="en"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English</a><a href="/es/blog/ia-responsabilidad-ingenieria/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/ia-responsabilidade-engenharia/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
         <div class="cta-end"><a class="btn primary" href="/tr/blog/">Diğer yazılar →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/&text=Yapay%20zek%C3%A2%20kod%20yazabilir.%20Sonu%C3%A7lar%C4%B1n%20sorumlulu%C4%9Funu%20%C3%BCstlenemez." rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Bağlantıyı kopyala</button></div>
@@ -368,7 +367,7 @@
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-28T23:21+00:00">2026-12-28 23:21 UTC</time> · v1.229</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T10:58+00:00">2026-12-29 10:58 UTC</time> · v1.231</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

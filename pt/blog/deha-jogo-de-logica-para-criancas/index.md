@@ -13,19 +13,7 @@ Vinte enigmas dentro de uma história de resgate, com dicas, sem relógio e sem 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
-## Resumindo
-
-- **O que é.** O DEHA é um jogo de lógica gratuito que roda no navegador: vinte enigmas dentro de uma história sobre um observatório numa ilha que ficou em silêncio e quatro pesquisadores que precisam voltar para casa.
-
-- **Por que existe.** Eu fiz para os meus filhos. O objetivo é simples: fazer eles pensarem.
-
-- **O que ele pede.** Achar padrões, deduzir, planejar com antecedência, um pouco de binário e ler algumas linhas de pseudocódigo. Nada além da conta do dia a dia.
-
-- **O que ele faz com uma resposta errada.** Trata como pista. São duas dicas por enigma, um botão de pular e nenhum relógio.
-
-- **Privado desde o começo.** Sem conta, sem anúncio, sem rastreamento. Nada do que você digita sai do seu navegador.
-
-Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal.
+Hoje as crianças conseguem a resposta para quase tudo em um segundo. Isso é útil, e não sou contra. Mas o que mais me importa para os meus filhos acontece antes da resposta: olhar para um problema, tentar alguma coisa, errar e entender por quê. Era esse músculo que eu queria treinar, então fiz um jogo em que isso é o ponto principal. Ele não pede nada além da conta do dia a dia, e cada enigma tem duas dicas e um botão de pular.
 
 [Jogar DEHA](https://mehmet.akcin.net/games/deha/)
 

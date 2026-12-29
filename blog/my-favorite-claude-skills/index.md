@@ -59,8 +59,6 @@ This skill makes me separate what I know from what I believe. One of my favorite
 
 > If you can’t find evidence that something happened, tell me you couldn’t find the evidence. Don’t conclude that it never happened.
 
-That distinction matters enormously when you’re running a business.
-
 ## 4. Web App Testing
 
 I’ve been spending more time writing software again. Projects like [Piri](https://piri.akcin.net/) and [Menzil](https://miami.akcin.net/mtr/) have reminded me how much I enjoy building things. They’ve also reminded me how much I dislike discovering that something works perfectly on my computer and fails for someone else.

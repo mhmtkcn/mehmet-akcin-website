@@ -13,9 +13,9 @@ Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-28
 
-Durante las últimas semanas he estado usando inteligencia artificial para acelerar mi trabajo en software de código abierto. La lección más importante no ha sido cuánto código puede escribir la IA, sino cuánto más importante se vuelve el criterio de ingeniería cuando escribir código deja de ser el cuello de botella.
+Llevo unas semanas usando inteligencia artificial para acelerar mi trabajo en software de código abierto. Escribir código ya no es la parte lenta. La parte lenta es decidir qué aceptar.
 
-Comencé mi carrera como ingeniero y con el tiempo me convertí en CEO. Volver a dedicarle más tiempo al desarrollo de software me ha recordado algo que aprendí hace muchos años: a Internet no le importa lo impresionante que parezca tu implementación. Le importa que funcione cuando algo sale mal.
+Comencé mi carrera como ingeniero y con el tiempo me convertí en CEO. Volver a dedicarle más tiempo al desarrollo de software me ha recordado algo que aprendí hace muchos años: a internet no le importa lo impresionante que parezca tu implementación. Le importa que funcione cuando algo sale mal.
 
 ## Quince pull requests y una prueba más interesante
 
@@ -49,9 +49,7 @@ En una empresa de infraestructura, el costo de una mala decisión suele aparecer
 
 Quiero que usemos la IA con ambición donde nos ayuda a ser mejores. Pero también quiero que quienes responden por los sistemas tengan más tiempo para pensar, no menos.
 
-Mi meta para 2027 no es producir la mayor cantidad de código. Es construir cosas útiles, hacerlas más confiables y ganarme la confianza de las personas que dependen de ellas.
-
-La IA puede escribir código. La responsabilidad por lo que entregamos sigue siendo nuestra.
+En 2027 quiero construir cosas útiles, hacerlas más confiables y ganarme la confianza de las personas que dependen de ellas.
 
 ## Fuentes
 

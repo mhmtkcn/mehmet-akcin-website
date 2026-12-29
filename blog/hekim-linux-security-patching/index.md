@@ -13,25 +13,13 @@ A small open-source tool that reads the critical CVE feeds twice a day, patches 
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-10
 
-## The short version
-
-- **What it is.** Hekim is a small open-source program that keeps Linux servers patched against critical vulnerabilities. One binary, no dependencies, free.
-
-- **What it does.** Twice a day it reads the critical CVE feeds, installs your distribution’s security updates and checks its own work.
-
-- **Your choice per server.** Let it patch on its own, or have it only tell you what’s waiting. Then one command installs it. Out of the box, it only tells you.
-
-- **When it needs a person,** you hear about it three ways: a notice when you log in, an email, and an SNMP trap to your monitoring system.
-
-- **Post-quantum by default.** Every connection it makes uses ML-KEM or strong symmetric crypto, and it refuses anything weaker.
-
 Most break-ins don’t need a clever new attack. They use a bug that was fixed weeks ago on a server nobody got around to updating. Patching is the least exciting job in operations, and it’s the one that quietly decides how bad your year is.
 
-I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim.
+I wanted something that does the boring part every day without being asked, and that speaks up clearly when it can’t. I looked first, because I’d rather use a good tool than write a new one. The pieces exist: unattended-upgrades and dnf-automatic install updates on one distribution each, Vuls finds vulnerabilities but doesn’t fix them, and Foreman or Uyuni patch whole fleets if you’re willing to run another server and database. I couldn’t find one small program that does the whole loop on each host. So I wrote Hekim: one binary, no dependencies, free.
 
 ## Why the name
 
-*Hekim* is Turkish for physician. The Ottoman palace kept a *hekimbaşı*, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. That’s the job here. It sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.
+*Hekim* is Turkish for physician. The Ottoman palace kept a *hekimbaşı*, a chief physician whose job was to check on the household every day, not to wait for someone to fall ill. Hekim sits next to my other small tools, which are named the same way: Ferman, Peyk, Zamantp and Sancak.
 
 ## What happens at each visit
 

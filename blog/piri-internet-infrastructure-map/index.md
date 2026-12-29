@@ -3,13 +3,13 @@ title: "piri: Infrapedia Is Back, Built the Other Way Round"
 author: Mehmet Akcin
 language: en
 published: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-29
 canonical: https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/
 ---
 
 # piri: Infrapedia Is Back, Built the Other Way Round
 
-Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no database and no account needed, built entirely from open data that refreshes itself every week.
+Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no account needed, built entirely from open data that refreshes itself every week.
 
 By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
@@ -19,9 +19,9 @@ By [Mehmet Akcin](https://mehmet.akcin.net/), 2026-12-12
 
 - **Why it exists.** Years ago I started Infrapedia to map the world’s internet infrastructure. piri brings that idea back with a very different approach.
 
-- **What’s different.** No database, no account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.
+- **What’s different.** No account needed, no editors to keep happy. piri builds itself from open sources the industry already maintains, then publishes the result as plain files.
 
-- **How it stays current.** Infrastructure data refreshes every week and the map picks up new earthquakes and storms twice a day, all checked before they go live. The whole site is a handful of static files you can copy, fork or host yourself.
+- **How it stays current.** Infrastructure data refreshes every week and the map picks up new earthquakes and storms every 30 minutes, all checked before they go live. The map itself is a handful of static files you can copy, fork or host yourself.
 
 - **Post-quantum ready.** Every connection your browser makes to load the map uses post-quantum key exchange.
 
@@ -47,7 +47,7 @@ piri is my return to the same idea, built the other way round. Instead of collec
 
 - **AfTerFibre** for terrestrial fibre across Africa. Steve Song has kept this community map going since 2011, and it’s shared under an open licence.
 
-A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The site itself is a single page with no server code behind it. There’s nothing to log in to and no database to fall over, and if I disappeared tomorrow anyone could fork the repository and carry on.
+A short Python script downloads all three, cleans them up and writes a handful of map files. A scheduled job on GitHub runs it every week. The map itself is a single page that reads those files, so it doesn’t need a database or an account. Two small things now run beside it: a job that fetches earthquakes and natural events every 30 minutes, and an optional sign-in for features that will need one later. If I disappeared tomorrow, anyone could fork the repository and carry on.
 
 That’s the trade I wanted: less control over the data, much less upkeep, and a map that stays current without me.
 
@@ -93,97 +93,13 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 ## What’s changed
 
+The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
+
 - **1.1.5, December 21, 2026.** piri keeps working when something it depends on fails. If the base map can't load, cables, sites and search appear on a plain background with a note. Without WebGL, the menu says why the map can't start. Link values that can't be used are dropped from the address.
 
 - **1.1.4, December 20, 2026.** piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.
 
 - **1.1.3, December 20, 2026.** piri has a new logo, a "p" whose ring is a cable core. Selected buttons (Day and Night, the map views and the list tabs) now share one look. On phones the minimize button points down, and checkboxes and the text cursor use piri's teal.
-
-- **1.1.2, December 19, 2026.** Nobody can lock you out of your account any more. Eight wrong passwords for a username, sent from anywhere, used to block it for 15 minutes. A browser you have signed in from before now has its own limit. When many sign-ins arrive at once, the extra ones get a quick "busy, try again" answer.
-
-- **1.1.1, December 19, 2026.** A network's profile stays in view when you open it, even with the list of what is on the map open. Choosing Flat right after the page loads is no longer undone by the opening globe.
-
-- **1.1.0, December 19, 2026.** Opening a network or country now replaces the site you had picked before, and Clear leaves a clean link. The map opens as a globe straight away and stays one when you switch between Day and Night. A network's panel now says how many of its reported sites are on the map, for example 274 of 287. Population shading fades as you zoom into a city, the scale bar is no longer cut off, and South American Crossing lists Cirion Technologies as its owner.
-
-- **1.0.16, December 19, 2026.** The Back button works again: opening a network, country or cable adds a step to your browser history, so Back takes you to what you were looking at before. The network search also stays in sync, finds AS numbers typed with leading zeros, and matches accented letters the same way as the main search.
-
-- **1.0.15, December 18, 2026.** Search, counts and filters are ready sooner. They used to wait for the background map to finish loading, even when their data had already arrived. On a slow connection that saves a few seconds.
-
-- **1.0.14, December 18, 2026.** The map shows up much faster. Cables, data centers and exchanges used to be drawn only after the background map had finished loading. Now they are drawn first, as soon as the page is ready: in a test on a 10 Mbps connection they appeared after about 1.5 seconds instead of 6. The file behind search and filters is also about 40% smaller.
-
-- **1.0.13, December 18, 2026.** Two additions. A new “Population density” option in “Map views” shades the land by people per km², using the European Commission’s GHSL estimate for 2025. It sits under the cables and data centers, so you can see where the infrastructure is against where people live. piri also has optional sign-in now, for features that will need an account later. Nothing on the map needs one today. Accounts are by invite or approval, and piri keeps only a username and a password hash, with no email address.
-
-- **1.0.12, December 17, 2026.** A security update. The map library, MapLibre GL JS, went from 5.6.0 to 5.24.2 to close a published flaw in how it cleans map credits. The risk on piri was low, because the site’s content security policy already blocked the attack. A weekly check now audits the bundled libraries.
-
-- **1.0.11, December 16, 2026.** The “On the map now” counts are now right as soon as the map opens. Sometimes they were made just before the flat map turned into a globe, and stayed wrong until you moved it.
-
-- **1.0.10, December 16, 2026.** A round of bug fixes. The “On the map now” list missed many cables on the globe (in one view of Africa it showed 58 of 351) and now counts them properly. Anything you pick from search is drawn even if its layer is off, cable filters also apply to a country’s highlighted cables, open cards no longer close when you change an unrelated filter, and satellite and earthquake pop-ups close when you switch their dots off.
-
-- **1.0.9, December 16, 2026.** Fresher earthquakes and natural events. piri’s own server now fetches them from USGS and NASA every 30 minutes, instead of waiting for a scheduled GitHub job that often ran only once or twice a day.
-
-- **1.0.8, December 16, 2026.** Satellites are back. They were hidden whenever the position file was more than three hours old, and that turned out to be most of the day. Now the file carries each satellite’s orbit and your browser works out where it is, updating about once a minute. Galileo and GLONASS have their own entries in the filter, search ignores accents (“dusseldorf” finds Düsseldorf), switching off subsea cables also hides the ones a country view had highlighted, and choosing Globe after a 3D city zooms back out.
-
-- **1.0.7, December 14, 2026.** The menu footer now links to the full changelog on GitHub.
-
-- **1.0.6, December 14, 2026.** The Day map is clearer: cables get a thin dark outline so pale colours stand out over land and sea, and a selected cable is drawn in dark ink instead of white. The menu’s symbols are now small drawn icons that look the same on every device, a detail card shows the name first, and text grows with your browser’s font size.
-
-- **1.0.5, December 14, 2026.** Tested on an emulated phone with touch: selecting something now opens its card at the top of the bottom sheet and frames it in the map above, the menu header no longer eats the sheet, and the map scale and attribution stay out of the way. In Night mode the skip link and the map attribution are now easy to read. The data credits and “page not found” pages finally look like piri, in light and dark, and the map, markers and legend all share one set of colours.
-
-- **1.0.4, December 14, 2026.** The *On the map now* list counts only cables and fibre routes the map actually draws in your view, so a London view no longer lists cables that merely pass nearby, and types with nothing in view are hidden. Menu sections are now headings that screen readers can jump between, button symbols are no longer read aloud, and Tab reaches the menu before the map controls. A mistyped address now shows a proper “page not found” page.
-
-- **1.0.3, December 14, 2026.** The map now has a text version: an *On the map now* section lists the cables, landing stations, data centers, exchanges and fibre routes in view, and follows your layers and filters. Shared network and country links draw their highlights straight away, and highlights keep their shapes so colour is never the only clue. Search, filter results and a new skip link work with screen readers, and on phones the page no longer zooms when you tap the search box.
-
-- **1.0.2, December 14, 2026.** A polish release. Filters that could never match anything are hidden until the data can answer them. Zoomed out, overlapping data centers and exchanges step aside so the cables and place names show through. Small text is easier to read, the natural-hazard filters use colour swatches that match the map, layer rows are easier to tap on phones, and you can add piri to your home screen.
-
-- **1.0.1, December 14, 2026.** Anything you find now has its own link to share: a cable, a data center, a network’s footprint or a whole country. Detail cards link the map together, so a cable lists its landing stations by country and a landing station shows the data centers and exchanges nearby. At world zoom the map is calmer, so the cables stand out.
-
-- **1.0.0, December 13, 2026.** The first stable release. Subsea cables, landing stations, data centers, internet exchanges and African fibre on one map, searchable by network, company or country, with satellite positions and their details, and automatic checks that the live site works as it should.
-
-- **0.15.0, December 13, 2026.** Countries are now matched carefully: every site carries a standard country code taken from its source, and a cable's countries come from the landing stations it actually connects. Cables that cross the Pacific date line now zoom to the Pacific instead of the whole world.
-
-- **0.14.0, December 13, 2026.** Map views (globe, flat, perspective, Earth imagery, terrain and 3D cities) now open at the top of the menu. If a satellite refresh fails, the map keeps the last good positions instead of losing them.
-
-- **0.13.0, December 13, 2026.** Fresher data without rebuilding the site. Earthquakes, natural events and satellite positions are checked for updates every two hours, the network catalogue twice a day and the infrastructure data daily. Every file is checked before it goes live, and older data can never replace newer data.
-
-- **0.12.0, December 13, 2026.** Faster on phones and slow connections. Searching for a network now downloads a small name index instead of the whole catalogue, map search no longer stutters while you type, and phones use less memory.
-
-- **0.11.0, December 13, 2026.** Every cable, landing station, data center and exchange now has a permanent ID that stays the same if its name or position changes, and each record notes where its information came from and when.
-
-- **0.10.0, December 13, 2026.** Safer updates: each new version of the site is switched in all at once and checked, and the old one comes back automatically if something is wrong. If one layer fails to load, the rest still appear, and the list of sources under the menu became a single Data credits link.
-
-- **0.9.0, December 13, 2026.** A cleaner menu that puts the infrastructure first, with a Refresh button at the top. Landing stations are now turquoise anchors. The aircraft and shipping layers are gone, so piri sticks to the internet itself.
-
-- **0.8.1, December 13, 2026.** Pick a network or a company and the map zooms to its footprint, lights up every site it reports and dims everything else.
-
-- **0.8.0, December 13, 2026.** Look up any network by its AS number or company name and see every data center and exchange where it reports a presence. Open an exchange to list who’s connected there, or pick a country for a profile of its data centers, exchanges, cables and networks.
-
-- **0.7.1, December 13, 2026.** On phones the menu now starts folded away, so you see the map first. Behind the scenes, every deploy checks that the map tiles are really being served.
-
-- **0.7.0, December 13, 2026.** The satellite layer now covers the whole active catalogue, not just Starlink, and most satellites show their operator and hardware. Under the hood, piri can now load the map in pieces as vector tiles, so your browser fetches only the area you’re looking at. It was switched on the same day.
-
-- **0.6.7, December 13, 2026.** More room for the map: hide the menu and the map fills the screen, and on phones it becomes a drawer at the bottom. The controls are grouped into sections you can fold away, search sits at the top, / jumps to it, and the map draws faster.
-
-- **0.6.6, December 13, 2026.** Markers you can tell apart at a glance: blue squares for data centers, violet diamonds for exchanges and a seismic-wave icon for earthquakes. One satellite layer with filters by constellation, operator, hardware type and launch year, plus historical aircraft and shipping density.
-
-- **0.6.5, December 13, 2026.** Owners for 40 cables, up from 12: more operator disclosures, plus a weekly refresh from Wikidata where no disclosure exists. Starlink position estimates are now collected automatically, and still only appear when you switch the layer on. Returning visitors always get the latest data.
-
-- **0.6.4, December 13, 2026.** Each Earth & space layer now says clearly whether its data is missing, stale or failed, with a Retry button. Behind the scenes, every build checks that the map stays within a download budget, and only an explicit list of files is ever published.
-
-- **0.6.3, December 13, 2026.** Fly into 23 cities in 3D, with OpenStreetMap buildings at their real heights around the data centers. piri also became easier for search engines and AI assistants to read, with a share image drawn from its own data and an `llms.txt`.
-
-- **0.6.2, December 13, 2026.** Who owns a cable: details now show reported owners, the kind of evidence and its date, with a note when a disclosure is partial or old. Twelve cables have curated ownership so far, from public disclosures by Google Cloud, Meta, Telxius, Seaborn Networks and Global Cloud Xchange.
-
-- **0.6.1, December 13, 2026.** Weekly snapshots you can trust: a source that comes back empty, broken or with far fewer records than last week is rejected, and the last good copy stays. The footer shows how fresh each source is. The globe now appears on first load, and the Blue Marble and terrain views work. Every source is now credited on the map itself.
-
-- **0.6, December 13, 2026.** Infrastructure first: Earth events, satellites and traffic layers are off until you switch them on, and load only then. NASA imagery and terrain are installed on piri’s own server.
-
-- **0.5, December 13, 2026.** Globe, flat and perspective views. Earthquakes from USGS and natural events from NASA, refreshed every 30 minutes. Optional satellite position estimates.
-
-- **0.4, December 13, 2026.** Day and night maps, cable filters by owner, supplier and status, a feedback button, and the version and build date in the footer.
-
-- **December 13, 2026.** Terrestrial fibre across Africa from AfTerFibre, lines from each internet exchange to its data centers, and post-quantum hardening.
-
-- **December 12, 2026.** First public version: subsea cables, landing stations, data centers and internet exchanges, with search.
 
 ## Data credits
 

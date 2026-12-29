@@ -53,19 +53,19 @@
       "items": [
         [
           "Semana 1 · Responsable",
-          "Nombre un responsable e identifique los sistemas expuestos a internet."
+          "Nombra un responsable e identifica los sistemas expuestos a internet."
         ],
         [
           "Semana 2 · Inventario",
-          "Identifique dónde se usa criptografía y qué se puede actualizar."
+          "Identifica dónde se usa criptografía y qué se puede actualizar."
         ],
         [
           "Semana 3 · Pruebas",
-          "Pruebe el intercambio híbrido de claves en software compatible."
+          "Prueba el intercambio híbrido de claves en software compatible."
         ],
         [
           "Semana 4 · Plan",
-          "Defina fechas y requisitos para proveedores."
+          "Define fechas y requisitos para proveedores."
         ]
       ]
     },
@@ -123,7 +123,7 @@
     },
     "tr": {
       "type": "steps",
-      "title": "Her beceri ne yapar?",
+      "title": "Her skill ne yapar?",
       "sequence": false,
       "items": [
         [
@@ -143,14 +143,14 @@
           "Tarayıcıdaki işlere yardımcı olur."
         ],
         [
-          "Beceri oluşturucu",
+          "Skill oluşturucu",
           "Tekrarlanan işleri yeniden kullanılabilir talimatlara dönüştürür."
         ]
       ]
     },
     "es": {
       "type": "steps",
-      "title": "Qué hace cada habilidad",
+      "title": "Qué hace cada skill",
       "sequence": false,
       "items": [
         [
@@ -170,7 +170,7 @@
           "Ayuda con tareas en el navegador."
         ],
         [
-          "Creador de habilidades",
+          "Creador de skills",
           "Convierte tareas repetidas en instrucciones reutilizables."
         ]
       ]
@@ -1363,7 +1363,7 @@
         ],
         [
           "Explore",
-          "The map loads those files over post-quantum TLS. No database, and no account needed."
+          "The map loads those files over post-quantum TLS. No account needed."
         ]
       ]
     },
@@ -1409,7 +1409,7 @@
         ],
         [
           "Explorar",
-          "El mapa carga esos archivos por TLS poscuántico. Sin base de datos y sin necesidad de cuenta."
+          "El mapa carga esos archivos por TLS poscuántico. Sin necesidad de cuenta."
         ]
       ]
     },
@@ -1432,7 +1432,7 @@
         ],
         [
           "Explorar",
-          "O mapa carrega esses arquivos por TLS pós-quântico. Sem banco de dados e sem precisar de conta."
+          "O mapa carrega esses arquivos por TLS pós-quântico. Sem precisar de conta."
         ]
       ]
     }
@@ -1476,7 +1476,7 @@
         ],
         [
           "Haber ver",
-          "Post-kuantum TLS ile Slack’e ya da webhook’a; saatte bir hatırlatma."
+          "Kuantum sonrası TLS ile Slack’e ya da webhook’a; saatte bir hatırlatma."
         ],
         [
           "Düzeldi de",
@@ -1499,7 +1499,7 @@
         ],
         [
           "Avisar",
-          "Slack o webhook con TLS post-cuántico, con un recordatorio cada hora."
+          "Slack o webhook con TLS poscuántico, con un recordatorio cada hora."
         ],
         [
           "Recuperar",
@@ -1644,7 +1644,7 @@
       "items": [
         [
           "Skill Creator",
-          "Bunu bir beceriye dönüştürebilir miyiz?"
+          "Bunu bir skill’e dönüştürebilir miyiz?"
         ],
         [
           "Danışma kurulu",
