@@ -1,0 +1,97 @@
+<p>Temmuz 1995’te Finlandiyalı programcı Tatu Ylonen’in bir numaraya ihtiyacı vardı. Telnet ile FTP’nin yerini alacak bir program yazmıştı ve yayımlamak üzereydi. Telnet 23 numaralı portu, FTP ise 21’i kullanıyordu. <a href="https://ssh.com/ssh/port">IANA’ya bir e-posta yazıp</a> 22’yi istedi.</p>
+
+<p>E-postaların saatlerine bakılırsa yanıt 14 saatten kısa sürede geldi. Ne komisyon vardı ne de başvuru ücreti. Joyce Reynolds, 22’nin artık onun olduğunu yazdı.</p>
+
+<p>IP adresi paketi doğru makineye götürür. Port numarası da o makineye paketi hangi programa vereceğini söyler. Bu numaraları her hafta güvenlik duvarlarına yazıyoruz ama kimin seçtiğini pek sormuyoruz. Ben de eski listelere dönüp baktım. Bazılarının hikâyesi çok güzel. Bazılarının nedenini ise kimse yazmamış, onları da açıkça söyleyeceğim.</p>
+
+<h2>Önce bir "çar" vardı</h2>
+
+<p>Mayıs 1972’de UCLA’de çalışan Jon Postel, bugünkü portların atası olan soket numaraları için birinin resmî bir liste tutmasını <a href="https://www.rfc-editor.org/rfc/rfc349.txt">önerdi</a>. Bu işi yapacak kişiye "çar" dedi ve iki kelimeyle gönüllü oldu: "me ?" Yani "ben mi?"</p>
+
+<p>Aralık ayında yayımlanan liste onu <a href="https://datatracker.ietf.org/doc/rfc433/">"soket numaralarının çarı"</a> diye anıyordu. Telnet 1, dosya aktarımı 3, uzaktan iş gönderme 5, echo 7, discard 9 numaradaydı.</p>
+
+<p>Hepsi tek sayı, fark ettiniz mi? İlk ARPANET’te bağlantılar tek yönlüydü. Karşılıklı konuşmak için <a href="https://computer.rip/2020-05-20-file-transfer-pseudoprotocol.html">yan yana iki numara</a> gerekiyordu. TCP iki yönde de çalıştığı için ikinci numaraya gerek kalmadı ama boşluklar listede durdu.</p>
+
+<h2>21: FTP</h2>
+
+<p>FTP işe 3 numarada başladı. Protokol yeniden tasarlanınca iki sürümün bir süre birlikte yaşaması gerekti, yenisine ayrı bir numara verildi. <a href="https://www.rfc-editor.org/rfc/rfc739.txt">1977 tarihli listede</a> "Eski Dosya Aktarımı" 3’te, "Yeni Dosya Aktarımı" 21’de görünüyor. Eskisi kullanımdan kalktı, yenisini de kimse geri taşımadı.</p>
+
+<h2>23: Telnet</h2>
+
+<p>Telnet’in hikâyesi de aynı. "Eski Telnet" listenin ilk numarası olan 1’deydi, "Yeni Telnet" 23’e yerleşti. İnternetin en eski oturum açma protokolü neden en küçük numarada değil diye merak ettiyseniz, bir zamanlar öyleydi.</p>
+
+<h2>25: E-posta</h2>
+
+<p>E-postanın ilk portu 25 değildi. 1980’de Mail Transfer Protocol’e <a href="https://www.rfc-editor.org/rfc/rfc772.txt">57 numara verilmişti</a>. Postel bir yıl sonra onun daha sade hâli olan SMTP’yi <a href="https://www.rfc-editor.org/rfc/rfc788.txt">25 numaralı portla</a> yayımladı. O numara da ikinci eldi. 1977’de Distributed Programming System adlı başka bir işe ayrılmıştı.</p>
+
+<p>1983’e gelindiğinde 57, <a href="https://www.rfc-editor.org/rfc/rfc870.txt">"özel terminal erişimi"</a> için listelenmişti. E-posta o günden beri 25’te.</p>
+
+<h2>53: DNS</h2>
+
+<p>En çok vakit geçirdiğim port bu. <a href="https://www.rfc-editor.org/rfc/rfc870.txt">Ekim 1983 listesinde</a> 53’ün karşısında Domain Name Server yazıyor. Paul Mockapetris’in <a href="https://www.rfc-editor.org/rfc/rfc883.txt">DNS belgesi</a> ise Kasım 1983 tarihli. Yani port, protokolden bir ay önce basılmış.</p>
+
+<p>42’de daha eski bir isim servisi vardı. DNS’e neden 53 verildiğini anlatan bir not bulamadım.</p>
+
+<h2>123: Saat</h2>
+
+<p>1983’te 109 ile 123 arası boştu, daha basit bir saat servisi de 37’yi kullanıyordu. David Mills iki yıl sonra <a href="https://www.rfc-editor.org/rfc/rfc958.txt">NTP’yi 123 numarayla</a> yayımladı.</p>
+
+<p>İngiltere’de saati öğrenmek için telefonda 123 çevrilir. Keşke nedeni bu olsaydı ama Mills’in böyle bir şey söylediğine rastlamadım.</p>
+
+<h2>110 ve 143: Gelen kutusu</h2>
+
+<p>POP2’nin portu 109’du. Marshall Rose 1988’de <a href="https://www.rfc-editor.org/rfc/rfc1081.html">POP3’ü</a> yazınca bir yandaki kapıya, 110’a yerleşti. IMAP de <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">1990 listesinde</a> 143’te. Doksanlarda e-posta programı kurduysanız ikisini de hâlâ ezbere biliyor olabilirsiniz.</p>
+
+<h2>179: BGP</h2>
+
+<p>1989’da Cisco’dan Kirk Lougheed ve Len Bosack, IBM’den Yakov Rekhter ile bir IETF toplantısının kafeteryasında oturdu. Bir öğleden sonra yeni bir yönlendirme protokolünü <a href="https://weare.cisco.com/c/r/weare/amazing-stories/amazing-things/two-napkin.html">peçetelere</a> çizdiler. Peçeteler çöpe gitti ama Cisco fotokopilerini sakladı.</p>
+
+<p><a href="https://datatracker.ietf.org/doc/html/rfc1105/">Belge o yılın haziranında</a> TCP 179 portuyla çıktı. Kâğıt olarak ne kullandıklarını biliyoruz, neden 179 aldıklarını bilmiyoruz. İnterneti oluşturan ağlar, nerelere ulaşabildiklerini birbirlerine hâlâ bu port üzerinden anlatıyor.</p>
+
+<h2>80: Web</h2>
+
+<p>Web’in ilk portu 2784’tü. <a href="https://adactio.medium.com/2f2e2224eace">Jeremy Keith’in anlattığına göre</a> bu, Tim Berners-Lee’nin anne ve babasının telefon numarasının son dört hanesiydi. CERN’deki eski kodda, 80’den yanıt gelmezse eski portu denemesini söyleyen bir satır bile duruyordu.</p>
+
+<p>Peki neden 80? <a href="https://www.rfc-editor.org/rfc/rfc1060.txt">Mart 1990 listesinde</a> 79 Finger’ın, 81 bir isim sunucusunun. 80 ise listede hiç yok. Boştu, üstelik başkasının anne babasının telefonundan daha kolay akılda kalıyor.</p>
+
+<h2>443: Güvenli web</h2>
+
+<p>HTTPS, <a href="https://www.rfc-editor.org/rfc/rfc1700.txt">Ekim 1994 listesinde</a> Kipp Hickman adıyla ve mcom.com uzantılı bir adresle karşımıza çıkıyor. Bu, sonradan Netscape olarak tanıdığımız Mosaic Communications’dı. Hickman orada SSL üzerinde çalışıyordu.</p>
+
+<p>Yaygın tahmin, 443’ün sıradaki boş numara olduğu yönünde. Bunu doğrulayamadım. Bugün tarayıcınız bu sayfayı büyük olasılıkla o port üzerinden açtı.</p>
+
+<h2>22: SSH</h2>
+
+<p>Tatu’ya dönelim. Beta sürümünde zaten 22’yi kullanıyordu. Numara boştu ve yerini almak istediği iki protokolün tam ortasındaydı. Böyle bir numaranın yazılıma biraz itibar kazandıracağını da düşünmüştü.</p>
+
+<p>Postel’e yazmaktan çekindiğini de itiraf ediyor. Karşısında internetin temel RFC’lerinin arkasındaki isim vardı. Yine de e-postayı gönderdi. İki gün sonra SSH 1.0 yayındaydı.</p>
+
+<h2>465 ve 587: Geri dönen port</h2>
+
+<p>465, doksanlarda şifreli e-posta için kaydedildi. Sonra kayıt iptal edildi ve numara, Cisco’nun ilgisiz bir protokolüne verildi. Herkesin 587’ye bağlanıp şifrelemeyi sonradan başlatması bekleniyordu.</p>
+
+<p>Pek çok e-posta yazılımı buna uymadı, 465’i kullanmaya devam etti. IETF 2018’de durumu kabullendi. <a href="https://www.rfc-editor.org/rfc/rfc8314.html">RFC 8314</a> ile 465 yeniden resmî oldu. Belge, aynı numaranın iki işe kayıtlı olmasını "siğil" diye niteliyor.</p>
+
+<h2>666: Doom</h2>
+
+<p><a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=666">IANA’nın resmî kaydında</a> 666’yı ararsanız "doom Id Software" yazısını görürsünüz. Aynı numarada mdqs adlı daha eski bir servis de var. Kayıtta neden belirtilmemiş. Bence gerek de yok.</p>
+
+<h2>8080: Yedek</h2>
+
+<p>Unix’te 1024’ün altındaki portlar sistem yöneticisine ayrılmıştı. Root yetkisi olmadan bir web sunucusu denemek isterseniz daha büyük bir numara gerekiyordu. <a href="https://www.w3.org/Daemon/User/Installation/PrivilegedPorts">CERN’in sunucu kılavuzu</a> aralarında 8080’in ve eski 2784’ün de olduğu birkaç numara öneriyordu. 8080, yan yana yazılmış iki 80 gibi. Akılda kalan da o oldu.</p>
+
+<h2>5353: Evinizin DNS’i</h2>
+
+<p>Dizüstü bilgisayarınız hiçbir ayar yapmadan yazıcıyı buluyorsa çoğu zaman 5353 üzerinden multicast DNS kullanıyordur. Yani iki kere 53. İkisi de Apple’da çalışan yazarlar <a href="https://www.rfc-editor.org/rfc/rfc6762.txt">neden 53’ü kullanmadıklarını</a> anlatmış. Bazı VPN yazılımları 53 numaralı portun bütün trafiğini uzaktaki bir sunucuya gönderiyor. Yazıcınız ise orada değil.</p>
+
+<h2>6379: Redis</h2>
+
+<p>Telefon tuşlarında 6379, MERZ diye okunur. İtalyan televizyon yıldızı Alessia Merz’in soyadı. Redis’i yazan Salvatore Sanfilippo, bunun hakaret sanıldığını ama öyle olmadığını <a href="https://news.ycombinator.com/item?id=35893871">anlatmıştı</a>. Bir arkadaşıyla birlikte Merz’in televizyonda sorulara verdiği rahat yanıtları seviyorlarmış. Bu hâli onlara keyif için kod yazmayı hatırlatıyormuş.</p>
+
+<!--benchmark-->
+
+<h2>Kendiniz bakın</h2>
+
+<p>Sonraki yıllarda IANA’yı yürüten ICANN’de çalıştım, bu listeleri o yüzden ayrı severim. Bu liste yıllarca iki kişiye emanetti. Jon Postel ile Joyce Reynolds, gelen e-postalara yanıt veriyordu.</p>
+
+<p>Mac ya da Linux kullanıyorsanız terminali açıp <code>less /etc/services</code> yazın. Bu numaraların çoğunu orada bulacaksınız. BGP’nin neden 179, DNS’in neden 53 aldığını biliyorsanız ve yazılı bir kaynak gösterebiliyorsanız lütfen bana iletin. Buraya eklerim.</p>

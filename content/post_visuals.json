@@ -1812,5 +1812,131 @@
         ]
       ]
     }
+  },
+  "2026-12-29-port-numbers": {
+    "en": {
+      "type": "steps",
+      "title": "What number did they have before?",
+      "sequence": false,
+      "items": [
+        [
+          "21 · FTP",
+          "Moved from 3"
+        ],
+        [
+          "23 · Telnet",
+          "Moved from 1"
+        ],
+        [
+          "25 · SMTP",
+          "Mail’s earlier protocol used 57"
+        ],
+        [
+          "80 · HTTP",
+          "The web started on 2784"
+        ],
+        [
+          "110 · POP3",
+          "Next door to POP2 on 109"
+        ],
+        [
+          "465 · Secure mail",
+          "Assigned, revoked, then official again"
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "Önceki numaraları neydi?",
+      "sequence": false,
+      "items": [
+        [
+          "21 · FTP",
+          "3’ten taşındı"
+        ],
+        [
+          "23 · Telnet",
+          "1’den taşındı"
+        ],
+        [
+          "25 · SMTP",
+          "E-postanın önceki protokolü 57’deydi"
+        ],
+        [
+          "80 · HTTP",
+          "Web 2784’te başladı"
+        ],
+        [
+          "110 · POP3",
+          "POP2’nin (109) kapı komşusu"
+        ],
+        [
+          "465 · Güvenli e-posta",
+          "Verildi, iptal edildi, yeniden resmî oldu"
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "¿Qué número tenían antes?",
+      "sequence": false,
+      "items": [
+        [
+          "21 · FTP",
+          "Venía del 3"
+        ],
+        [
+          "23 · Telnet",
+          "Venía del 1"
+        ],
+        [
+          "25 · SMTP",
+          "El protocolo anterior de correo usaba el 57"
+        ],
+        [
+          "80 · HTTP",
+          "La web empezó en el 2784"
+        ],
+        [
+          "110 · POP3",
+          "Vecino de POP2, en el 109"
+        ],
+        [
+          "465 · Correo seguro",
+          "Asignado, revocado y oficial otra vez"
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Que número tinham antes?",
+      "sequence": false,
+      "items": [
+        [
+          "21 · FTP",
+          "Veio da 3"
+        ],
+        [
+          "23 · Telnet",
+          "Veio da 1"
+        ],
+        [
+          "25 · SMTP",
+          "O protocolo de e-mail anterior usava a 57"
+        ],
+        [
+          "80 · HTTP",
+          "A web começou na 2784"
+        ],
+        [
+          "110 · POP3",
+          "Vizinha do POP2, na 109"
+        ],
+        [
+          "465 · E-mail seguro",
+          "Atribuída, revogada e oficial de novo"
+        ]
+      ]
+    }
   }
 }
