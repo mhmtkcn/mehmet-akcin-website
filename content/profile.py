@@ -286,9 +286,9 @@ SEARCH_DESCRIPTIONS = {
                 'Explora diez patentes estadounidenses de Mehmet Akcin sobre seguridad DNS, gestión de caché, mitigación de ataques y distribución de contenido.',
                 'Conheça dez patentes dos EUA de Mehmet Akcin sobre segurança do DNS, cache, mitigação de ataques e distribuição de conteúdo.'),
     'story': ('A trip to Colombia in search of a keratoconus cure showed Mehmet Akcin how slow and costly Latin America’s internet was. In 2018 he founded EdgeUno to fix it.',
-              'Keratokonus tedavisi için gittiği Kolombiya’da Mehmet Akcin, Latin Amerika’da internetin ne kadar yavaş ve pahalı olduğunu gördü. 2018’de bunu değiştirmek için EdgeUno’yu kurdu.',
+              'Mehmet Akcin, Kolombiya’da Latin Amerika internetinin ne kadar yavaş ve pahalı olduğunu gördü. 2018’de bunu değiştirmek için EdgeUno’yu kurdu.',
               'Un viaje a Colombia en busca de una cura para su queratocono le mostró a Mehmet Akcin lo lento y caro que era internet en Latinoamérica. En 2018 fundó EdgeUno.',
-              'Uma viagem à Colômbia em busca de uma cura para o ceratocone mostrou a Mehmet Akcin como a internet na América Latina era lenta e cara. Em 2018 ele fundou a EdgeUno.'),
+              'Uma viagem à Colômbia mostrou a Mehmet Akcin como a internet na América Latina era lenta e cara. Em 2018, ele fundou a EdgeUno.'),
 }
 
 

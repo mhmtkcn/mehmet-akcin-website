@@ -13,7 +13,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/why-ssh-is-port-22/</guid>
     <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.</description>
+    <description>Why does SSH use port 22? From emails to napkins, discover how SSH, HTTP, BGP and other familiar internet protocols got their port numbers.</description>
     <content:encoded><![CDATA[<p><i>SSH asked for 22 by email. The web started on somebody’s parents’ phone number. BGP began on napkins. Here’s how the internet’s best-known ports got their numbers.</i></p><p>In July 1995 a Finnish programmer named Tatu Ylonen needed a number. He had written a program to replace Telnet and FTP, and he was about to release it. Telnet lived on port 23. FTP lived on port 21. He <a href="https://ssh.com/ssh/port">emailed IANA</a> and asked for 22.</p>
 
 <p>Going by the email headers, he had his answer in just under 14 hours. There was no committee or fee. Joyce Reynolds wrote back that 22 was his.</p>
@@ -335,7 +335,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/derbent-bgp-checkup/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Derbent is a free, open-source BGP checkup at bgp.akcin.net: prefix visibility, neighbors, observed AS paths, IRR consistency and RPKI origin validation from RIPE RIS data, served over post-quantum TLS.</description>
+    <description>Learn how Derbent checks BGP visibility, AS paths, neighbors, IRR consistency and RPKI origin validation with RIPE RIS evidence.</description>
     <content:encoded><![CDATA[<p><i>Type an ASN, an IP address or a prefix and see how the internet routes it: who announces it, who it connects to, which paths reach it, whether the registries agree and whether RPKI allows it. Every answer comes with its source.</i></p><h2>The short version</h2>
 <ul>
 <li><b>Derbent is a free BGP checkup</b> at <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Type an ASN, an IP address or a prefix and see how the internet routes it.</li>
@@ -398,7 +398,7 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Nabız is a small open-source health watchdog for Linux servers: CPU, memory, swap, disks, bandwidth and systemd services, with Slack or webhook alerts sent over post-quantum TLS.</description>
+    <description>Nabız is an open-source Linux health watchdog. Learn how its read-only checks, alerts, predictive disk monitoring and heartbeat work.</description>
     <content:encoded><![CDATA[<p><i>Hekim keeps my servers patched. Nabız is the nurse who checks the pulse: a small watchdog that watches CPU, memory, disks, bandwidth and services, and tells you on Slack when something is wrong, and when it’s fine again.</i></p><h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> Nabız is a small open-source watchdog for Linux servers. One Go binary, standard library only, no central server, no telemetry.</li>
@@ -655,7 +655,7 @@ sudo ./kalkan audit</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>piri is a free, open, post-quantum-ready map of 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, built from PeeringDB, TeleGeography and AfTerFibre data.</description>
+    <description>piri is an open map of 715 subsea cables, 5,305 data centers, 1,167 internet exchanges and 144 African terrestrial fibre networks.</description>
     <content:encoded><![CDATA[<p><i>Years ago I started Infrapedia to map the internet’s physical layer. piri brings the idea back with no account needed, built entirely from open data that refreshes itself every week.</i></p><h2>The short version</h2>
 <ul>
 <li><b>What it is.</b> piri is a free, open map of the internet’s physical layer: 715 subsea cables, 1,930 landing stations, 144 terrestrial fibre networks across Africa, 5,305 data centers and 1,167 internet exchanges, all on one map you can search.</li>

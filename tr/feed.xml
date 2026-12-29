@@ -13,7 +13,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/</guid>
     <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.</description>
+    <description>SSH neden 22 numaralı portu kullanıyor? SSH, HTTP, BGP ve internetin diğer bilinen protokollerinin port numaralarının ardındaki hikâyeler.</description>
     <content:encoded><![CDATA[<p><i>SSH, 22’yi e-postayla istedi. Web, bir ailenin telefon numarasıyla başladı. BGP peçetelere çizildi. İnternetin en bilinen portları numaralarını böyle aldı.</i></p><p>Temmuz 1995’te Finlandiyalı programcı Tatu Ylonen’in bir numaraya ihtiyacı vardı. Telnet ile FTP’nin yerini alacak bir program yazmıştı ve yayımlamak üzereydi. Telnet 23 numaralı portu, FTP ise 21’i kullanıyordu. <a href="https://ssh.com/ssh/port">IANA’ya bir e-posta yazıp</a> 22’yi istedi.</p>
 
 <p>E-postaların saatlerine bakılırsa yanıt 14 saatten kısa sürede geldi. Ne komisyon vardı ne de başvuru ücreti. Joyce Reynolds, 22’nin artık onun olduğunu yazdı.</p>
@@ -147,7 +147,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/</guid>
     <pubDate>Mon, 28 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.</description>
+    <description>İstanbul doğumlu Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık ve tatlı için 10 mekân ve tek otel tavsiyesi.</description>
     <content:encoded><![CDATA[<p><i>İstanbul doğumlu, Miami’de yaşayan Mehmet Akcin’den döner, mantı, kebap, pide, simit, ciğer, köfte, balık, cağ kebabı, tatlı ve pasta için 10 mekân ve tek otel tavsiyesi.</i></p><p>Daha yeni Türkiye’deydim ve bu kez alışılmış yazılarımdan biraz farklı bir şey paylaşmak istedim. İstanbul’da doğdum, büyüdüm. Artık Miami’de yaşıyorum ama İstanbul benim için hâlâ başka hiçbir şehrin olamayacağı şekilde evim. Her dönüşümde en güzel deneyimlerin her zaman en pahalı olmadığını, en iyi yemeklerin de mutlaka en iyi manzaralı yerlerde bulunmadığını hatırlıyorum.</p>
 <p>Arkadaşlarım İstanbul’a geldiklerinde sık sık nerede yemek yemeleri gerektiğini soruyor. Her kategoride tek bir yer olmak üzere on kişisel yemek tavsiyem ve ardından tercih edeceğim tek otel var. İstanbul’da her bütçeye uygun harika lezzetler bulunuyor; arkadaşlarımı göndereceğim adresler bunlar.</p>
 <div class="post-visual"><p style="font-size:19px;font-weight:700;margin:0 0 12px">İstanbul’da 10 lezzet durağı</p><ol style="margin:0;padding-left:1.5em">
@@ -335,7 +335,7 @@
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Derbent, bgp.akcin.net adresinde ücretsiz ve açık kaynak bir BGP kontrol aracı: RIPE RIS verisiyle prefix görünürlüğü, komşular, gözlemlenen AS yolları, IRR tutarlılığı ve RPKI kaynak doğrulaması, kuantum sonrası TLS üzerinden.</description>
+    <description>Derbent’in RIPE RIS verisiyle BGP görünürlüğünü, AS yollarını, komşuları, IRR tutarlılığını ve RPKI doğrulamasını nasıl incelediğini öğrenin.</description>
     <content:encoded><![CDATA[<p><i>Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, kime bağlandığını, ona hangi yollardan ulaşıldığını, kayıtların tutup tutmadığını ve RPKI’nin izin verip vermediğini. Her cevap kaynağıyla birlikte gelir.</i></p><h2>Kısaca</h2>
 <ul>
 <li><b>Derbent ücretsiz bir BGP check-up aracı:</b> <a href="https://bgp.akcin.net/">bgp.akcin.net</a>. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün.</li>
@@ -398,7 +398,7 @@ cd derbent &amp;&amp; go run .</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/</guid>
     <pubDate>Sun, 13 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Nabız, Linux sunucular için açık kaynak, küçük bir sağlık bekçisi: işlemci, bellek, swap, diskler, bant genişliği ve systemd servisleri; uyarılar kuantum sonrası TLS ile Slack’e ya da webhook’a gider.</description>
+    <description>Nabız, açık kaynak Linux sağlık bekçisidir. Salt okunur kontroller, uyarılar, disk doluluk tahmini ve harici heartbeat hakkında bilgi edinin.</description>
     <content:encoded><![CDATA[<p><i>Hekim sunucularımı yamalı tutuyor. Nabız ise nabzı tutan el: işlemciyi, belleği, diskleri, bant genişliğini ve servisleri izleyen, bir şey ters gittiğinde ve düzeldiğinde Slack’ten haber veren küçük bir bekçi.</i></p><h2>Kısaca</h2>
 <ul>
 <li><b>Nedir?</b> Nabız, Linux sunucular için küçük, açık kaynak bir bekçi. Tek bir Go dosyası; yalnızca standart kütüphane, merkezi sunucu yok, telemetri yok.</li>
@@ -573,7 +573,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>DEHA, çocuklar için ücretsiz bir tarayıcı mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</description>
+    <description>DEHA ücretsiz bir mantık oyunu: örüntü, akıl yürütme, planlama, ikili sayılar ve kod takibi üzerine 20 bulmaca. İpucu var, süre ve takip yok.</description>
     <content:encoded><![CDATA[<p><i>Bir kurtarma hikâyesinin içinde yirmi bulmaca; ipucu var, süre yok, takip yok. Çocuklarım için yaptım, yetişkinleri de takıyor.</i></p><p>Bugün çocuklar neredeyse her sorunun cevabına bir saniyede ulaşabiliyor. Bu işe yarıyor, karşı da değilim. Ama kendi çocuklarım için en çok önemsediğim kısım cevaptan önce geliyor: probleme bakmak, bir şey denemek, yanılmak ve nedenini bulmak. Çalıştırmak istediğim kas bu. Ben de bütün derdi bu olan bir oyun yaptım. Günlük hesabın ötesinde matematik istemiyor; her bulmacada iki ipucu ve bir atla düğmesi var.</p>
 
 <p><a class="btn primary" href="/games/deha/">DEHA’yı oyna</a></p>
@@ -615,7 +615,7 @@ cd nabiz &amp;&amp; CGO_ENABLED=0 go build -trimpath -o nabiz ./cmd/nabiz
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>Kalkan, Linux ve BSD sunucular için açık kaynak bir sıkılaştırma aracı: SSH ve güvenlik duvarı denetimi, gözden geçirilebilir plan, yedek ve geri alma ile sadece konsoldan değişiklik.</description>
+    <description>Kalkan Linux ve BSD için açık kaynak sıkılaştırma aracıdır: SSH ve güvenlik duvarı denetimi, incelenebilir plan ve yedekli konsol değişiklikleri.</description>
     <content:encoded><![CDATA[<p><i>Yıllardır kendi sunucularımda çalıştırdığım betikleri ve küçük araçları yayımlıyorum. En yenisi Kalkan: SSH’ı ve güvenlik duvarını kontrol eden, plan çıkaran ve siz konsoldan onaylayana kadar hiçbir şeyi değiştirmeyen temkinli bir sıkılaştırma aracı.</i></p><p>Bir süre sunucu yönetmiş herkesin o klasörü vardır: yeni bir makineye güvenmeden önce üzerine kopyaladığınız betikler. Benimki yıllar boyunca ağ ve sunucu işletirken büyüdü. Bir kısmı zekice, çoğu sıkıcı, ama her parçası bir gün bir şey bozulduğu için var.</p>
 
 <p>Bir betik klasörü sadece onu yazan kişinin işine yarar. Son zamanlarda benimkileri gerçek araçlara dönüştürüyorum: her biri tek program, belgelenmiş, test edilmiş ve lisanslı, herkes alıp kullanabilsin diye. Ferman ve Peyk DNS işini görüyor, Zamantp saati tutuyor, Sancak rotaları duyuruyor, Menzil yolu çiziyor, PQ Ready kilidi kontrol ediyor, Hekim sunucuları yamalı tutuyor, Bekchi de ev ağını gözlüyor. Kalkan bunların en yenisi. Her birinin bir isteğin yolunda nerede durduğunu <a href="/tr/">ana sayfamda</a> görebilirsiniz.</p>
@@ -650,7 +650,7 @@ sudo ./kalkan audit</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/</guid>
     <pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>piri; 715 denizaltı kablosunu, Afrika’daki 144 karasal fiber ağını, 5.305 veri merkezini ve 1.167 internet değişim noktasını gösteren, PeeringDB, TeleGeography ve AfTerFibre verileriyle kurulan, kuantum sonrasına hazır, ücretsiz ve açık bir harita.</description>
+    <description>piri, 715 denizaltı kablosu, 5.305 veri merkezi, 1.167 internet değişim noktası ve Afrika’daki 144 karasal fiber ağı için açık bir haritadır.</description>
     <content:encoded><![CDATA[<p><i>Yıllar önce internetin fiziksel katmanını haritalamak için Infrapedia’yı kurmuştum. piri bu fikri hesap gerektirmeden, tamamen her hafta kendini yenileyen açık verilerle yeniden hayata geçiriyor.</i></p><h2>Kısaca</h2>
 <ul>
 <li><b>Ne bu?</b> piri, internetin fiziksel katmanını gösteren ücretsiz ve açık bir harita: 715 denizaltı kablosu, 1.930 karaya çıkış istasyonu, Afrika genelinde 144 karasal fiber ağı, 5.305 veri merkezi ve 1.167 internet değişim noktası, hepsi içinde arama yapabileceğiniz tek bir haritada.</li>
@@ -917,7 +917,7 @@ sudo hekim -dry-run run</code></pre>
     <guid isPermaLink="true">https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/</guid>
     <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
     <dc:creator>Mehmet Akcin</dc:creator>
-    <description>En sık kullandığım beş yapay zekâ skill’i: yapay zekâ danışma kurulu, ilk prensipler, humanizer, Tarayıcı asistanı ve skill oluşturucu. Her birini nasıl kullanıyorum.</description>
+    <description>En sık kullandığım beş yapay zekâ becerisi: danışma kurulu, ilk prensipler, humanizer, tarayıcı asistanı ve skill oluşturucu.</description>
     <content:encoded><![CDATA[<p><i>Bir danışma kurulu, bir ilk prensipler rutini, bir humanizer, tarayıcıda çalışan bir asistan ve skill yazan skill. Her biri ne yapıyor ve vazgeçmediğim kural: Yapay zekâ tartışır, kararı ben veririm.</i></p><p>Her gün bir yapay zekâ asistanı kullandığımı söyleyince insanlar hep aynı şeyi soruyor: Peki tam olarak ne için kullanıyorsun? Dürüst cevap: skill’ler. Model motor gibi; skill’ler ise ona öğrettiğim alışkanlıklar.</p>
 
 <p>Skill, içinde yazılı talimatlar olan bir klasörden ibaret; bazen yanında betikler ya da şablonlar da olur. Bir istek o skill’in amacına uyduğunda yapay zekâ asistanı onu okur ve uygular. Uymadığında skill devreye girmez. Bu son kısım göründüğünden daha önemli: Onlarca skill kurulu olsa bile konuşmalar yavaşlamıyor ya da karmaşıklaşmıyor.</p>

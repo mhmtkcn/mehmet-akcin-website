@@ -1,0 +1,230 @@
+# Mehmet Akcin
+
+> Mehmet Akcin, fundador y CEO de EdgeUno, comparte herramientas, artículos y charlas sobre DNS, redes, centros de datos e infraestructura de IA.
+
+- Por qué fundé EdgeUno: https://mehmet.akcin.net/es/story/
+- Kit para eventos: https://mehmet.akcin.net/es/speaker/
+- Impacto del código abierto: https://mehmet.akcin.net/es/impact/
+- Patentes: https://mehmet.akcin.net/es/patents/
+- Herramientas: https://mehmet.akcin.net/es/tools/
+- Blog: https://mehmet.akcin.net/es/blog/
+- Feed RSS: https://mehmet.akcin.net/es/feed.xml
+
+## Directorio de proyectos
+
+### PQ Ready
+
+https://mehmet.akcin.net/es/tools/pq/
+Escribe un dominio y mira si tu sitio web, cada servidor detrás de él, los subdominios, el correo, los scripts de terceros y el DNS están listos para la criptografía poscuántica. Da un puntaje de preparación de 0 a 100 y la solución para cada brecha.
+Estado poscuántico: Listo para la era poscuántica. Se sirve sobre TLS 1.3 con X25519 + ML-KEM-768 y se aplica su propia prueba. Aún no: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.
+Última actualización: 2026-12-18
+- Abrir PQ Ready: https://pq.akcin.net/
+- Código fuente: https://github.com/mhmtkcn/pq
+- ¿En qué se diferencia PQ Ready de otros verificadores poscuánticos? — Muchos verificadores solo prueban el handshake HTTPS de un único host. PQ Ready también revisa los demás servidores detrás del dominio, sus subdominios, el correo, los scripts de terceros y el DNS, puntúa el dominio completo de 0 a 100 y da la solución para cada brecha. Es gratis y de código abierto.
+- ¿Qué prueba realmente PQ Ready? — Prueba tu sitio web, direcciones IP muestreadas, subdominios, correo y DNS para soporte de intercambio de claves poscuántico, y da una solución para cada brecha. Es una guía, no un escáner de cumplimiento: compara los resultados con tu propia configuración antes de actuar.
+- ¿PQ Ready es gratuito? — Sí. Funciona en tu navegador en pq.akcin.net, y la versión de línea de comandos es de código abierto bajo Apache-2.0 en GitHub. Sin cuenta, sin costo.
+- ¿Con qué frecuencia debería ejecutarlo? — Ejecútalo cuando cambies la terminación TLS, agregues un subdominio o muevas hosts. La puntuación cambia cuando cambia el intercambio de claves, el correo o el DNS, así que es más útil justo después de cambios de infraestructura.
+
+### Menzil
+
+https://mehmet.akcin.net/es/tools/menzil/
+Un traceroute visual. Escribe un nombre de host y mira cada salto en un mapa, ubicado por nombres de routers, registros de puntos de intercambio, mediciones de RIPE y la velocidad de la luz.
+Estado poscuántico: Sin criptografía propia. Menzil no hace criptografía por sí mismo. Su estado poscuántico es el que ofrezca el servidor web que tiene adelante.
+Última actualización: 2026-12-18
+- Abrir Menzil: https://miami.akcin.net/mtr/
+- Código fuente: https://github.com/mhmtkcn/menzil
+- ¿En qué se diferencia Menzil de un traceroute normal? — Un traceroute normal lista direcciones IP y retardos. Menzil ejecuta mtr, ubica cada salto en un mapa con registros de puntos de intercambio, nombres de routers y mediciones de RIPE, descarta cualquier ubicación que el tiempo de ida y vuelta haga físicamente imposible y muestra la evidencia de cada ubicación. No registra lo que trazas.
+- ¿Cómo ubica Menzil a los routers en el mapa? — Estima la posición de cada salto a partir de la latencia y datos públicos de infraestructura, en lugar de confiar en la dirección de registro de la IP, y cada salto muestra qué método lo ubicó. La geolocalización es una estimación con límites, no una verdad absoluta.
+- ¿Mi trazado es privado? — Trazar tu propia IP es privado de forma predeterminada: el trazado no se guarda como enlace público. Los trazados públicos reciben un id corto y un enlace permanente solo cuando decides compartirlos.
+- ¿Qué significa la estimación de cruce de frontera? — Compara el tiempo de ida y vuelta de cada salto con una estimación de la velocidad de la luz sobre la distancia mapeada, y marca los saltos que responden mucho más lento de lo que sugiere la física. Es una inferencia de mediciones, no una medición del cable en sí.
+
+### Derbent
+
+https://mehmet.akcin.net/es/tools/derbent/
+Un chequeo de BGP. Escribe un ASN, una dirección IP o un prefijo y mira cómo lo enruta internet: quién lo anuncia, con qué redes se conecta, qué rutas llegan a él, si los registros de enrutamiento coinciden y si RPKI autoriza ese origen. Los datos vienen del RIS de RIPE NCC, con cada fuente y su marca de tiempo a la vista.
+Estado poscuántico: Listo para la era poscuántica. Se sirve solo por TLS 1.3, con X25519 + ML-KEM-768 en HTTP/2 y HTTP/3. Todavía no: la firma del certificado y sus propias consultas a RIPE, que aún no ofrece intercambio de claves poscuántico.
+Última actualización: 2026-12-13
+- Abrir Derbent: https://bgp.akcin.net/
+- Leer más: https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/
+- Código fuente: https://github.com/mhmtkcn/derbent
+- ¿De dónde salen los datos de Derbent? — De RIPEstat y RIS de RIPE NCC. Derbent muestra quién anuncia un prefijo, sus vecinos, los AS path observados, la coherencia de los registros de enrutamiento y la validación de origen RPKI, con cada fuente y marca de tiempo. Es gratis y de código abierto bajo BSD-3-Clause.
+- ¿Qué puedo verificar con Derbent? — Un ASN, una dirección IP o un prefijo: quién lo anuncia, sus vecinos, rutas AS observadas, consistencia de los registros de enrutamiento y validación de origen RPKI. Lee datos de RIPE NCC RIS y RIPEstat, que cubren redes de todo el mundo, no solo las de la región de RIPE.
+- ¿Necesito cuenta o clave de API? — No. El sitio en vivo en bgp.akcin.net es gratuito, y el código es abierto bajo BSD-3-Clause. También hay una pequeña API JSON para scripts.
+- ¿Derbent muestra todas las rutas que toma mi tráfico? — No. Muestra el estado BGP observado por la plataforma RIPE RIS, que es una muestra del enrutamiento de internet, no la ruta exacta de tus paquetes. Trátalo como evidencia para investigar, no como una captura de tu tráfico.
+
+### piri
+
+https://mehmet.akcin.net/es/tools/piri/
+Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin el mantenimiento.
+Estado poscuántico: Listo para la era poscuántica. Se sirve por TLS 1.3 con X25519 + ML-KEM-768, y su política de seguridad solo deja que la página se conecte a servidores que también lo usan. Pendiente: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.
+Última actualización: 2026-12-21
+- Abrir piri: https://piri.akcin.net/
+- Leer más: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/
+- Código fuente: https://github.com/mhmtkcn/piri
+- ¿Qué tan grande es el mapa de piri? — A diciembre de 2026 cubre 715 cables submarinos, 144 redes de fibra terrestre africanas, 5.305 centros de datos y 1.167 puntos de intercambio de internet, con evidencia de propiedad de los cables y búsquedas por red (ASN) o país. Es gratis, de código abierto y está lista para la era poscuántica.
+- ¿Qué datos muestra piri? — Cables submarinos con evidencia de propiedad, centros de datos, puntos de intercambio de internet y fibra terrestre, ensamblados desde PeeringDB, TeleGeography, RIPE y otras fuentes públicas, cada uno con su licencia y créditos. La presencia de red refleja instalaciones declaradas, no rutas físicas inferidas.
+- ¿Puedo usar piri en trabajo comercial? — Lee primero los créditos. Algunas capas, como las rutas de cables de TeleGeography, tienen licencia de uso no comercial, así que la reutilización comercial requiere una fuente licenciada. El código del mapa en sí es MIT.
+- ¿Qué tan actualizados están los datos? — El conjunto se refresca según un calendario desde sus fuentes; cada versión anota qué cambió. Para campos sensibles a licencias, revisa los términos de la fuente en la página de créditos antes de republicar.
+
+### DEHA
+
+https://mehmet.akcin.net/es/tools/deha/
+Un juego de lógica que hice para poner a pensar a mis hijos. Veinte acertijos dentro de una historia de rescate, con pistas y sin reloj, y un balance honesto al final.
+Estado poscuántico: Juego de lógica. Juega en tu navegador sin instalar nada ni crear una cuenta.
+Última actualización: 2026-12-12
+- Jugar DEHA: https://mehmet.akcin.net/games/deha/
+- Por qué lo hice: https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/
+- ¿Para qué edad es DEHA? — Se construyó para mis hijos y no usa nada más allá de la aritmética cotidiana: detectar patrones, deducir y planificar. Los adultos también se atascan, y esa era la idea.
+- ¿DEHA rastrea a los jugadores? — No. No hay cuenta, ni anuncios ni analítica en el juego. Nada de lo que escribes sale de tu navegador.
+- ¿DEHA es gratuito? — Sí, completamente gratis y sin muro de pago. Funciona en el navegador en mehmet.akcin.net/games/deha/ en cualquier dispositivo.
+
+### Ferman DNS
+
+https://mehmet.akcin.net/es/tools/ferman/
+Servidor autoritativo para zonas firmadas con DNSSEC. La herramienta opcional de rotación verifica las firmas, los registros DS de la zona superior y los tiempos antes de publicar.
+Estado poscuántico: Listo para la era poscuántica. El servidor usa secretos compartidos para TSIG. La seguridad de DNSSEC depende del firmante y sus algoritmos. La herramienta de Python verifica firmas con claves públicas.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/ferman-dns
+Instalación: brew install mhmtkcn/tap/ferman
+- ¿Para qué sirve Ferman? — Servir zonas DNS de las que eres autoritativo. Lee archivos de zona estándar, responde por UDP y TCP, sirve zonas firmadas en otro lugar con DNSSEC y nunca recursa. No es un resolvedor para navegar en general.
+- ¿Cuánto ocupa ejecutarlo? — Un solo binario estático de unos 2 MB sin dependencias fuera de la biblioteca estándar de Go. La memoria inactiva es de unos 8 MB, así que cabe en hosts pequeños y en contenedores.
+- ¿Cómo lo instalo? — Descarga el paquete para tu sistema desde el último release en GitHub, o usa el tap de Homebrew: brew install mhmtkcn/tap/ferman. Hay paquetes para Debian, Ubuntu, Fedora, RHEL y ARM64, con sumas de verificación y procedencia de la compilación.
+
+### Peyk DNS
+
+https://mehmet.akcin.net/es/tools/peyk/
+Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que autorices.
+Estado poscuántico: Listo para la era poscuántica. DNS sobre TLS y DNS sobre HTTPS usan X25519 + ML-KEM-768. Aún no: el DNS plano en el puerto 53 y las firmas DNSSEC de hoy.
+Última actualización: 2026-12-18
+- Código fuente: https://github.com/mhmtkcn/peyk-dns
+Instalación: brew install mhmtkcn/tap/peyk
+- ¿Para qué sirve Peyk? — Responder consultas DNS a tus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, usa Unbound o Knot Resolver.
+- ¿Peyk valida DNSSEC? — Sí, con -dnssec validate: las respuestas se verifican desde la raíz de confianza hacia abajo, con AD cuando validan y SERVFAIL más un Extended DNS Error explicativo cuando no. Se soportan NSEC, NSEC3, comodines y Ed25519.
+- ¿Los clientes pueden usar DNS cifrado? — Sí. DNS sobre TLS en el puerto 853 y DNS sobre HTTPS en /dns-query, solo TLS 1.3, con el intercambio poscuántico X25519+ML-KEM-768 preferido, o requerido con -pq-only.
+
+### Zamantp
+
+https://mehmet.akcin.net/es/tools/zamantp/
+Un servidor NTP. Entrega la hora del equipo y les dice con honestidad a los clientes cuándo no deben confiar en ella.
+Estado poscuántico: Listo para la era poscuántica. Las llaves de Network Time Security salen de X25519 + ML-KEM-768. Aún no: los clientes que usan NTP plano en vez de NTS.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/zamantp
+Instalación: brew install mhmtkcn/tap/zamantp
+- ¿Para qué sirve Zamantp? — Servir tiempo a clientes NTP desde el reloj de tu host (RFC 5905, versiones 1 a 4). No ajusta ni dirige el reloj del sistema, así que úsalo con chrony o ntpd para disciplina. No reemplaza a los pools NTP públicos en internet abierto.
+- ¿Admite Network Time Security? — Sí, NTS opcional con establecimiento de claves poscuántico, para que los clientes verifiquen el servidor y cifren el intercambio. Sin NTS es NTP simple.
+- ¿Qué tan pequeño es? — Un binario estático de unos 2.5 MB, un archivo de origen, sin dependencias fuera de la biblioteca estándar de Go, usando unos 3 MB de memoria. Instala con un paquete de release o brew install mhmtkcn/tap/zamantp.
+
+### Sancak
+
+https://mehmet.akcin.net/es/tools/sancak/
+Un BGP speaker que solo anuncia. Anuncia tus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa.
+Estado poscuántico: Listo para la era poscuántica. Con TCP-AO, que usa secretos compartidos. Aún no: las sesiones que siguen en TCP-MD5 y las firmas RSA dentro de RPKI.
+Última actualización: 2026-12-17
+- Código fuente: https://github.com/mhmtkcn/sancak
+Instalación: brew install mhmtkcn/tap/sancak
+- ¿Para qué sirve Sancak? — Anunciar prefijos de servicios anycast por BGP para que el tráfico fluya a tus sitios. Cada prefijo se anuncia solo mientras pasa su prueba de salud, y cuando un servicio falla la ruta se retira en segundos, primero con la comunidad de apagado elegante.
+- ¿Por qué Sancak solo anuncia? — Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a tus routers y retira rutas; no ejecuta las decisiones de enrutamiento de tu red.
+- ¿Puedo cambiar su configuración sin cortar sesiones? — Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando.
+
+### Kalkan
+
+https://mehmet.akcin.net/es/tools/kalkan/
+Una herramienta cuidadosa para endurecer servidores Linux y BSD. Revisa la configuración de SSH y del firewall, arma un plan y no cambia nada hasta que lo apruebes desde la consola, con copia de respaldo y reversión en una sola línea. Empieza con kalkan audit: solo lee y no cambia nada. La versión 0.1 es experimental, así que pruébala primero en una máquina de pruebas.
+Estado poscuántico: Sin criptografía propia. Kalkan no hace criptografía ni abre conexiones de red. Todavía no: no revisa si tu servidor SSH ofrece intercambio de claves poscuántico. Ese es el próximo chequeo.
+Última actualización: 2026-12-17
+- Leer más: https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/
+- Código fuente: https://github.com/mhmtkcn/kalkan
+- ¿Es seguro ejecutar Kalkan en mi servidor? — Empieza en solo lectura. Los comandos audit y plan producen un plan JSON y no cambian nada; el asistente pregunta antes de tocar suposiciones de autenticación. Aplica los cambios solo después de revisar el plan, y prueba primero en una copia desechable.
+- ¿Qué sistemas admite Kalkan? — Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD y OpenBSD. Es una CLI de Go sin dependencias, con licencia Apache-2.0, y la versión 0.1.0-dev es experimental.
+- ¿Kalkan automatiza el endurecimiento? — No por defecto. Es interactivo y cauteloso: produce un plan que tú revisas, y la automatización existe pero está apagada hasta que la enciendas. Lee la guía del propio proyecto antes de activar nada en producción.
+
+### Hekim
+
+https://mehmet.akcin.net/es/tools/hekim/
+Un parchador de seguridad para Linux. Dos veces al día revisa las fuentes de CVE críticas e instala las actualizaciones de seguridad de tu distribución. Si prefieres decidir tú, no instala nada y solo te dice qué está pendiente. En ambos casos te enteras por un mensaje al iniciar sesión, un correo y un trap SNMP. Pruébalo con hekim scan: no necesita root y no cambia nada.
+Estado poscuántico: Listo para la era poscuántica. Las fuentes y el correo solo aceptan TLS con X25519 + ML-KEM-768, y los traps SNMP salen por SNMPv3 con SHA-512 y AES-256. Todavía no: las firmas de los certificados y las de los paquetes de tu distribución.
+Última actualización: 2026-12-17
+- Explotadas esta semana: https://mhmtkcn.github.io/hekim/exploited/
+- Código fuente: https://github.com/mhmtkcn/hekim
+- ¿Cambiará Hekim mi servidor al instalarse? — No. Por defecto no cambia nada: lee los feeds de CVE críticos e informa lo que encuentra. Los paquetes se instalan en modo de solo aviso. Los parches, reboots y mitigaciones automáticos quedan desactivados hasta que los actives.
+- ¿Con qué frecuencia revisa Hekim? — Dos veces al día, a las 06:00 y 18:00, mediante un temporizador de systemd o una entrada de cron, leyendo feeds de CVE críticos y activamente explotados y dando una nota al host.
+- ¿Puede Hekim integrarse con mi stack de alertas? — Sí. Informa a Slack, Teams, Discord, PagerDuty y Prometheus, y cada release trae paquetes .deb, .rpm, .apk y Arch con sumas de verificación, firmas Sigstore y procedencia de la compilación.
+
+### Nabız
+
+https://mehmet.akcin.net/es/tools/nabiz/
+Vigilante independiente de Linux con predicción de disco e inodos, chequeos opcionales de hardware, heartbeat externo y limpieza restringida. Slack, JSON, correo y SNMPv3 en 0.3; colas independientes y Teams en la rama 0.4. Prueba nabiz check: solo lectura, sin alertas. Software experimental.
+Estado poscuántico: Listo para la era poscuántica. HTTPS y SMTP con TLS implícito ofrecen ML-KEM híbrido sobre TLS 1.3; el modo estricto rechaza el intercambio clásico. El modo preferido puede volver a TLS clásico con advertencia. Las firmas de certificados se evalúan aparte; SNMPv3 clásico requiere autorización explícita y se rechaza en modo estricto.
+Última actualización: 2026-12-13
+- Leer más: https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/
+- Código fuente: https://github.com/mhmtkcn/nabiz
+- ¿Qué vigila Nabız? — CPU, memoria, swap, disco e inodos en rutas que configuras, ancho de banda RX y TX por interfaz, estado de interfaces y unidades systemd seleccionadas. Una medición fallida se reporta como fallo crítico, no como sano.
+- ¿Nabız manda datos a afuera? — No. No tiene servidor central ni telemetría del proveedor. Solo reporta a los destinos de alerta y heartbeat que configuras explícitamente, y el modo check no cambia ni envía nada.
+- ¿Nabız puede actuar, no solo alertar? — Tiene acciones de remediación restringidas que configuras a propósito, más un heartbeat externo para que se note un vigilante muerto. No reemplaza la monitorización externa; prueba la recuperación con fallos simulados primero.
+
+### DeviceHawk
+
+https://mehmet.akcin.net/es/tools/bekchi/
+¿Ese dispositivo que no reconoces será el televisor, la impresora o un celular? DeviceHawk te muestra cuáles respondieron en la red de tu casa. Puedes ponerles un nombre familiar y guardar el modelo y la versión del software en tu Mac.
+Tu lista de dispositivos y el historial de revisiones se guardan en tu Mac. La aplicación descarga avisos públicos sin enviar tu lista. No tienes que crear una cuenta.
+DeviceHawk compara los datos disponibles con los registros recientes y modificados de NVD y el catálogo de vulnerabilidades explotadas de CISA. Algunos equipos no comparten suficiente información. Un informe sin avisos no garantiza que todo esté seguro.
+Estado poscuántico: Prueba privada. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
+Última actualización: 2026-12-19
+- Historia del proyecto: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/
+- ¿Qué es DeviceHawk? — Una app para Mac, antes llamada Bekchi, que ayuda a identificar dispositivos en tu red doméstica y revisar las versiones de software que usan. Está en pruebas privadas, así que el acceso es por invitación.
+- ¿Por qué Bekchi cambió de nombre? — El proyecto se volvió DeviceHawk al crecer más allá de su primer alcance; la antigua build de Bekchi está retirada. La historia del proyecto está en el blog del sitio.
+- ¿DeviceHawk es de código abierto? — El registro público del proyecto es la entrada del blog y esta página. DeviceHawk se distribuye en privado durante las pruebas; la build retirada de Bekchi ya no está disponible.
+
+
+## Idiomas del sitio
+
+- English: https://mehmet.akcin.net/ | https://mehmet.akcin.net/llms.txt | https://mehmet.akcin.net/llms-full.txt
+- Türkçe: https://mehmet.akcin.net/tr/ | https://mehmet.akcin.net/tr/llms.txt | https://mehmet.akcin.net/tr/llms-full.txt
+- Español: https://mehmet.akcin.net/es/ | https://mehmet.akcin.net/es/llms.txt | https://mehmet.akcin.net/es/llms-full.txt
+- Português: https://mehmet.akcin.net/pt/ | https://mehmet.akcin.net/pt/llms.txt | https://mehmet.akcin.net/pt/llms-full.txt
+
+## Temas técnicos
+
+- [DNS y DNSSEC](https://mehmet.akcin.net/es/topics/dns/): Cómo funciona DNS, cómo se gestiona su clave raíz y cómo operar servicios autoritativos y recursivos con DNSSEC.
+- [BGP, enrutamiento e interconexión](https://mehmet.akcin.net/es/topics/bgp/): Investiga rutas BGP, validación RPKI, evidencia de traceroute y anycast. Lee notas de ingeniería y prueba las herramientas.
+- [Criptografía poscuántica y seguridad](https://mehmet.akcin.net/es/topics/post-quantum/): Comprende la preparación poscuántica, los límites del intercambio híbrido de claves y los pasos para proteger la infraestructura de internet.
+- [Infraestructura de internet en Latinoamérica](https://mehmet.akcin.net/es/topics/latin-america/): Explora los cables submarinos, centros de datos, puntos de intercambio y la geografía de la demanda en Latinoamérica.
+- [Infraestructura de IA e ingeniería](https://mehmet.akcin.net/es/topics/ai-infrastructure/): Explora hardware de IA local, cómo la inferencia cambia redes y centros de datos y la responsabilidad de ingeniería al usar IA.
+- [Chasis interactivo del Juniper MX480 (en inglés)](https://mehmet.akcin.net/mx480/): Explora las tarjetas de línea, fuentes de alimentación y motores de enrutamiento en una visualización interactiva.
+
+## Artículos
+
+- [¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet](https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/index.md): ¿Por qué SSH usa el puerto 22? Descubre las historias de cómo SSH, HTTP, BGP y otros protocolos de internet recibieron sus puertos.
+  English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
+- [La IA puede escribir código. No puede asumir las consecuencias.](https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/) (2026-12-28; Markdown: https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/index.md): Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.
+  English https://mehmet.akcin.net/blog/ai-engineering-accountability/; Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-muhendislik-sorumlulugu/; Português https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/
+- [Guía gastronómica de Estambul: mis 10 restaurantes y un hotel](https://mehmet.akcin.net/es/blog/guia-local-estambul/) (2026-12-28; Markdown: https://mehmet.akcin.net/es/blog/guia-local-estambul/index.md): Mehmet Akcin, nacido en Estambul y residente en Miami, recomienda diez lugares para comer platos turcos y un solo hotel: Four Seasons Bosphorus.
+  English https://mehmet.akcin.net/blog/istanbul-local-guide/; Türkçe https://mehmet.akcin.net/tr/blog/istanbul-yerel-gezi-rehberi/; Português https://mehmet.akcin.net/pt/blog/guia-local-istambul/
+- [Mis skills favoritas de Claude como ingeniero y CEO](https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/) (2026-12-20; Markdown: https://mehmet.akcin.net/es/blog/mis-skills-favoritas-de-claude/index.md): Desde elegir una ciudad para instalar un clúster de GPU hasta revisar una web antes de publicarla, estas son las cinco skills que elegiría para Claude.
+  English https://mehmet.akcin.net/blog/my-favorite-claude-skills/; Türkçe https://mehmet.akcin.net/tr/blog/favori-claude-skillerim/; Português https://mehmet.akcin.net/pt/blog/minhas-skills-favoritas-do-claude/
+- [Si la IA avanza diez veces más rápido, ¿qué pasa con internet?](https://mehmet.akcin.net/es/blog/ia-10x-internet/) (2026-12-19; Markdown: https://mehmet.akcin.net/es/blog/ia-10x-internet/index.md): Las predicciones de Elad Gil para 2027 me hicieron pensar en la fibra, la energía, la inferencia y el cliente que quizá nunca visite tu sitio web.
+  English https://mehmet.akcin.net/blog/ai-10x-internet/; Türkçe https://mehmet.akcin.net/tr/blog/yapay-zeka-10-kat-hizlanirsa-internet/; Português https://mehmet.akcin.net/pt/blog/ia-10x-internet/
+- [Derbent: un chequeo de BGP que muestra su evidencia](https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/) (2026-12-13; Markdown: https://mehmet.akcin.net/es/blog/derbent-chequeo-bgp/index.md): Descubre cómo Derbent consulta visibilidad BGP, caminos AS, vecinos, consistencia IRR y validación RPKI con evidencia de RIPE RIS.
+  English https://mehmet.akcin.net/blog/derbent-bgp-checkup/; Türkçe https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/; Português https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
+- [Nabız: tomarle el pulso a un servidor](https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/) (2026-12-13; Markdown: https://mehmet.akcin.net/es/blog/nabiz-vigilante-de-salud-linux/index.md): Conoce Nabız, un vigilante de salud Linux de código abierto: chequeos de solo lectura, alertas, predicción de disco y heartbeat.
+  English https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/; Türkçe https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/; Português https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/
+- [IA en casa: NVIDIA DGX Spark frente a Mac Studio](https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/ia-local-dgx-spark-vs-mac-studio/index.md): Cinco modelos locales en dos equipos de 128 GB. ¿Cuál instalaría en casa y cuál usaría para programar?
+  English https://mehmet.akcin.net/blog/local-ai-dgx-spark-vs-mac-studio/; Türkçe https://mehmet.akcin.net/tr/blog/evde-yapay-zeka-dgx-spark-mac-studio/; Português https://mehmet.akcin.net/pt/blog/ia-local-dgx-spark-vs-mac-studio/
+- [El día que generamos la clave raíz del DNS](https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/el-dia-que-generamos-la-clave-raiz-del-dns/index.md): En 2010 dirigí la ceremonia en la que generamos la primera KSK de producción de la raíz del DNS. Aquí están los videos, el guion y el registro.
+  English https://mehmet.akcin.net/blog/the-day-we-generated-the-dns-root-key/; Türkçe https://mehmet.akcin.net/tr/blog/dns-kok-anahtarini-urettigimiz-gun/; Português https://mehmet.akcin.net/pt/blog/o-dia-em-que-geramos-a-chave-raiz-do-dns/
+- [DEHA: un juego de lógica que hice para poner a pensar a mis hijos](https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/deha-juego-de-logica-para-ninos/index.md): DEHA es un juego de lógica gratuito para niños: 20 acertijos de patrones, deducción, planeación, binario y código, con pistas y sin rastreo.
+  English https://mehmet.akcin.net/blog/deha-logic-game-for-kids/; Türkçe https://mehmet.akcin.net/tr/blog/deha-cocuklar-icin-mantik-oyunu/; Português https://mehmet.akcin.net/pt/blog/deha-jogo-de-logica-para-criancas/
+- [Kalkan y la caja de herramientas que he guardado por años](https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/kalkan-endurecimiento-de-servidores/index.md): Kalkan es una herramienta de seguridad Linux y BSD: auditoría de SSH y firewall, plan revisable y cambios por consola con respaldo y reversión.
+  English https://mehmet.akcin.net/blog/kalkan-server-hardening/; Türkçe https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/; Português https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
+- [piri: Infrapedia vuelve, construida al revés](https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/) (2026-12-12; Markdown: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/index.md): piri es un mapa abierto de 715 cables submarinos, 5.305 centros de datos, 1.167 puntos de intercambio y 144 redes terrestres africanas.
+  English https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/; Türkçe https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/; Português https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
+- [De Bekchi a DeviceHawk](https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/) (2026-12-11; Markdown: https://mehmet.akcin.net/es/blog/bekchi-seguridad-red-de-casa/index.md): Antes se llamaba Bekchi. La versión original para Mac se retiró. DeviceHawk está en pruebas privadas para Mac con chip de Apple y macOS 13 o posterior.
+  English https://mehmet.akcin.net/blog/bekchi-home-network-security/; Türkçe https://mehmet.akcin.net/tr/blog/bekchi-ev-agi-guvenligi/; Português https://mehmet.akcin.net/pt/blog/bekchi-seguranca-rede-de-casa/
+- [El internet de América Latina llega por unas pocas playas. ¿Alcanza para lo que viene?](https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/) (2026-12-11; Markdown: https://mehmet.akcin.net/es/blog/data-centers-america-latina-mercado-por-mercado/index.md): Mapa de los cables submarinos y los 665 data centers de América Latina: São Paulo, Fortaleza, el Pacífico, el Caribe y la capacidad esperada a 2031.
+  English https://mehmet.akcin.net/blog/latin-america-data-centers-market-by-market/; Türkçe https://mehmet.akcin.net/tr/blog/latin-amerika-veri-merkezleri-pazar-pazar/; Português https://mehmet.akcin.net/pt/blog/data-centers-america-latina-mercado-a-mercado/
+- [Hekim: una visita médica diaria para cada servidor Linux](https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/) (2026-12-10; Markdown: https://mehmet.akcin.net/es/blog/hekim-parches-de-seguridad-linux/index.md): Hekim mantiene tus servidores Linux al día frente a CVE críticas: cve.now y CISA KEV, apt/dnf/zypper/apk/pacman, parchar o solo notificar, MOTD, correo y SNMP.
+  English https://mehmet.akcin.net/blog/hekim-linux-security-patching/; Türkçe https://mehmet.akcin.net/tr/blog/hekim-linux-guvenlik-yamasi/; Português https://mehmet.akcin.net/pt/blog/hekim-patches-de-seguranca-linux/
+- [Las 5 skills de IA que uso cada semana](https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/) (2026-12-08; Markdown: https://mehmet.akcin.net/es/blog/skills-de-ia-que-uso/index.md): Las cinco skills de IA que más uso: una junta asesora, primeros principios, humanizer, asistente de navegador y creador de skills.
+  English https://mehmet.akcin.net/blog/ai-skills-i-use/; Türkçe https://mehmet.akcin.net/tr/blog/kullandigim-yapay-zeka-skilleri/; Português https://mehmet.akcin.net/pt/blog/skills-de-ia-que-uso/
+- [La NSA dice que hay que migrar ya a la criptografía poscuántica. Esto es lo que yo haría primero.](https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/) (2026-12-03; Markdown: https://mehmet.akcin.net/es/blog/nsa-criptografia-poscuantica-acciones-inmediatas/index.md): La NSA pide migrar ya a la criptografía poscuántica. Las seis acciones en lenguaje sencillo, qué cambió esta semana y un plan de 30 días para su equipo.
+  English https://mehmet.akcin.net/blog/nsa-post-quantum-cryptography-immediate-actions/; Türkçe https://mehmet.akcin.net/tr/blog/nsa-kuantum-sonrasi-kriptografi-ilk-adimlar/; Português https://mehmet.akcin.net/pt/blog/nsa-criptografia-pos-quantica-acoes-imediatas/

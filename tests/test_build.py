@@ -11,7 +11,7 @@ import unittest
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 
-from build import LANGS, PRIVACY, SITE, load_posts, PROJ, PROFILE_PATHS
+from build import LANGS, PRIVACY, SITE, load_posts, PROJ, PROFILE_PATHS, TOPIC_PATHS, TITLE_MAX, DESC_MAX, topics, strip_html
 
 TOOL_SLUGS = [t["slug"] for t in PROJ["tools"]]
 
@@ -59,7 +59,7 @@ class SiteBuildTest(unittest.TestCase):
             {l: lang["prefix"] + "press/" for l, lang in LANGS.items()},
             {l: lang["prefix"] + "tools/" for l, lang in LANGS.items()},
             {l: PRIVACY[l]["path"] for l in LANGS},
-        ] + list(PROFILE_PATHS.values()) + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts] + [
+        ] + list(PROFILE_PATHS.values()) + list(TOPIC_PATHS.values()) + [{l: post["langs"][l]["path"] for l in LANGS} for post in cls.posts] + [
             {l: lang["prefix"] + "tools/" + slug + "/" for l, lang in LANGS.items()} for slug in TOOL_SLUGS]
         cls.build_site()
 
@@ -92,6 +92,10 @@ class SiteBuildTest(unittest.TestCase):
                         self.assertEqual(len(values), 1)
                         self.assertNotIn(values[0], seen)
                         seen.add(values[0])
+                        value = html.unescape(values[0])
+                        self.assertLessEqual(len(value), TITLE_MAX if seen is titles else DESC_MAX)
+                        self.assertFalse(value.endswith("…"))
+                    self.assertIn('href="' + LANGS[lang]["prefix"] + 'topics/"', menu[0])
 
     def test_profile_resources(self):
         from zipfile import ZipFile
@@ -213,7 +217,7 @@ class SiteBuildTest(unittest.TestCase):
                 for href in urls:
                     self.assertTrue(href.startswith(LANGS[l]["prefix"] + "blog/"))
                     self.assertTrue((self.site / href.lstrip("/") / "index.html").is_file())
-                self.assertIn('href="' + SITE + '/llms.txt"', page)
+                self.assertIn('href="' + SITE + LANGS[l]["prefix"] + 'llms.txt"', page)
                 blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)]
                 article = next(x for block in blocks for x in block.get("@graph", []) if x.get("@type") == "BlogPosting")
                 self.assertEqual(article["author"]["@id"], SITE + "/#person")
@@ -227,6 +231,98 @@ class SiteBuildTest(unittest.TestCase):
         self.assertIn("14.31 s", text)
         self.assertNotIn(".cmap{width:", text)
         self.assertIn("User-agent: *\nAllow: /", (self.site / "robots.txt").read_text())
+
+    def test_localized_machine_readable_projects_and_topics(self):
+        for l, lang in LANGS.items():
+            prefix = lang["prefix"]
+            directory = self.site / prefix.lstrip("/")
+            summary = (directory / "llms.txt").read_text(encoding="utf-8")
+            full = (directory / "llms-full.txt").read_text(encoding="utf-8")
+            self.assertTrue(full.startswith(summary))
+            for t in PROJ["tools"]:
+                self.assertIn(SITE + prefix + "tools/" + t["slug"] + "/", summary)
+                self.assertIn(strip_html(t["about"][l][0]), summary)
+                self.assertIn(t["pq"]["detail"][l], summary)
+            for post in self.posts:
+                self.assertIn(SITE + post["langs"][l]["path"] + "index.md", summary)
+            for key in topics.HUBS:
+                href = topics.path(prefix, key)
+                self.assertIn(SITE + href, summary)
+                page = (self.site / href.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                articles, tools = topics.listings(l, key, self.posts, PROJ, prefix)
+                for target, _, _ in articles + tools:
+                    self.assertIn('href="' + target + '"', page)
+                    linked = (self.site / target.lstrip("/") / "index.html").read_text(encoding="utf-8")
+                    self.assertIn('href="' + href + '"', linked)
+        self.assertNotIn("Nabız: an independent health watchdog for Linux servers, standard library only", (self.site / "llms.txt").read_text())
+
+    def test_published_sitemap_links(self):
+        """Check all committed/published sitemap pages, including standalone apps."""
+        from urllib.parse import urljoin, urlsplit, unquote
+
+        class Links(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.ids = set()
+                self.links = []
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                if a.get("id"):
+                    self.ids.add(a["id"])
+                if tag == "a" and a.get("name"):
+                    self.ids.add(a["name"])
+                if tag in ("a", "link") and a.get("href"):
+                    self.links.append(a["href"])
+                if tag in ("img", "script", "source") and a.get("src"):
+                    self.links.append(a["src"])
+
+        namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        urls = [x.text for x in ElementTree.parse(ROOT / "sitemap.xml").findall("s:url/s:loc", namespace)]
+        parsed = {}
+        for location in urls:
+            path = ROOT / urlsplit(location).path.lstrip("/") / "index.html"
+            self.assertTrue(path.is_file(), location)
+            p = Links()
+            p.feed(path.read_text(encoding="utf-8"))
+            parsed[path] = p
+        for path, p in parsed.items():
+            origin = SITE + "/" + str(path.parent.relative_to(ROOT)).rstrip(".") + "/"
+            for href in p.links:
+                dest = urlsplit(urljoin(origin, href))
+                if dest.netloc != urlsplit(SITE).netloc or dest.scheme not in ("http", "https"):
+                    continue
+                target = ROOT / unquote(dest.path).lstrip("/")
+                if target.is_dir():
+                    target /= "index.html"
+                with self.subTest(page=str(path.relative_to(ROOT)), link=href):
+                    self.assertTrue(target.is_file(), href)
+                    if dest.fragment and target in parsed:
+                        self.assertIn(unquote(dest.fragment), parsed[target].ids)
+
+    def test_standalone_discovery_and_retirement(self):
+        import json
+        import re
+        sitemap = (self.site / "sitemap.xml").read_text()
+        self.assertIn("<loc>" + SITE + "/mx480/</loc>", sitemap)
+        self.assertNotIn("<loc>" + SITE + "/mx480/light.html</loc>", sitemap)
+        for file in ("mx480/index.html", "mx480/light.html"):
+            markup = (ROOT / file).read_text()
+            self.assertIn('href="' + SITE + '/mx480/"', markup)
+            self.assertIn('name="description"', markup)
+        self.assertIn('content="noindex, follow"', (ROOT / "mx480/light.html").read_text())
+        game = (ROOT / "games/deha/index.html").read_text()
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', game, re.S)[1])
+        self.assertEqual(data["@type"], "VideoGame")
+        self.assertEqual(data["url"], SITE + "/games/deha/")
+        self.assertTrue(data["isAccessibleForFree"])
+        script = re.search(r'<script>(.*?)</script>', game, re.S)[1]
+        import base64
+        digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+        self.assertIn("sha256-" + digest, game)
+        self.assertFalse(list((ROOT / "bekchi").glob("*.zip")))
+        self.assertFalse((ROOT / "bekchi/latest.json").exists())
+        self.assertFalse((ROOT / "bekchi/latest.json.sig").exists())
+        self.assertIn("/tools/bekchi/", (ROOT / "bekchi/index.html").read_text())
 
     def test_istanbul_guide_recommendations(self):
         """Ten distinct categories, direct Maps links and machine-readable picks in all languages."""

@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peyk DNS: DNSSEC doğrulayan özyinelemeli DNS çözümleyici</title>
-<meta name="description" content="Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz…">
+<meta name="description" content="Peyk DNS, kök sunuculardan başlayan yetki devirlerini izleyen, DNSSEC doğrulayan ve yalnızca izinli istemcilere yanıt veren özyinelemeli çözümleyicidir.">
 <meta name="author" content="Mehmet Akcin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://mehmet.akcin.net/tr/tools/peyk/">
@@ -18,11 +18,11 @@
 <link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/tools/peyk/">
 <link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/tools/peyk/">
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/tr/feed.xml">
-<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/tr/llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="Peyk DNS: DNSSEC doğrulayan özyinelemeli DNS çözümleyici | Mehmet Akcin">
-<meta property="og:description" content="Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz…">
+<meta property="og:description" content="Peyk DNS, kök sunuculardan başlayan yetki devirlerini izleyen, DNSSEC doğrulayan ve yalnızca izinli istemcilere yanıt veren özyinelemeli çözümleyicidir.">
 <meta property="og:url" content="https://mehmet.akcin.net/tr/tools/peyk/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
@@ -54,7 +54,7 @@
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Peyk DNS",
-      "description": "DNSSEC doğrulayan özyinelemeli DNS çözümleyici",
+      "description": "Peyk DNS, kök sunuculardan başlayan yetki devirlerini izleyen, DNSSEC doğrulayan ve yalnızca izinli istemcilere yanıt veren özyinelemeli çözümleyicidir.",
       "url": "https://mehmet.akcin.net/tr/tools/peyk/",
       "inLanguage": "tr",
       "applicationCategory": "DeveloperApplication",
@@ -241,7 +241,7 @@
     <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menü</button>
     <nav id="section-links" class="nav" aria-label="Ana menü">
       <a href="/tr/tools/">Araçlar</a>
-      <details class="submenu"><summary>Blog</summary><div><a href="/tr/blog/">Yazılar</a><a href="/tr/behind-the-internet/">Behind the Internet</a><a href="/tr/research/">Araştırma</a></div></details>
+      <details class="submenu"><summary>Blog</summary><div><a href="/tr/blog/">Yazılar</a><a href="/tr/topics/">Teknik konular</a><a href="/tr/behind-the-internet/">Behind the Internet</a><a href="/tr/research/">Araştırma</a></div></details>
       <details class="submenu"><summary>Konuşmalar ve Dersler</summary><div><a href="/tr/teaching/">Dersler</a><a href="/tr/speaker/">Konuşmacı dosyası</a><a href="/tr/talks/">Konuşmalar ve röportajlar</a><a href="/tr/press/">Basın</a></div></details>
       <details class="submenu"><summary>Hakkımda</summary><div><a href="/tr/#about">Biyografi</a><a href="/tr/#path">Kariyer</a><a href="/tr/#work">EdgeUno’daki çalışmalarım</a><a href="/tr/story/">EdgeUno’yu neden kurdum</a><a href="/tr/patents/">Patentler</a><a href="/tr/impact/">Açık kaynak katkıları</a><a href="/tr/#contributions">Katkılar</a></div></details>
       <a class="navcta" href="https://mehmet.edgeuno.com">Randevu al</a>
@@ -336,13 +336,13 @@ document.querySelectorAll('.copy').forEach(function (b) {
     }).catch(function () {});
   });
 });
-</script></main>
+</script><nav class="topic-links" aria-label="Konuları keşfedin"><h2>Konuları keşfedin</h2><ul><li><a href="/tr/topics/dns/">DNS ve DNSSEC</a></li><li><a href="/tr/topics/post-quantum/">Kuantum sonrası kriptografi ve güvenlik</a></li></ul></nav></main>
 <footer>
   <div class="wrap">
     <span>© 2026 Mehmet Akcin</span>
-    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
+    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/topics/">Teknik konular</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-29T11:26+00:00">2026-12-29 11:26 UTC</time> · v1.232</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-29T19:50+00:00">2026-12-29 19:50 UTC</time> · v1.233</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

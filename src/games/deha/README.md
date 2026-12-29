@@ -1,14 +1,14 @@
 # DEHA source
 
-Readable source for the DEHA game at https://mehmet.akcin.net/games/deha/.
-Edit deha.src.html here; never edit games/deha/index.html by hand.
+Readable source for the classic DEHA game at https://mehmet.akcin.net/games/deha/classic/.
+Edit deha.src.html here to change the classic edition. The separate current playable page at games/deha/index.html is a standalone checked-in HTML file; this legacy build must not overwrite it.
 
 Copyright (c) 2026 Mehmet Akcin. All rights reserved.
 
 ## Build and test
 
     npm install                     # once
-    npm run build                   # writes games/deha/index.html
+    npm run build                   # writes games/deha/classic/index.html
     npm test                        # plays all 20 missions headless (needs python playwright)
 
 The build minifies, encodes the mission data (answers are not readable in

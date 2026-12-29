@@ -14,7 +14,7 @@ Output (committed; GitHub Pages serves it as-is, .nojekyll)
 """
 import base64, hashlib, html, json, os, re, shutil, sys, datetime as dt
 from email.utils import format_datetime
-from content import journal, talks, press, projects, profile, navigation, upstream
+from content import journal, talks, press, projects, profile, navigation, upstream, topics
 UPSTREAM = upstream.load()
 PROJ = projects.load()
 
@@ -303,7 +303,7 @@ def build_home(posts):
         website = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website",
                    "url": SITE + "/", "name": "Mehmet Akcin",
                    "publisher": {"@id": SITE + "/#person"}, "inLanguage": [LANGS[o]["html"] for o in ORDER]}
-        s = s.replace("</head>", '<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="' + SITE + '/llms.txt">\n<script type="application/ld+json">' + json.dumps(website, ensure_ascii=False) + '</script>\n</head>', 1)
+        s = s.replace("</head>", '<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="' + url(LANGS[l]['prefix'] + 'llms.txt') + '">\n<script type="application/ld+json">' + json.dumps(website, ensure_ascii=False) + '</script>\n</head>', 1)
         s = s.replace('</body>', ANALYTICS_SCRIPT + '\n</body>', 1)
         # renumber section labels after inserting/removing sections
         n = [0]
@@ -457,15 +457,17 @@ SUFFIX = " | Mehmet Akcin"
 def search_title(title):
     """Search results cut long titles; drop the name suffix before the subject gets cut. og:title keeps the full text."""
     if len(title) > TITLE_MAX and title.endswith(SUFFIX):
-        return title[:-len(SUFFIX)]
+        title = title[:-len(SUFFIX)]
+    if len(title) > TITLE_MAX:
+        raise ValueError(f"Search title exceeds {TITLE_MAX} characters: {title}")
     return title
 
 def search_desc(desc):
-    """Keep the meta description inside what search results show; cut at a word, never mid-word."""
-    if len(desc) <= DESC_MAX:
-        return desc
-    cut = desc[:DESC_MAX - 1].rsplit(" ", 1)[0].rstrip(" ,;:—–-")
-    return cut + "…"
+    """Require a complete, concise description authored in the source language."""
+    if len(desc) > DESC_MAX or desc.endswith("…"):
+        raise ValueError(f"Write a complete search description of at most {DESC_MAX} characters: {desc}")
+    return desc
+
 
 def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra_ld, extra_meta="", noindex=False, page_css=""):
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
@@ -481,7 +483,7 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <link rel="canonical" href="{url(canonical_path)}">
 {alternates(paths)}
 <link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — {UI[l]['blog']}" href="{url(LANGS[l]['prefix'] + 'feed.xml')}">
-<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="{SITE}/llms.txt">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="{url(LANGS[l]['prefix'] + 'llms.txt')}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Mehmet Akcin">
 <meta property="og:title" content="{esc(title)}">
@@ -539,6 +541,7 @@ def reader_links(l):
     names = profile.local(l, ("Invite me to speak", "Konuşmaya davet edin", "Invítame a hablar", "Convide-me para uma palestra"))
     return (f'<span><a href="{prefix}blog/">{UI[l]["blog"]}</a> · '
             f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> · '
+            f'<a href="{topics.path(prefix)}">{esc(topics.title(l))}</a> · '
             f'<a href="{prefix}speaker/">{names}</a> · '
             f'<a href="{prefix}feed.xml">RSS</a></span>')
 
@@ -768,7 +771,7 @@ def build_post(p, l, posts):
       <div class="prose">
 {body}
         {source_section}
-        {related_links(p, l, posts)}
+        {related_links(p, l, posts)}{topics.backlinks(l, LANGS[l]["prefix"], article=p["id"][11:])}
         <div class="alsoin"><span>{u['alsoin']}:</span>{others}</div>
         <div class="cta-end"><a class="btn primary" href="{LANGS[l]['prefix']}blog/">{follow} →</a>
           <div class="sharebar"><a href="https://x.com/intent/post?url={quote(share_u)}&text={quote(P['title'])}" rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url={quote(share_u)}" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">{u['copy']}</button></div>
@@ -782,6 +785,52 @@ def build_post(p, l, posts):
 """ + foot(l, paths)
     write(P["path"] + "index.html", page)
 
+TOPIC_PATHS = {
+    key: {l: topics.path(LANGS[l]["prefix"], key) for l in ORDER}
+    for key in (None, *topics.HUBS)
+}
+
+
+def topic_index_links(l):
+    heading = profile.local(l, topics.BROWSE)
+    return (f'<nav class="topic-links" aria-label="{esc(heading)}"><h2>{esc(heading)}</h2>'
+            f'<ul>{topics.link_list(l, LANGS[l]["prefix"])}</ul></nav>')
+
+
+def build_topics(l, posts):
+    prefix = LANGS[l]["prefix"]
+    for key, paths in TOPIC_PATHS.items():
+        title = topics.title(l, key)
+        desc = topics.intro(l, key)
+        if key is None:
+            sections = [(title, [(topics.path(prefix, k), topics.title(l, k), topics.intro(l, k)) for k in topics.HUBS])]
+        else:
+            articles, tools = topics.listings(l, key, posts, PROJ, prefix)
+            if topics.HUBS[key].get("mx480"):
+                tools.append(("/mx480/", profile.local(l, topics.MX480), profile.local(l, topics.MX480_DESC)))
+            sections = [(profile.local(l, topics.ARTICLES), articles), (profile.local(l, topics.TOOLS), tools)]
+        entries = [item for _, items in sections for item in items]
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "@id": url(paths[l]) + "#page", "name": title, "description": desc,
+              "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
+              "isPartOf": {"@id": SITE + "/#website"},
+              "mainEntity": {"@type": "ItemList", "itemListElement": [
+                  {"@type": "ListItem", "position": i, "url": url(href), "name": name}
+                  for i, (href, name, _) in enumerate(entries, 1)]}}
+        body = f'<div class="profile"><h1>{esc(title)}</h1><p class="deck">{esc(desc)}</p>'
+        for label, items in sections:
+            if key is not None:
+                body += f'<h2>{esc(label)}</h2>'
+            for href, name, summary in items:
+                tag = "h2" if key is None else "h3"
+                body += f'<div class="entry"><{tag}><a href="{esc(href)}">{esc(name)}</a></{tag}><p>{esc(summary)}</p></div>'
+        if key is not None:
+            body += f'<p><a href="{topics.path(prefix)}">{esc(topics.title(l))} →</a></p>'
+        page = head(l, title + SUFFIX, desc, paths[l], paths, "website",
+                    url("/og/default.png"), "Mehmet Akcin", ld, page_css=profile.CSS)
+        write(paths[l] + "index.html", page + bar(l, paths, "blog") + body + "</div>" + foot(l, paths))
+
+
 def build_blog_index(posts, l):
     u = UI[l]
     paths = {o: LANGS[o]["prefix"] + "blog/" for o in ORDER}
@@ -791,7 +840,7 @@ def build_blog_index(posts, l):
     page = head(l, u["blog_title"], u["blog_intro"], paths[l], paths, "website",
                 url("/og/default.png"), "Mehmet Akcin", ld, noindex=not posts, page_css=journal.CSS)
     body = journal.render(posts, l, u, LANGS[l]["prefix"], lambda day: fdate(day, l))
-    write(paths[l] + "index.html", page + bar(l, paths) + body + foot(l, paths))
+    write(paths[l] + "index.html", page + bar(l, paths) + body + topic_index_links(l) + foot(l, paths))
 
 
 TALKS = {l: lang["prefix"] + "talks/" for l, lang in LANGS.items()}
@@ -856,12 +905,10 @@ def build_tools(l):
     for t in PROJ["tools"]:
         paths = {o: projects.tool_path(LANGS[o]["prefix"], t["slug"]) for o in ORDER}
         dates, updated = project_date_tags(t["slug"], l)
-        desc = re.sub(r"<[^>]+>", "", t["about"][l][0])
-        if len(desc) > 160:
-            desc = desc[:157].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        desc = t["search_description"][l]
         repo = next((a["href"]["en"] for a in t["links"] if "github.com" in a["href"]["en"]), None)
         app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": t["name"],
-               "description": t["tagline"][l], "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
+               "description": desc, "url": url(paths[l]), "inLanguage": LANGS[l]["html"],
                "applicationCategory": "UtilitiesApplication" if t["slug"] == "deha" else "DeveloperApplication",
                "operatingSystem": {"bekchi": "macOS", "pq": "Web", "menzil": "Web", "derbent": "Web", "piri": "Web", "deha": "Web"}.get(t["slug"], "Linux"),
                "isAccessibleForFree": True, "dateModified": updated, "author": PERSON,
@@ -876,9 +923,9 @@ def build_tools(l):
             app["sameAs"] = repo
         faq_ld = projects.faq_graph(t, l, url(paths[l]))
         ld_out = {"@context": "https://schema.org", "@graph": [app, faq_ld]} if faq_ld else app
-        page = head(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin", desc, paths[l], paths, "website",
+        page = head(l, t.get("search_title", {}).get(l, f"{t['name']}: {t['tagline'][l]} | Mehmet Akcin"), desc, paths[l], paths, "website",
                     url("/og/default.png"), "Mehmet Akcin", ld_out, page_css=css)
-        write(paths[l] + "index.html", page + bar(l, paths, "tools") + projects.tool_body(PROJ, t, l, prefix, dates) + foot(l, paths))
+        write(paths[l] + "index.html", page + bar(l, paths, "tools") + projects.tool_body(PROJ, t, l, prefix, dates) + topics.backlinks(l, prefix, tool=t["slug"]) + foot(l, paths))
 
 
 def build_press(l):
@@ -898,7 +945,7 @@ def build_press(l):
           "name": title, "url": url(PRESS[l]), "inLanguage": LANGS[l]["html"], "about": PERSON, "hasPart": parts}
     page = head(l, {"en": "Mehmet Akcin and EdgeUno in the press", "tr": "Basında Mehmet Akcin ve EdgeUno",
                     "es": "Mehmet Akcin y EdgeUno en la prensa", "pt": "Mehmet Akcin e a EdgeUno na imprensa"}[l],
-                intro, PRESS[l], PRESS, "website", url("/og/default.png"), "Mehmet Akcin", ld,
+                press.LABELS["search_description"][ORDER.index(l)], PRESS[l], PRESS, "website", url("/og/default.png"), "Mehmet Akcin", ld,
                 page_css=talks.CSS + press.CSS)
     write(PRESS[l] + "index.html", page + bar(l, PRESS, "press") + body + foot(l, PRESS))
 
@@ -948,6 +995,8 @@ def build_sitemap(posts):
     out = entry({l: LANGS[l]["prefix"] for l in ORDER}, today)
     for paths in PROFILE_PATHS.values():
         out += entry(paths, PROFILE_REVISED)
+    for paths in TOPIC_PATHS.values():
+        out += entry(paths, topics.REVISED)
     out += entry(TALKS, TALKS_REVISED)
     out += entry(PRESS, PRESS_REVISED)
     pdates = PROJECT_DATES
@@ -960,6 +1009,7 @@ def build_sitemap(posts):
         for p in posts:
             out += entry({l: p["langs"][l]["path"] for l in ORDER}, p["updated"].isoformat())
     out += "  <url>\n    <loc>https://mehmet.akcin.net/games/deha/</loc>\n    <lastmod>2026-12-12</lastmod>\n  </url>\n"
+    out += "  <url>\n    <loc>https://mehmet.akcin.net/mx480/</loc>\n  </url>\n"
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{out}</urlset>\n')
 
 def build_robots():
@@ -1015,7 +1065,31 @@ def build_post_markdown(p, l):
             f"{to_markdown(P['body'])}\n" + (f"\n## {UI[l]['sources']}\n\n{srcs}" if srcs else ""))
     write(P["path"] + "index.md", text)
 
-def build_llms(posts):
+def llm_project_directory(l):
+    """Render visible tool information and its scope in plain text, from the one source of truth."""
+    prefix = LANGS[l]["prefix"]
+    heading = profile.local(l, ("Project directory", "Proje dizini", "Directorio de proyectos", "Diretório de projetos"))
+    out = [f"## {heading}\n"]
+    for tool in PROJ["tools"]:
+        slug = tool["slug"]
+        out.append(f"### {tool['name']}\n")
+        out.append(url(projects.tool_path(prefix, slug)))
+        out.extend(strip_html(p) for p in tool["about"][l])
+        out.append(f"{projects._t('pq', l)}: {tool['pq']['label'][l]}. {tool['pq']['detail'][l]}")
+        date = PROJECT_DATES[slug]["updated"]
+        out.append(f"{PROJECT_DATE_LABELS[l]['updated']}: {date}")
+        for link in tool["links"]:
+            href = link["href"][l]
+            out.append(f"- {link['label'][l]}: {url(href) if href.startswith('/') else href}")
+        if tool.get("install"):
+            out.append(f"{projects._t('install', l)}: {tool['install']}")
+        for question, answer in tool.get("faq", {}).get(l, []):
+            out.append(f"- {strip_html(question)} — {strip_html(answer)}")
+        out.append("")
+    return "\n".join(out)
+
+
+def build_llms(posts, pages):
     facts = """# Mehmet Akcin
 
 > Official personal site of Mehmet Akcin: the open-source internet tools he builds (PQ Ready, Menzil, Derbent, piri, Ferman DNS, Peyk DNS, Zamantp, Sancak, Hekim, Kalkan, Nabız) and his work as founder and CEO of EdgeUno. Canonical URL: https://mehmet.akcin.net/
@@ -1030,27 +1104,7 @@ The site is published in four languages with the same content:
 
 Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells connectivity, edge compute and security in the United States, Mexico, Brazil, Colombia, Argentina, Chile, Peru, Ecuador and Türkiye. He founded EdgeUno in 2018. He also advises Jerry Tang, CEO of AIB Data Centers, Inc. (NYSE American: AIB). He is based in Miami, Florida, was born in Istanbul, and speaks English, Turkish and Spanish. He is a husband and a father of two.
 
-## Open-source projects (what he is building now)
-
-All free and open source, built in his own time. Each states whether it is post-quantum ready.
-
-- PQ Ready: checks whether a domain's website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography, with a 0 to 100 score and fixes. Live at https://pq.akcin.net/ . Source: https://github.com/mhmtkcn/pq (Apache-2.0). Post-quantum ready (TLS 1.3 with X25519 + ML-KEM-768); certificate signature not yet.
-- Menzil: a visual traceroute that places every hop on a map using exchange records, router names, RIPE measurements and a speed-of-light check. Live at https://miami.akcin.net/mtr/ . Source: https://github.com/mhmtkcn/menzil (BSD-3-Clause). Does no cryptography itself.
-- Derbent: BGP diagnostics for an ASN, IP address or prefix: who announces it, its neighbors, observed AS paths, routing-registry consistency and RPKI origin validation, from RIPE NCC RIS data. Live at https://bgp.akcin.net/ (version 0.4.0; summary for LLMs at https://bgp.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/derbent (BSD-3-Clause). Data: RIPE NCC RIPEstat and RIS, under the RIPEstat terms and conditions.
-- piri: an open map of the internet's physical layer: 715 subsea cables, 144 African terrestrial fibre networks, 5,305 data centers and 1,167 internet exchanges, with cable ownership evidence, globe, terrain and 3D city views, and optional earthquake, storm, satellite and population density layers, plus network (ASN) and country lookups. Live at https://piri.akcin.net/ (version 1.1.5; machine-readable summary at https://piri.akcin.net/llms.txt). Source: https://github.com/mhmtkcn/piri (MIT; changelog at https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md). Post-quantum ready. Data: PeeringDB (AUP), TeleGeography (CC BY-NC-SA 3.0, so non-commercial), AfTerFibre contributors (CC BY 4.0), OpenFreeMap/OpenMapTiles/OpenStreetMap contributors (ODbL), NASA GIBS, Mapterhorn, USGS, NASA EONET, Wikidata (CC0), CelesTrak, GCAT (CC BY 4.0) and GHSL population data from the European Commission JRC (CC BY 4.0); full credits at https://piri.akcin.net/web/credits.html
-- Ferman DNS: a small authoritative-only DNS server for Linux. https://github.com/mhmtkcn/ferman-dns (BSD-3-Clause). An optional offline tool checks signatures, parent DS records and rollover timing. It does not sign or retire keys.
-- Peyk DNS: a small recursive-only DNS resolver for Linux with DNSSEC validation. https://github.com/mhmtkcn/peyk-dns (BSD-3-Clause). Post-quantum ready for DNS over TLS and HTTPS; plain DNS on port 53 is not.
-- Zamantp: a small NTP server for Linux with Network Time Security. https://github.com/mhmtkcn/zamantp (BSD-3-Clause). Post-quantum ready for NTS; plain NTP is not.
-- Sancak: a small announce-only BGP speaker for anycast services on Linux, with health checks, BFD and TCP-AO. https://github.com/mhmtkcn/sancak (BSD-3-Clause). Post-quantum ready with TCP-AO; TCP-MD5 sessions and RPKI signatures are not.
-- Hekim: keeps Linux servers patched against critical CVEs. Twice a day it reads cve.now and the CISA KEV catalogue, installs the distribution's security updates (apt, dnf, yum, zypper, apk, pacman) or, in notify-only mode, just reports what is waiting; either way it reports what needs a person by login notice (MOTD), email and SNMP trap. https://github.com/mhmtkcn/hekim (BSD-3-Clause). Post-quantum ready: feeds and email accept only TLS 1.3 with X25519 + ML-KEM-768, and SNMP traps use SNMPv3 with SHA-512 and AES-256; certificate signatures and distribution package signatures are not post-quantum yet.
-- Kalkan: a careful hardening tool for Linux and BSD servers (Ubuntu, Debian, RHEL, Rocky Linux, AlmaLinux, FreeBSD, OpenBSD). It audits effective SSH settings and the native firewall (nftables, PF), writes a reviewable JSON plan, and applies changes only as root from an out-of-band console with explicit approval: staged sshd_config with backup and validation, one-command rollback, and an optional Linux nftables rule limiting SSH to trusted management networks. Version 0.1, experimental. https://github.com/mhmtkcn/kalkan (Apache-2.0). Does no cryptography and makes no network connections; it does not yet check SSH post-quantum key exchange.
-- Nabız: an independent health watchdog for Linux servers, standard library only, no telemetry. It watches CPU, memory, swap, disk space and inodes on chosen paths, RX/TX bandwidth against configured capacity, interface state and named systemd units; `nabiz check` takes two samples and changes nothing, `nabiz watch` reports transitions and sends alerts and recoveries to Slack or a JSON webhook. Version 0.1, experimental. https://github.com/mhmtkcn/nabiz (Apache-2.0). Post-quantum: webhook delivery uses TLS 1.3 offering hybrid ML-KEM key exchange (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024); strict mode refuses non-hybrid handshakes, the default mode falls back to classical TLS 1.3 with a warning; certificate signatures are not post-quantum yet.
-- Ferman, Peyk, Zamantp and Sancak install with Homebrew: brew install mhmtkcn/tap/<name>
-- Every tool has its own page in four languages, listed at https://mehmet.akcin.net/tools/ (for example https://mehmet.akcin.net/tools/pq/ and https://mehmet.akcin.net/tr/tools/pq/)
-
-## Home network software for Mac
-
-- DeviceHawk (formerly Bekchi) is in private testing for Mac. It helps people identify devices and check software versions. The old Bekchi build is retired. https://mehmet.akcin.net/tools/bekchi/
+%%PROJECT_DIRECTORY%%
 
 ## Key facts
 
@@ -1097,6 +1151,7 @@ Since 2023 EdgeUno has partnered with SEE International and sponsored eye surger
 
 He is not the actor or cinematographer with a similar name listed on film databases.
 """
+    facts = facts.replace("%%PROJECT_DIRECTORY%%", llm_project_directory("en"))
     # Extract the accepted upstream fixes from the maintained homepage section.
     # Keep pending proposals separate so the summary never calls them merged.
     with open(os.path.join(HOME_DIR, "05-upstream.html"), encoding="utf-8") as f:
@@ -1116,17 +1171,47 @@ He is not the actor or cinematographer with a similar name listed on film databa
     facts += "\n## Writing and speaking\n\n- [Blog](https://mehmet.akcin.net/blog/)\n- [Talks and interviews](https://mehmet.akcin.net/talks/)\n- [In the press](https://mehmet.akcin.net/press/)\n- [RSS](https://mehmet.akcin.net/feed.xml)\n"
     facts += "\n## In the press\n\nHeadlines as published. Type in brackets; sponsored pieces are marked.\n\n" + "".join(
         f"- {e['date']} · {e['outlet']} [{press.LABELS[e['type']][0]}]: [{e['title']}]({e['url']})\n" for e in press.items())
-    blog = "\n## Blog posts\n\nEach post is published in English, Turkish, Spanish and Portuguese. Full English text: https://mehmet.akcin.net/llms-full.txt . Every post also has a Markdown copy at the same address plus index.md, in every language.\n\n"
-    for p in posts:
-        P = p["langs"]["en"]
-        blog += f"- [{P['title']}]({url(P['path'])}) ({p['date'].isoformat()}; Markdown: {url(P['path'] + 'index.md')}): {P['description']}\n"
-        blog += "  Translations: " + ", ".join(f"{LANGS[o]['name']} {url(p['langs'][o]['path'])}" for o in ORDER if o != "en") + "\n"
-    write("/llms.txt", facts + (blog if posts else ""))
-    full = facts
-    for p in posts:
-        P = p["langs"]["en"]
-        full += f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\nBy Mehmet Akcin, {fdate(p['date'], 'en')}. URL: {url(P['path'])}\n\n{strip_html(P['body'])}\n\n{strip_html(visual_panel(p, 'en'))}\n" + ("\n## Sources\n\n" + "\n".join(f"- {s[0]}: {s[1]}" for s in p["sources"]) + "\n" if p["sources"] else "")
-    write("/llms-full.txt", full)
+    for l in ORDER:
+        prefix = LANGS[l]["prefix"]
+        # Keep the established English biography and evidence; localized summaries are
+        # generated from the same reviewed profile and tool copy used by visible pages.
+        if l == "en":
+            document = facts
+        else:
+            match = re.search(r'<meta name="description" content="([^"]+)">', pages[l])
+            document = "# Mehmet Akcin\n\n> " + html.unescape(match[1]) + "\n\n"
+            document += f"- {profile.local(l, profile.LABELS['story'])}: {url(prefix + 'story/')}\n"
+            document += f"- {profile.local(l, profile.LABELS['speaker'])}: {url(prefix + 'speaker/')}\n"
+            document += f"- {profile.local(l, profile.LABELS['impact'])}: {url(prefix + 'impact/')}\n"
+            document += f"- {profile.local(l, profile.LABELS['patents'])}: {url(prefix + 'patents/')}\n"
+            document += f"- {UI[l]['tools']}: {url(prefix + 'tools/')}\n"
+            document += f"- {UI[l]['blog']}: {url(prefix + 'blog/')}\n"
+            document += f"- {UI[l]['rss']}: {url(prefix + 'feed.xml')}\n\n"
+            document += llm_project_directory(l)
+        document += "\n\n## " + profile.local(l, ("Site languages", "Site dilleri", "Idiomas del sitio", "Idiomas do site")) + "\n\n"
+        for other in ORDER:
+            destination = LANGS[other]["prefix"]
+            document += f"- {LANGS[other]['name']}: {url(destination)} | {url(destination + 'llms.txt')} | {url(destination + 'llms-full.txt')}\n"
+        document += f"\n## {topics.title(l)}\n\n"
+        for key in topics.HUBS:
+            document += f"- [{topics.title(l, key)}]({url(topics.path(prefix, key))}): {topics.intro(l, key)}\n"
+        document += f"- [{profile.local(l, topics.MX480)}]({url('/mx480/')}): {profile.local(l, topics.MX480_DESC)}\n"
+        document += f"\n## {profile.local(l, topics.ARTICLES)}\n\n"
+        for post in posts:
+            P = post["langs"][l]
+            document += f"- [{P['title']}]({url(P['path'])}) ({post['date'].isoformat()}; Markdown: {url(P['path'] + 'index.md')}): {P['description']}\n"
+            document += "  " + "; ".join(f"{LANGS[o]['name']} {url(post['langs'][o]['path'])}" for o in ORDER if o != l) + "\n"
+        write(prefix + "llms.txt", document)
+        full = document
+        for post in posts:
+            P = post["langs"][l]
+            full += (f"\n\n---\n\n# {P['title']}\n\n{P['subtitle']}\n\n"
+                     f"{UI[l]['by']}, {fdate(post['date'], l)}. URL: {url(P['path'])}\n\n"
+                     f"{strip_html(P['body'])}\n\n{strip_html(visual_panel(post, l))}\n")
+            if post["sources"]:
+                full += f"\n## {UI[l]['sources']}\n\n" + "\n".join(f"- {r[0]}: {r[1]}" for r in post["sources"]) + "\n"
+        write(prefix + "llms-full.txt", full)
+
 
 def build_privacy(l):
     P = PRIVACY[l]
@@ -1306,12 +1391,13 @@ def main():
         build_talks(posts, l)
         build_press(l)
         build_tools(l)
+        build_topics(l, posts)
         build_feed(posts, l)
         for p in posts:
             build_post(p, l, posts)
             build_post_markdown(p, l)
         build_privacy(l)
-    build_sitemap(posts); build_robots(); build_llms(posts); build_404(); build_images(posts)
+    build_sitemap(posts); build_robots(); build_llms(posts, pages); build_404(); build_images(posts)
     # Pages kept from an earlier build (privacy, without SITE_CONTACT_EMAIL) must point at the current stylesheet.
     for l in ORDER:
         kept = os.path.join(ROOT, PRIVACY[l]["path"].lstrip("/"), "index.html")
@@ -1319,6 +1405,7 @@ def main():
             with open(kept, encoding="utf-8") as f:
                 old = f.read()
             new = re.sub(r"/assets/site\.[0-9a-f]{10}\.css", STYLE_HREF, old)
+            new = new.replace(f'href="{SITE}/llms.txt"', f'href="{url(LANGS[l]["prefix"] + "llms.txt")}"')
             # Keep the contact address and policy text verbatim while refreshing the shared header.
             paths = {o: PRIVACY[o]["path"] for o in ORDER}
             header = bar(l, paths, "").split('<header class="bar">')[1].split('</header>')[0]
