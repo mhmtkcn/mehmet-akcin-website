@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-30",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509"
@@ -48,9 +48,6 @@
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21853"
-    },
-    {
-      "url": "https://github.com/m3047/shodohflo/pull/18"
     },
     {
       "url": "https://github.com/openprovider/Openprovider-WHMCS-domains/pull/610"
@@ -144,6 +141,10 @@
     {
       "url": "https://github.com/librenms/librenms/pull/21852",
       "title": "Add an index for port MAC address lookups"
+    },
+    {
+      "url": "https://github.com/m3047/shodohflo/pull/18",
+      "title": "Preserve NXDOMAIN events and scope DNS correlation to each client"
     },
     {
       "url": "https://github.com/nkglfr/smokestack/pull/148",
