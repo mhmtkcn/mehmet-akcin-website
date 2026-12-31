@@ -1156,7 +1156,7 @@ He is not the actor or cinematographer with a similar name listed on film databa
     facts = facts.replace("%%PROJECT_DIRECTORY%%", llm_project_directory("en"))
     # Extract the accepted upstream fixes from the maintained homepage section.
     # Keep pending proposals separate so the summary never calls them merged.
-    with open(os.path.join(HOME_DIR, "05-upstream.html"), encoding="utf-8") as f:
+    with open(os.path.join(HOME_DIR, "04-upstream.html"), encoding="utf-8") as f:
         contributions = f.read()
     facts += "\n## Verified upstream open-source contributions\n\n"
     facts += "Only pull requests already merged by upstream maintainers are listed here. See https://mehmet.akcin.net/#contributions for context.\n\n"

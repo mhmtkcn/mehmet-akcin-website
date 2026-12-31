@@ -209,7 +209,7 @@ def render(l, prefix, home, posts, root):
           "Las cifras provienen de los registros públicos enlazados. Cada aporte muestra la decisión del proyecto.",
           "Os números vêm dos registros públicos abaixo. Cada contribuição mostra a decisão do projeto."),
         ''.join(row(f'<a href="{prefix}{path if path.endswith("/") else "#" + path}">{n} · {label} ↗</a>', '') for n,path,label in stats)
-        + take(r'<section id="contributions">.*?(<div class="job">.*?)</section>')
+        + take(r'<section id="contributions">.*?(<div class="gh">.*?)</section>')
         + downstream_adoption(l), "")
     pages["research"] = (
         t("Notes from experiments with routing, infrastructure and hardware. Each starts with something you can check for yourself.",
@@ -277,10 +277,10 @@ SEARCH_DESCRIPTIONS = {
                 'Mehmet Akcin’in biyografisini, fotoğrafını ve beş konuşma konusunu indirin. Geçmiş konuşmaları inceleyin ve etkinliğiniz için tarih önerin.',
                 'Descarga la biografía, la foto y cinco temas de Mehmet Akcin para conferencias y podcasts. Consulta sus charlas anteriores y propón una fecha.',
                 'Baixe a biografia, a foto e cinco temas de Mehmet Akcin para eventos e podcasts. Veja palestras anteriores e proponha uma data.'),
-    'impact': ('Explore Mehmet Akcin’s merged contributions to Smokestack, BGPKIT Parser and LibreNMS, with original pull requests, articles and patents.',
-               'Mehmet Akcin’in Smokestack, BGPKIT Parser ve LibreNMS projelerine kabul edilen katkılarını, yazılarını ve patentlerini inceleyin.',
-               'Consulta los aportes de Mehmet Akcin a Smokestack, BGPKIT Parser y LibreNMS con enlaces a los cambios aceptados, artículos y patentes.',
-               'Confira as contribuições de Mehmet Akcin para Smokestack, BGPKIT Parser e LibreNMS, com links para alterações aceitas, artigos e patentes.'),
+    'impact': ('Merged pull requests from Mehmet Akcin to FRRouting, LibreNMS, BGPKIT Parser, Smokestack, Teraplane and hyperglass, updated daily from GitHub.',
+               'Mehmet Akcin’in FRRouting, LibreNMS, BGPKIT Parser, Smokestack, Teraplane ve hyperglass projelerinde kabul edilen katkıları. GitHub’dan her gün güncellenir.',
+               'Aportes de Mehmet Akcin integrados en FRRouting, LibreNMS, BGPKIT Parser, Smokestack, Teraplane y hyperglass, actualizados a diario desde GitHub.',
+               'Contribuições de Mehmet Akcin incorporadas ao FRRouting, LibreNMS, BGPKIT Parser, Smokestack, Teraplane e hyperglass, atualizadas diariamente no GitHub.'),
     'patents': ('Browse ten US patents naming Mehmet Akcin as an inventor, covering DNS security, cache management, network attack mitigation and content delivery.',
                 'Mehmet Akcin’in buluş sahibi olduğu DNS güvenliği, önbellek yönetimi, ağ saldırılarını önleme ve içerik dağıtımı konulu on ABD patentini inceleyin.',
                 'Explora diez patentes estadounidenses de Mehmet Akcin sobre seguridad DNS, gestión de caché, mitigación de ataques y distribución de contenido.',
@@ -293,23 +293,17 @@ SEARCH_DESCRIPTIONS = {
 
 
 def home_highlights(page, prefix, lang):
-    """Show one merged change per project and link to the complete localized records."""
+    """Keep the GitHub-style overview on the homepage; link to the full localized records."""
     start = page.index('<section id="contributions">')
     end = page.index('</section>', start)
     section = page[start:end]
-    cards = section[:section.index('<p class="inreview">')].rstrip()
-
-    def first_change(match):
-        return '<ul class="lines">' + match[1].split('</li>', 1)[0] + '</li></ul>'
-
-    cards = re.sub(r'<ul class="lines">(.*?)</ul>', first_change, cards, flags=re.S)
-    seen = [0]
-    def limit_card(match):
-        seen[0] += 1
-        return match[0] if seen[0] <= 3 else ""
-    cards = re.sub(r'<article class="card">.*?</article>', limit_card, cards, flags=re.S)
-    label = local(lang, ('View all contributions', 'Tüm katkıları gör', 'Ver todos los aportes', 'Ver todas as contribuições'))
-    page = page[:start] + cards + f'<p><a href="{prefix}impact/">{label} →</a></p>' + page[end:]
+    cut = section.index('<p class="inreview">')
+    label = local(lang, ('All contributions and downstream adoption', 'Tüm katkılar ve projelerde kullanımı', 'Todos los aportes y dónde se usan', 'Todas as contribuições e onde são usadas'))
+    gh = local(lang, ('Merged pull requests on GitHub', 'GitHub’da kabul edilen pull request’ler', 'Pull requests integrados en GitHub', 'Pull requests incorporados no GitHub'))
+    merged_url = re.search(r'class="allposts" href="([^"]+)"', section)[1]
+    links = (f'<p class="gh-links"><a href="{prefix}impact/">{label} →</a>'
+             f'<a href="{merged_url}">{gh} ↗</a></p>')
+    page = page[:start] + section[:cut].rstrip() + links + page[end:]
     start = page.index('<details>', page.index('id="patents"'))
     end = page.index('</details>', start) + len('</details>')
     label = page[start:end].split('<summary>')[1].split('</summary>')[0]

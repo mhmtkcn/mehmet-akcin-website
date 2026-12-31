@@ -17,7 +17,8 @@ def search(state):
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "mehmet-akcin-website"}
     if token:
         headers["Authorization"] = "Bearer " + token
-    query = f"is:pr is:{state} is:public author:{upstream.OWNER} -user:{upstream.OWNER}"
+    qualifier = "is:closed is:unmerged" if state == "closed" else f"is:{state}"
+    query = f"is:pr {qualifier} is:public author:{upstream.OWNER} -user:{upstream.OWNER}"
     total = None
     for page in range(1, 11):
         params = urlencode({"q": query, "per_page": 100, "page": page, "sort": "created", "order": "asc"})
@@ -34,9 +35,10 @@ def search(state):
             upstream.repo(url)
             if item["user"]["login"].lower() != upstream.OWNER or "pull_request" not in item:
                 raise RuntimeError("Unexpected search result")
-            r = {"url": url}
+            r = {"url": url, "opened": item["created_at"][:10]}
             if state == "merged":
                 r["title"] = item["title"]
+                r["merged"] = ((item.get("pull_request") or {}).get("merged_at") or item["closed_at"])[:10]
             records.append(r)
         if len(records) == total:
             return sorted(records, key=lambda r: r["url"].lower())
@@ -47,14 +49,14 @@ def search(state):
 def main():
     old = upstream.load()
     fresh = {"as_of": dt.datetime.now(dt.timezone.utc).date().isoformat(),
-             "open": search("open"), "merged": search("merged")}
+             "open": search("open"), "merged": search("merged"), "closed": search("closed")}
     def comparable(d, state):
-        return sorted(d[state], key=lambda r: r["url"].lower())
-    if all(comparable(old, s) == comparable(fresh, s) for s in ("open", "merged")):
+        return sorted(d.get(state, []), key=lambda r: r["url"].lower())
+    if all(comparable(old, s) == comparable(fresh, s) for s in upstream.STATES):
         print("Public contribution snapshot unchanged")
         return
     # Validate and fail closed: if a reviewed record disappears, keep the old snapshot.
-    curated = (Path(__file__).resolve().parents[1] / "src/home/05-upstream.html").read_text(encoding="utf-8")
+    curated = (Path(__file__).resolve().parents[1] / "src/home/04-upstream.html").read_text(encoding="utf-8")
     upstream.extra_records(fresh, curated)
     candidate = upstream.SNAPSHOT.with_suffix(".tmp")
     candidate.write_text(json.dumps(fresh, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -3,6 +3,10 @@
 # In tr/es/pt use the typographic apostrophe ’, never a straight one.
 
 T = [
+("<nav class=\"onpage\" aria-label=\"On this page\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Tools</a><a href=\"#contributions\">Open source</a><a href=\"#writing-latest\">Writing</a><a href=\"#speaking\">Speaking</a><a href=\"#path\">Career</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a>",
+ "<nav class=\"onpage\" aria-label=\"Bu sayfada\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Araçlar</a><a href=\"#contributions\">Açık kaynak</a><a href=\"#writing-latest\">Yazılar</a><a href=\"#speaking\">Konuşmalar</a><a href=\"#path\">Kariyer</a><a href=\"#about\">Hakkımda</a><a href=\"#contact\">İletişim</a>",
+ "<nav class=\"onpage\" aria-label=\"En esta página\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Herramientas</a><a href=\"#contributions\">Código abierto</a><a href=\"#writing-latest\">Artículos</a><a href=\"#speaking\">Charlas</a><a href=\"#path\">Trayectoria</a><a href=\"#about\">Sobre mí</a><a href=\"#contact\">Contacto</a>",
+ "<nav class=\"onpage\" aria-label=\"Nesta página\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Ferramentas</a><a href=\"#contributions\">Código aberto</a><a href=\"#writing-latest\">Artigos</a><a href=\"#speaking\">Palestras</a><a href=\"#path\">Carreira</a><a href=\"#about\">Sobre mim</a><a href=\"#contact\">Contato</a>"),
 ("<p class=\"role\">Founder and CEO of <a href=\"#work\">EdgeUno</a>, internet infrastructure engineer</p>",
  "<p class=\"role\"><a href=\"#work\">EdgeUno</a>’nun kurucusu ve CEO’su, internet altyapı mühendisi</p>",
  "<p class=\"role\">Fundador y CEO de <a href=\"#work\">EdgeUno</a>, ingeniero de infraestructura de internet</p>",

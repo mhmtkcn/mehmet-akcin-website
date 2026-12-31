@@ -227,6 +227,8 @@ He is not the actor or cinematographer with a similar name listed on film databa
 
 Only pull requests already merged by upstream maintainers are listed here. See https://mehmet.akcin.net/#contributions for context.
 
+- [FRRouting #24870](https://github.com/FRRouting/frr/pull/24870): Kept route-map set actions in the order they were written when the configuration is reloaded.
+- [FRRouting #24869](https://github.com/FRRouting/frr/pull/24869): Stopped expanded community lists from cutting off full-width BGP communities.
 - [Smokestack #155](https://github.com/nkglfr/smokestack/pull/155): Required a preview of affected measurements and explicit approval before category retention can delete history.
 - [Smokestack #153](https://github.com/nkglfr/smokestack/pull/153): Reported purge errors for each target without changing how long data is kept.
 - [Smokestack #152](https://github.com/nkglfr/smokestack/pull/152): Counted every timeout when scheduling probes that run one after another.
@@ -252,9 +254,9 @@ Only pull requests already merged by upstream maintainers are listed here. See h
 - [librenms/librenms #21852](https://github.com/librenms/librenms/pull/21852): Add an index for port MAC address lookups
 - [m3047/shodohflo #18](https://github.com/m3047/shodohflo/pull/18): Preserve NXDOMAIN events and scope DNS correlation to each client
 
-Public GitHub snapshot (2026-12-30): 24 merged contributions across 6 upstream projects. Each record links to the original pull request.
+Fixes I sent to other people’s projects, merged by their maintainers: 26 pull requests across 7 projects. Updated daily from public GitHub records, last on Dec 31, 2026.
 
-As of 2026-12-30: 25 open pull requests across 17 upstream repositories, including drafts. These are proposals, not merged contributions.
+23 more pull requests are waiting for review in 17 repositories, drafts included. They count only once a maintainer merges them.
 
 Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
 

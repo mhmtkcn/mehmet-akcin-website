@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ContributionTests(unittest.TestCase):
     def test_upstream_links(self):
-        source = (ROOT / "src/home/05-upstream.html").read_text(encoding="utf-8")
+        source = (ROOT / "src/home/04-upstream.html").read_text(encoding="utf-8")
         pattern = r'<li><a href="(https://github.com/[^/"]+/[^/"]+/pull/[0-9]+)"'
         links = re.findall(pattern, source)
         self.assertTrue(links)
@@ -28,16 +28,14 @@ class ContributionTests(unittest.TestCase):
                 self.assertIn('href="' + ("/" + language if language else "") + '/#contributions"', page)
                 self.assertEqual(page.count('id="contributions"'), 1)
                 section = page.split('id="contributions"', 1)[1].split("</section>", 1)[0]
-                highlights = re.findall(pattern, section)
-                self.assertEqual(len(highlights), 3)
-                self.assertTrue(set(highlights).issubset(links))
-                self.assertEqual(len({link.split("/pull/")[0] for link in highlights}), 3)
+                pr = r'<a href="(https://github.com/[^/"]+/[^/"]+/pull/[0-9]+)"'
+                # The homepage shows the full GitHub-style overview: every merged
+                # snapshot record exactly once, as plain crawlable links.
+                self.assertCountEqual(re.findall(pr, section), merged_links)
+                self.assertIn('class="gh-cal"', section)
+                self.assertIn('class="gh-stats"', section)
                 full = (ROOT / language / "impact/index.html").read_text(encoding="utf-8")
-                full_links = re.findall(pattern, full)
-                # Keep curated records in order, then require every merged
-                # snapshot record exactly once, including newly fetched PRs.
-                self.assertEqual(full_links[:len(links)], links)
-                self.assertCountEqual(full_links, merged_links)
+                self.assertCountEqual(re.findall(pr, full.split('class="gh"', 1)[1].split('id="downstream-adoption"', 1)[0]), merged_links)
 
 
     def test_downstream_adoption_is_separate(self):

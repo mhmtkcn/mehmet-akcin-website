@@ -118,17 +118,17 @@ class SiteBuildTest(unittest.TestCase):
         for lang in LANGS.values():
             prefix = lang["prefix"]
             page = (self.site / prefix.lstrip("/") / "index.html").read_text()
-            sections = ["work", "projects", "writing-latest", "speaking", "contributions", "path", "about", "contact"]
+            sections = ["work", "projects", "contributions", "writing-latest", "speaking", "path", "about", "contact"]
             offsets = [page.index(f'<section id="{section}"') for section in sections]
             self.assertEqual(offsets, sorted(offsets))
             for slug in TOOL_SLUGS:
                 self.assertEqual(page.count(f'id="p-{slug}"'), 1)
-            speak = page[offsets[3]:page.index("</section>", offsets[3])]
+            speak = page[offsets[4]:page.index("</section>", offsets[4])]
             for target in ("teaching/", "speaker/", "talks/"):
                 self.assertIn(f'href="{prefix}{target}"', speak)
             self.assertIn('href="https://mehmet.edgeuno.com"', speak)
-            self.assertIn(f'href="{prefix}impact/"', page[offsets[4]:offsets[5]])
-            self.assertIn(f'href="{prefix}patents/"', page[offsets[3]:offsets[4]])
+            self.assertIn(f'href="{prefix}impact/"', page[offsets[2]:offsets[3]])
+            self.assertIn(f'href="{prefix}patents/"', page[offsets[5]:offsets[6]])
 
     def test_profile_timestamps(self):
         import re

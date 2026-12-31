@@ -14,7 +14,7 @@ Spanish and Portuguese pages from the matching `.py` translation files.
 | 04-tools | Live tools, packet guide and latest writing |
 | 04-visit | Speaking and teaching invitations |
 | 05-projects | Patent records and homepage summary |
-| 05-upstream | Merged contributions to other projects, linked to the original pull requests |
+| 04-upstream | Merged contributions to other projects, linked to the original pull requests |
 | 06-work | AIB advisory work |
 | 07-path | career |
 | 08-about | bio, education, life |
@@ -45,4 +45,4 @@ install command and links, each in all four languages), with its dates in
 
 ## Community contributions
 
-Review [merged pull requests outside my account](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests). Confirm each merge in the public upstream repository before adding it to the relevant project in `05-upstream.html`. Translate the summary in `05-upstream.py` and rebuild. The homepage list is curated and makes no live GitHub requests.
+Review [merged pull requests outside my account](https://github.com/search?q=is%3Apr+is%3Amerged+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests). Confirm each merge in the public upstream repository before adding it to the relevant project in `04-upstream.html`. Translate the summary in `04-upstream.py` and rebuild. The homepage list is curated and makes no live GitHub requests.
