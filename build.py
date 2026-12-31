@@ -376,22 +376,23 @@ for _l, _x in {
     UI[_l].update(_x)
 
 POST_CSS = """
-  body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
+  body:has(article.post) { background-image: none; }
   .post .crumbs { margin-top: 30px; }
-  .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
-  .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .post-head h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.045em; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.09; max-width: 23ch; overflow-wrap: anywhere; }
+  .post .post-head h1 .grad { color: var(--signal); }
+  .post .post-head h1::before { content: ""; display: block; width: 44px; height: 4px; background: var(--urgent); margin-bottom: 20px; }
   .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
   .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
   .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
   .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
-  .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
+  .post .pbtn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
-  .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
-  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
-  .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
-  .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
+  .post .prose > h2:first-child + ul { border-radius: 5px; border-color: var(--line); border-left: 3px solid var(--signal); background: var(--panel); box-shadow: none; }
+  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 20px 22px 12px; }
+  .post .cta-end { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 18px 20px; justify-content: space-between; }
+  .post .cta-end .btn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); }
   .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
@@ -431,7 +432,7 @@ PAGE_JS = """
   var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
   function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
   function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); }); }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#262521' : '#F5F0E7'); }); }
   if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
@@ -501,8 +502,8 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <meta name="twitter:image" content="{image}">
 {extra_meta}<link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
-<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262521" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1251,59 +1252,59 @@ def build_404():
 
 # ---------------------------------------------------------------- images
 def build_images(posts):
-    """Draw the share card for each post; copy the @kcin icons and default card from src/brand."""
+    """Render consistent editorial share cards, using the site's personal palette."""
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
-    F = "/usr/share/fonts/opentype/inter/"
-    def font(name, size):
-        for n in [name, "Inter-Bold.otf", "Inter-Regular.otf"]:
-            try: return ImageFont.truetype(F + n, size)
-            except Exception: pass
-        return ImageFont.load_default()
-    with Image.open(os.path.join(ROOT, "mehmet-akcin.jpg")) as portrait:
-        head_img = portrait.convert("RGB").resize((132, 132))
-    mask = Image.new("L", (132, 132), 0); ImageDraw.Draw(mask).ellipse((0, 0, 131, 131), fill=255)
+    paper, ink, cobalt, red = "#F5F0E7", "#262521", "#2142FF", "#DF4834"
+
+    def font(size, bold=False):
+        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            return ImageFont.load_default(size=size)
+
     def card(title, kicker, out):
         W, H = 1200, 630
-        im = Image.new("RGB", (W, H), "#f6f9fe")
-        g = Image.new("RGB", (W, H)); gd = ImageDraw.Draw(g)
-        for x in range(W):
-            t = x / W; gd.line([(x, 0), (x, H)], fill=(int(31 + (14 - 31) * t), int(95 + (165 - 95) * t), int(224 + (233 - 224) * t)))
-        im.paste(g, (0, 0), Image.new("L", (W, H), 255).point(lambda v: 255))
+        im = Image.new("RGB", (W, H), paper)
         d = ImageDraw.Draw(im)
-        for x in range(0, W, 48): d.line([(x, 0), (x, H)], fill=(255, 255, 255, 20), width=1)
-        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
-        for x in range(0, W, 48): od.line([(x, 0), (x, H)], fill=(255, 255, 255, 18))
-        for y in range(0, H, 48): od.line([(0, y), (W, y)], fill=(255, 255, 255, 18))
-        im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB"); d = ImageDraw.Draw(im)
-        d.text((72, 70), kicker, font=font("Inter-Medium.otf", 30), fill=(220, 236, 255))
-        f = font("Inter-Bold.otf", 64); words, lines, line = title.split(), [], ""
-        for w_ in words:
-            test = (line + " " + w_).strip()
-            if d.textlength(test, font=f) > W - 144: lines.append(line); line = w_
-            else: line = test
-        lines.append(line)
-        if len(lines) > 4:
-            f = font("Inter-Bold.otf", 52); lines, line = [], ""
-            for w_ in words:
-                test = (line + " " + w_).strip()
-                if d.textlength(test, font=f) > W - 144: lines.append(line); line = w_
-                else: line = test
-            lines.append(line)
+        d.rectangle((0, 0, 19, H), fill=cobalt)
+        d.text((72, 52), kicker, font=font(25, True), fill=cobalt)
+        d.rectangle((72, 106, 130, 112), fill=red)
+        d.line((72, 505, 1128, 505), fill="#CFC5B5", width=2)
+
+        # Fit the entire translated title, rather than truncating a fixed number of lines.
+        for size in range(68, 21, -2):
+            f = font(size, True)
+            lines, line = [], ""
+            for word in title.split():
+                test = (line + " " + word).strip()
+                if line and d.textlength(test, font=f) > 1056:
+                    lines.append(line)
+                    line = word
+                else:
+                    line = test
+            if line:
+                lines.append(line)
+            spacing = int(size * 1.18)
+            if all(d.textlength(ln, font=f) <= 1056 for ln in lines) and len(lines) * spacing <= 350:
+                break
         y = 140
-        for ln in lines[:5]:
-            d.text((72, y), ln, font=f, fill="white"); y += int(f.size * 1.15)
-        im.paste(head_img, (72, H - 190), mask)
-        d.text((228, H - 160), "Mehmet Akcin", font=font("Inter-Bold.otf", 34), fill="white")
-        d.text((228, H - 115), "mehmet.akcin.net", font=font("Inter-Medium.otf", 26), fill=(220, 236, 255))
+        for ln in lines:
+            d.text((72, y), ln, font=f, fill=ink)
+            y += spacing
+        d.text((72, 531), "Mehmet Akcin", font=font(31, True), fill=ink)
+        d.text((72, 573), "mehmet.akcin.net", font=font(23), fill="#504B43")
+        d.text((1128, 546), "@kcin", font=font(42, True), fill=cobalt, anchor="ra")
         im.save(os.path.join(ROOT, out.lstrip("/")), optimize=True)
+
     for p in posts:
         for l in ORDER:
             card(p["langs"][l]["card"], UI[l]["blog"].upper() + " · " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
+    card("Networks, technology and the Internet.", "MEHMET AKCIN", "/og/default.png")
     brand = os.path.join(ROOT, "src", "brand")
-    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".")):
-        out = "og/default.png" if name == "og-default.png" else name
-        shutil.copyfile(os.path.join(brand, name), os.path.join(ROOT, out))
+    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".") and n != "og-default.png"):
+        shutil.copyfile(os.path.join(brand, name), os.path.join(ROOT, name))
 
 # ---------------------------------------------------------------- io
 def write(path, text):

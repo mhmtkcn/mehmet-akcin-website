@@ -8,39 +8,40 @@
     unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
   :root {
-    --bg: #eef2f9;
-    --panel: #ffffff;
-    --panel-2: #e5ebf6;
-    --line: #d3dcec;
-    --ink: #0b1636;
-    --muted: #4b5878;
-    --dim: #56628a;
-    --signal: #2142ff;
-    --signal-2: #5b8cff;
+    --bg: #F5F0E7;
+    --panel: #FFFCF7;
+    --panel-2: #EDE6DA;
+    --line: #CFC5B5;
+    --ink: #262521;
+    --muted: #504B43;
+    --dim: #655E54;
+    --signal: #2142FF;
+    --urgent: #DF4834;
+    --signal-2: #2142FF;
     --signal-soft: rgba(33,66,255,.08);
-    --on-signal: #ffffff;
-    --ready: #0a6e56;
-    --ready-soft: rgba(11,127,99,.10);
-    --cyan: #1d3ce0;
-    --route: #b9c7f5;
-    --shadow: 0 1px 2px rgba(11,22,54,.04), 0 10px 30px -12px rgba(11,22,54,.10);
+    --on-signal: #FFFFFF;
+    --ready: #23654B;
+    --ready-soft: rgba(35,101,75,.10);
+    --cyan: #2142FF;
+    --route: #B2BDFB;
+    --shadow: 0 1px 2px rgba(38,37,33,.04), 0 10px 30px -12px rgba(38,37,33,.10);
     --mono: "Fragment Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   :root[data-theme="dark"] {
-    --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
-    --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
-    --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
-    --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --route: #2a3a6b;
+    --bg: #262521; --panel: #302D28; --panel-2: #39352E; --line: #655D51;
+    --ink: #F5F0E7; --muted: #D0C6B7; --dim: #B5AC9E;
+    --urgent: #FF775F; --signal: #A6B5FF; --signal-2: #D2D9FF; --signal-soft: rgba(166,181,255,.12); --on-signal: #262521;
+    --ready: #8CD0A4; --ready-soft: rgba(140,208,164,.12); --cyan: #A6B5FF; --route: #707FBD;
     --shadow: none;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #070c1b; --panel: #0d1530; --panel-2: #132044; --line: #1f2c52;
-      --ink: #e8edff; --muted: #a1add0; --dim: #7d8bb3;
-      --signal: #8aa4ff; --signal-2: #b6c6ff; --signal-soft: rgba(138,164,255,.12); --on-signal: #070c1b;
-      --ready: #4fd6ad; --ready-soft: rgba(79,214,173,.12); --cyan: #9db3ff; --route: #2a3a6b;
+      --bg: #262521; --panel: #302D28; --panel-2: #39352E; --line: #655D51;
+      --ink: #F5F0E7; --muted: #D0C6B7; --dim: #B5AC9E;
+      --urgent: #FF775F; --signal: #A6B5FF; --signal-2: #D2D9FF; --signal-soft: rgba(166,181,255,.12); --on-signal: #262521;
+      --ready: #8CD0A4; --ready-soft: rgba(140,208,164,.12); --cyan: #A6B5FF; --route: #707FBD;
       --shadow: none;
     }
   }
@@ -93,16 +94,16 @@
     background: var(--panel); cursor: pointer; font-size: 13px; color: var(--ink); user-select: none; }
   .lang > summary::-webkit-details-marker { display: none; }
   .lang > summary:hover, .lang[open] > summary { border-color: var(--signal); }
-  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(11,22,54,.12); }
+  .fl { display: inline-block; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(38,37,33,.12); }
   .fl svg { display: block; width: 100%; height: 100%; }
   .lang ul { position: absolute; right: 0; top: 42px; z-index: 30; list-style: none; margin: 0; padding: 6px; min-width: 190px; background: var(--panel);
-    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(11,22,54,.16); }
+    border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(38,37,33,.16); }
   .lang li a { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 8px; color: var(--ink); font-size: 14px; text-decoration: none; }
   .lang li a:hover { background: var(--panel-2); }
   .lang li a[aria-current="page"] { background: var(--panel-2); box-shadow: inset 2px 0 0 var(--signal); }
   .lang li small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--dim); }
   @media (max-width: 560px) { .lang .lcode { display: none; } .lang > summary { padding: 0 9px; } }
-    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(11,22,54,.18); font-size: 14px; max-width: calc(100% - 32px); }
+    background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 36px rgba(38,37,33,.18); font-size: 14px; max-width: calc(100% - 32px); }
   .footlangs { display: flex; gap: 14px; flex-wrap: wrap; } .footlangs a { color: var(--dim); }
 
   /* ---------- shared pieces ---------- */
@@ -166,7 +167,7 @@
   ::placeholder { color: var(--dim); opacity: 1; }
   @media (pointer: coarse) { .theme, .lang > summary { height: 44px; min-width: 44px; justify-content: center; } }
   @media print {
-    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #1d3ce0; --cyan: #000; }
+    :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #2142FF; --cyan: #000; }
     .bar, .pal, .try, .routebox .pkt { display: none !important; }
     body { font-size: 11pt; background: #fff; }
   }
@@ -287,7 +288,7 @@
   @media (max-width: 1240px) { .bar .kbd, .bar .theme .tlabel { display:none } }
   @media (max-width: 1120px) {
     #section-links.compact { display:none }
-    #menu-toggle[aria-expanded="true"] + #section-links.compact { display:block; position:absolute; top:100%; right:12px; width:min(350px,calc(100% - 24px)); padding:10px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 15px 30px #06163726; max-height:calc(100dvh - 76px); overflow:auto }
+    #menu-toggle[aria-expanded="true"] + #section-links.compact { display:block; position:absolute; top:100%; right:12px; width:min(350px,calc(100% - 24px)); padding:10px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 15px 30px #26252126; max-height:calc(100dvh - 76px); overflow:auto }
     #section-links.compact details > div { position:static; box-shadow:none; max-height:none; min-width:0; background:var(--bg); border:0 }
     #section-links.compact summary, #section-links.compact a { display:flex; justify-content:space-between; align-items:center; padding:10px 14px; white-space:normal; font-size:16px; min-height:44px }
     #section-links.compact .navcta { margin:6px 0 0; justify-content:center }
@@ -296,3 +297,21 @@
     #section-links:not(.compact) details > div { position:static; min-width:0 }
   }
   @media (max-width: 560px) { #menu-toggle:not([hidden]) { margin:0 auto 0 0 } }
+
+  /* Mehmet Akcin editorial identity: paper, graphite, cobalt and a small red accent. */
+  :root { --paper-rule: color-mix(in srgb, var(--ink) 25%, var(--bg)); }
+  .bar { background: var(--bg); border-top: 3px solid var(--signal); border-bottom-color: var(--paper-rule); }
+  .brand { width: 90px; }
+  .nav a { border-radius: 3px; font-weight: 500; }
+  .nav a.on { color: var(--signal); box-shadow: inset 0 -2px var(--signal); }
+  .nav a.navcta, .theme, .lang > summary, .kbd { border-radius: 4px; }
+  .btn, .card, .pal-box, .lang ul { border-radius: 6px; }
+  .btn { font-weight: 600; }
+  .sh { border-top: 1px solid var(--paper-rule); padding-top: 20px; }
+  .sh h2 { font-weight: 700; letter-spacing: -.045em; }
+  .sh h2::before { content: ""; display: block; width: 32px; height: 3px; background: var(--urgent); margin-bottom: 13px; }
+  .posts { gap: 20px; }
+  .post-card h3 { font-weight: 700; letter-spacing: -.025em; }
+  .post-card time { font-family: var(--mono); font-size: 12px; }
+  .post-card:hover h3 { color: var(--signal); }
+  footer .wrap { border-top: 2px solid var(--paper-rule); }
