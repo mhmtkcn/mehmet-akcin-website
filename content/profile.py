@@ -199,8 +199,6 @@ def render(l, prefix, home, posts, root):
     upstream = take(r'<section id="contributions">(.*?)</section>')
     pulls = re.findall(r'https://github.com/[^"]+/pull/\d+', upstream)
     stats = [
-        (len(set(pulls)), "contributions", t("Merged contributions","Kabul edilen katkılar","Aportes integrados","Contribuições incorporadas")),
-        (len({p.split("/pull/")[0] for p in pulls}), "contributions", t("Upstream projects","Katkı verdiğim projeler","Proyectos externos","Projetos externos")),
         (len(posts), "blog/", t("Published articles","Yazılar","Artículos publicados","Artigos publicados")),
         (len(re.findall("patents.google.com/", patents)), "patents/", t("Granted US patents","ABD patentleri","Patentes de EE. UU.","Patentes dos EUA"))]
     pages["impact"] = (
@@ -208,7 +206,7 @@ def render(l, prefix, home, posts, root):
           "Sayılar aşağıdaki açık kayıtlardan geliyor. Her katkı için proje sorumlusunun kararını görebilirsiniz.",
           "Las cifras provienen de los registros públicos enlazados. Cada aporte muestra la decisión del proyecto.",
           "Os números vêm dos registros públicos abaixo. Cada contribuição mostra a decisão do projeto."),
-        ''.join(row(f'<a href="{prefix}{path if path.endswith("/") else "#" + path}">{n} · {label} ↗</a>', '') for n,path,label in stats)
+        ''.join(row(f'<a href="{prefix}{path if path.endswith("/") else "#" + path}">{n} · {label} →</a>', '') for n,path,label in stats)
         + take(r'<section id="contributions">.*?(<div class="gh">.*?)</section>')
         + downstream_adoption(l), "")
     pages["research"] = (
