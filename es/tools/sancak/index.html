@@ -60,7 +60,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "isAccessibleForFree": true,
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-28",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -308,7 +308,7 @@
   <p class="origin"><span>El nombre:</span> sancak: el estandarte que se izaba sobre una provincia</p>
   <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Código fuente<span class="vh"> (Sancak)</span></a></div>
 </header>
-<section class="tsec about"><p>Un BGP speaker que solo anuncia. Anuncia tus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa.</p></section>
+<section class="tsec about"><p>Un BGP speaker que solo anuncia. Anuncia tus prefijos anycast mientras el servicio detrás pasa su chequeo de salud, y los retira en segundos cuando no lo pasa.</p><p>Un laboratorio automatizado ahora verifica sesiones BGP sobre IPv6 con BIRD 2, incluido el siguiente salto anunciado, la detección de fallas mediante BFD multisalto y la recuperación. La prueba se ejecuta en un espacio de nombres de red aislado de Linux.</p></section>
 <section class="tsec"><h2>Instalación</h2>
   <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Copiado">Copiar</button></div>
 </section>
@@ -321,7 +321,7 @@
 <details><summary>¿Por qué Sancak solo anuncia?</summary><p>Para mantener el código pequeño y los modos de fallo simples: es una bandera, no un router. Abre sesiones a tus routers y retira rutas; no ejecuta las decisiones de enrutamiento de tu red.</p></details>
 <details><summary>¿Puedo cambiar su configuración sin cortar sesiones?</summary><p>Sí. systemctl reload sancak (SIGHUP) recarga prefijos, pruebas, comunidades y vecinos en vivo, drenando primero los eliminados, y el reinicio elegante (RFC 4724) permite actualizar mientras los routers siguen reenviando.</p></details>
 </section>
-<p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-17">17 de diciembre de 2026</time></small></p>
+<p class="tdates"><small class="project-date">Repositorio creado: <time datetime="2026-12-05">5 de diciembre de 2026</time></small><small class="project-date">Última actualización: <time datetime="2026-12-28">28 de diciembre de 2026</time></small></p>
 <section class="tsec"><h2>Herramientas relacionadas</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/es/tools/ferman/"><code>Ferman DNS</code><span>Servidor DNS autoritativo con DNSSEC</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
           <li class="trow" id="p-peyk"><a href="/es/tools/peyk/"><code>Peyk DNS</code><span>Resolvedor DNS recursivo que valida DNSSEC</span></a><b class="led ready" title="Listo para la era poscuántica"><span class="vh">Listo para la era poscuántica</span></b></li>
@@ -343,7 +343,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/es/blog/">Blog</a> · <a href="/es/tools/">Herramientas</a> · <a href="/es/topics/">Temas técnicos</a> · <a href="/es/speaker/">Invítame a hablar</a> · <a href="/es/feed.xml">RSS</a></span>
     <span><a href="/es/privacidad/">Privacidad</a></span>
-    <span class="buildinfo">actualizado <time datetime="2026-12-31T18:17+00:00">2026-12-31 18:17 UTC</time> · v1.238</span>
+    <span class="buildinfo">actualizado <time datetime="2026-12-31T18:54+00:00">2026-12-31 18:54 UTC</time> · v1.245</span>
   </div>
 </footer>
 <script>var DAY="D\u00eda",NIGHT="Noche",COPIED="Enlace copiado";

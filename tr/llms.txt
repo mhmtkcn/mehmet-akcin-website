@@ -17,7 +17,7 @@
 https://mehmet.akcin.net/tr/tools/pq/
 Bir alan adı yazın; web sitesinin, arkasındaki her sunucunun, alt alan adlarının, e-postanın, üçüncü taraf betiklerin ve DNS’in kuantum sonrası kriptografiye hazır olup olmadığını görün. 0 ile 100 arasında bir hazırlık puanı ve her eksik için çözüm sunar.
 Kuantum sonrası durum: Kuantum sonrasına hazır. TLS 1.3 üzerinden X25519 + ML-KEM-768 ile sunuluyor ve kendi testini kendine de uyguluyor. Henüz değil: sertifika imzası; genel sertifika otoriteleri kuantum sonrası sertifika vermeye başlayana kadar.
-Son güncelleme: 2026-12-18
+Son güncelleme: 2026-12-28
 - PQ Ready’yi aç: https://pq.akcin.net/
 - Kaynak kodu: https://github.com/mhmtkcn/pq
 - PQ Ready diğer kuantum sonrası denetleyicilerden nasıl ayrılıyor? — Birçok denetleyici yalnızca tek bir ana makinenin HTTPS el sıkışmasını sınar. PQ Ready ayrıca alan adının arkasındaki diğer sunucuları, alt alan adlarını, e-postayı, üçüncü taraf betikleri ve DNS’i de denetler, tüm alan adına 0 ile 100 arasında puan verir ve her eksik için çözüm sunar. Ücretsiz ve açık kaynaklıdır.
@@ -30,7 +30,7 @@ Son güncelleme: 2026-12-18
 https://mehmet.akcin.net/tr/tools/menzil/
 Görsel bir traceroute. Bir alan adı yazın, her atlamayı haritada görün. Konumlar yönlendirici adları, internet değişim noktası kayıtları, RIPE ölçümleri ve ışık hızıyla belirlenir.
 Kuantum sonrası durum: Kendi şifrelemesi yok. Menzil kendisi hiçbir kriptografi kullanmaz. Kuantum sonrası durumu, önündeki web sunucusu ne sunuyorsa odur.
-Son güncelleme: 2026-12-18
+Son güncelleme: 2026-12-28
 - Menzil’i aç: https://miami.akcin.net/mtr/
 - Kaynak kodu: https://github.com/mhmtkcn/menzil
 - Menzil sıradan bir traceroute’tan nasıl ayrılıyor? — Sıradan bir traceroute IP adreslerini ve gecikmeleri listeler. Menzil mtr çalıştırır, her sıçramayı değişim noktası kayıtları, yönlendirici adları ve RIPE ölçümleriyle haritaya yerleştirir, gidiş-dönüş süresinin fiziksel olarak imkânsız kıldığı konumları eler ve her yerleştirmenin kanıtını gösterir. Neyi izlediğinizi kaydetmez.
@@ -43,7 +43,7 @@ Son güncelleme: 2026-12-18
 https://mehmet.akcin.net/tr/tools/derbent/
 BGP için bir check-up. Bir ASN, IP adresi ya da prefix yazın; internetin onu nasıl yönlendirdiğini görün: kimin duyurduğunu, hangi ağlara bağlandığını, ona hangi yollardan ulaşıldığını, yönlendirme kayıtlarının birbiriyle tutup tutmadığını ve RPKI’nin o kaynağa izin verip vermediğini. Veriler RIPE NCC’nin RIS’inden gelir; her kaynak ve zaman damgası açıkça gösterilir.
 Kuantum sonrası durum: Kuantum sonrasına hazır. Sadece TLS 1.3 ile, HTTP/2 ve HTTP/3 üzerinde X25519 + ML-KEM-768 kullanarak sunuluyor. Henüz değil: sertifika imzası ve RIPE’a yaptığı kendi sorguları, çünkü RIPE henüz kuantum sonrası anahtar değişimi sunmuyor.
-Son güncelleme: 2026-12-13
+Son güncelleme: 2026-12-28
 - Derbent’i aç: https://bgp.akcin.net/
 - Devamını oku: https://mehmet.akcin.net/tr/blog/derbent-bgp-kontrolu/
 - Kaynak kodu: https://github.com/mhmtkcn/derbent
@@ -83,7 +83,7 @@ Son güncelleme: 2026-12-12
 https://mehmet.akcin.net/tr/tools/ferman/
 DNSSEC imzalı bölgeler sunan yetkili DNS sunucusu. İsteğe bağlı anahtar geçiş aracı yayımdan önce imzaları, üst bölgenin DS kayıtlarını ve zamanlamayı denetler.
 Kuantum sonrası durum: Kuantum sonrasına hazır. Sunucu TSIG için paylaşılan gizli anahtarları kullanır. DNSSEC güvenliği imzalayıcıya ve algoritmalarına bağlıdır. Ayrı Python aracı açık anahtarla imzaları doğrular.
-Son güncelleme: 2026-12-17
+Son güncelleme: 2026-12-28
 - Kaynak kodu: https://github.com/mhmtkcn/ferman-dns
 Kurulum: brew install mhmtkcn/tap/ferman
 - Ferman ne için? — Yetkili olduğunuz DNS bölgelerini sunmak için. Standart bölge dosyalarını okur, UDP ve TCP üzerinden yanıt verir, başka yerde imzalanmış DNSSEC bölgelerini sunar ve asla recursive olmaz. Genel gezinme için bir çözümleyici değildir.
@@ -95,7 +95,7 @@ Kurulum: brew install mhmtkcn/tap/ferman
 https://mehmet.akcin.net/tr/tools/peyk/
 Özyinelemeli (recursive) bir çözümleyici. Kök sunuculardan başlar, yetki devirlerini kendisi takip eder, DNSSEC doğrular ve yalnızca izin verdiğiniz istemcilere cevap verir.
 Kuantum sonrası durum: Kuantum sonrasına hazır. DNS over TLS ve DNS over HTTPS, X25519 + ML-KEM-768 kullanır. Henüz değil: 53. porttaki düz DNS ve bugünkü DNSSEC imzaları.
-Son güncelleme: 2026-12-18
+Son güncelleme: 2026-12-28
 - Kaynak kodu: https://github.com/mhmtkcn/peyk-dns
 Kurulum: brew install mhmtkcn/tap/peyk
 - Peyk ne için? — Kendi istemcileriniz için DNS sorgularını yanıtlamak için. Kök sunuculardan başlar, yetkilendirmeleri takip eder, DNSSEC’yi doğrular ve öğrendiklerini önbelleğe alır; kendi bölgesini tutmaz ve kimseye iletmez. Kara listeleri veya yerel bölgeler olan bir çözümleyici için Unbound veya Knot Resolver kullanın.
@@ -107,7 +107,7 @@ Kurulum: brew install mhmtkcn/tap/peyk
 https://mehmet.akcin.net/tr/tools/zamantp/
 Bir NTP sunucusu. Sunucunun saatini dağıtır ve o saate güvenilmemesi gerektiğinde bunu istemcilere dürüstçe söyler.
 Kuantum sonrası durum: Kuantum sonrasına hazır. Network Time Security anahtarları X25519 + ML-KEM-768 ile üretilir. Henüz değil: NTS yerine düz NTP kullanan istemciler.
-Son güncelleme: 2026-12-17
+Son güncelleme: 2026-12-28
 - Kaynak kodu: https://github.com/mhmtkcn/zamantp
 Kurulum: brew install mhmtkcn/tap/zamantp
 - Zamantp ne için? — Sunucunuzun saatinden NTP istemcilerine zaman vermek için (RFC 5905, sürüm 1-4). Sistem saatini ayarlamaz veya yönetmez; bu yüzden saat disiplini için chrony veya ntpd ile kullanın. Açık internet için genel NTP havuzlarının yerine geçmez.
@@ -118,8 +118,9 @@ Kurulum: brew install mhmtkcn/tap/zamantp
 
 https://mehmet.akcin.net/tr/tools/sancak/
 Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.
+Otomatik bir laboratuvar testi artık BIRD 2 ile IPv6 BGP oturumlarını, duyurulan sonraki atlamayı ve çok atlamalı BFD ile arıza algılama ve toparlanmayı doğruluyor. Test, yalıtılmış bir Linux ağ ad alanında çalışıyor.
 Kuantum sonrası durum: Kuantum sonrasına hazır. Ortak sırlar kullanan TCP-AO ile. Henüz değil: hâlâ TCP-MD5 kullanan oturumlar ve RPKI içindeki RSA imzaları.
-Son güncelleme: 2026-12-17
+Son güncelleme: 2026-12-28
 - Kaynak kodu: https://github.com/mhmtkcn/sancak
 Kurulum: brew install mhmtkcn/tap/sancak
 - Sancak ne için? — Anycast servis prefix’lerini BGP üzerinden duyurmak ve trafiğin bölgelere akmasını sağlamak için. Her prefix yalnızca sağlık kontrolü geçerken duyurulur; servis çöktüğünde rota saniyeler içinde, önce zarif kapanma topluluğuyla geri çekilir.
@@ -131,7 +132,7 @@ Kurulum: brew install mhmtkcn/tap/sancak
 https://mehmet.akcin.net/tr/tools/kalkan/
 Linux ve BSD sunucular için temkinli bir sıkılaştırma aracı. SSH ve güvenlik duvarı ayarlarınızı kontrol eder, bir plan çıkarır ve siz konsoldan onay verene kadar hiçbir şeye dokunmaz; yedek alır ve tek komutla geri döner. kalkan audit ile başlayın: sadece okur, hiçbir şeyi değiştirmez. 0.1 sürümü deneyseldir, önce bir test makinesinde deneyin.
 Kuantum sonrası durum: Kendi şifrelemesi yok. Kalkan kendi başına şifreleme yapmaz ve ağ bağlantısı kurmaz. Henüz değil: SSH sunucunuzun kuantum sonrası anahtar değişimi sunup sunmadığını kontrol etmiyor. Sıradaki kontrol bu.
-Son güncelleme: 2026-12-17
+Son güncelleme: 2026-12-28
 - Devamını oku: https://mehmet.akcin.net/tr/blog/kalkan-sunucu-sertlestirme/
 - Kaynak kodu: https://github.com/mhmtkcn/kalkan
 - Kalkan sunucumda çalıştırmak için güvenli mi? — Salt okunur başlayın. audit ve plan komutları bir JSON plan üretir ve hiçbir şey değiştirmez; sihirbaz kimlik varsayımlarına dokunmadan önce sorar. Değişiklikleri yalnızca planı gözden geçirdikten sonra uygulayın ve önce tüketilebilir bir kopyada test edin.
@@ -143,7 +144,7 @@ Son güncelleme: 2026-12-17
 https://mehmet.akcin.net/tr/tools/hekim/
 Linux için güvenlik yaması aracı. Günde iki kez kritik CVE kaynaklarını okur ve dağıtımınızın güvenlik güncellemelerini kurar. Kararı kendiniz vermek isterseniz hiçbir şey kurmaz, sadece neyin beklediğini söyler. Her iki durumda da haberi giriş mesajı, e-posta ve SNMP trap ile alırsınız. hekim scan ile deneyin: root gerekmez, hiçbir şeyi değiştirmez.
 Kuantum sonrası durum: Kuantum sonrasına hazır. CVE kaynakları ve e-posta yalnızca X25519 + ML-KEM-768 ile TLS kabul ediyor; SNMP trap’leri SHA-512 ve AES-256 ile SNMPv3 olarak gidiyor. Henüz değil: sertifika imzaları ve dağıtımınızın paket imzaları.
-Son güncelleme: 2026-12-17
+Son güncelleme: 2026-12-28
 - Bu hafta istismar edilenler: https://mhmtkcn.github.io/hekim/exploited/
 - Kaynak kodu: https://github.com/mhmtkcn/hekim
 - Hekim kurulumda sunucumu değiştirir mi? — Hayır. Kutudan çıktığı haliyle hiçbir şey değiştirmez: kritik CVE beslemelerini okur ve bulduklarını bildirir. Paketler yalnızca-bildirim modunda kurulur. Otomatik yama, yeniden başlatma ve önlemler siz açana kadar kapalıdır.
@@ -155,7 +156,7 @@ Son güncelleme: 2026-12-17
 https://mehmet.akcin.net/tr/tools/nabiz/
 Linux için bağımsız sağlık bekçisi: disk ve inode doluluk tahmini, isteğe bağlı donanım kontrolleri, harici heartbeat ve sınırlı bakım. 0.3 sürümünde Slack, JSON, e-posta ve SNMPv3; 0.4 geliştirme dalında bağımsız kuyruklar ve Teams. nabiz check salt okunurdur, bildirim göndermez. Deneysel yazılım.
 Kuantum sonrası durum: Kuantum sonrasına hazır. HTTPS ve örtük TLS kullanan SMTP, TLS 1.3 üzerinden hibrit ML-KEM sunar; katı mod klasik anahtar değişimini reddeder. Tercihli mod uyarıyla klasik TLS’e dönebilir. Sertifika imzaları ayrı değerlendirilir; klasik SNMPv3 açıkça etkinleştirilmelidir ve katı modda reddedilir.
-Son güncelleme: 2026-12-13
+Son güncelleme: 2026-12-28
 - Devamını oku: https://mehmet.akcin.net/tr/blog/nabiz-linux-saglik-bekcisi/
 - Kaynak kodu: https://github.com/mhmtkcn/nabiz
 - Nabız neyi izler? — Yapılandırdığınız yollarda CPU, bellek, swap, disk ve inode’ları; arayüz başına RX ve TX bant genişliği; arayüz durumu ve seçilen systemd birimlerini. Başarısız bir ölçüm sağlıklı değil, kritik arıza olarak bildirilir.

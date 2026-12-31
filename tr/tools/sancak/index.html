@@ -60,7 +60,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "isAccessibleForFree": true,
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-28",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -308,7 +308,7 @@
   <p class="origin"><span>Adın anlamı:</span> sancak: bir vilayetin üzerine dikilen bayrak</p>
   <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Kaynak kodu<span class="vh"> (Sancak)</span></a></div>
 </header>
-<section class="tsec about"><p>Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.</p></section>
+<section class="tsec about"><p>Yalnızca duyuru yapan bir BGP speaker’ı. Arkasındaki servis sağlık kontrolünden geçtiği sürece anycast prefix’lerinizi duyurur, geçemediğinde saniyeler içinde geri çeker.</p><p>Otomatik bir laboratuvar testi artık BIRD 2 ile IPv6 BGP oturumlarını, duyurulan sonraki atlamayı ve çok atlamalı BFD ile arıza algılama ve toparlanmayı doğruluyor. Test, yalıtılmış bir Linux ağ ad alanında çalışıyor.</p></section>
 <section class="tsec"><h2>Kurulum</h2>
   <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
 </section>
@@ -321,7 +321,7 @@
 <details><summary>Sancak neden yalnızca duyuru yapar?</summary><p>Kodu küçük ve arıza modlarını basit tutmak için: bir sancak, bir yönlendirici değil. Oturumları yönlendiricilerinize açar ve rotaları geri çeker; ağınıızın yönlendirme kararlarını yürütmez.</p></details>
 <details><summary>Yapılandırmasını oturumları düşürmeden değiştirebilir miyim?</summary><p>Evet. systemctl reload sancak (SIGHUP) prefix’leri, kontrolleri, toplulukları ve komşuları canlı yükler; kaldırılanlar önce süpürülür ve zarif yeniden başlatma (RFC 4724) yönlendiriciler iletirken güncellemenize olanak tanır.</p></details>
 </section>
-<p class="tdates"><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-17">17 Aralık 2026</time></small></p>
+<p class="tdates"><small class="project-date">Depo oluşturuldu: <time datetime="2026-12-05">5 Aralık 2026</time></small><small class="project-date">Son güncelleme: <time datetime="2026-12-28">28 Aralık 2026</time></small></p>
 <section class="tsec"><h2>İlgili araçlar</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/tr/tools/ferman/"><code>Ferman DNS</code><span>DNSSEC destekli yetkili DNS sunucusu</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
           <li class="trow" id="p-peyk"><a href="/tr/tools/peyk/"><code>Peyk DNS</code><span>DNSSEC doğrulayan özyinelemeli DNS çözümleyici</span></a><b class="led ready" title="Kuantum sonrasına hazır"><span class="vh">Kuantum sonrasına hazır</span></b></li>
@@ -343,7 +343,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/topics/">Teknik konular</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2026-12-31T18:17+00:00">2026-12-31 18:17 UTC</time> · v1.238</span>
+    <span class="buildinfo">güncellendi <time datetime="2026-12-31T18:54+00:00">2026-12-31 18:54 UTC</time> · v1.245</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

@@ -60,7 +60,7 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux",
       "isAccessibleForFree": true,
-      "dateModified": "2026-12-17",
+      "dateModified": "2026-12-28",
       "author": {
         "@type": "Person",
         "@id": "https://mehmet.akcin.net/#person",
@@ -308,7 +308,7 @@
   <p class="origin"><span>The name:</span> sancak: the banner raised over a province</p>
   <div class="plinks"><a class="btn" href="https://github.com/mhmtkcn/sancak">Source<span class="vh"> (Sancak)</span></a></div>
 </header>
-<section class="tsec about"><p>An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.</p></section>
+<section class="tsec about"><p>An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.</p><p>An automated lab now verifies IPv6 BGP sessions against BIRD 2, including the advertised next hop and multihop BFD failure detection and recovery. The test runs in an isolated Linux network namespace.</p></section>
 <section class="tsec"><h2>Install</h2>
   <div class="install"><code tabindex="0">brew install mhmtkcn/tap/sancak</code><button type="button" class="copy" data-done="Copied">Copy</button></div>
 </section>
@@ -321,7 +321,7 @@
 <details><summary>Why does Sancak only announce?</summary><p>It keeps the code small and the failure modes simple: it is a banner, not a router. It opens sessions to your routers and withdraws routes; it does not run the routing decisions of your network.</p></details>
 <details><summary>Can I change its config without dropping sessions?</summary><p>Yes. systemctl reload sancak (SIGHUP) reloads prefixes, checks, communities and neighbors live, draining removed ones first, and graceful restart (RFC 4724) lets you upgrade while routers keep forwarding.</p></details>
 </section>
-<p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-17">December 17, 2026</time></small></p>
+<p class="tdates"><small class="project-date">Repository created: <time datetime="2026-12-05">December 5, 2026</time></small><small class="project-date">Last updated: <time datetime="2026-12-28">December 28, 2026</time></small></p>
 <section class="tsec"><h2>Related tools</h2><ul class="tlist">
           <li class="trow" id="p-ferman"><a href="/tools/ferman/"><code>Ferman DNS</code><span>Authoritative DNS server with DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-peyk"><a href="/tools/peyk/"><code>Peyk DNS</code><span>Recursive DNS resolver that validates DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
@@ -343,7 +343,7 @@ document.querySelectorAll('.copy').forEach(function (b) {
     <span>© 2026 Mehmet Akcin</span>
     <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/topics/">Technical topics</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2026-12-31T18:17+00:00">2026-12-31 18:17 UTC</time> · v1.238</span>
+    <span class="buildinfo">updated <time datetime="2026-12-31T18:54+00:00">2026-12-31 18:54 UTC</time> · v1.245</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

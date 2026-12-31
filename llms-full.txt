@@ -19,7 +19,7 @@ Mehmet Akcin is the founder and CEO of EdgeUno, a technology company that sells 
 https://mehmet.akcin.net/tools/pq/
 Type in a domain and see whether its website, every server behind it, subdomains, email, third-party scripts and DNS are ready for post-quantum cryptography. It gives a readiness score from 0 to 100 and the fix for each gap.
 Post-quantum status: Post-quantum ready. Served over TLS 1.3 with X25519 + ML-KEM-768, and it runs its own test on itself. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.
-Last updated: 2026-12-18
+Last updated: 2026-12-28
 - Open PQ Ready: https://pq.akcin.net/
 - Source: https://github.com/mhmtkcn/pq
 - How is PQ Ready different from other post-quantum checkers? — Many checkers only test the HTTPS handshake of one hostname. PQ Ready also checks the other servers behind the domain, its subdomains, email, third-party scripts and DNS, then scores the whole domain from 0 to 100 and gives a fix for each gap. It is free and open source.
@@ -32,7 +32,7 @@ Last updated: 2026-12-18
 https://mehmet.akcin.net/tools/menzil/
 A visual traceroute. Type a hostname and see every hop on a map, placed by router names, exchange records, RIPE measurements and the speed of light.
 Post-quantum status: No crypto of its own. Menzil does no cryptography itself. Its post-quantum status is whatever the web server in front of it offers.
-Last updated: 2026-12-18
+Last updated: 2026-12-28
 - Open Menzil: https://miami.akcin.net/mtr/
 - Source: https://github.com/mhmtkcn/menzil
 - How is Menzil different from a normal traceroute? — A normal traceroute lists IP addresses and delays. Menzil runs mtr, places each hop on a map using exchange records, router names and RIPE measurements, rejects any location the round-trip time makes physically impossible, and shows the evidence for each placement. It does not log what you trace.
@@ -45,7 +45,7 @@ Last updated: 2026-12-18
 https://mehmet.akcin.net/tools/derbent/
 A BGP checkup. Type an ASN, IP address or prefix and see how the internet routes it: who announces it, which networks it connects to, which paths reach it, whether the routing registries agree, and whether RPKI allows that origin. The data comes from RIPE NCC’s RIS, with every source and timestamp shown.
 Post-quantum status: Post-quantum ready. Served over TLS 1.3 only, with X25519 + ML-KEM-768 on HTTP/2 and HTTP/3. Not yet: the certificate signature, and its own lookups to RIPE, which doesn’t offer post-quantum key exchange yet.
-Last updated: 2026-12-13
+Last updated: 2026-12-28
 - Open Derbent: https://bgp.akcin.net/
 - Read more: https://mehmet.akcin.net/blog/derbent-bgp-checkup/
 - Source: https://github.com/mhmtkcn/derbent
@@ -85,7 +85,7 @@ Last updated: 2026-12-12
 https://mehmet.akcin.net/tools/ferman/
 An authoritative server that serves DNSSEC-signed zones. The optional rollover checker checks signatures, parent DS records and key timing before publication.
 Post-quantum status: Post-quantum ready. The server uses shared secrets for TSIG. DNSSEC security depends on the zone signer and its algorithms. The separate Python checker verifies public-key signatures.
-Last updated: 2026-12-17
+Last updated: 2026-12-28
 - Source: https://github.com/mhmtkcn/ferman-dns
 Install: brew install mhmtkcn/tap/ferman
 - What is Ferman for? — Serving DNS zones you are authoritative for. It reads standard zone files, answers over UDP and TCP, serves zones signed elsewhere with DNSSEC, and never recurses. It is not a resolver for general browsing.
@@ -97,7 +97,7 @@ Install: brew install mhmtkcn/tap/ferman
 https://mehmet.akcin.net/tools/peyk/
 A recursive resolver. It starts at the root servers, follows the delegations itself, validates DNSSEC and answers only the clients you allow.
 Post-quantum status: Post-quantum ready. DNS over TLS and DNS over HTTPS use X25519 + ML-KEM-768. Not yet: plain DNS on port 53 and today’s DNSSEC signatures.
-Last updated: 2026-12-18
+Last updated: 2026-12-28
 - Source: https://github.com/mhmtkcn/peyk-dns
 Install: brew install mhmtkcn/tap/peyk
 - What is Peyk for? — Answering DNS queries for your own clients. It starts at the root servers, follows delegations, validates DNSSEC and caches what it learns, but holds no zones of its own and forwards to nobody. For a resolver with blocklists or local zones, use Unbound or Knot Resolver.
@@ -109,7 +109,7 @@ Install: brew install mhmtkcn/tap/peyk
 https://mehmet.akcin.net/tools/zamantp/
 An NTP server. It hands out the host’s clock and tells clients honestly when that clock shouldn’t be trusted.
 Post-quantum status: Post-quantum ready. Network Time Security keys come from X25519 + ML-KEM-768. Not yet: clients that use plain NTP instead of NTS.
-Last updated: 2026-12-17
+Last updated: 2026-12-28
 - Source: https://github.com/mhmtkcn/zamantp
 Install: brew install mhmtkcn/tap/zamantp
 - What is Zamantp for? — Serving time to NTP clients from your host's clock (RFC 5905, versions 1 to 4). It does not set or steer the system clock, so pair it with chrony or ntpd for discipline. It is not a replacement for public NTP pools on the open internet.
@@ -120,8 +120,9 @@ Install: brew install mhmtkcn/tap/zamantp
 
 https://mehmet.akcin.net/tools/sancak/
 An announce-only BGP speaker. It announces your anycast prefixes while the service behind them passes its health check, and pulls them within seconds when it doesn’t.
+An automated lab now verifies IPv6 BGP sessions against BIRD 2, including the advertised next hop and multihop BFD failure detection and recovery. The test runs in an isolated Linux network namespace.
 Post-quantum status: Post-quantum ready. With TCP-AO, which uses shared secrets. Not yet: sessions still on TCP-MD5, and the RSA signatures inside RPKI.
-Last updated: 2026-12-17
+Last updated: 2026-12-28
 - Source: https://github.com/mhmtkcn/sancak
 Install: brew install mhmtkcn/tap/sancak
 - What is Sancak for? — Announcing anycast service prefixes over BGP so traffic flows to your sites. Each prefix is announced only while its health check passes, and when a service fails the route is withdrawn within seconds with the graceful-shutdown community first.
@@ -133,7 +134,7 @@ Install: brew install mhmtkcn/tap/sancak
 https://mehmet.akcin.net/tools/kalkan/
 A careful hardening tool for Linux and BSD servers. It checks your SSH and firewall settings, writes out a plan, and changes nothing until you approve it from the console, with a backup and a one-line rollback. Start with kalkan audit: it only reads, and changes nothing. Version 0.1 is experimental, so try it on a test machine first.
 Post-quantum status: No crypto of its own. Kalkan does no cryptography and makes no network connections. Not yet: it doesn’t check whether your SSH server offers post-quantum key exchange. That check is next.
-Last updated: 2026-12-17
+Last updated: 2026-12-28
 - Read more: https://mehmet.akcin.net/blog/kalkan-server-hardening/
 - Source: https://github.com/mhmtkcn/kalkan
 - Is Kalkan safe to run on my server? — Start read-only. The audit and plan commands produce a JSON plan and change nothing; the wizard asks before touching authentication assumptions. Apply changes only after reviewing the plan, and test on a disposable copy first.
@@ -145,7 +146,7 @@ Last updated: 2026-12-17
 https://mehmet.akcin.net/tools/hekim/
 A security patcher for Linux. Twice a day it reads the critical CVE feeds and installs your distribution’s security updates, or, if you’d rather decide yourself, just tells you what’s waiting. Either way, you hear about it by login notice, email and SNMP trap. Try it with hekim scan: no root, and it changes nothing.
 Post-quantum status: Post-quantum ready. Feeds and email accept only TLS with X25519 + ML-KEM-768, and SNMP traps go out as SNMPv3 with SHA-512 and AES-256. Not yet: certificate signatures and your distribution’s package signatures.
-Last updated: 2026-12-17
+Last updated: 2026-12-28
 - Exploited this week: https://mhmtkcn.github.io/hekim/exploited/
 - Source: https://github.com/mhmtkcn/hekim
 - Will Hekim change my server on install? — No. Out of the box it changes nothing: it reads the critical CVE feeds and reports what it finds. Packages install in notify-only mode. Automatic patching, reboots and mitigations stay off until you turn them on.
@@ -157,7 +158,7 @@ Last updated: 2026-12-17
 https://mehmet.akcin.net/tools/nabiz/
 An independent Linux health watchdog with predictive disk and inode alerts, optional hardware checks, an external heartbeat and restricted remediation. Slack, JSON, email and SNMPv3 in v0.3; independent queues and Teams in the v0.4 development branch. Try nabiz check: read-only, no alerts sent. Experimental software.
 Post-quantum status: Post-quantum ready. HTTPS and implicit-TLS SMTP offer hybrid ML-KEM over TLS 1.3; strict mode refuses classical key exchange. Preferred mode may fall back with a warning. Certificate signatures are separate, and classical SNMPv3 requires explicit opt-in and is rejected in strict mode.
-Last updated: 2026-12-13
+Last updated: 2026-12-28
 - Read more: https://mehmet.akcin.net/blog/nabiz-linux-health-watchdog/
 - Source: https://github.com/mhmtkcn/nabiz
 - What does Nabız watch? — CPU, memory, swap, disk and inodes on paths you configure, RX and TX bandwidth per interface, interface state and selected systemd units. A failed measurement is reported as a critical fault, not as healthy.

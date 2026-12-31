@@ -17,7 +17,7 @@
 https://mehmet.akcin.net/pt/tools/pq/
 Digite um domínio e veja se o site, cada servidor por trás dele, os subdomínios, o e-mail, os scripts de terceiros e o DNS estão prontos para a criptografia pós-quântica. Dá uma pontuação de prontidão de 0 a 100 e a correção para cada lacuna.
 Status pós-quântico: Pronto para a era pós-quântica. É servido via TLS 1.3 com X25519 + ML-KEM-768 e roda o próprio teste em si mesmo. Ainda não: a assinatura do certificado, até as autoridades certificadoras públicas emitirem certificados pós-quânticos.
-Última atualização: 2026-12-18
+Última atualização: 2026-12-28
 - Abrir o PQ Ready: https://pq.akcin.net/
 - Código-fonte: https://github.com/mhmtkcn/pq
 - Em que o PQ Ready difere de outros verificadores pós-quânticos? — Muitos verificadores testam apenas o handshake HTTPS de um único host. O PQ Ready também verifica os outros servidores por trás do domínio, seus subdomínios, o e-mail, os scripts de terceiros e o DNS, dá ao domínio inteiro uma pontuação de 0 a 100 e indica a correção de cada lacuna. É gratuito e de código aberto.
@@ -30,7 +30,7 @@ Status pós-quântico: Pronto para a era pós-quântica. É servido via TLS 1.3 
 https://mehmet.akcin.net/pt/tools/menzil/
 Um traceroute visual. Digite um nome de host e veja cada salto num mapa, localizado por nomes de roteadores, registros de pontos de troca de tráfego, medições do RIPE e a velocidade da luz.
 Status pós-quântico: Sem criptografia própria. O Menzil não faz criptografia nenhuma. O status pós-quântico dele é o que o servidor web na frente oferecer.
-Última atualização: 2026-12-18
+Última atualização: 2026-12-28
 - Abrir o Menzil: https://miami.akcin.net/mtr/
 - Código-fonte: https://github.com/mhmtkcn/menzil
 - Em que o Menzil difere de um traceroute comum? — Um traceroute comum lista endereços IP e atrasos. O Menzil executa o mtr, posiciona cada salto no mapa usando registros de pontos de troca, nomes de roteadores e medições do RIPE, descarta qualquer local que o tempo de ida e volta torne fisicamente impossível e mostra a evidência de cada posição. Não registra o que você rastreia.
@@ -43,7 +43,7 @@ Status pós-quântico: Sem criptografia própria. O Menzil não faz criptografia
 https://mehmet.akcin.net/pt/tools/derbent/
 Um check-up de BGP. Digite um ASN, um endereço IP ou um prefixo e veja como a internet o roteia: quem o anuncia, a quais redes ele se conecta, quais caminhos chegam até ele, se os registros de roteamento batem e se o RPKI autoriza essa origem. Os dados vêm do RIS do RIPE NCC, com cada fonte e horário à mostra.
 Status pós-quântico: Pronto para a era pós-quântica. Servido só por TLS 1.3, com X25519 + ML-KEM-768 no HTTP/2 e no HTTP/3. Ainda não: a assinatura do certificado e as consultas que ele mesmo faz ao RIPE, que ainda não oferece troca de chaves pós-quântica.
-Última atualização: 2026-12-13
+Última atualização: 2026-12-28
 - Abrir o Derbent: https://bgp.akcin.net/
 - Ler mais: https://mehmet.akcin.net/pt/blog/derbent-check-up-bgp/
 - Código-fonte: https://github.com/mhmtkcn/derbent
@@ -83,7 +83,7 @@ Status pós-quântico: Jogo de lógica. Jogue no navegador sem instalar nada nem
 https://mehmet.akcin.net/pt/tools/ferman/
 Servidor autoritativo para zonas assinadas com DNSSEC. A ferramenta opcional de rotação verifica assinaturas, registros DS da zona superior e prazos antes da publicação.
 Status pós-quântico: Pronto para a era pós-quântica. O servidor usa segredos compartilhados para TSIG. A segurança do DNSSEC depende do assinante da zona e dos algoritmos usados. A ferramenta em Python verifica assinaturas com chaves públicas.
-Última atualização: 2026-12-17
+Última atualização: 2026-12-28
 - Código-fonte: https://github.com/mhmtkcn/ferman-dns
 Instalação: brew install mhmtkcn/tap/ferman
 - Para que serve o Ferman? — Servir zonas DNS das quais você é autoritativo. Lê arquivos de zona padrão, responde por UDP e TCP, serve zonas assinadas em outro lugar com DNSSEC e nunca faz recursão. Não é um resolvedor para navegação geral.
@@ -95,7 +95,7 @@ Instalação: brew install mhmtkcn/tap/ferman
 https://mehmet.akcin.net/pt/tools/peyk/
 Um resolvedor recursivo. Começa nos servidores raiz, segue as delegações por conta própria, valida DNSSEC e responde só aos clientes que você autorizar.
 Status pós-quântico: Pronto para a era pós-quântica. DNS sobre TLS e DNS sobre HTTPS usam X25519 + ML-KEM-768. Ainda não: o DNS comum na porta 53 e as assinaturas DNSSEC de hoje.
-Última atualização: 2026-12-18
+Última atualização: 2026-12-28
 - Código-fonte: https://github.com/mhmtkcn/peyk-dns
 Instalação: brew install mhmtkcn/tap/peyk
 - Para que serve o Peyk? — Responder consultas DNS para os seus próprios clientes. Começa nos servidores raiz, segue as delegações, valida DNSSEC e guarda o que aprende, mas não guarda zonas próprias nem encaminha a ninguém. Para um resolvedor com blocklists ou zonas locais, use Unbound ou Knot Resolver.
@@ -107,7 +107,7 @@ Instalação: brew install mhmtkcn/tap/peyk
 https://mehmet.akcin.net/pt/tools/zamantp/
 Um servidor NTP. Entrega a hora da máquina e avisa os clientes com honestidade quando não dá para confiar nela.
 Status pós-quântico: Pronto para a era pós-quântica. As chaves do Network Time Security vêm de X25519 + ML-KEM-768. Ainda não: clientes que usam NTP comum em vez de NTS.
-Última atualização: 2026-12-17
+Última atualização: 2026-12-28
 - Código-fonte: https://github.com/mhmtkcn/zamantp
 Instalação: brew install mhmtkcn/tap/zamantp
 - Para que serve o Zamantp? — Servir tempo a clientes NTP a partir do relógio do seu host (RFC 5905, versões 1 a 4). Ele não define nem controla o relógio do sistema, então use com chrony ou ntpd para disciplina. Não substitui pools NTP públicos na internet aberta.
@@ -118,8 +118,9 @@ Instalação: brew install mhmtkcn/tap/zamantp
 
 https://mehmet.akcin.net/pt/tools/sancak/
 Um BGP speaker que só anuncia. Anuncia os seus prefixos anycast enquanto o serviço por trás passa no health check, e os retira em segundos quando não passa.
+Um laboratório automatizado agora verifica sessões BGP sobre IPv6 com o BIRD 2, incluindo o próximo salto anunciado, a detecção de falhas por BFD multissalto e a recuperação. O teste é executado em um namespace de rede Linux isolado.
 Status pós-quântico: Pronto para a era pós-quântica. Com TCP-AO, que usa segredos compartilhados. Ainda não: sessões que continuam em TCP-MD5 e as assinaturas RSA dentro do RPKI.
-Última atualização: 2026-12-17
+Última atualização: 2026-12-28
 - Código-fonte: https://github.com/mhmtkcn/sancak
 Instalação: brew install mhmtkcn/tap/sancak
 - Para que serve o Sancak? — Anunciar prefixos de serviços anycast via BGP para que o tráfego flua para seus sites. Cada prefixo é anunciado somente enquanto sua verificação de saúde passa, e quando um serviço falha a rota é retirada em segundos, primeiro com a comunidade de shutdown gracioso.
@@ -131,7 +132,7 @@ Instalação: brew install mhmtkcn/tap/sancak
 https://mehmet.akcin.net/pt/tools/kalkan/
 Uma ferramenta cuidadosa de hardening para servidores Linux e BSD. Ela verifica as configurações de SSH e do firewall, monta um plano e não muda nada até você aprovar pelo console, com backup e rollback em uma linha. Comece com kalkan audit: só lê, não muda nada. A versão 0.1 é experimental, então teste primeiro numa máquina de testes.
 Status pós-quântico: Sem criptografia própria. O Kalkan não faz criptografia nem abre conexões de rede. Ainda não: ele não verifica se o seu servidor SSH oferece troca de chaves pós-quântica. Essa é a próxima verificação.
-Última atualização: 2026-12-17
+Última atualização: 2026-12-28
 - Ler mais: https://mehmet.akcin.net/pt/blog/kalkan-hardening-de-servidores/
 - Código-fonte: https://github.com/mhmtkcn/kalkan
 - É seguro rodar o Kalkan no meu servidor? — Comece em somente leitura. Os comandos audit e plan produzem um plano JSON e não mudam nada; o assistente pergunta antes de mexer em suposições de autenticação. Aplique mudanças só após revisar o plano, e teste primeiro numa cópia descartável.
@@ -143,7 +144,7 @@ Status pós-quântico: Sem criptografia própria. O Kalkan não faz criptografia
 https://mehmet.akcin.net/pt/tools/hekim/
 Um aplicador de patches de segurança para Linux. Duas vezes por dia ele lê os feeds de CVEs críticas e instala as atualizações de segurança da sua distribuição. Se você preferir decidir, ele não instala nada e só avisa o que está pendente. Nos dois casos, o aviso chega por mensagem no login, e-mail e trap SNMP. Experimente com hekim scan: não precisa de root e não muda nada.
 Status pós-quântico: Pronto para a era pós-quântica. Os feeds e o e-mail só aceitam TLS com X25519 + ML-KEM-768, e os traps SNMP saem por SNMPv3 com SHA-512 e AES-256. Ainda não: as assinaturas dos certificados e as dos pacotes da sua distribuição.
-Última atualização: 2026-12-17
+Última atualização: 2026-12-28
 - Exploradas nesta semana: https://mhmtkcn.github.io/hekim/exploited/
 - Código-fonte: https://github.com/mhmtkcn/hekim
 - O Hekim muda meu servidor ao instalar? — Não. Por padrão ele não muda nada: lê os feeds de CVE críticos e relata o que encontra. Os pacotes instalam em modo somente-notificação. Patching, reboots e mitigação automáticos ficam desligados até você ligá-los.
@@ -155,7 +156,7 @@ Status pós-quântico: Pronto para a era pós-quântica. Os feeds e o e-mail só
 https://mehmet.akcin.net/pt/tools/nabiz/
 Vigia independente para Linux com previsão de disco e inodes, verificações opcionais de hardware, heartbeat externo e limpeza restrita. Slack, JSON, e-mail e SNMPv3 na versão 0.3; filas independentes e Teams no ramo 0.4. Experimente nabiz check: somente leitura, sem enviar alertas. Software experimental.
 Status pós-quântico: Pronto para a era pós-quântica. HTTPS e SMTP com TLS implícito oferecem ML-KEM híbrido sobre TLS 1.3; o modo estrito recusa a troca clássica. O modo preferido pode voltar ao TLS clássico com aviso. As assinaturas de certificados são avaliadas separadamente; SNMPv3 clássico exige autorização explícita e é recusado no modo estrito.
-Última atualização: 2026-12-13
+Última atualização: 2026-12-28
 - Ler mais: https://mehmet.akcin.net/pt/blog/nabiz-vigia-de-saude-linux/
 - Código-fonte: https://github.com/mhmtkcn/nabiz
 - O que o Nabız observa? — CPU, memória, swap, disco e inodes em caminhos que você configura, largura de banda RX e TX por interface, estado de interfaces e unidades systemd selecionadas. Uma medição falha é reportada como falha crítica, não como saudável.
