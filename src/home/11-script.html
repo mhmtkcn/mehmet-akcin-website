@@ -11,7 +11,7 @@
     var c = curTheme();
     tlabel.textContent = c === 'dark' ? 'Day' : 'Night';
     themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#070c1b' : '#eef2f9'); });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#262521' : '#F5F0E7'); });
   }
   themeBtn.addEventListener('click', function () {
     var next = curTheme() === 'dark' ? 'light' : 'dark';

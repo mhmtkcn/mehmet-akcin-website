@@ -2,7 +2,7 @@
 <html lang="tr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-IYMC+emzAG5ScHAMjne8SR+CfBKLBpIIyInNz0JlobE=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4sfrtMFj7owyWOWB7vep5atbu3wHCIXqAnUoafljmXk=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -42,8 +42,8 @@
 <link rel="me" href="https://github.com/mhmtkcn">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F0E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262521" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
@@ -393,7 +393,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.d1640a46e5.css">
+<link rel="stylesheet" href="/assets/site.088c9af4d1.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -629,6 +629,23 @@
     .founder .why { padding:0 }
     .invitation { grid-template-columns:1fr; gap:22px }
     .invite-links { padding:0; border:0 }
+  }
+
+  /* Editorial front page: large type and an understated portrait frame. */
+  .hero { padding-top: clamp(32px, 5vw, 65px); }
+  .hello .name { font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
+  .headline { font-size: clamp(39px, 5.25vw, 70px); font-weight: 700; line-height: 1.015; letter-spacing: -.055em; text-wrap: pretty; max-width: 17ch; }
+  .headline::before { content: ""; display: block; width: 46px; height: 4px; background: var(--urgent); margin: 3px 0 19px; }
+  .portrait { border: 1px solid var(--paper-rule); padding: 8px; background: var(--panel); box-shadow: 6px 6px 0 var(--signal); }
+  .portrait img { border-radius: 0; border: 0; box-shadow: none; }
+  .hero-check .row, .try form, .try input, .try button, .routebox, .inreview { border-radius: 5px; }
+  .hero-check .row { border-left: 3px solid var(--signal); }
+  .hero-check label { font-weight: 700; }
+  .invitation { border-top-color: var(--paper-rule); }
+  @media (max-width: 560px) {
+    .headline { font-size: clamp(35px, 9.6vw, 49px); }
+    .portrait { padding: 4px; box-shadow: 3px 3px 0 var(--signal); }
+    .headline::before { margin-bottom: 13px; }
   }
 </style>
 
@@ -968,7 +985,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/topics/">Teknik konular</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span><span class="buildinfo">güncellendi <time datetime="2026-12-30T20:15+00:00">2026-12-30 20:15 UTC</time> · v1.236</span>
+    <span><a href="/tr/blog/">Blog</a> · <a href="/tr/tools/">Araçlar</a> · <a href="/tr/topics/">Teknik konular</a> · <a href="/tr/speaker/">Konuşmaya davet edin</a> · <a href="/tr/feed.xml">RSS</a></span><span class="buildinfo">güncellendi <time datetime="2026-12-31T08:09+00:00">2026-12-31 08:09 UTC</time> · v1.2</span>
   </div>
 </footer>
 
@@ -993,7 +1010,7 @@
     var c = curTheme();
     tlabel.textContent = c === 'dark' ? 'Gündüz' : 'Gece';
     themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#070c1b' : '#eef2f9'); });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#262521' : '#F5F0E7'); });
   }
   themeBtn.addEventListener('click', function () {
     var next = curTheme() === 'dark' ? 'light' : 'dark';
