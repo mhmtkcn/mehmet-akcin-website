@@ -50,10 +50,6 @@
       "opened": "2026-12-13"
     },
     {
-      "url": "https://github.com/librenms/librenms/pull/21727",
-      "opened": "2026-12-13"
-    },
-    {
       "url": "https://github.com/librenms/librenms/pull/21853",
       "opened": "2026-12-26"
     },
@@ -190,6 +186,12 @@
       "opened": "2026-12-13",
       "title": "Discover memory usage on Huawei YunShan devices",
       "merged": "2026-12-14"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21727",
+      "opened": "2026-12-13",
+      "title": "Use the saved allowance for previous-period bills",
+      "merged": "2026-12-31"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21728",

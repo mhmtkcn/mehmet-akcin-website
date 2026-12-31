@@ -252,12 +252,13 @@ Only pull requests already merged by upstream maintainers are listed here. See h
 - [hyperglass-community/hyperglass #829](https://github.com/hyperglass-community/hyperglass/pull/829): fix(rpki): expire external validation results per prefix and origin
 - [hyperglass-community/hyperglass #830](https://github.com/hyperglass-community/hyperglass/pull/830): feat(api): make query cache renewal on hit configurable
 - [hyperglass-community/hyperglass #831](https://github.com/hyperglass-community/hyperglass/pull/831): fix(traceroute): separate standard responders and count every probe
+- [librenms/librenms #21727](https://github.com/librenms/librenms/pull/21727): Use the saved allowance for previous-period bills
 - [librenms/librenms #21852](https://github.com/librenms/librenms/pull/21852): Add an index for port MAC address lookups
 - [m3047/shodohflo #18](https://github.com/m3047/shodohflo/pull/18): Preserve NXDOMAIN events and scope DNS correlation to each client
 
-Fixes I sent to other people’s projects, merged by their maintainers: 26 pull requests across 7 projects. Updated daily from public GitHub records, last on Dec 31, 2026.
+Fixes I sent to other people’s projects, merged by their maintainers: 27 pull requests across 7 projects. Updated daily from public GitHub records, last on Dec 31, 2026.
 
-23 more pull requests are waiting for review in 17 repositories, drafts included. They count only once a maintainer merges them.
+22 more pull requests are waiting for review in 17 repositories, drafts included. They count only once a maintainer merges them.
 
 Open proposals (not accepted fixes): https://github.com/search?q=is%3Apr+is%3Aopen+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&type=pullrequests
 
