@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-31",
+  "updated": "2026-12-31",
+  "langs": {
+    "en": {
+      "slug": "post-quantum-cryptography-2027-nist-deadlines",
+      "title": "The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.",
+      "seo_title": "Post-Quantum Cryptography: New NIST Deadlines for 2027",
+      "subtitle": "New NIST deadlines, what they mean for networks and a practical 30-day migration plan.",
+      "description": "New NIST deadlines, what they mean for networks and a practical 30-day migration plan.",
+      "keywords": [
+        "NIST",
+        "NSA",
+        "PQC",
+        "ML-KEM",
+        "ML-DSA",
+        "TLS 1.3",
+        "2027",
+        "PQ Ready"
+      ],
+      "card": "The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027."
+    },
+    "es": {
+      "slug": "criptografia-poscuantica-2027-nuevos-plazos-nist",
+      "title": "La fecha límite poscuántica se adelantó. Esto es lo que internet debe hacer en 2027.",
+      "seo_title": "Criptografía poscuántica: nuevos plazos NIST para 2027",
+      "subtitle": "Los nuevos plazos del NIST, su impacto en redes y un plan práctico de 30 días.",
+      "description": "Los nuevos plazos del NIST, su impacto en redes y un plan práctico de 30 días.",
+      "keywords": [
+        "NIST",
+        "NSA",
+        "PQC",
+        "ML-KEM",
+        "ML-DSA",
+        "TLS 1.3",
+        "2027",
+        "PQ Ready"
+      ],
+      "card": "La fecha límite poscuántica se adelantó. Esto es lo que internet debe hacer en 2027."
+    },
+    "pt": {
+      "slug": "criptografia-pos-quantica-2027-novos-prazos-nist",
+      "title": "O prazo da criptografia pós-quântica foi antecipado. O que a internet precisa fazer em 2027.",
+      "seo_title": "Criptografia pós-quântica: novos prazos NIST para 2027",
+      "subtitle": "Os novos prazos do NIST, o impacto nas redes e um plano prático de 30 dias.",
+      "description": "Os novos prazos do NIST, o impacto nas redes e um plano prático de 30 dias.",
+      "keywords": [
+        "NIST",
+        "NSA",
+        "PQC",
+        "ML-KEM",
+        "ML-DSA",
+        "TLS 1.3",
+        "2027",
+        "PQ Ready"
+      ],
+      "card": "O prazo da criptografia pós-quântica foi antecipado. O que a internet precisa fazer em 2027."
+    },
+    "tr": {
+      "slug": "kuantum-sonrasi-kriptografi-2027-nist-takvimi",
+      "title": "Kuantum sonrası kriptografi takvimi öne çekildi. İnternet 2027'de ne yapmalı?",
+      "seo_title": "Kuantum sonrası kriptografi: 2027 için yeni NIST takvimi",
+      "subtitle": "NIST'in yeni takvimi, ağlara etkisi ve uygulanabilir 30 günlük geçiş planı.",
+      "description": "NIST'in yeni takvimi, ağlara etkisi ve uygulanabilir 30 günlük geçiş planı.",
+      "keywords": [
+        "NIST",
+        "NSA",
+        "PQC",
+        "ML-KEM",
+        "ML-DSA",
+        "TLS 1.3",
+        "2027",
+        "PQ Ready"
+      ],
+      "card": "Kuantum sonrası kriptografi takvimi öne çekildi. İnternet 2027'de ne yapmalı?"
+    }
+  },
+  "sources": [
+    [
+      "NSA · USG follow-up joint statement · 30 December 2026",
+      "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/"
+    ],
+    [
+      "NIST · Accelerating cryptographic algorithm transition timelines",
+      "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+    ],
+    [
+      "NIST · Cryptographic algorithm transition schedule",
+      "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+    ],
+    [
+      "NIST · PQC standards",
+      "https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved"
+    ],
+    [
+      "PQ Ready · Open source",
+      "https://github.com/mhmtkcn/pq"
+    ]
+  ]
+}

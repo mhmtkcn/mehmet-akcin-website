@@ -318,6 +318,8 @@ Headlines as published. Type in brackets; sponsored pieces are marked.
 
 ## Articles
 
+- [The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.](https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/) (2026-12-31; Markdown: https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/index.md): New NIST deadlines, what they mean for networks and a practical 30-day migration plan.
+  Türkçe https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/; Español https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/; Português https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/
 - [Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers](https://mehmet.akcin.net/blog/why-ssh-is-port-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/blog/why-ssh-is-port-22/index.md): Why does SSH use port 22? From emails to napkins, discover how SSH, HTTP, BGP and other familiar internet protocols got their port numbers.
   Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/; Español https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
 - [AI Can Write Code. It Cannot Own the Consequences.](https://mehmet.akcin.net/blog/ai-engineering-accountability/) (2026-12-28; Markdown: https://mehmet.akcin.net/blog/ai-engineering-accountability/index.md): What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.

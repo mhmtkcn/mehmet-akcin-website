@@ -194,6 +194,8 @@ Status pós-quântico: Teste fechado. O DeviceHawk está em teste fechado para M
 
 ## Artigos
 
+- [O prazo da criptografia pós-quântica foi antecipado. O que a internet precisa fazer em 2027.](https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/) (2026-12-31; Markdown: https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/index.md): Os novos prazos do NIST, o impacto nas redes e um plano prático de 30 dias.
+  English https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/; Türkçe https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/; Español https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/
 - [Por que o SSH usa a porta 22? As histórias por trás das portas da internet](https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/index.md): Por que o SSH usa a porta 22? Conheça as histórias por trás dos números de porta de SSH, HTTP, BGP e outros protocolos da internet.
   English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/; Español https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/
 - [A IA pode escrever código. Não pode assumir as consequências.](https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/) (2026-12-28; Markdown: https://mehmet.akcin.net/pt/blog/ia-responsabilidade-engenharia/index.md): O que um teste real de interoperabilidade de roteamento me ensinou sobre discernimento de engenharia, evidências e responsabilidade.
