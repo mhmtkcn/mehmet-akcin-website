@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8iSks3ZS+g8CBwzhZBUJDv16weBMOOlKLl9eX2WiIms=' 'sha256-P9WR2hQ+OKZ2TyKm9TO3Y8MKdcPioDMkdwtf0JrZUkc=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk=' 'sha256-ubtjsKJyYON/BS9uTAE4H0HHkbG1H4xPCBr3SmYUQ2s='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-Quantum Cryptography: New NIST Deadlines for 2027</title>
+<meta name="description" content="New NIST deadlines, what they mean for networks and a practical 30-day migration plan.">
+<meta name="author" content="Mehmet Akcin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/">
+<link rel="alternate" hreflang="en" href="https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/">
+<link rel="alternate" hreflang="tr" href="https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/">
+<link rel="alternate" hreflang="es-CO" href="https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/">
+<link rel="alternate" hreflang="es" href="https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/">
+<link rel="alternate" hreflang="pt-BR" href="https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/">
+<link rel="alternate" hreflang="pt" href="https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/">
+<link rel="alternate" hreflang="x-default" href="https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/">
+<link rel="alternate" type="application/rss+xml" title="Mehmet Akcin — Blog" href="https://mehmet.akcin.net/feed.xml">
+<link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mehmet Akcin">
+<meta property="og:title" content="Post-Quantum Cryptography: New NIST Deadlines for 2027 | Mehmet Akcin">
+<meta property="og:description" content="New NIST deadlines, what they mean for networks and a practical 30-day migration plan.">
+<meta property="og:url" content="https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://mehmet.akcin.net/og/2026-12-31-pqc-deadlines-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mhmdatx">
+<meta name="twitter:creator" content="@mhmdatx">
+<meta name="twitter:image" content="https://mehmet.akcin.net/og/2026-12-31-pqc-deadlines-en.png">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:author" content="https://mehmet.akcin.net/">
+<meta property="article:tag" content="NIST">
+<meta property="article:tag" content="NSA">
+<meta property="article:tag" content="PQC">
+<meta property="article:tag" content="ML-KEM">
+<meta property="article:tag" content="ML-DSA">
+<meta property="article:tag" content="TLS 1.3">
+<link rel="alternate" type="text/markdown" title="Markdown" href="https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/index.md">
+<link rel="me" href="https://x.com/mhmdatx">
+<link rel="me" href="https://www.linkedin.com/in/mehmet">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070c1b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/#post",
+      "headline": "The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.",
+      "alternativeHeadline": "Post-Quantum Cryptography: New NIST Deadlines for 2027",
+      "description": "New NIST deadlines, what they mean for networks and a practical 30-day migration plan.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehmet.akcin.net/#person",
+        "name": "Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/",
+        "image": "https://mehmet.akcin.net/mehmet-akcin.jpg",
+        "jobTitle": "Founder & CEO",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "EdgeUno",
+          "url": "https://edgeuno.com/"
+        },
+        "sameAs": [
+          "https://edgeuno.com/our_team/mehmet-akcin/",
+          "https://www.linkedin.com/in/mehmet",
+          "https://x.com/mhmdatx",
+          "https://github.com/mhmtkcn",
+          "https://patents.justia.com/inventor/mehmet-akcin",
+          "https://icannwiki.org/Mehmet_Akcin",
+          "https://www.wikidata.org/wiki/Q142825919"
+        ]
+      },
+      "publisher": {
+        "@id": "https://mehmet.akcin.net/#person"
+      },
+      "mainEntityOfPage": "https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/",
+      "url": "https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/",
+      "image": "https://mehmet.akcin.net/og/2026-12-31-pqc-deadlines-en.png",
+      "keywords": "NIST, NSA, PQC, ML-KEM, ML-DSA, TLS 1.3, 2027, PQ Ready",
+      "wordCount": 944,
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://mehmet.akcin.net/blog/#blog",
+        "name": "DNS, Networks and AI | Mehmet Akcin",
+        "url": "https://mehmet.akcin.net/blog/"
+      },
+      "workTranslation": [
+        {
+          "@id": "https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/#post"
+        },
+        {
+          "@id": "https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/#post"
+        },
+        {
+          "@id": "https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/#post"
+        }
+      ],
+      "citation": [
+        "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/",
+        "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+        "https://csrc.nist.gov/projects/crypto-transitions/timelines",
+        "https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved",
+        "https://github.com/mhmtkcn/pq"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Mehmet Akcin",
+          "item": "https://mehmet.akcin.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mehmet.akcin.net/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.",
+          "item": "https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/site.d1640a46e5.css">
+<style>
+  .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
+  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
+  .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
+  .prose { font-size: 18px; line-height: 1.75; max-width: 72ch; }
+  .prose h2 { font-family: var(--display); font-size: 27px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
+  .prose p { margin: 0 0 18px; }
+  .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
+  .prose li::marker { color: var(--signal); font-weight: 600; }
+  .prose b { font-weight: 600; } .prose i { color: var(--muted); }
+  .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
+  .prose > h2:first-child { margin-top: 0; }
+  .prose code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
+  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
+  .prose pre code { background: none; padding: 0; font-size: 14.5px; }
+  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
+  .toc { position: sticky; top: 84px; font-size: 14px; }
+  .toc .k { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
+  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
+  .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .sharebar a:hover, .sharebar button:hover { border-color: var(--signal); text-decoration: none; }
+  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .alsoin a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
+  .alsoin a:hover { border-color: var(--signal); text-decoration: none; }
+  .srcs { margin-top: 40px; font-size: 14px; } .srcs h2 { font-size: 20px; margin: 0 0 10px; }
+  .srcs ol { padding-left: 20px; color: var(--muted); } .srcs li { margin: 0 0 6px; }
+  .cta-end { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .blog-list { display: grid; gap: 14px; margin-top: 26px; }
+  .blog-list .post-card { flex-direction: column; }
+  .blog-empty { margin-top: 26px; color: var(--muted); }
+  .rsslink { font-family: var(--mono); font-size: 12.5px; }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
+
+  body:has(article.post) { background-image: radial-gradient(900px 420px at 10% -8%, var(--signal-soft), transparent 70%), radial-gradient(700px 380px at 95% 0%, color-mix(in srgb, var(--signal-2) 10%, transparent), transparent 70%); background-size: auto; background-repeat: no-repeat; }
+  .post .crumbs { margin-top: 30px; }
+  .post .post-head h1 { font-family: var(--body); font-weight: 750; letter-spacing: -1.6px; font-size: clamp(32px, 5.2vw, 54px); line-height: 1.06; max-width: 22ch; }
+  .post .post-head h1 .grad { background: linear-gradient(90deg, var(--signal), var(--signal-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
+  .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+  .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
+  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
+  .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
+  .post .pbtn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; box-shadow: 0 8px 20px -10px var(--signal); }
+  .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
+  .post .prose > h2:first-child + ul { border-radius: 18px; border-color: var(--line); background: linear-gradient(180deg, var(--signal-soft), transparent 140px), var(--panel); box-shadow: 0 1px 2px rgba(15,27,43,.05), 0 8px 24px -12px rgba(15,27,43,.18); }
+  .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 12px; }
+  .post .cta-end { background: linear-gradient(135deg, var(--signal-soft), transparent), var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; justify-content: space-between; }
+  .post .cta-end .btn.primary { background: linear-gradient(135deg, var(--signal), var(--signal-2)); border-color: transparent; color: #fff; }
+  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
+  .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
+
+.photo{margin:28px 0 32px}
+.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
+.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-group{margin:0 0 18px}
+.visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
+.visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
+.visual-row .bar-name{overflow-wrap:anywhere}
+.visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
+.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track.alt span{background:var(--ready)}
+.visual-choice{border-top:1px solid var(--line);padding:10px 0}
+.visual-choice .visual-group{margin:12px 0}
+.visual-note{font-size:13px;color:var(--muted);margin:12px 0 0!important}
+</style>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="vh">Mehmet Akcin</span></a>
+    <button type="button" id="menu-toggle" aria-controls="section-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="section-links" class="nav" aria-label="Main">
+      <a href="/tools/">Tools</a>
+      <details class="submenu"><summary>Blog</summary><div><a href="/blog/">Articles</a><a href="/topics/">Technical topics</a><a href="/behind-the-internet/">Behind the Internet</a><a href="/research/">Research</a></div></details>
+      <details class="submenu"><summary>Speaking &amp; Teaching</summary><div><a href="/teaching/">Teaching</a><a href="/speaker/">Speaker kit</a><a href="/talks/">Talks &amp; interviews</a><a href="/press/">Press</a></div></details>
+      <details class="submenu"><summary>About</summary><div><a href="/#about">Biography</a><a href="/#path">Career</a><a href="/#work">Work at EdgeUno</a><a href="/story/">Why I built EdgeUno</a><a href="/patents/">Patents</a><a href="/impact/">Open source impact</a><a href="/#contributions">Contributions</a></div></details>
+      <a class="navcta" href="https://mehmet.edgeuno.com">Book time</a>
+    </nav>
+    <script>
+(function () {
+  const btn = document.getElementById('menu-toggle');
+  const nav = document.getElementById('section-links');
+  const mobile = matchMedia('(max-width: 1120px)');
+  function close(except) {
+    nav.querySelectorAll('details[open]').forEach(d => { if (d !== except) d.open = false; });
+    if (!except) btn.setAttribute('aria-expanded', 'false');
+  }
+  function layout() {
+    close();
+    btn.hidden = !mobile.matches;
+    nav.classList.toggle('compact', mobile.matches);
+  }
+  layout();
+  mobile.addEventListener('change', layout);
+  btn.addEventListener('click', () => {
+    if (btn.getAttribute('aria-expanded') === 'true') close();
+    else btn.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', e => {
+    if (btn.contains(e.target)) return;
+    if (!nav.contains(e.target) || e.target.closest('a')) close();
+    else if (e.target.closest('summary')) close(e.target.closest('details'));
+  });
+  document.addEventListener('focusin', e => {
+    if (!nav.contains(e.target) && e.target !== btn) close();
+    else if (nav.contains(e.target)) {
+      nav.querySelectorAll('details[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const open = nav.querySelector('details[open]');
+    if (open) {
+      open.open = false;
+      open.querySelector('summary').focus();
+    } else if (btn.getAttribute('aria-expanded') === 'true') {
+      close();
+      btn.focus();
+    }
+  });
+})();
+</script>
+    <details class="lang"><summary><span class="vh">Choose language: </span><span class="fl" aria-hidden="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span><span class="lcode">EN</span></summary><ul><li><a href="/blog/post-quantum-cryptography-2027-nist-deadlines/" hreflang="en" lang="en" data-l="en" aria-current="page"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.000" width="30" height="1.538" fill="#b22234"/><rect y="3.077" width="30" height="1.538" fill="#b22234"/><rect y="6.154" width="30" height="1.538" fill="#b22234"/><rect y="9.231" width="30" height="1.538" fill="#b22234"/><rect y="12.308" width="30" height="1.538" fill="#b22234"/><rect y="15.385" width="30" height="1.538" fill="#b22234"/><rect y="18.462" width="30" height="1.538" fill="#b22234"/><rect width="12" height="10.77" fill="#3c3b6e"/></svg></span>English<small>EN</small></a></li><li><a href="/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe<small>TR</small></a></li><li><a href="/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español<small>ES</small></a></li><li><a href="/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português<small>PT</small></a></li></ul></details>
+    <button class="theme" id="theme" type="button" title="Switch between day and night mode">
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      <span class="tlabel">Night</span><span class="vh"> (Switch between day and night mode)</span>
+    </button>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <article class="post">
+    <div class="crumbs"><a href="/">mehmet.akcin.net</a> / <a href="/blog/">blog</a></div>
+    <header class="post-head">
+      <h1>The Post-Quantum Deadline Just Moved. <span class="grad">Here Is What the Internet Needs to Do in 2027.</span></h1>
+      <p class="dek">New NIST deadlines, what they mean for networks and a practical 30-day migration plan.</p>
+      <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="/"><b>Mehmet Akcin</b></a><br>
+        <time datetime="2026-12-31">December 31, 2026</time> · 4 min read</span></div>
+    </header>
+    <div class="ptools">
+      <span class="label">Share:</span>
+      <button class="pbtn primary" type="button" data-pact="link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Copy link</button>
+      <button class="pbtn" type="button" data-pact="summary"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy summary</button>
+      <a class="pbtn" href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/&text=The%20Post-Quantum%20Deadline%20Just%20Moved.%20Here%20Is%20What%20the%20Internet%20Needs%20to%20Do%20in%202027." rel="noopener">X ↗</a>
+      <a class="pbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="post-wrap">
+      <div class="prose">
+<p>Yesterday, five US government agencies changed the conversation about internet security. The date we had been planning around moved forward. More importantly, the warning is not just about waiting for a quantum computer.</p><figure class="post-visual"><figcaption>NIST transition dates, revised December 30</figcaption><div class="visual-steps"><details class="visual-step" open><summary>Now</summary><p>Mitigate DSA, deprecated DH and pairing-based cryptography; migrate smaller curves.</p></details><details class="visual-step" open><summary>2028</summary><p>New standalone protection with affected smaller curves disallowed.</p></details><details class="visual-step" open><summary>2029</summary><p>Other covered classical public-key algorithms deprecated.</p></details><details class="visual-step" open><summary>2033</summary><p>General disallowance of covered classical algorithms planned.</p></details></div></figure>
+<p>On December 30, 2026, ODNI, ONCD, NSA, CISA and NIST issued a <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/">joint follow-up statement</a> identifying specific traditional public-key algorithms that should be replaced faster. NIST published a <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">revised transition schedule</a> the same day. These are official developments worth reading, especially if you operate networks, cloud platforms, financial services or critical infrastructure.</p>
+<h2 id="what-exactly-changed">What exactly changed?</h2>
+<p>The government says mathematical results from advanced US AI laboratories have revealed risks to some conventional public-key cryptography. The statement does not publish the underlying cryptanalytic results or demonstrate that anyone can decrypt every HTTPS connection today. We should distinguish what is documented from what is speculation.</p>
+<ul><li><strong>Immediately:</strong> mitigate DSA, deprecated Diffie–Hellman groups (including IKE 22, 23 and 24), and pairing-based cryptography. Smaller elliptic curves such as P-256 and Ed25519 are now deprecated under NIST guidance.</li><li><strong>January 1, 2028:</strong> new standalone protection using the affected smaller curves is disallowed under NIST's schedule. Limited legacy verification and key recomputation remain possible.</li><li><strong>January 1, 2029:</strong> other covered classical public-key algorithms, including RSA and P-384/P-521, become deprecated.</li><li><strong>January 1, 2033:</strong> general disallowance of covered quantum-vulnerable public-key algorithms is planned.</li></ul>
+<p>These dates supersede the earlier NIST IR 8547 schedule; they are not universal legal deadlines for every business, nor predictions of when a quantum computer will break encryption. Approved composite key establishment with ML-KEM may include a classical component under the specified NIST conditions. Do not mistake such a hybrid for standalone classical key exchange.</p>
+<h2 id="what-does-that-mean-for-my-browser-email-and-data">What does that mean for my browser, email and data?</h2>
+<p>Picture two people establishing a private conversation. First they need a secret for encrypting their messages. Then they need proof that the person on the other end is who they claim to be. Those are different cryptographic jobs: key establishment and authentication. Your HTTPS connection can use post-quantum key establishment while the certificate authenticating the website still uses RSA or elliptic-curve signatures.</p>
+<p>Traditional public-key algorithms are vulnerable to sufficiently powerful quantum cryptanalysis. Another concern is that encrypted traffic captured today might be retained and deciphered later. That matters for medical records, government documents, financial information and intellectual property that must remain confidential for years. It does not mean the current announcement proves such decryption is happening. Nor does it mean that AES encryption has suddenly become obsolete: NIST still lists AES as acceptable.</p>
+<h2 id="what-can-replace-the-algorithms">What can replace the algorithms?</h2>
+<p>NIST standardized ML-KEM (FIPS 203) for establishing keys, and ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures. A practical first step for many HTTPS services is a compatible TLS 1.3 hybrid such as X25519MLKEM768. The goal is to use standardized, maintained implementations, not to invent our own cryptography. Moving temporarily to a still-approved classical algorithm may reduce immediate risk but is not a permanent post-quantum solution.</p>
+<h2 id="why-network-operators-should-care">Why network operators should care</h2>
+<p>This is a migration of trust, not a wholesale replacement of the internet. The packet forwarding infrastructure is not necessarily the problem. Look at management-plane SSH, VPN key establishment, HTTPS APIs, internal PKI, mail gateways, DNSSEC, routing-security signatures and signed firmware or software updates. For a carrier, distinguish customer-managed encrypted sessions from services the carrier terminates or authenticates.</p>
+<p>Some of these ecosystems cannot migrate independently of their peers, hardware suppliers, certificate authorities or protocol standards. An abrupt blanket change could break connectivity. Test real clients, monitor failed handshakes, compare CPU and latency, and keep a rollback plan. Don't buy quantum-branded hardware before establishing what the software and protocols already support.</p>
+<h2 id="a-30-day-plan-that-does-not-require-a-quantum-laboratory">A 30-day plan that does not require a quantum laboratory</h2>
+<ol><li><strong>Inventory:</strong> list services, libraries, certificates, signing keys, algorithms, key lengths, owners and dependencies, including internal assets. Record how long data must remain confidential.</li><li><strong>Prioritize:</strong> identify immediate-mitigation algorithms first; next identify deprecated smaller curves, exposed trust anchors, sensitive data and internet-facing systems. Validate observations against actual configuration.</li><li><strong>Ask suppliers:</strong> request a version-specific roadmap for standardized PQC, certificate support, hardware compatibility and upgrade costs. A marketing label is not a technical answer.</li><li><strong>Pilot:</strong> test hybrid key exchange where interoperable; assess certificate and signature migration independently. Include legacy clients, mobile devices, mail delivery and rollback.</li><li><strong>Measure:</strong> assign an accountable owner and target date for each finding. Repeat observations and track changes, including what you could not test.</li></ol>
+<h2 id="a-free-place-to-start-pq-ready">A free place to start: PQ Ready</h2>
+<p>I built <a href="https://pq.akcin.net">PQ Ready</a> as an open-source way to make this conversation measurable. Enter a domain and it checks observable public website, DNS and mail behavior, with optional checks for additional services. It shows the key exchange negotiated in a sample, certificate observations, suggested actions and a cryptographic bill of materials. You can also inspect the <a href="https://github.com/mhmtkcn/pq">source code</a>.</p>
+<p>The revised schedule is the basis for the next update to the tool's deadlines and algorithm warnings. A readiness grade is not a certification: it cannot see internal VPN settings, every load-balanced backend, all possible client negotiations or your entire trust infrastructure. An unsuccessful test may mean the scanner lacks evidence, not necessarily that the target is insecure.</p>
+<h2 id="the-message-for-2027">The message for 2027</h2>
+<p>If you run an internet business, make cryptographic agility a product and procurement requirement. Ask whether you can change algorithms without replacing hardware, breaking customer applications or spending years on a redesign. If you manage a business, ask for evidence and ownership, not a presentation about quantum computing.</p>
+<p>My recommendation is simple: inventory now, mitigate the most urgent risks, pilot interoperable standards, then expand in stages. The internet has changed its foundations before. The safest way through this transition is not panic, but disciplined engineering.</p>
+<p><strong>Start with your own domain:</strong> <a href="https://pq.akcin.net">pq.akcin.net</a>.</p>
+        <section class="srcs"><h2 id="sources">Sources</h2><ol><li><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/" rel="noopener">NSA · USG follow-up joint statement · 30 December 2026</a></li><li><a href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition" rel="noopener">NIST · Accelerating cryptographic algorithm transition timelines</a></li><li><a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" rel="noopener">NIST · Cryptographic algorithm transition schedule</a></li><li><a href="https://csrc.nist.gov/News/2024/postquantum-cryptography-fips-approved" rel="noopener">NIST · PQC standards</a></li><li><a href="https://github.com/mhmtkcn/pq" rel="noopener">PQ Ready · Open source</a></li></ol></section>
+        <nav aria-label="Related articles" class="srcs"><h2>Related articles</h2><ul><li><a href="/blog/nsa-post-quantum-cryptography-immediate-actions/">The NSA Says Move to Post-Quantum Cryptography Now. Here Is What to Do First.</a></li><li><a href="/blog/kalkan-server-hardening/">Kalkan, and the Toolbox I’ve Kept for Years</a></li></ul></nav>
+        <div class="alsoin"><span>Also available in:</span><a href="/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/" hreflang="tr" lang="tr" data-l="tr"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.2" cy="10" r="5" fill="#fff"/><circle cx="12.45" cy="10" r="4" fill="#e30a17"/><polygon points="15.05,10.00 16.63,10.56 16.67,12.23 17.69,10.90 19.30,11.38 18.35,10.00 19.30,8.62 17.69,9.10 16.67,7.77 16.63,9.44" fill="#fff"/></svg></span>Türkçe</a><a href="/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/" hreflang="es-CO" lang="es-CO" data-l="es"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="10" fill="#fcd116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#ce1126"/></svg></span>Español</a><a href="/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/" hreflang="pt-BR" lang="pt-BR" data-l="pt"><span class="fl"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#009c3b"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/><path d="M11 9.3c2.6-.6 5.6-.2 8 1" stroke="#fff" stroke-width=".7" fill="none"/></svg></span>Português</a></div>
+        <div class="cta-end"><a class="btn primary" href="/blog/">More articles →</a>
+          <div class="sharebar"><a href="https://x.com/intent/post?url=https%3A//mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/&text=The%20Post-Quantum%20Deadline%20Just%20Moved.%20Here%20Is%20What%20the%20Internet%20Needs%20to%20Do%20in%202027." rel="noopener">X ↗</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A//mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/" rel="noopener">LinkedIn ↗</a><button type="button" id="copylink">Copy link</button></div>
+        </div>
+      </div>
+      <aside class="toc" aria-label="On this page"><div class="k">On this page</div><ol><li><a href="#what-exactly-changed">What exactly changed?</a></li><li><a href="#what-does-that-mean-for-my-browser-email-and-data">What does that mean for my browser, email and data?</a></li><li><a href="#what-can-replace-the-algorithms">What can replace the algorithms?</a></li><li><a href="#why-network-operators-should-care">Why network operators should care</a></li><li><a href="#a-30-day-plan-that-does-not-require-a-quantum-laboratory">A 30-day plan that does not require a quantum laboratory</a></li><li><a href="#a-free-place-to-start-pq-ready">A free place to start: PQ Ready</a></li><li><a href="#the-message-for-2027">The message for 2027</a></li></ol></aside>
+    </div>
+  </article>
+  <div class="ptoast" id="ptoast" role="status" aria-live="polite"></div>
+  <script>var PT={link: "Link copied", summary: "Summary copied"};
+(function () {
+  var t = document.getElementById('ptoast');
+  function toast(m) { t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.remove('on'); }, 1600); }
+  function copy(text, msg) {
+    function ok() { toast(msg); }
+    function fb() { var a = document.createElement('textarea'); a.value = text; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fb); else fb();
+  }
+  var url = location.href.split('#')[0], title = document.querySelector('.post-head h1').textContent.trim();
+  document.querySelectorAll('[data-pact]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.getAttribute('data-pact');
+      if (a === 'link') copy(url, PT.link);
+      if (a === 'summary') {
+        var h = document.querySelector('.prose > h2'), ul = h && h.nextElementSibling, lines = [title, ''];
+        if (ul && ul.tagName === 'UL') [].forEach.call(ul.children, function (li) { lines.push('- ' + li.textContent.replace(/\s+/g, ' ').trim()); });
+        lines.push('', url); copy(lines.join('\n'), PT.summary);
+      }
+    });
+  });
+})();
+</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mehmet Akcin</span>
+    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/topics/">Technical topics</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span>
+    <span><a href="/privacy/">Privacy</a></span>
+    <span class="buildinfo">updated <time datetime="2026-12-30T20:15+00:00">2026-12-30 20:15 UTC</time> · v1.236</span>
+  </div>
+</footer>
+<script>var DAY="Day",NIGHT="Night",COPIED="Link copied";
+(function () {
+  var nv = document.querySelector('.bar .nav');
+  function fit() { if (nv) nv.classList.toggle('fits', nv.scrollWidth <= nv.clientWidth + 1); }
+  fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit);
+})();
+(function () {
+  var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
+  function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#08111f' : '#f6f9fe'); }); }
+  if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    var a = e.target.closest && e.target.closest('a[hreflang]'); if (a) { try { localStorage.setItem('langpref', a.getAttribute('data-l') || ''); } catch (err) {} }
+  });
+  var cp = document.getElementById('copylink');
+  if (cp) cp.addEventListener('click', function () { try { navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { cp.textContent = COPIED; }); } catch (e) {} });
+  var prog = document.getElementById('prog');
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight; if (prog) prog.style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+    var on = null; links.forEach(function (a) { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.getBoundingClientRect().top < 140) on = a; });
+    links.forEach(function (a) { a.classList.toggle('on', a === on); });
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script defer src="/assets/analytics.js?v=21193eae84"></script>
+</body>
+</html>

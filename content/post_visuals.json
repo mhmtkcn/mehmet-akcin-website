@@ -1938,5 +1938,99 @@
         ]
       ]
     }
+  },
+  "2026-12-31-pqc-deadlines": {
+    "en": {
+      "type": "steps",
+      "title": "NIST transition dates, revised December 30",
+      "sequence": false,
+      "items": [
+        [
+          "Now",
+          "Mitigate DSA, deprecated DH and pairing-based cryptography; migrate smaller curves."
+        ],
+        [
+          "2028",
+          "New standalone protection with affected smaller curves disallowed."
+        ],
+        [
+          "2029",
+          "Other covered classical public-key algorithms deprecated."
+        ],
+        [
+          "2033",
+          "General disallowance of covered classical algorithms planned."
+        ]
+      ]
+    },
+    "es": {
+      "type": "steps",
+      "title": "Calendario NIST revisado el 30 de diciembre",
+      "sequence": false,
+      "items": [
+        [
+          "Ahora",
+          "Mitigar DSA, DH obsoleto y emparejamientos; migrar curvas menores."
+        ],
+        [
+          "2028",
+          "Nuevo uso independiente de curvas menores no permitido."
+        ],
+        [
+          "2029",
+          "Otros algoritmos clásicos contemplados desaconsejados."
+        ],
+        [
+          "2033",
+          "Prohibición general prevista."
+        ]
+      ]
+    },
+    "pt": {
+      "type": "steps",
+      "title": "Cronograma NIST revisado em 30 de dezembro",
+      "sequence": false,
+      "items": [
+        [
+          "Agora",
+          "Mitigar DSA, DH obsoleto e emparelhamentos; migrar curvas menores."
+        ],
+        [
+          "2028",
+          "Novo uso isolado das curvas menores vedado."
+        ],
+        [
+          "2029",
+          "Outros algoritmos clássicos abrangidos desaconselhados."
+        ],
+        [
+          "2033",
+          "Proibição geral prevista."
+        ]
+      ]
+    },
+    "tr": {
+      "type": "steps",
+      "title": "30 Aralık'ta güncellenen NIST takvimi",
+      "sequence": false,
+      "items": [
+        [
+          "Şimdi",
+          "DSA, eski DH ve eşleme tabanlı kriptografi için önlem; küçük eğrilerden geçiş."
+        ],
+        [
+          "2028",
+          "Küçük eğriler için yeni bağımsız kullanım yasak."
+        ],
+        [
+          "2029",
+          "Kapsamdaki diğer klasik algoritmalar önerilmiyor."
+        ],
+        [
+          "2033",
+          "Genel kullanım yasağı planlanıyor."
+        ]
+      ]
+    }
   }
 }
