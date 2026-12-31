@@ -194,6 +194,8 @@ Estado poscuántico: Prueba privada. DeviceHawk está en pruebas privadas para M
 
 ## Artículos
 
+- [La fecha límite poscuántica se adelantó. Esto es lo que internet debe hacer en 2027.](https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/) (2026-12-31; Markdown: https://mehmet.akcin.net/es/blog/criptografia-poscuantica-2027-nuevos-plazos-nist/index.md): Los nuevos plazos del NIST, su impacto en redes y un plan práctico de 30 días.
+  English https://mehmet.akcin.net/blog/post-quantum-cryptography-2027-nist-deadlines/; Türkçe https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/; Português https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/
 - [¿Por qué SSH usa el puerto 22? Las historias detrás de los puertos de internet](https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/) (2026-12-29; Markdown: https://mehmet.akcin.net/es/blog/por-que-ssh-usa-el-puerto-22/index.md): ¿Por qué SSH usa el puerto 22? Descubre las historias de cómo SSH, HTTP, BGP y otros protocolos de internet recibieron sus puertos.
   English https://mehmet.akcin.net/blog/why-ssh-is-port-22/; Türkçe https://mehmet.akcin.net/tr/blog/ssh-neden-22-port-hikayeleri/; Português https://mehmet.akcin.net/pt/blog/por-que-o-ssh-usa-a-porta-22/
 - [La IA puede escribir código. No puede asumir las consecuencias.](https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/) (2026-12-28; Markdown: https://mehmet.akcin.net/es/blog/ia-responsabilidad-ingenieria/index.md): Lo que una prueba real de interoperabilidad de enrutamiento me enseñó sobre el criterio de ingeniería, la evidencia y la responsabilidad.
