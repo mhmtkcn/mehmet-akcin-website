@@ -192,11 +192,11 @@ CSS = """
 .tools-page {max-width:1100px}
 .tool-page h1 code {font-family:var(--mono);font-size:clamp(34px,5vw,52px);color:var(--ink);background:none;padding:0}
 .tool-page .origin {color:var(--muted);font-size:15px;margin:0 0 18px}
-.tool-page .origin span {font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.tool-page .origin span {font-family:var(--mono);font-size:13px;color:var(--dim)}
 .tool-page .plinks {display:flex;flex-wrap:wrap;gap:10px}
 .tool-page .tsec {margin:34px 0 0;padding:0;border:0}
-.tsec h2 {font-size:20px;margin:0 0 12px}
-.tsec.about p {font-size:17.5px;line-height:1.65;max-width:68ch}
+.tsec h2 {font-size:21px;margin:0 0 12px}
+.tsec.about p {font-size:17px;line-height:1.65;max-width:68ch}
 .pqbox {display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);max-width:68ch}
 .pqbox b {color:var(--ready);font-weight:600}
 .pqbox.na b {color:var(--muted)}
@@ -208,5 +208,5 @@ CSS = """
 .tsec.faq details[open] summary::before {content:"\2212"}
 .tsec.faq details p {margin:0;padding:0 18px 16px;line-height:1.65;max-width:64ch}
 .tools-page .group {margin-top:40px}
-.tools-page .group-h h2 {font-size:24px;margin:0}
+.tools-page .group-h h2 {font-size:28px;margin:0}
 """

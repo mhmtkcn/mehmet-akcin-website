@@ -37,14 +37,14 @@ CSS = """
 .archive .post-head {margin:0 0 26px}
 .archive .post-head a {text-decoration:underline;text-underline-offset:4px}
 .archive form:not([hidden]) {display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-.archive :is(input,select,button) {padding:10px 14px;border-radius:9px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:16px;min-height:44px;max-width:100%}
+.archive :is(input,select,button) {padding:10px 14px;border-radius:var(--r);background:var(--panel);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:16px;min-height:44px;max-width:100%}
 .archive input {flex:1 1 260px;min-width:0}
 .archive button {color:var(--cyan);cursor:pointer}
 .archive .ledger {padding:0;margin:6px 0 40px;list-style:none}
 .ledger li:not([hidden]) {display:grid;grid-template-columns:120px 1fr auto;gap:8px 22px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
 .ledger time,.archive output {font:14px var(--mono);color:var(--muted)}
 .ledger small {display:block;font-size:15px;color:var(--muted);line-height:1.55}
-.ledger strong {font-size:19px;line-height:1.28;display:block;margin-bottom:4px}
+.ledger strong {font-size:21px;line-height:1.28;display:block;margin-bottom:4px}
 .ledger a {font-size:15px;display:inline-block;padding:8px 0}
 .ledger a + a {margin-left:12px}
 .archive #history {scroll-margin-top:82px;border-top:1px solid var(--line);padding-top:18px}

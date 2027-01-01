@@ -199,7 +199,7 @@ UPDATED_WORD = {"en": "updated", "tr": "güncellendi", "es": "actualizado", "pt"
 def build_info(l):
     iso = BUILD_TIME.isoformat(timespec="minutes")
     shown = BUILD_TIME.strftime("%Y-%m-%d %H:%M") + " UTC"
-    return f'<span class="buildinfo">{UPDATED_WORD[l]} <time datetime="{iso}">{shown}</time> · {VERSION}</span>'
+    return f'<span class="buildinfo">{UPDATED_WORD[l]} <time datetime="{iso}">{shown}</time>, {VERSION}</span>'
 
 def foot_langs(paths):
     return '<span class="footlangs">' + "".join(
@@ -212,7 +212,7 @@ def writing_block(l, posts):
     for p in posts[:3]:
         P = p["langs"][l]
         cards.append(f'''        <a class="card post-card" href="{P['path']}">
-          <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)} · {u['minread'].format(n=P['minutes'])}</time>
+          <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}, {u['minread'].format(n=P['minutes'])}</time>
           <h3>{esc(P['title'])}</h3>
           <p>{esc(P['description'])}</p>
           <span class="more">{u['read']}</span>
@@ -222,7 +222,7 @@ def writing_block(l, posts):
       <div class="posts">
 {chr(10).join(cards)}
       </div>
-      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> · {profile.link(LANGS[l]["prefix"], l, "research")} · {profile.link(LANGS[l]["prefix"], l, "behind-the-internet")}</p>
+      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> {profile.link(LANGS[l]["prefix"], l, "research")} {profile.link(LANGS[l]["prefix"], l, "behind-the-internet")}</p>
     </section>
 
 '''
@@ -324,16 +324,16 @@ def extract_style(home_html):
     return home_html[a:home_html.index("</style>", a)]
 
 ARTICLE_CSS = """
-  .crumbs { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 36px 0 18px; }
+  .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
   .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
   .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
-  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+  .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
   .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
   .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
-  .prose { font-size: 18px; line-height: 1.75; max-width: 72ch; }
-  .prose h2 { font-family: var(--display); font-size: 27px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
+  .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
+  .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
   .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
   .prose li::marker { color: var(--signal); font-weight: 600; }
@@ -341,29 +341,29 @@ ARTICLE_CSS = """
   .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--signal) 45%, transparent); }
   .prose > h2:first-child { margin-top: 0; }
   .prose code { font-family: var(--mono); font-size: .88em; background: var(--panel-2); border-radius: 6px; padding: 1px 6px; }
-  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
-  .prose pre code { background: none; padding: 0; font-size: 14.5px; }
-  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
-  .toc { position: sticky; top: 84px; font-size: 14px; }
-  .toc .k { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .prose pre { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; overflow-x: auto; margin: 0 0 20px; line-height: 1.55; }
+  .prose pre code { background: none; padding: 0; font-size: 15px; }
+  .prose > h2:first-child + ul { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px 8px 40px; box-shadow: var(--shadow); }
+  .toc { position: sticky; top: 84px; font-size: 15px; }
+  .toc .k { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
   .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
   .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
-  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  .sharebar a, .sharebar button { font-family: var(--mono); font-size: 13px; padding: 6px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
   .sharebar a:hover, .sharebar button:hover { border-color: var(--signal); text-decoration: none; }
-  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+  .alsoin { margin: 40px 0 0; padding-top: 22px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; color: var(--muted); }
   .alsoin a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); }
   .alsoin a:hover { border-color: var(--signal); text-decoration: none; }
-  .srcs { margin-top: 40px; font-size: 14px; } .srcs h2 { font-size: 20px; margin: 0 0 10px; }
+  .srcs { margin-top: 40px; font-size: 15px; } .srcs h2 { font-size: 21px; margin: 0 0 10px; }
   .srcs ol { padding-left: 20px; color: var(--muted); } .srcs li { margin: 0 0 6px; }
   .cta-end { margin-top: 40px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .blog-list { display: grid; gap: 14px; margin-top: 26px; }
   .blog-list .post-card { flex-direction: column; }
   .blog-empty { margin-top: 26px; color: var(--muted); }
-  .rsslink { font-family: var(--mono); font-size: 12.5px; }
+  .rsslink { font-family: var(--mono); font-size: 13px; }
   @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
-  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 23px; } }
+  @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 21px; } }
 """
 
 # Post page (share toolbar)
@@ -378,13 +378,12 @@ for _l, _x in {
 POST_CSS = """
   body:has(article.post) { background-image: none; }
   .post .crumbs { margin-top: 30px; }
-  .post .post-head h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.045em; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.09; max-width: 23ch; overflow-wrap: anywhere; }
+  .post .post-head h1 { font-family: var(--display); font-weight: 700; letter-spacing: -.04em; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.09; max-width: 23ch; overflow-wrap: anywhere; }
   .post .post-head h1 .grad { color: var(--signal); }
-  .post .post-head h1::before { content: ""; display: block; width: 44px; height: 4px; background: var(--urgent); margin-bottom: 20px; }
   .post .post-head .dek { font-size: clamp(17px, 2vw, 20px); }
   .post .ptools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
   .post .ptools .label { font-size: 13px; color: var(--dim); margin-right: 2px; }
-  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
+  .post .pbtn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 13.5px var(--body); cursor: pointer; text-decoration: none; }
   .post .pbtn:hover { border-color: var(--signal); text-decoration: none; }
   .post .pbtn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -393,7 +392,7 @@ POST_CSS = """
   .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 20px 22px 12px; }
   .post .cta-end { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 18px 20px; justify-content: space-between; }
   .post .cta-end .btn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); }
-  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 10px; font-size: 14px; transition: all .2s; z-index: 2000; pointer-events: none; }
+  .ptoast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: var(--r); font-size: 15px; transition: all .2s; z-index: 2000; pointer-events: none; }
   .ptoast.on { opacity: 1; transform: translate(-50%, 0); }
   @media print { body:has(article.post) { background: #fff; } .post .ptools, .ptoast { display: none !important; } .post .srcs, .post .cta-end { box-shadow: none; } }
 """
@@ -432,7 +431,7 @@ PAGE_JS = """
   var root = document.documentElement, btn = document.getElementById('theme'), lab = btn && btn.querySelector('.tlabel');
   function cur() { return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
   function sync() { var c = cur(); if (lab) lab.textContent = c === 'dark' ? DAY : NIGHT; btn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#262521' : '#F5F0E7'); }); }
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#161A1F' : '#EEF0F2'); }); }
   if (btn) { btn.addEventListener('click', function () { var n = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {} sync(); }); sync(); }
   document.addEventListener('click', function (e) {
     document.querySelectorAll('details.lang[open]').forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute('open'); });
@@ -502,8 +501,8 @@ def head(l, title, desc, canonical_path, paths, og_type, image, image_alt, extra
 <meta name="twitter:image" content="{image}">
 {extra_meta}<link rel="me" href="https://x.com/mhmdatx">
 <link rel="me" href="https://www.linkedin.com/in/mehmet">
-<meta name="theme-color" content="#F5F0E7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262521" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161A1F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -540,10 +539,10 @@ def bar(l, paths, active="blog"):
 def reader_links(l):
     prefix = LANGS[l]["prefix"]
     names = profile.local(l, ("Invite me to speak", "Konuşmaya davet edin", "Invítame a hablar", "Convide-me para uma palestra"))
-    return (f'<span><a href="{prefix}blog/">{UI[l]["blog"]}</a> · '
-            f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> · '
-            f'<a href="{topics.path(prefix)}">{esc(topics.title(l))}</a> · '
-            f'<a href="{prefix}speaker/">{names}</a> · '
+    return (f'<span class="flinks"><a href="{prefix}blog/">{UI[l]["blog"]}</a> '
+            f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> '
+            f'<a href="{topics.path(prefix)}">{esc(topics.title(l))}</a> '
+            f'<a href="{prefix}speaker/">{names}</a> '
             f'<a href="{prefix}feed.xml">RSS</a></span>')
 
 
@@ -586,23 +585,23 @@ def add_ids(body, l):
 # Native details controls work without JavaScript and are keyboard accessible.
 VISUAL_CSS = """
 .photo{margin:28px 0 32px}
-.photo img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:auto;border-radius: var(--r);border:1px solid var(--line)}
 .photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
-.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
-.post-visual figcaption{font-size:19px;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius: var(--r);background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
+.post-visual figcaption{font-size:21px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius:10px;min-width:0;padding:12px}
+.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius: var(--r);min-width:0;padding:12px}
 .visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
 .visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
-.visual-step p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.visual-step p{margin:8px 0 0;font-size:15px;color:var(--muted)}
 .visual-group{margin:0 0 18px}
 .visual-group h3{font-size:15px;font-weight:700;margin:0 0 8px;line-height:1.4}
 .visual-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0}
 .visual-row .bar-name{overflow-wrap:anywhere}
 .visual-row .bar-value{font-family:var(--mono);font-weight:600;white-space:nowrap}
-.visual-track{grid-column:1/-1;height:10px;border-radius:10px;background:var(--panel-2);overflow:hidden}
-.visual-track span{display:block;height:100%;background:var(--signal);border-radius:10px}
+.visual-track{grid-column:1/-1;height:10px;border-radius: var(--r);background:var(--panel-2);overflow:hidden}
+.visual-track span{display:block;height:100%;background:var(--signal);border-radius: var(--r)}
 .visual-track.alt span{background:var(--ready)}
 .visual-choice{border-top:1px solid var(--line);padding:10px 0}
 .visual-choice .visual-group{margin:12px 0}
@@ -739,7 +738,7 @@ def build_post(p, l, posts):
     srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
     source_section = f'<section class="srcs"><h2 id="sources">{u["sources"]}</h2><ol>{srcs}</ol></section>' if srcs else ""
     tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
-    updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
+    updated = f', {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
     follow = profile.local(l, ("More articles", "Diğer yazılar", "Más artículos", "Mais artigos"))
@@ -749,9 +748,9 @@ def build_post(p, l, posts):
 .picks{width:100%;table-layout:fixed;border-collapse:collapse;margin:1.4em 0;font-size:clamp(14px,2vw,16px);line-height:1.45}
 .picks th,.picks td{padding:12px 5px;border-bottom:1px solid var(--line);text-align:center;overflow-wrap:anywhere}
 .picks th:first-child{text-align:left;width:57%}
-.picks small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px}
+.picks small{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:4px}
 .picks td{font:600 18px var(--mono);color:var(--ink)}
-.picks tr:first-child td:nth-child(2),.picks tr:nth-child(3) td:last-child{color:var(--signal);background:var(--panel-2);font-size:23px}
+.picks tr:first-child td:nth-child(2),.picks tr:nth-child(3) td:last-child{color:var(--signal);background:var(--panel-2);font-size:21px}
 """
     page = head(l, title, P["description"], P["path"], paths, "article", img, P["title"], ld, meta_extra, page_css=css) + bar(l, paths) + f"""
   <article class="post">
@@ -760,7 +759,7 @@ def build_post(p, l, posts):
       <h1>{h1}</h1>
       <p class="dek">{esc(P['subtitle'])}</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="{LANGS[l]['prefix']}"><b>Mehmet Akcin</b></a><br>
-        <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
+        <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated}, {u['minread'].format(n=P['minutes'])}</span></div>
     </header>
     <div class="ptools">
       <span class="label">{u['share']}:</span>
@@ -1252,30 +1251,27 @@ def build_404():
 
 # ---------------------------------------------------------------- images
 def build_images(posts):
-    """Render consistent editorial share cards, using the site's personal palette."""
+    """Render share cards in the site's own palette and typeface, with the request path as the signature."""
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
-    paper, ink, cobalt, red = "#F5F0E7", "#262521", "#2142FF", "#DF4834"
+    paper, ink, muted, blue, route, orange = "#EEF0F2", "#14171A", "#434A53", "#0062B0", "#8DB4DB", "#E86E00"
+    face = os.path.join(ROOT, "src", "brand", "fonts", "InstrumentSans.ttf")
 
-    def font(size, bold=False):
-        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            return ImageFont.load_default(size=size)
+    def font(size, weight=400):
+        f = ImageFont.truetype(face, size)
+        f.set_variation_by_axes([{"Weight": weight, "Width": 100}.get(
+            a["name"].decode() if isinstance(a["name"], bytes) else a["name"], a["default"]) for a in f.get_variation_axes()])
+        return f
 
     def card(title, kicker, out):
         W, H = 1200, 630
         im = Image.new("RGB", (W, H), paper)
         d = ImageDraw.Draw(im)
-        d.rectangle((0, 0, 19, H), fill=cobalt)
-        d.text((72, 52), kicker, font=font(25, True), fill=cobalt)
-        d.rectangle((72, 106, 130, 112), fill=red)
-        d.line((72, 505, 1128, 505), fill="#CFC5B5", width=2)
+        d.text((72, 58), kicker, font=font(27, 600), fill=blue)
 
         # Fit the entire translated title, rather than truncating a fixed number of lines.
-        for size in range(68, 21, -2):
-            f = font(size, True)
+        for size in range(76, 21, -2):
+            f = font(size, 700)
             lines, line = [], ""
             for word in title.split():
                 test = (line + " " + word).strip()
@@ -1286,24 +1282,30 @@ def build_images(posts):
                     line = test
             if line:
                 lines.append(line)
-            spacing = int(size * 1.18)
-            if all(d.textlength(ln, font=f) <= 1056 for ln in lines) and len(lines) * spacing <= 350:
+            spacing = int(size * 1.12)
+            if all(d.textlength(ln, font=f) <= 1056 for ln in lines) and len(lines) * spacing <= 330:
                 break
-        y = 140
+        y = 118
         for ln in lines:
             d.text((72, y), ln, font=f, fill=ink)
             y += spacing
-        d.text((72, 531), "Mehmet Akcin", font=font(31, True), fill=ink)
-        d.text((72, 573), "mehmet.akcin.net", font=font(23), fill="#504B43")
-        d.text((1128, 546), "@kcin", font=font(42, True), fill=cobalt, anchor="ra")
+
+        # Five stops and one packet, the same path the homepage opens with.
+        y, xs = 492, [82 + i * 259 for i in range(5)]
+        d.line((xs[0], y, xs[-1], y), fill=route, width=4)
+        for x in xs[:-1]:
+            d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=blue)
+        d.ellipse((xs[-1] - 13, y - 13, xs[-1] + 13, y + 13), fill=orange)
+        d.text((72, 540), "Mehmet Akcin", font=font(32, 700), fill=ink)
+        d.text((1128, 544), "mehmet.akcin.net", font=font(27), fill=muted, anchor="ra")
         im.save(os.path.join(ROOT, out.lstrip("/")), optimize=True)
 
     for p in posts:
         for l in ORDER:
-            card(p["langs"][l]["card"], UI[l]["blog"].upper() + " · " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
-    card("Networks, technology and the Internet.", "MEHMET AKCIN", "/og/default.png")
+            card(p["langs"][l]["card"], UI[l]["blog"] + ", " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
+    card("I build networks and tools that show how the Internet works.", "Founder and CEO of EdgeUno", "/og/default.png")
     brand = os.path.join(ROOT, "src", "brand")
-    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".") and n != "og-default.png"):
+    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".") and n not in ("og-default.png", "fonts")):
         shutil.copyfile(os.path.join(brand, name), os.path.join(ROOT, name))
 
 # ---------------------------------------------------------------- io
@@ -1311,6 +1313,9 @@ def write(path, text):
     full = os.path.join(ROOT, path.lstrip("/"))
     if full.endswith("/"): full += "index.html"
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    if full.endswith(".html"):
+        # Internal links read as links already; only ↗ (leaves the site) carries meaning.
+        text = re.sub(r"(?:\s|&nbsp;)*→(\s*</(?:a|span)>)", r"\1", text)
     with open(full, "w", encoding="utf-8") as f: f.write(text)
 
 STYLE = ""

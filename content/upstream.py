@@ -282,7 +282,7 @@ def repo_cards(data, curated, lang):
                 when = f'<time datetime="{md.isoformat()}">{short_date(md, lang)}</time>'
             rows.append(f'<li>{MERGE_ICON}<a href="{html.escape(url, quote=True)}" aria-label="{html.escape(info[0] if info and not card else re.sub("<[^>]+>", "", name))} #{n}">#{n}</a>'
                         f'<span class="gh-t">{text}</span>{when}</li>')
-        shown, rest = rows[:3], rows[3:]
+        shown, rest = rows[:2], rows[2:]
         more = ""
         if rest:
             label = t(lang, f"{len(rest)} more", f"{len(rest)} tane daha", f"{len(rest)} más", f"Mais {len(rest)}")

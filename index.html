@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7D5hPWZPB8PTzufOlaAEQwkFRFwE5doaoc9Z3ih7ICg=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-i1W+c5Y9/d1rnvhuI9PEKkXLQC7U2P3zQCelSlHkGxQ=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -42,8 +42,8 @@
 <link rel="me" href="https://github.com/mhmtkcn">
 <meta name="twitter:image" content="https://mehmet.akcin.net/og/default.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F5F0E7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#262521" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF0F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161A1F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
@@ -393,14 +393,14 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.bcce1835e2.css">
+<link rel="stylesheet" href="/assets/site.6911ea7adb.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 0.9fr); grid-template-areas: "identity portrait" "intro portrait"; column-gap: clamp(36px, 6vw, 88px); row-gap: 18px; align-items: center; }
   .hello { grid-area: identity; align-self: end; }
   .hello .name { margin: 0 0 8px; color: var(--ink); font-weight: 700; font-size: clamp(28px, 3vw, 39px); letter-spacing: -.035em; line-height: 1.08; }
-  .role { color: var(--muted); margin: 0 0 6px; font-size: 16px; font-weight: 500; line-height: 1.45; }
+  .role { color: var(--muted); margin: 0 0 6px; font-size: 17px; font-weight: 500; line-height: 1.45; }
   .role a { font-weight: 600; }
   .location { font: 13px/1.5 var(--mono); color: var(--dim); margin: 0; }
   .portrait { grid-area: portrait; margin: 0; align-self: center; position: relative; max-width: 370px; justify-self: end; width: 100%; }
@@ -411,65 +411,33 @@
   .intro .cta .btn { min-height: 44px; padding: 10px 16px; }
   .hero-check { display: block; max-width: 600px; margin: 0 0 22px; }
   .hero-check label { font-size: 17px; margin-bottom: 10px; }
-  .hero-check .row { padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: var(--shadow); }
+  .hero-check .row { padding: 6px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow); }
   .hero-check input { font-size: 17px; padding: 12px; border: 0; background: transparent; }
-  .hero-check button { min-height: 46px; padding: 0 22px; font-size: 16px; }
-  .hero-check .hint { margin: 10px 0 0; font-size: 14px; }
+  .hero-check button { min-height: 46px; padding: 0 22px; font-size: 17px; }
+  .hero-check .hint { margin: 10px 0 0; font-size: 15px; }
   .quick-tools { margin-top: 36px; }
   .quick-tools .try { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .quick-tools .try form { display: flex; flex-direction: column; min-width: 0; padding: 22px; }
   .quick-tools .try .row { margin-top: auto; }
   .quick-tools .try input, .quick-tools .try button { min-height: 44px; }
 
-  /* the full picture: five places a request passes, one tool per job, a clock under all of it */
-  .routebox { margin-top: 34px; --stop: 5%; padding: 24px 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-  .jwrap { position: relative; }
-  .jcap { margin: 0 0 26px; color: var(--muted); font-size: 16px; text-wrap: balance; }
-  .jcap b { color: var(--ink); font-weight: 600; }
-  .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 3fr; }
-  .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
-  .jz { position: relative; padding: 0 3px; }
-  .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
-  .jz ol { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
-  .jz li { position: relative; text-align: center; padding: 0 4px; }
-  .journey a, .clock { color: var(--ink); text-decoration: none; border-radius: 10px; }
-  .journey a { display: block; padding-top: 30px; }
-  .journey a::before { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
-    background: var(--panel); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
-  .journey a:hover code, .journey a:focus-visible code, .clock:hover code, .clock:focus-visible code { color: var(--signal); }
-  .journey a:hover::before { border-color: var(--signal); }
-  .journey code { display: block; font-size: clamp(15px, 1.5vw, 18px); color: var(--ink); transition: color .2s; }
-  .journey a span { display: block; font-size: 14px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
-  .clock { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 0; padding: 14px 4px 0; text-align: center; }
-  .clock::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 0; height: 0; border-top: 2px dashed var(--route); }
-  .clock code { font-size: 16px; color: var(--ink); white-space: nowrap; transition: color .2s; }
-  .clock code::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--signal); box-sizing: border-box;
-    background: conic-gradient(var(--signal) 0 25%, transparent 0); }
-  .clock span { font-size: 14px; color: var(--muted); line-height: 1.35; }
-  .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
-    box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
-  .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
-  .js .routebox .pkt { animation: travel 4.35s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
-  @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
-  @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
   /* try it */
   .try { display: grid; grid-template-columns: 1fr; gap: 16px; }
-  .try form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; box-shadow: var(--shadow); }
-  .try label { display: block; font-weight: 600; font-size: 18px; margin-bottom: 4px; letter-spacing: -.2px; }
-  .try .hint { font-size: 14.5px; color: var(--muted); margin: 0 0 14px; }
+  .try form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 20px; box-shadow: var(--shadow); }
+  .try label { display: block; font-weight: 600; font-size: 17px; margin-bottom: 4px; letter-spacing: -.2px; }
+  .try .hint { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
   .try .row { display: flex; gap: 8px; }
-  .try input { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 15px; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .try input { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: 15px; padding: 11px 12px; border-radius: var(--r); border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
   .try input:focus { outline: 2px solid var(--signal); outline-offset: 1px; border-color: transparent; }
-  .try button { font-family: var(--body); font-size: 15px; font-weight: 600; padding: 0 16px; border-radius: 10px; border: 0; background: var(--signal); color: var(--on-signal); cursor: pointer; white-space: nowrap; }
+  .try button { font-family: var(--body); font-size: 15px; font-weight: 600; padding: 0 16px; border-radius: var(--r); border: 0; background: var(--signal); color: var(--on-signal); cursor: pointer; white-space: nowrap; }
   .try button:hover { filter: brightness(1.08); }
   .try .by { font-size: 13px; color: var(--dim); margin: 10px 0 0; }
 
   .earlier { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .earlier .card h3 { font-size: 19px; }
+  .earlier .card h3 { font-size: 21px; }
   .earlier details summary { cursor: pointer; color: var(--signal); font-weight: 500; font-size: 15px; margin-top: 10px; width: max-content; }
-  .pat-group { font-size: 13.5px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
+  .pat-group { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 0 6px; }
   .pat { list-style: none; margin: 0; padding: 0; }
   .pat li { display: grid; grid-template-columns: 112px 1fr auto; gap: 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
   .pat .no { font-family: var(--mono); font-size: 13px; display: inline-block; padding: 3px 0; }
@@ -482,48 +450,48 @@
   #contributions .project-info h3 { margin-bottom: 2px; }
   #contributions .project-info .meta { margin-bottom: 0; }
   #contributions .lines { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 22px; margin: 0; }
-  #contributions .lines li { font-size: 15.5px; line-height: 1.5; min-width: 0; padding-left: 10px; border-left-color: var(--route); }
-  #contributions .lines a { display: inline-block; font-family: var(--mono); font-size: 13.5px; text-decoration: underline; text-underline-offset: 2px; }
-  .inreview { margin: 16px 0 0; color: var(--muted); font-size: 15.5px; max-width: none; padding: 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+  #contributions .lines li { font-size: 15px; line-height: 1.5; min-width: 0; padding-left: 10px; border-left-color: var(--route); }
+  #contributions .lines a { display: inline-block; font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+  .inreview { margin: 16px 0 0; color: var(--muted); font-size: 15px; max-width: none; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-2); }
   .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
   .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
   .job .lines b { font-weight: 600; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
   .facts b { color: var(--ink); font-weight: 600; }
   .facts > a { padding: 2px 0; }
   .why p { font-size: 17px; }
   .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.35; text-wrap: balance; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
   .advisor { margin-top: 16px; }
-  .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); }
-  .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: 5px; }
+  .tkr { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 15px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-2); color: var(--ink); }
+  .tkr b { font-family: var(--mono); font-weight: 400; background: var(--signal); color: var(--on-signal); padding: 1px 7px; border-radius: var(--r); }
   .lead { margin-top: 16px; }
   .lead summary { cursor: pointer; font-weight: 600; font-size: 17px; }
   .lead ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
   .lead li b { display: block; font-weight: 600; }
-  .lead li { color: var(--muted); font-size: 15.5px; } .lead li b { color: var(--ink); }
+  .lead li { color: var(--muted); font-size: 15px; } .lead li b { color: var(--ink); }
 
   /* career: a real sequence, so it is numbered like traceroute hops */
   .hops { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .hops li { display: grid; grid-template-columns: 44px 170px 150px minmax(0, 1fr); gap: 6px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
   .hops .n { font-family: var(--mono); font-size: 13px; color: var(--dim); }
-  .hops h3 { margin: 0; font-size: 19px; font-weight: 600; }
-  .hops .when { font-size: 14px; color: var(--muted); }
-  .hops p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .hops h3 { margin: 0; font-size: 21px; font-weight: 600; }
+  .hops .when { font-size: 15px; color: var(--muted); }
+  .hops p { margin: 0; color: var(--muted); font-size: 15px; }
   .hops p b { color: var(--ink); font-weight: 500; }
 
   /* about */
   .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .bio .k { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
-  .bio p { font-size: 16.5px; }
+  .bio .k { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  .bio p { font-size: 17px; }
   .bio .kbd { margin-top: 6px; font-family: var(--body); font-size: 13px; padding: 6px 12px; }
   ul.rows { list-style: none; margin: 0; padding: 0; }
   ul.rows li { padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500; }
   ul.rows li:first-child { border-top: 0; padding-top: 0; }
   .ypo { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
-  ul.rows .meta { margin: 2px 0 0; font-weight: 400; font-size: 14px; }
+  ul.rows .meta { margin: 2px 0 0; font-weight: 400; font-size: 15px; }
   .stack { display: grid; gap: 16px; }
   .life { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
-  .life .card h3 { font-size: 18px; }
+  .life .card h3 { font-size: 17px; }
   .life .card p { color: var(--muted); font-size: 15px; }
   .life .big { font-size: 40px; font-weight: 600; letter-spacing: -1.2px; line-height: 1; color: var(--signal); margin-bottom: 8px; }
 
@@ -531,7 +499,7 @@
   .hello-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .hello-links a { display: block; color: var(--ink); text-decoration: none; transition: border-color .15s; }
   .hello-links a:hover { border-color: var(--signal); }
-  .hello-links h3 { font-size: 19px; }
+  .hello-links h3 { font-size: 21px; }
   .hello-links p { color: var(--muted); font-size: 15px; }
   .hello-links strong { display: inline-block; margin-top: 12px; color: var(--signal); font-weight: 600; font-size: 15px; }
   .elsewhere { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -551,34 +519,18 @@
     .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(96px, 156px); grid-template-areas: "identity portrait" "intro intro"; gap: 20px 16px; }
     .hello { align-self: center; }
     .headline { max-width: 22ch; }
-    .portrait img { border-radius: 14px; }
+    .portrait img { border-radius: var(--r); }
     .quick-tools { margin-top: 30px; }
     .quick-tools .try { grid-template-columns: minmax(0, 1fr); }
     #contributions .card, #contributions .lines { grid-template-columns: minmax(0,1fr); }
     #contributions .card { gap: 12px; padding: 18px; }
-    .routebox { margin-top: 24px; padding: 18px; }
-    .journey { grid-template-columns: 1fr; }
-    .journey::before { left: 15px; right: auto; top: 24px; bottom: 16px; width: 2px; height: auto; }
-    .jz { padding: 0; }
-    .jzl { margin: 14px 0 4px 44px; padding-top: 0; border-top: 0; text-align: left; }
-    .jz:first-child .jzl { margin-top: 0; }
-    .jz ol { grid-template-columns: 1fr; }
-    .jz li { text-align: left; padding: 0; }
-    .journey a { padding: 7px 0 7px 44px; }
-    .journey a::before { left: 7px; top: 12px; margin-left: 0; }
-    .journey code { display: inline; margin-right: 8px; }
-    .journey a span { display: inline; }
-    .clock { justify-content: flex-start; flex-wrap: wrap; gap: 4px 0; padding: 14px 0 0 0; text-align: left; }
-    .clock::before { left: 0; right: 0; }
-    .clock span { flex-basis: 100%; }
-    .routebox .pkt { display: none; }
     .hero { padding-top: 30px; }
     .try { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 560px) {
     .life { grid-template-columns: 1fr; }
     .hero-grid { grid-template-columns: minmax(0, 1fr) 100px; }
-    .role { font-size: 14px; }
+    .role { font-size: 15px; }
     .headline { font-size: clamp(34px, 9vw, 42px); }
     .lede { margin-bottom: 18px; }
     .quick-tools .try form { padding: 18px; }
@@ -588,8 +540,6 @@
   }
   @media print { .quick-tools { display: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .js .journey a::before { animation: none; border-color: var(--signal); background: var(--signal); }
-    .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
   /* Homepage reading order and featured projects */
@@ -602,12 +552,9 @@
   .quick-tools { margin-top:0 }
   .quick-tools .try { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
-  .quick-tools .map-tool h3 { font-size:18px; margin:0 0 4px }
+  .quick-tools .map-tool h3 { font-size:17px; margin:0 0 4px }
   .map-tool .btn { margin-top:auto }
-  .tool-guide { border-block:1px solid var(--line); margin-top:20px }
-  .tool-guide summary { cursor:pointer; font-weight:600; padding:16px 0 }
-  .tool-guide .routebox { margin:0 0 20px }
-  .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius:18px }
+  .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius: var(--r) }
   .invitation h3 { font-size:clamp(22px,2.4vw,30px); line-height:1.18; margin:0 }
   .invitation p { color:var(--muted); margin:14px 0 0 }
   .invite-links { display:grid; justify-items:start; gap:12px; border-left:1px solid var(--line); padding-left:32px }
@@ -634,19 +581,62 @@
   /* Editorial front page: large type and an understated portrait frame. */
   .hero { padding-top: clamp(32px, 5vw, 65px); }
   .hello .name { font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
-  .headline { font-size: clamp(39px, 5.25vw, 70px); font-weight: 700; line-height: 1.015; letter-spacing: -.055em; text-wrap: pretty; max-width: 17ch; }
-  .headline::before { content: ""; display: block; width: 46px; height: 4px; background: var(--urgent); margin: 3px 0 19px; }
-  .portrait { border: 1px solid var(--paper-rule); padding: 8px; background: var(--panel); box-shadow: 6px 6px 0 var(--signal); }
-  .portrait img { border-radius: 0; border: 0; box-shadow: none; }
-  .hero-check .row, .try form, .try input, .try button, .routebox, .inreview { border-radius: 5px; }
-  .hero-check .row { border-left: 3px solid var(--signal); }
+  .headline { font-size: clamp(36px, 4.1vw, 56px); font-weight: 700; line-height: 1.015; letter-spacing: -.055em; text-wrap: pretty; max-width: 17ch; }
+  .portrait { border: 0; padding: 0; background: none; box-shadow: none; }
+  .portrait img { border-radius: var(--r); }
+  .portrait img { border: 0; box-shadow: none; filter: saturate(.9); }
+  .hero-check .row, .try form, .try input, .try button, .inreview { border-radius: var(--r); }
   .hero-check label { font-weight: 700; }
   .invitation { border-top-color: var(--paper-rule); }
   @media (max-width: 560px) {
-    .headline { font-size: clamp(35px, 9.6vw, 49px); }
-    .portrait { padding: 4px; box-shadow: 3px 3px 0 var(--signal); }
-    .headline::before { margin-bottom: 13px; }
+    .headline { font-size: clamp(32px, 8.6vw, 40px); }
   }
+  /* Hero order: who, what, one thing to try, then the path across the full width. */
+  .hero { padding-top: clamp(26px, 3.4vw, 46px); }
+  .hero-grid { align-items: start; row-gap: 14px; }
+  .portrait { align-self: start; max-width: 330px; }
+  .headline { margin-bottom: 22px; }
+  .hero-check { margin: 0; }
+  .hero-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin-top: clamp(26px, 3vw, 36px); }
+  .hero-more .lede { font-size: 17px; margin: 0; max-width: 72ch; }
+  .hero .hero-more .cta .btn { border: 0; padding: 0; min-height: 44px; background: none; color: var(--signal); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
+  .hop figcaption a { font-size: inherit; }
+  .lead { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .lead h3 { font-size: 21px; margin: 0; }
+  .lead li { font-size: 17px; line-height: 1.5; }
+  .lead li b { font-size: 17px; margin-bottom: 2px; }
+  .founder > .card:not(.why) { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 0 0 0 28px; }
+  .quick-tools .tlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 26px; border-bottom: 1px solid var(--line); }
+  .quick-tools .trow:last-child { border-bottom: 0; }
+  .allposts-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .flinks { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (max-width: 760px) {
+    .hero-more { grid-template-columns: minmax(0, 1fr); }
+    .founder > .card:not(.why) { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+    .quick-tools .tlist { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Stops sit at 0, 25, 50, 75 and 100% of the line, so the packet moves at an even pace. */
+  @media (min-width: 761px) {
+    .hop ol { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 2fr)) minmax(0, 1fr); }
+    .hop li:first-child { width: max-content; }
+    .hop li:last-child { width: max-content; max-width: 190px; }
+    .hop li:not(:first-child, :last-child) { padding: 26px 6px 0; justify-content: center; text-align: center; }
+    .hop li:not(:first-child, :last-child)::before { left: calc(50% - 7px); }
+  }
+  .ledkey { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .onpage { margin-top: clamp(22px, 2.6vw, 32px); }
+  .onpage a:first-child { margin-left: -12px; }
+  #aib { margin-top: 30px; }
+  @media (max-width: 760px) {
+    /* Same swipe row as the writing and life cards, so seven projects don't become seven screens. */
+    .gh-repos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; scrollbar-width: none; }
+    .gh-repos::-webkit-scrollbar { display: none; }
+    .gh-repos > * { scroll-snap-align: start; grid-column: auto; }
+    .about .life, .life { grid-template-columns: none; }
+  }
+  .hero .intro .hero-check { display: block; }
+  .hero .hero-check label { display: block; margin-bottom: 10px; }
+  .hero .hero-check .hint { margin-top: 12px; }
 </style>
 
 <link rel="describedby" type="text/plain" title="Mehmet Akcin — machine-readable site summary" href="https://mehmet.akcin.net/llms.txt">
@@ -734,16 +724,29 @@
       </figure>
       <div class="intro">
         <p class="headline">I build networks and tools that show how the Internet works.</p>
-        <p class="lede">Why does a packet cross an ocean to reach a server across town? Questions like that have kept me curious for over 20 years, from the first DNS root key ceremony at ICANN to leading engineering teams at Microsoft and Yahoo. I hold <a href="/patents/">10 granted U.S. patents</a>, I still write code, and I share what I learn here.</p>
         <form class="try hero-check" id="p-pq" action="https://pq.akcin.net/" method="get">
           <label for="try-pq">Is your domain ready for quantum computers?</label>
           <div class="row"><input id="try-pq" name="d" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com" required aria-describedby="hint-pq"><button type="submit">Check</button></div>
           <p class="hint" id="hint-pq">PQ Ready checks your website, every server behind it, email and DNS, then tells you what to fix.</p>
         </form>
-        <div class="cta">
-          <a class="btn" href="#projects">Explore my tools</a>
-          <a class="btn" href="/speaker/">Invite me to speak</a>
-        </div>
+      </div>
+    </div>
+    <figure class="hop" aria-labelledby="hop-cap">
+      <ol>
+        <li style="--i:0"><span class="hopl">at home</span><a href="/tools/bekchi/">DeviceHawk</a></li>
+        <li style="--i:1"><span class="hopl">finding the server</span><a href="/tools/peyk/">peyk</a> <a href="/tools/ferman/">ferman</a></li>
+        <li style="--i:2"><span class="hopl">getting there</span><a href="/tools/sancak/">sancak</a> <a href="/tools/derbent/">derbent</a> <a href="/tools/menzil/">menzil</a></li>
+        <li style="--i:3"><span class="hopl">on the wire</span><a href="/tools/pq/">pq</a></li>
+        <li style="--i:4"><span class="hopl">at the server</span><a href="/tools/kalkan/">kalkan</a> <a href="/tools/hekim/">hekim</a> <a href="/tools/nabiz/">nabiz</a></li>
+      </ol>
+      <span class="hop-pkt" aria-hidden="true"></span>
+      <figcaption id="hop-cap">The path every request takes, and the tool I built for each step. <a href="/tools/zamantp/">zamantp</a> keeps every clock along it in step.</figcaption>
+    </figure>
+    <div class="hero-more">
+      <p class="lede">Why does a packet cross an ocean to reach a server across town? Questions like that have kept me curious for over 20 years, from the first DNS root key ceremony at ICANN to leading engineering teams at Microsoft and Yahoo. I hold <a href="/patents/">10 granted U.S. patents</a>, I still write code, and I share what I learn here.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">Explore my tools</a>
+        <a class="btn" href="/speaker/">Invite me to speak</a>
       </div>
     </div>
   </div>
@@ -758,11 +761,11 @@
           <p>I have keratoconus, an eye condition that thins and reshapes the cornea. Years ago I went to Colombia looking for a cure. While I was there searching for answers, I kept running into something else: the internet was painfully slow.</p>
           <p>I'm an engineer, so I started asking why. The answer was simple and frustrating. Businesses across Latin America were paying more for a worse internet than their peers in the rest of the world, and too few companies were building for them first.</p>
           <p class="quote">Everyone in Latin America deserves the same fast, secure internet as anywhere else in the world.</p>
-          <p class="more"><a href="/story/">Read the full story →</a></p>
+          <p class="more"><a href="/story/">Read the full story</a></p>
         </div>
         <div class="card">
           <h3>EdgeUno</h3>
-          <p class="meta">Founder &amp; CEO · 2018 → present · Miami</p>
+          <p class="meta">Founder &amp; CEO, 2018 to present, Miami</p>
           <ul class="lines">
             <li><b>Connectivity.</b> Fast, reliable links between the Americas and the rest of the world.</li>
             <li><b>Edge compute.</b> Edge compute, bare metal, cloud and GPU, close to the people who use them.</li>
@@ -775,15 +778,15 @@
           </div>
         </div>
       </div>
-      <details class="card lead">
-        <summary>How I lead</summary>
+      <div class="lead">
+        <h3>How I lead</h3>
         <ul>
           <li><b>Trust first, then go fast.</b> Speed only works when people trust the plan and each other. I solve for trust first, then move as fast as we can.</li>
           <li><b>High standards, visible support.</b> I ask a lot of my team. They should be able to see that I give back just as much, in time, tools and backing.</li>
           <li><b>Ownership beats permission.</b> The people closest to a problem should own it. My job is to make sure they can, they want to, and they know they're allowed to.</li>
           <li><b>New mistakes are tuition.</b> A first-time mistake is how we learn. The same mistake twice is a process problem, and that one's on leadership to fix.</li>
         </ul>
-      </details>
+      </div>
           <div class="card advisor" id="aib">
         <div>
           <h3>Advisor to the CEO, AIB Data Centers</h3>
@@ -807,34 +810,6 @@
         <a href="https://piri.akcin.net/" class="btn primary">Open piri ↗</a>
       </article>
     </div>
-    <p class="alltools"><a href="/tools/">See all 13 tools →</a></p>
-    <details class="tool-guide">
-    <summary>Follow a packet from home to server</summary>
-    <div class="routebox">
-    <p class="jcap"><b>From home to server.</b> Choose a tool to see what it does along the way.</p>
-    <div class="jwrap">
-    <ol class="journey" aria-label="Where each tool sits on the path a request takes">
-      <li class="jz" style="--n:1"><span class="jzl">at home</span><ol>
-        <li style="--i:0"><a href="#p-bekchi"><code>DeviceHawk</code><span>identifies devices</span></a></li></ol></li>
-      <li class="jz" style="--n:2"><span class="jzl">finding the server</span><ol>
-        <li style="--i:1"><a href="#p-peyk"><code>peyk</code><span>asks the question</span></a></li>
-        <li style="--i:2"><a href="#p-ferman"><code>ferman</code><span>gives the answer</span></a></li></ol></li>
-      <li class="jz" style="--n:3"><span class="jzl">getting there</span><ol>
-        <li style="--i:3"><a href="#p-sancak"><code>sancak</code><span>announces the route</span></a></li>
-        <li style="--i:4"><a href="#p-derbent"><code>derbent</code><span>checks the route</span></a></li>
-        <li style="--i:5"><a href="#p-menzil"><code>menzil</code><span>draws the path</span></a></li></ol></li>
-      <li class="jz" style="--n:1"><span class="jzl">on the wire</span><ol>
-        <li style="--i:6"><a href="#p-pq"><code>pq</code><span>checks the lock</span></a></li></ol></li>
-      <li class="jz" style="--n:3"><span class="jzl">at the server</span><ol>
-        <li style="--i:7"><a href="#p-kalkan"><code>kalkan</code><span>guards the door</span></a></li>
-        <li style="--i:8"><a href="#p-hekim"><code>hekim</code><span>keeps it healthy</span></a></li>
-        <li style="--i:9"><a href="#p-nabiz"><code>nabiz</code><span>takes its pulse</span></a></li></ol></li>
-    </ol>
-    <span class="pkt" aria-hidden="true"></span>
-    </div>
-    <a class="clock" href="#p-zamantp"><code>zamantp</code><span>keeps every clock on the path in step, so certificates, DNSSEC and logs can be trusted</span></a>
-    </div>
-
     <ul class="tlist">          <li class="trow" id="p-derbent"><a href="/tools/derbent/"><code>Derbent</code><span>A BGP checkup for any ASN, IP or prefix</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-deha"><a href="/tools/deha/"><code>DEHA</code><span>A logic game I built for my kids</span></a><b class="led na" title="Logic game"><span class="vh">Logic game</span></b></li>
           <li class="trow" id="p-ferman"><a href="/tools/ferman/"><code>Ferman DNS</code><span>Authoritative DNS server with DNSSEC</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
@@ -844,38 +819,39 @@
           <li class="trow" id="p-kalkan"><a href="/tools/kalkan/"><code>Kalkan</code><span>Careful hardening for Linux and BSD servers</span></a><b class="led na" title="No crypto of its own"><span class="vh">No crypto of its own</span></b></li>
           <li class="trow" id="p-hekim"><a href="/tools/hekim/"><code>Hekim</code><span>Keeps Linux servers patched against critical CVEs</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-nabiz"><a href="/tools/nabiz/"><code>Nabız</code><span>Health watchdog for Linux servers</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
-          <li class="trow" id="p-bekchi"><a href="/tools/bekchi/"><code>DeviceHawk</code><span>Identify devices on your Wi-Fi · Private Mac preview</span></a><b class="led na" title="Private preview"><span class="vh">Private preview</span></b></li></ul>
-    </details>
+          <li class="trow" id="p-bekchi"><a href="/tools/bekchi/"><code>DeviceHawk</code><span>Identify devices on your Wi-Fi, Private Mac preview</span></a><b class="led na" title="Private preview"><span class="vh">Private preview</span></b></li></ul>
+    <p class="ledkey"><b class="led ready" aria-hidden="true"></b> Green means ready for post-quantum encryption.</p>
+    <p class="alltools"><a href="/tools/">See all 13 tools</a></p>
     </section>
     <section id="contributions">
       <div class="sh">
         <span class="num">02</span><h2>Open source contributions</h2>
         <p>Fixes I sent to other people’s projects, merged by their maintainers: 27 pull requests across 7 projects. Updated daily from public GitHub records, last on Dec 31, 2026.</p>
       </div>
-      <div class="gh"><ul class="gh-stats"><li><b>27</b><span>merged pull requests</span></li><li><b>7</b><span>projects</span></li><li><b>90%</b><span>accepted</span><small>of 30 decided by maintainers</small></li><li><b>22</b><span>in review now</span></li></ul><figure class="gh-cal" style="--weeks:13"><div class="gh-cal-scroll" tabindex="0" role="group" aria-label="Pull request activity, Oct 4, 2026 – Dec 31, 2026: 52 opened and 27 merged. Busiest day: Dec 13, 2026."><div class="gh-months" aria-hidden="true"><span style="grid-column:1">Oct</span><span style="grid-column:5">Nov</span><span style="grid-column:10">Dec</span></div><div class="gh-cal-body"><div class="gh-days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="gh-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l4" title="Dec 13, 2026: 22 opened, 0 merged"></i><i class="l4" title="Dec 14, 2026: 11 opened, 4 merged"></i><i class="l1" title="Dec 15, 2026: 1 opened, 1 merged"></i><i class="l3" title="Dec 16, 2026: 0 opened, 6 merged"></i><i class="l2" title="Dec 17, 2026: 4 opened, 0 merged"></i><i class="l1" title="Dec 18, 2026: 0 opened, 1 merged"></i><i class="l2" title="Dec 19, 2026: 4 opened, 0 merged"></i><i></i><i></i><i class="l3" title="Dec 22, 2026: 8 opened, 0 merged"></i><i class="l2" title="Dec 23, 2026: 0 opened, 5 merged"></i><i class="l1" title="Dec 24, 2026: 0 opened, 2 merged"></i><i></i><i class="l2" title="Dec 26, 2026: 2 opened, 2 merged"></i><i></i><i class="l1" title="Dec 28, 2026: 0 opened, 2 merged"></i><i></i><i class="l1" title="Dec 30, 2026: 0 opened, 1 merged"></i><i class="l2" title="Dec 31, 2026: 0 opened, 3 merged"></i></div></div></div><dl class="gh-facts"><div><dt>Median time to merge</dt><dd>2 days</dd></div><div><dt>Latest merge</dt><dd>Dec 31, 2026</dd></div><div><dt>First pull request</dt><dd>Dec 13, 2026</dd></div><div><dt>Most merges in a day</dt><dd>6</dd></div></dl><figcaption><span>Pull request activity, Oct 4, 2026 – Dec 31, 2026: 52 opened and 27 merged. Busiest day: Dec 13, 2026.</span><span class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></figcaption></figure><div class="gh-repos"><article class="gh-repo"><header><h3>FRRouting</h3><a class="gh-slug" href="https://github.com/FRRouting/frr">FRRouting/frr</a><p class="gh-meta">Internet routing suite (BGP, OSPF, IS-IS)</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>2</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/FRRouting/frr/pull/24870" aria-label="FRRouting #24870">#24870</a><span class="gh-t">Kept route-map set actions in the order they were written when the configuration is reloaded.</span><time datetime="2026-12-31">Dec 31</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/FRRouting/frr/pull/24869" aria-label="FRRouting #24869">#24869</a><span class="gh-t">Stopped expanded community lists from cutting off full-width BGP communities.</span><time datetime="2026-12-31">Dec 31</time></li></ul></article><article class="gh-repo"><header><h3>Smokestack</h3><a class="gh-slug" href="https://github.com/nkglfr/smokestack">nkglfr/smokestack</a><p class="gh-meta">Latency monitoring</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>7</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155">#155</a><span class="gh-t">Required a preview of affected measurements and explicit approval before category retention can delete history.</span><time datetime="2026-12-18">Dec 18</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153">#153</a><span class="gh-t">Reported purge errors for each target without changing how long data is kept.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152">#152</a><span class="gh-t">Counted every timeout when scheduling probes that run one after another.</span><time datetime="2026-12-16">Dec 16</time></li></ul><details class="gh-more"><summary>4 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151">#151</a><span class="gh-t">Rolled back invalid category edits and bulk resets before the probes are notified.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150">#150</a><span class="gh-t">Made graphs and availability windows use the configured retention period.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149">#149</a><span class="gh-t">Saved changes to a target’s HTTP path and scheme when it is edited.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148">#148</a><span class="gh-t">Counted each ICMP echo once and gave each one its own timeout.</span><time datetime="2026-12-16">Dec 16</time></li></ul></details></article><article class="gh-repo"><header><h3>BGPKIT Parser</h3><a class="gh-slug" href="https://github.com/bgpkit/bgpkit-parser">bgpkit/bgpkit-parser</a><p class="gh-meta">BGP routing data</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>3</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395">#395</a><span class="gh-t">Fixed how the encoder handles long BGP attributes and IPv6 routes with an IPv4 next hop.</span><time datetime="2026-12-14">Dec 14</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394">#394</a><span class="gh-t">Preserved ATOMIC_AGGREGATE when rebuilding BGP updates from parsed records.</span><time datetime="2026-12-14">Dec 14</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393">#393</a><span class="gh-t">Kept IPv4 and IPv6 prefixes intact when MP_REACH has no next hop.</span><time datetime="2026-12-14">Dec 14</time></li></ul></article><article class="gh-repo"><header><h3>LibreNMS</h3><a class="gh-slug" href="https://github.com/librenms/librenms">librenms/librenms</a><p class="gh-meta">Network monitoring</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>4</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21727" aria-label="LibreNMS #21727">#21727</a><span class="gh-t"><span lang="en">Use the saved allowance for previous-period bills</span></span><time datetime="2026-12-31">Dec 31</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21852" aria-label="LibreNMS #21852">#21852</a><span class="gh-t"><span lang="en">Add an index for port MAC address lookups</span></span><time datetime="2026-12-28">Dec 28</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728">#21728</a><span class="gh-t">Fixed billing API filters that ignored a customer ID or reference of zero.</span><time datetime="2026-12-15">Dec 15</time></li></ul><details class="gh-more"><summary>1 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725">#21725</a><span class="gh-t">Added automatic discovery of memory usage on Huawei YunShan devices.</span><time datetime="2026-12-14">Dec 14</time></li></ul></details></article><article class="gh-repo"><header><h3>Teraplane</h3><a class="gh-slug" href="https://github.com/atoonk/teraplane">atoonk/teraplane</a><p class="gh-meta">Programmable data plane in Go</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>7</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/60" aria-label="Teraplane #60">#60</a><span class="gh-t"><span lang="en">Bound DNAT and policy session tables</span></span><time datetime="2026-12-26">Dec 26</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/59" aria-label="Teraplane #59">#59</a><span class="gh-t"><span lang="en">Require stable shared memory sizes</span></span><time datetime="2026-12-26">Dec 26</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/58" aria-label="Teraplane #58">#58</a><span class="gh-t"><span lang="en">Distinguish ingress observation from egress admission</span></span><time datetime="2026-12-23">Dec 23</time></li></ul><details class="gh-more"><summary>4 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/57" aria-label="Teraplane #57">#57</a><span class="gh-t"><span lang="en">Validate the rollback target before arming a confirmed commit</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/56" aria-label="Teraplane #56">#56</a><span class="gh-t"><span lang="en">Cover a concurrent touch during a targeted NAT clear</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/55" aria-label="Teraplane #55">#55</a><span class="gh-t"><span lang="en">Require one successful INIT before connection setup</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/54" aria-label="Teraplane #54">#54</a><span class="gh-t"><span lang="en">Return local echo replies through GRE</span></span><time datetime="2026-12-23">Dec 23</time></li></ul></details></article><article class="gh-repo"><header><h3>hyperglass</h3><a class="gh-slug" href="https://github.com/hyperglass-community/hyperglass">hyperglass-community/hyperglass</a><p class="gh-meta">Network looking glass</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>3</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/830" aria-label="hyperglass #830">#830</a><span class="gh-t"><span lang="en">Make query cache renewal on hit configurable</span></span><time datetime="2026-12-28">Dec 28</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/831" aria-label="hyperglass #831">#831</a><span class="gh-t"><span lang="en">Separate standard responders and count every probe</span></span><time datetime="2026-12-24">Dec 24</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/829" aria-label="hyperglass #829">#829</a><span class="gh-t"><span lang="en">Expire external validation results per prefix and origin</span></span><time datetime="2026-12-24">Dec 24</time></li></ul></article><article class="gh-repo"><header><h3>ShoDoHFlo</h3><a class="gh-slug" href="https://github.com/m3047/shodohflo">m3047/shodohflo</a><p class="gh-meta">Netflow and DNS correlation</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>1</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/m3047/shodohflo/pull/18" aria-label="ShoDoHFlo #18">#18</a><span class="gh-t"><span lang="en">Preserve NXDOMAIN events and scope DNS correlation to each client</span></span><time datetime="2026-12-30">Dec 30</time></li></ul></article><aside class="gh-repo gh-review"><header><h3>Waiting on review</h3><p class="gh-meta">22 open pull requests in 17 repositories, including:</p></header><ul><li>Apache Traffic Server</li><li>bgpq4</li><li>FRRouting</li><li>Go</li><li>quicly</li><li>Hickory DNS</li><li>LibreNMS</li><li>Openprovider for WHMCS</li><li>osquery</li><li>GoBGP</li><li>PagHiper for WHMCS</li><li>Prometheus Blackbox Exporter</li><li>RIPE Atlas Tools</li><li>rsyslog</li></ul></aside></div></div><p class="gh-links"><a href="/impact/">All contributions and downstream adoption →</a><a href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Merged pull requests on GitHub ↗</a></p></section>
+      <div class="gh"><ul class="gh-stats"><li><b>27</b><span>merged pull requests</span></li><li><b>7</b><span>projects</span></li><li><b>90%</b><span>accepted</span><small>of 30 decided by maintainers</small></li><li><b>22</b><span>in review now</span></li></ul><figure class="gh-cal" style="--weeks:13"><div class="gh-cal-scroll" tabindex="0" role="group" aria-label="Pull request activity, Oct 4, 2026 – Dec 31, 2026: 52 opened and 27 merged. Busiest day: Dec 13, 2026."><div class="gh-months" aria-hidden="true"><span style="grid-column:1">Oct</span><span style="grid-column:5">Nov</span><span style="grid-column:10">Dec</span></div><div class="gh-cal-body"><div class="gh-days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="gh-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="l4" title="Dec 13, 2026: 22 opened, 0 merged"></i><i class="l4" title="Dec 14, 2026: 11 opened, 4 merged"></i><i class="l1" title="Dec 15, 2026: 1 opened, 1 merged"></i><i class="l3" title="Dec 16, 2026: 0 opened, 6 merged"></i><i class="l2" title="Dec 17, 2026: 4 opened, 0 merged"></i><i class="l1" title="Dec 18, 2026: 0 opened, 1 merged"></i><i class="l2" title="Dec 19, 2026: 4 opened, 0 merged"></i><i></i><i></i><i class="l3" title="Dec 22, 2026: 8 opened, 0 merged"></i><i class="l2" title="Dec 23, 2026: 0 opened, 5 merged"></i><i class="l1" title="Dec 24, 2026: 0 opened, 2 merged"></i><i></i><i class="l2" title="Dec 26, 2026: 2 opened, 2 merged"></i><i></i><i class="l1" title="Dec 28, 2026: 0 opened, 2 merged"></i><i></i><i class="l1" title="Dec 30, 2026: 0 opened, 1 merged"></i><i class="l2" title="Dec 31, 2026: 0 opened, 3 merged"></i></div></div></div><dl class="gh-facts"><div><dt>Median time to merge</dt><dd>2 days</dd></div><div><dt>Latest merge</dt><dd>Dec 31, 2026</dd></div><div><dt>First pull request</dt><dd>Dec 13, 2026</dd></div><div><dt>Most merges in a day</dt><dd>6</dd></div></dl><figcaption><span>Pull request activity, Oct 4, 2026 – Dec 31, 2026: 52 opened and 27 merged. Busiest day: Dec 13, 2026.</span><span class="gh-legend" aria-hidden="true">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></figcaption></figure><div class="gh-repos"><article class="gh-repo"><header><h3>FRRouting</h3><a class="gh-slug" href="https://github.com/FRRouting/frr">FRRouting/frr</a><p class="gh-meta">Internet routing suite (BGP, OSPF, IS-IS)</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>2</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/FRRouting/frr/pull/24870" aria-label="FRRouting #24870">#24870</a><span class="gh-t">Kept route-map set actions in the order they were written when the configuration is reloaded.</span><time datetime="2026-12-31">Dec 31</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/FRRouting/frr/pull/24869" aria-label="FRRouting #24869">#24869</a><span class="gh-t">Stopped expanded community lists from cutting off full-width BGP communities.</span><time datetime="2026-12-31">Dec 31</time></li></ul></article><article class="gh-repo"><header><h3>Smokestack</h3><a class="gh-slug" href="https://github.com/nkglfr/smokestack">nkglfr/smokestack</a><p class="gh-meta">Latency monitoring</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>7</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/155" aria-label="Smokestack #155">#155</a><span class="gh-t">Required a preview of affected measurements and explicit approval before category retention can delete history.</span><time datetime="2026-12-18">Dec 18</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/153" aria-label="Smokestack #153">#153</a><span class="gh-t">Reported purge errors for each target without changing how long data is kept.</span><time datetime="2026-12-16">Dec 16</time></li></ul><details class="gh-more"><summary>5 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/152" aria-label="Smokestack #152">#152</a><span class="gh-t">Counted every timeout when scheduling probes that run one after another.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/151" aria-label="Smokestack #151">#151</a><span class="gh-t">Rolled back invalid category edits and bulk resets before the probes are notified.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/150" aria-label="Smokestack #150">#150</a><span class="gh-t">Made graphs and availability windows use the configured retention period.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/149" aria-label="Smokestack #149">#149</a><span class="gh-t">Saved changes to a target’s HTTP path and scheme when it is edited.</span><time datetime="2026-12-16">Dec 16</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/nkglfr/smokestack/pull/148" aria-label="Smokestack #148">#148</a><span class="gh-t">Counted each ICMP echo once and gave each one its own timeout.</span><time datetime="2026-12-16">Dec 16</time></li></ul></details></article><article class="gh-repo"><header><h3>BGPKIT Parser</h3><a class="gh-slug" href="https://github.com/bgpkit/bgpkit-parser">bgpkit/bgpkit-parser</a><p class="gh-meta">BGP routing data</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>3</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/395" aria-label="BGPKIT Parser #395">#395</a><span class="gh-t">Fixed how the encoder handles long BGP attributes and IPv6 routes with an IPv4 next hop.</span><time datetime="2026-12-14">Dec 14</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/394" aria-label="BGPKIT Parser #394">#394</a><span class="gh-t">Preserved ATOMIC_AGGREGATE when rebuilding BGP updates from parsed records.</span><time datetime="2026-12-14">Dec 14</time></li></ul><details class="gh-more"><summary>1 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/bgpkit/bgpkit-parser/pull/393" aria-label="BGPKIT Parser #393">#393</a><span class="gh-t">Kept IPv4 and IPv6 prefixes intact when MP_REACH has no next hop.</span><time datetime="2026-12-14">Dec 14</time></li></ul></details></article><article class="gh-repo"><header><h3>LibreNMS</h3><a class="gh-slug" href="https://github.com/librenms/librenms">librenms/librenms</a><p class="gh-meta">Network monitoring</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>4</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21727" aria-label="LibreNMS #21727">#21727</a><span class="gh-t"><span lang="en">Use the saved allowance for previous-period bills</span></span><time datetime="2026-12-31">Dec 31</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21852" aria-label="LibreNMS #21852">#21852</a><span class="gh-t"><span lang="en">Add an index for port MAC address lookups</span></span><time datetime="2026-12-28">Dec 28</time></li></ul><details class="gh-more"><summary>2 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21728" aria-label="LibreNMS #21728">#21728</a><span class="gh-t">Fixed billing API filters that ignored a customer ID or reference of zero.</span><time datetime="2026-12-15">Dec 15</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/librenms/librenms/pull/21725" aria-label="LibreNMS #21725">#21725</a><span class="gh-t">Added automatic discovery of memory usage on Huawei YunShan devices.</span><time datetime="2026-12-14">Dec 14</time></li></ul></details></article><article class="gh-repo"><header><h3>Teraplane</h3><a class="gh-slug" href="https://github.com/atoonk/teraplane">atoonk/teraplane</a><p class="gh-meta">Programmable data plane in Go</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>7</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/60" aria-label="Teraplane #60">#60</a><span class="gh-t"><span lang="en">Bound DNAT and policy session tables</span></span><time datetime="2026-12-26">Dec 26</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/59" aria-label="Teraplane #59">#59</a><span class="gh-t"><span lang="en">Require stable shared memory sizes</span></span><time datetime="2026-12-26">Dec 26</time></li></ul><details class="gh-more"><summary>5 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/58" aria-label="Teraplane #58">#58</a><span class="gh-t"><span lang="en">Distinguish ingress observation from egress admission</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/57" aria-label="Teraplane #57">#57</a><span class="gh-t"><span lang="en">Validate the rollback target before arming a confirmed commit</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/56" aria-label="Teraplane #56">#56</a><span class="gh-t"><span lang="en">Cover a concurrent touch during a targeted NAT clear</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/55" aria-label="Teraplane #55">#55</a><span class="gh-t"><span lang="en">Require one successful INIT before connection setup</span></span><time datetime="2026-12-23">Dec 23</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/atoonk/teraplane/pull/54" aria-label="Teraplane #54">#54</a><span class="gh-t"><span lang="en">Return local echo replies through GRE</span></span><time datetime="2026-12-23">Dec 23</time></li></ul></details></article><article class="gh-repo"><header><h3>hyperglass</h3><a class="gh-slug" href="https://github.com/hyperglass-community/hyperglass">hyperglass-community/hyperglass</a><p class="gh-meta">Network looking glass</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>3</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/830" aria-label="hyperglass #830">#830</a><span class="gh-t"><span lang="en">Make query cache renewal on hit configurable</span></span><time datetime="2026-12-28">Dec 28</time></li><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/831" aria-label="hyperglass #831">#831</a><span class="gh-t"><span lang="en">Separate standard responders and count every probe</span></span><time datetime="2026-12-24">Dec 24</time></li></ul><details class="gh-more"><summary>1 more</summary><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/hyperglass-community/hyperglass/pull/829" aria-label="hyperglass #829">#829</a><span class="gh-t"><span lang="en">Expire external validation results per prefix and origin</span></span><time datetime="2026-12-24">Dec 24</time></li></ul></details></article><article class="gh-repo"><header><h3>ShoDoHFlo</h3><a class="gh-slug" href="https://github.com/m3047/shodohflo">m3047/shodohflo</a><p class="gh-meta">Netflow and DNS correlation</p><p class="gh-n"><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><b>1</b> merged</p></header><ul class="gh-prs"><li><svg class="gh-ico" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="4" cy="3.5" r="1.9"/><circle cx="4" cy="12.5" r="1.9"/><circle cx="12" cy="8" r="1.9"/><path d="M4 5.4v5.2M4 5.6c0 2.2 2.2 2.4 6.1 2.4" fill="none"/></svg><a href="https://github.com/m3047/shodohflo/pull/18" aria-label="ShoDoHFlo #18">#18</a><span class="gh-t"><span lang="en">Preserve NXDOMAIN events and scope DNS correlation to each client</span></span><time datetime="2026-12-30">Dec 30</time></li></ul></article><aside class="gh-repo gh-review"><header><h3>Waiting on review</h3><p class="gh-meta">22 open pull requests in 17 repositories, including:</p></header><ul><li>Apache Traffic Server</li><li>bgpq4</li><li>FRRouting</li><li>Go</li><li>quicly</li><li>Hickory DNS</li><li>LibreNMS</li><li>Openprovider for WHMCS</li><li>osquery</li><li>GoBGP</li><li>PagHiper for WHMCS</li><li>Prometheus Blackbox Exporter</li><li>RIPE Atlas Tools</li><li>rsyslog</li></ul></aside></div></div><p class="gh-links"><a href="/impact/">All contributions and downstream adoption</a><a href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Amhmtkcn+-user%3Amhmtkcn&amp;type=pullrequests">Merged pull requests on GitHub ↗</a></p></section>
         <section id="writing-latest" class="reveal">
       <div class="sh"><span class="num">03</span><h2>Latest writing</h2><span class="cmd">$ ls ~/blog</span></div>
       <div class="posts">
         <a class="card post-card" href="/blog/post-quantum-cryptography-2027-nist-deadlines/">
-          <time datetime="2026-12-31">December 31, 2026 · 4 min read</time>
+          <time datetime="2026-12-31">December 31, 2026, 4 min read</time>
           <h3>The Post-Quantum Deadline Just Moved. Here Is What the Internet Needs to Do in 2027.</h3>
           <p>New NIST deadlines, what they mean for networks and a practical 30-day migration plan.</p>
-          <span class="more">Read →</span>
+          <span class="more">Read</span>
         </a>
         <a class="card post-card" href="/blog/why-ssh-is-port-22/">
-          <time datetime="2026-12-29">December 29, 2026 · 6 min read</time>
+          <time datetime="2026-12-29">December 29, 2026, 6 min read</time>
           <h3>Why Is SSH on Port 22? The Stories Behind the Internet’s Port Numbers</h3>
           <p>Why does SSH use port 22? From emails to napkins, discover how SSH, HTTP, BGP and other familiar internet protocols got their port numbers.</p>
-          <span class="more">Read →</span>
+          <span class="more">Read</span>
         </a>
         <a class="card post-card" href="/blog/ai-engineering-accountability/">
-          <time datetime="2026-12-28">December 28, 2026 · 3 min read</time>
+          <time datetime="2026-12-28">December 28, 2026, 3 min read</time>
           <h3>AI Can Write Code. It Cannot Own the Consequences.</h3>
           <p>What a real routing interoperability test taught me about engineering judgment, evidence and responsibility in the AI era.</p>
-          <span class="more">Read →</span>
+          <span class="more">Read</span>
         </a>
       </div>
-      <p class="allposts-row"><a class="allposts" href="/blog/">All posts →</a> · <a href="/research/">Research notes</a> · <a href="/behind-the-internet/">Behind the Internet</a></p>
+      <p class="allposts-row"><a class="allposts" href="/blog/">All posts</a> <a href="/research/">Research notes</a> <a href="/behind-the-internet/">Behind the Internet</a></p>
     </section>
 
 
@@ -888,9 +864,9 @@
           <p>I give guest lectures at universities without a speaking fee. For conferences and podcasts, tell me who’s listening and one question they’d like answered.</p>
         </div>
         <div class="invite-links">
-          <a class="btn primary" href="/speaker/">Invite me to speak →</a>
-          <a href="/teaching/">Explore five class topics →</a>
-          <a href="/talks/">Past talks and interviews →</a>
+          <a class="btn primary" href="/speaker/">Invite me to speak</a>
+          <a href="/teaching/">Explore five class topics</a>
+          <a href="/talks/">Past talks and interviews</a>
           <a href="https://mehmet.edgeuno.com">Have a date in mind? Book a call ↗</a>
         </div>
       </div>
@@ -898,18 +874,18 @@
     <section id="path">
       <div class="sh"><span class="num">04</span><h2>Career</h2></div>
       <ol class="hops">
-        <li><span class="n">1</span><h3><a href="/talks/">IX.PR</a></h3><span class="when">Founder · Puerto Rico</span><p>I founded IX.PR, the first internet exchange point in the Caribbean.</p></li>
-        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>I helped bring anycast to L-root and served on the original Root DNSSEC Design Team. On June 16, 2010, I ran the ceremony that generated the DNS root’s first production Key Signing Key (KSK). <a href="/blog/the-day-we-generated-the-dns-root-key/">My account and the recordings →</a></p></li>
+        <li><span class="n">1</span><h3><a href="/talks/">IX.PR</a></h3><span class="when">Founder, Puerto Rico</span><p>I founded IX.PR, the first internet exchange point in the Caribbean.</p></li>
+        <li><span class="n">2</span><h3>ICANN</h3><span class="when">2006–2013</span><p>I helped bring anycast to L-root and served on the original Root DNSSEC Design Team. On June 16, 2010, I ran the ceremony that generated the DNS root’s first production Key Signing Key (KSK). <a href="/blog/the-day-we-generated-the-dns-root-key/">My account and the recordings</a></p></li>
         <li><span class="n">3</span><h3><a href="/patents/">Microsoft ↗</a></h3><span class="when">2013–2016</span><p>I helped the DNS team improve the server’s compliance with IETF standards, then moved into content delivery networks.</p></li>
         <li><span class="n">4</span><h3>Yahoo</h3><span class="when">2016–2018</span><p>Engineering leadership on Yahoo's global network, focused on interconnection strategy and planning.</p></li>
         <li><span class="n">5</span><h3>Advisory</h3><span class="when">Infrastructure &amp; strategy advisor</span><p>I advised network operators, content delivery networks, a satellite company and the United Nations on infrastructure and strategy. <b>Turk Telekom, Windstream, Seaborn, SpaceX, Limelight, United Nations.</b></p></li>
-        <li><span class="n">6</span><h3><a href="#work">EdgeUno ↗</a></h3><span class="when">2018 →</span><p>I’m the founder and CEO today. I started as an engineer, and I still write code.</p></li>
+        <li><span class="n">6</span><h3><a href="#work">EdgeUno</a></h3><span class="when">Since 2018</span><p>I’m the founder and CEO today. I started as an engineer, and I still write code.</p></li>
       </ol>
       <div class="earlier">
         <div class="card" id="patents">
           <h3>10 granted US patents</h3>
           <p class="meta">Named inventor on 10 U.S. patents assigned to Microsoft Technology Licensing.</p>
-          <p><a href="/patents/">See all 10 patents →</a></p>
+          <p><a href="/patents/">See all 10 patents</a></p>
         </div>
       </div>
     </section>
@@ -926,10 +902,10 @@
           <div class="card" id="edu">
             <h3>Education</h3>
             <ul class="rows">
-              <li>Harvard Business School<p class="meta">Owner/President Management Program (OPM 65) · 2024–2026</p></li>
-              <li>Stanford Graduate School of Business<p class="meta">Stanford Executive Program · 2025–2026</p></li>
-              <li>Columbia University<p class="meta">M.S., Technology Management · 2016–2018</p></li>
-              <li>Inter American University of Puerto Rico<p class="meta">B.S., Computer Science · San Juan · completed 2006</p></li>
+              <li>Harvard Business School<p class="meta">Owner/President Management Program (OPM 65), 2024–2026</p></li>
+              <li>Stanford Graduate School of Business<p class="meta">Stanford Executive Program, 2025–2026</p></li>
+              <li>Columbia University<p class="meta">M.S., Technology Management, 2016–2018</p></li>
+              <li>Inter American University of Puerto Rico<p class="meta">B.S., Computer Science, San Juan, completed 2006</p></li>
             </ul>
             <p class="meta ypo">Member of YPO, Miami.</p>
           </div>
@@ -964,7 +940,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span><a href="/blog/">Blog</a> · <a href="/tools/">Tools</a> · <a href="/topics/">Technical topics</a> · <a href="/speaker/">Invite me to speak</a> · <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2026-12-31T20:31+00:00">2026-12-31 20:31 UTC</time> · v1.250</span>
+    <span class="flinks"><a href="/blog/">Blog</a> <a href="/tools/">Tools</a> <a href="/topics/">Technical topics</a> <a href="/speaker/">Invite me to speak</a> <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2027-01-01T11:58+00:00">2027-01-01 11:58 UTC</time>, v1.252</span>
   </div>
 </footer>
 
@@ -989,7 +965,7 @@
     var c = curTheme();
     tlabel.textContent = c === 'dark' ? 'Day' : 'Night';
     themeBtn.setAttribute('aria-pressed', c === 'dark' ? 'true' : 'false');
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#262521' : '#F5F0E7'); });
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', c === 'dark' ? '#161A1F' : '#EEF0F2'); });
   }
   themeBtn.addEventListener('click', function () {
     var next = curTheme() === 'dark' ? 'light' : 'dark';
