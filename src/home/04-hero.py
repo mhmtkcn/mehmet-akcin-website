@@ -3,6 +3,15 @@
 # In tr/es/pt use the typographic apostrophe ’, never a straight one.
 
 T = [
+('<span class="hopl">at home</span>','<span class="hopl">evde</span>','<span class="hopl">en casa</span>','<span class="hopl">em casa</span>'),
+('<span class="hopl">finding the server</span>','<span class="hopl">sunucuyu bulmak</span>','<span class="hopl">encontrar el servidor</span>','<span class="hopl">achar o servidor</span>'),
+('<span class="hopl">getting there</span>','<span class="hopl">oraya varmak</span>','<span class="hopl">llegar allá</span>','<span class="hopl">chegar lá</span>'),
+('<span class="hopl">on the wire</span>','<span class="hopl">hattın üstünde</span>','<span class="hopl">en el cable</span>','<span class="hopl">no cabo</span>'),
+('<span class="hopl">at the server</span>','<span class="hopl">sunucuda</span>','<span class="hopl">en el servidor</span>','<span class="hopl">no servidor</span>'),
+('The path every request takes, and the tool I built for each step.',
+ 'Her isteğin izlediği yol ve her adım için yazdığım araç.',
+ 'El camino que recorre cada solicitud y la herramienta que hice para cada paso.',
+ 'O caminho que cada requisição percorre e a ferramenta que criei para cada etapa.'),
 ("<nav class=\"onpage\" aria-label=\"On this page\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Tools</a><a href=\"#contributions\">Open source</a><a href=\"#writing-latest\">Writing</a><a href=\"#speaking\">Speaking</a><a href=\"#path\">Career</a><a href=\"#about\">About</a><a href=\"#contact\">Contact</a>",
  "<nav class=\"onpage\" aria-label=\"Bu sayfada\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Araçlar</a><a href=\"#contributions\">Açık kaynak</a><a href=\"#writing-latest\">Yazılar</a><a href=\"#speaking\">Konuşmalar</a><a href=\"#path\">Kariyer</a><a href=\"#about\">Hakkımda</a><a href=\"#contact\">İletişim</a>",
  "<nav class=\"onpage\" aria-label=\"En esta página\">\n      <a href=\"#work\">EdgeUno</a><a href=\"#projects\">Herramientas</a><a href=\"#contributions\">Código abierto</a><a href=\"#writing-latest\">Artículos</a><a href=\"#speaking\">Charlas</a><a href=\"#path\">Trayectoria</a><a href=\"#about\">Sobre mí</a><a href=\"#contact\">Contacto</a>",

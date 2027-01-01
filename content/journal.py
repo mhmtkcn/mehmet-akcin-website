@@ -15,7 +15,7 @@ CSS = """
 .journal h1 {font-size:clamp(40px,5vw,60px);letter-spacing:-.045em}
 .journal .mast {display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .mast h1 {margin-right:auto}
-.journal .intro {color:var(--muted);font-size:18px;margin:10px 0 28px}
+.journal .intro {color:var(--muted);font-size:17px;margin:10px 0 28px}
 .mast a {font-size:15px;font-weight:550;padding:8px 0}
 .journal a:hover {text-decoration:none}
 .journal a:hover :is(h2,h3),.mast a:hover {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
@@ -28,24 +28,24 @@ CSS = """
 .feature .stamp {display:inline-flex;gap:10px;align-items:center;text-transform:uppercase;letter-spacing:.11em;color:#85e7d9;margin-bottom:18px}
 .feature .stamp:before {content:'';height:2px;width:26px;background:currentColor}
 .feature .reading {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;color:#bbc9e7}
-.feature .read {display:inline-block;background:#fff;color:#12284e;border-radius:8px;font-weight:600;padding:9px 18px;font-size:16px}
+.feature .read {display:inline-block;background:#fff;color:#0B2C4F;border-radius:var(--r);font-weight:600;padding:9px 18px;font-size:17px}
 .feature svg {display:block;width:100%;height:auto}
 .journal .more-head {font-size:28px;letter-spacing:-.03em;margin:44px 0 18px}
 .journal .shelf {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .entry {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;color:var(--ink)}
 .entry:hover {border-color:var(--signal)}
 .entry h3 {font-size:clamp(22px,2.1vw,27px);letter-spacing:-.027em;line-height:1.19}
-.entry p {font-size:16px;margin:12px 0 22px;color:var(--muted)}
+.entry p {font-size:17px;margin:12px 0 22px;color:var(--muted)}
 .entry .entry-top {display:flex;align-items:center;gap:14px;margin-bottom:18px;color:var(--muted)}
 .entry svg {width:46px;height:46px;flex:none;background:var(--signal-soft);border-radius:12px;color:var(--cyan);padding:10px}
 .entry .more {font-size:15px;font-weight:600;color:var(--cyan);margin-top:auto}
 @media(max-width:750px){
  .journal {padding:28px 0 40px}
  .journal .shelf,.feature {grid-template-columns:1fr}
- .journal .intro {margin:12px 0 20px;font-size:16px}
+ .journal .intro {margin:12px 0 20px;font-size:17px}
  .feature svg {grid-row:1;margin:0 auto -10px;max-height:185px}
  .feature .copytext {padding:12px 22px 26px}
- .feature p {font-size:16px;margin:12px 0 20px}
+ .feature p {font-size:17px;margin:12px 0 20px}
  .feature .stamp {margin-bottom:10px;font-size:11px}
  .feature .reading {gap:12px}
  .journal time,.journal .duration {font-size:12px}
