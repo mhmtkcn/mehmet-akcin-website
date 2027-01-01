@@ -59,7 +59,7 @@ Last updated: 2026-12-28
 https://mehmet.akcin.net/tools/piri/
 A map of the internet’s physical layer: subsea cables, landing stations, terrestrial fibre across Africa, data centers and internet exchanges, all on one searchable map. Built from PeeringDB, TeleGeography and AfTerFibre data and refreshed every week. It brings back my old Infrapedia idea, without the upkeep.
 Post-quantum status: Post-quantum ready. Served over TLS 1.3 with X25519 + ML-KEM-768, and its security policy only lets the page connect to hosts that use it too. Not yet: the certificate signature, until public certificate authorities issue post-quantum certificates.
-Last updated: 2026-12-21
+Last updated: 2027-01-01
 - Open piri: https://piri.akcin.net/
 - Read more: https://mehmet.akcin.net/blog/piri-internet-infrastructure-map/
 - Source: https://github.com/mhmtkcn/piri

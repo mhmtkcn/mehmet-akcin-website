@@ -3,7 +3,7 @@ title: "piri: a Infrapedia está de volta, construída ao contrário"
 author: Mehmet Akcin
 language: pt-BR
 published: 2026-12-12
-updated: 2026-12-29
+updated: 2027-01-01
 canonical: https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
 ---
 
@@ -95,11 +95,11 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no [registro de mudanças no GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (em inglês).
 
+- **1.1.6, 1º de janeiro de 2027.** As vistas do mapa voltaram a funcionar com a densidade populacional ativada. Antes, os botões de globo, perspectiva, imagens da Terra, relevo e cidade em 3D podiam não responder, porque o mapa ficava esperando dados de população de lugares onde não mora ninguém. As camadas de terremotos, eventos naturais e satélites podiam travar pelo mesmo motivo, e isso também foi corrigido.
+
 - **1.1.5, 21 de dezembro de 2026.** O piri continua funcionando quando algo de que depende falha. Se o mapa base não carrega, os cabos, os locais e a busca aparecem sobre um fundo liso com um aviso. Sem WebGL, o menu explica por que o mapa não inicia. Valores de link que não servem são retirados do endereço.
 
 - **1.1.4, 20 de dezembro de 2026.** O piri agora abre no tema Dia e no mapa plano, ajustado para o mundo inteiro caber na janela. O tema ou a vista que você escolheu antes continua valendo.
-
-- **1.1.3, 20 de dezembro de 2026.** O piri tem um novo logo: um «p» cujo aro é o núcleo de um cabo. Os botões selecionados (Dia e Noite, as vistas do mapa e as abas da lista) agora têm a mesma aparência. No celular o botão de minimizar aponta para baixo, e as caixas de seleção e o cursor de texto usam o verde-azulado do piri.
 
 ## Créditos dos dados
 

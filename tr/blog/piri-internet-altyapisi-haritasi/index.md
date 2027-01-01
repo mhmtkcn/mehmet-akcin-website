@@ -3,7 +3,7 @@ title: "piri: Infrapedia Geri Döndü, Bu Kez Tersinden Kurgulanarak"
 author: Mehmet Akcin
 language: tr
 published: 2026-12-12
-updated: 2026-12-29
+updated: 2027-01-01
 canonical: https://mehmet.akcin.net/tr/blog/piri-internet-altyapisi-haritasi/
 ---
 
@@ -95,11 +95,11 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.1.6, 1 Ocak 2027.** Nüfus yoğunluğu açıkken harita görünümleri yeniden çalışıyor. Harita, kimsenin yaşamadığı yerler için nüfus verisi beklediğinden küre, perspektif, uydu görüntüsü, arazi ve 3B şehir düğmeleri tıklandığında tepki vermeyebiliyordu. Deprem, doğa olayları ve uydu katmanları da aynı nedenle takılabiliyordu; o da düzeldi.
+
 - **1.1.5, 21 Aralık 2026.** piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.
 
 - **1.1.4, 20 Aralık 2026.** piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.
-
-- **1.1.3, 20 Aralık 2026.** piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.
 
 ## Veri kaynakları ve teşekkür
 

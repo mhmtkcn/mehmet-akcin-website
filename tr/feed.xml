@@ -6,7 +6,7 @@
   <atom:link href="https://mehmet.akcin.net/tr/feed.xml" rel="self" type="application/rss+xml"/>
   <description>İnternet altyapısı, güvenlik, veri merkezleri ve Amerika kıtasında girişimcilik üzerine notlar. Her yazı İngilizce, Türkçe, İspanyolca ve Portekizce yayımlanır.</description>
   <language>tr</language>
-  <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
   <item>
     <title>Kuantum sonrası kriptografi takvimi öne çekildi. İnternet 2027&#x27;de ne yapmalı?</title>
     <link>https://mehmet.akcin.net/tr/blog/kuantum-sonrasi-kriptografi-2027-nist-takvimi/</link>
@@ -745,9 +745,9 @@ sudo ./kalkan audit</code></pre>
 <h2>Neler değişti?</h2>
 <p>Son üç sürüm aşağıda. Öncekilerin hepsi <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">GitHub’daki değişiklik günlüğünde</a> (İngilizce).</p>
 <ul>
+<li><b>1.1.6, 1 Ocak 2027.</b> Nüfus yoğunluğu açıkken harita görünümleri yeniden çalışıyor. Harita, kimsenin yaşamadığı yerler için nüfus verisi beklediğinden küre, perspektif, uydu görüntüsü, arazi ve 3B şehir düğmeleri tıklandığında tepki vermeyebiliyordu. Deprem, doğa olayları ve uydu katmanları da aynı nedenle takılabiliyordu; o da düzeldi.</li>
 <li><b>1.1.5, 21 Aralık 2026.</b> piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.</li>
 <li><b>1.1.4, 20 Aralık 2026.</b> piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.</li>
-<li><b>1.1.3, 20 Aralık 2026.</b> piri'nin yeni bir logosu var: halkası bir kablo çekirdeği olan bir “p”. Seçili düğmeler (Gündüz ve Gece, harita görünümleri ve liste sekmeleri) artık aynı görünümü paylaşıyor. Telefonlarda küçültme düğmesi aşağıyı gösteriyor; onay kutuları ve metin imleci piri'nin turkuazını kullanıyor.</li>
 </ul>
 
 <h2>Veri kaynakları ve teşekkür</h2>

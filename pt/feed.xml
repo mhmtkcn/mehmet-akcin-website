@@ -6,7 +6,7 @@
   <atom:link href="https://mehmet.akcin.net/pt/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Notas sobre infraestrutura da internet, segurança, data centers e empreender nas Américas. Cada texto é publicado em inglês, turco, espanhol e português.</description>
   <language>pt-br</language>
-  <lastBuildDate>Thu, 31 Dec 2026 12:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0000</lastBuildDate>
   <item>
     <title>O prazo da criptografia pós-quântica foi antecipado. O que a internet precisa fazer em 2027.</title>
     <link>https://mehmet.akcin.net/pt/blog/criptografia-pos-quantica-2027-novos-prazos-nist/</link>
@@ -745,9 +745,9 @@ sudo ./kalkan audit</code></pre>
 <h2>O que mudou</h2>
 <p>Aqui estão as três últimas versões. Todas as anteriores estão no <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de mudanças no GitHub</a> (em inglês).</p>
 <ul>
+<li><b>1.1.6, 1º de janeiro de 2027.</b> As vistas do mapa voltaram a funcionar com a densidade populacional ativada. Antes, os botões de globo, perspectiva, imagens da Terra, relevo e cidade em 3D podiam não responder, porque o mapa ficava esperando dados de população de lugares onde não mora ninguém. As camadas de terremotos, eventos naturais e satélites podiam travar pelo mesmo motivo, e isso também foi corrigido.</li>
 <li><b>1.1.5, 21 de dezembro de 2026.</b> O piri continua funcionando quando algo de que depende falha. Se o mapa base não carrega, os cabos, os locais e a busca aparecem sobre um fundo liso com um aviso. Sem WebGL, o menu explica por que o mapa não inicia. Valores de link que não servem são retirados do endereço.</li>
 <li><b>1.1.4, 20 de dezembro de 2026.</b> O piri agora abre no tema Dia e no mapa plano, ajustado para o mundo inteiro caber na janela. O tema ou a vista que você escolheu antes continua valendo.</li>
-<li><b>1.1.3, 20 de dezembro de 2026.</b> O piri tem um novo logo: um «p» cujo aro é o núcleo de um cabo. Os botões selecionados (Dia e Noite, as vistas do mapa e as abas da lista) agora têm a mesma aparência. No celular o botão de minimizar aponta para baixo, e as caixas de seleção e o cursor de texto usam o verde-azulado do piri.</li>
 </ul>
 
 <h2>Créditos dos dados</h2>

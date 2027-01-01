@@ -57,7 +57,7 @@ Status pós-quântico: Pronto para a era pós-quântica. Servido só por TLS 1.3
 https://mehmet.akcin.net/pt/tools/piri/
 Um mapa da camada física da internet: cabos submarinos, estações de ancoragem, fibra terrestre na África, data centers e pontos de troca de tráfego, tudo num só mapa em que dá para buscar. É montado com dados do PeeringDB, da TeleGeography e do AfTerFibre e atualizado toda semana. Retoma a minha velha ideia da Infrapedia, sem o trabalho de manutenção.
 Status pós-quântico: Pronto para a era pós-quântica. É servido por TLS 1.3 com X25519 + ML-KEM-768, e a política de segurança só deixa a página se conectar a servidores que também usam isso. Ainda não: a assinatura do certificado, até que as autoridades certificadoras públicas emitam certificados pós-quânticos.
-Última atualização: 2026-12-21
+Última atualização: 2027-01-01
 - Abrir o piri: https://piri.akcin.net/
 - Ler mais: https://mehmet.akcin.net/pt/blog/piri-mapa-infraestrutura-internet/
 - Código-fonte: https://github.com/mhmtkcn/piri
@@ -1540,11 +1540,11 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no registro de mudanças no GitHub (em inglês).
 
+- 1.1.6, 1º de janeiro de 2027. As vistas do mapa voltaram a funcionar com a densidade populacional ativada. Antes, os botões de globo, perspectiva, imagens da Terra, relevo e cidade em 3D podiam não responder, porque o mapa ficava esperando dados de população de lugares onde não mora ninguém. As camadas de terremotos, eventos naturais e satélites podiam travar pelo mesmo motivo, e isso também foi corrigido.
+
 - 1.1.5, 21 de dezembro de 2026. O piri continua funcionando quando algo de que depende falha. Se o mapa base não carrega, os cabos, os locais e a busca aparecem sobre um fundo liso com um aviso. Sem WebGL, o menu explica por que o mapa não inicia. Valores de link que não servem são retirados do endereço.
 
 - 1.1.4, 20 de dezembro de 2026. O piri agora abre no tema Dia e no mapa plano, ajustado para o mundo inteiro caber na janela. O tema ou a vista que você escolheu antes continua valendo.
-
-- 1.1.3, 20 de dezembro de 2026. O piri tem um novo logo: um «p» cujo aro é o núcleo de um cabo. Os botões selecionados (Dia e Noite, as vistas do mapa e as abas da lista) agora têm a mesma aparência. No celular o botão de minimizar aponta para baixo, e as caixas de seleção e o cursor de texto usam o verde-azulado do piri.
 
 ## Créditos dos dados
 
