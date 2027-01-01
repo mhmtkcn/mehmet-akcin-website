@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "open": [
     {
       "url": "https://github.com/anthropics/anthropic-sdk-go/pull/509",
@@ -43,10 +43,6 @@
     },
     {
       "url": "https://github.com/hickory-dns/hickory-dns/pull/4311",
-      "opened": "2026-12-13"
-    },
-    {
-      "url": "https://github.com/librenms/librenms/pull/21726",
       "opened": "2026-12-13"
     },
     {
@@ -186,6 +182,12 @@
       "opened": "2026-12-13",
       "title": "Discover memory usage on Huawei YunShan devices",
       "merged": "2026-12-14"
+    },
+    {
+      "url": "https://github.com/librenms/librenms/pull/21726",
+      "opened": "2026-12-13",
+      "title": "Fix ambiguous bill IDs in previous-period API queries",
+      "merged": "2027-01-01"
     },
     {
       "url": "https://github.com/librenms/librenms/pull/21727",
