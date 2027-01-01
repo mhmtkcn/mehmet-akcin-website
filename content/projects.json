@@ -1824,10 +1824,10 @@
    "group": "servers",
    "name": "DeviceHawk",
    "tagline": {
-    "en": "Identify devices on your Wi-Fi · Private Mac preview",
-    "tr": "Wi-Fi ağınızdaki cihazları tanıyın · Mac için kapalı test",
-    "es": "Identifica los dispositivos de tu Wi-Fi · Prueba privada para Mac",
-    "pt": "Identifique os aparelhos do seu Wi-Fi · Teste fechado para Mac"
+    "en": "Identify devices on your Wi-Fi, Private Mac preview",
+    "tr": "Wi-Fi ağınızdaki cihazları tanıyın, Mac için kapalı test",
+    "es": "Identifica los dispositivos de tu Wi-Fi, Prueba privada para Mac",
+    "pt": "Identifique os aparelhos do seu Wi-Fi, Teste fechado para Mac"
    },
    "origin": {
     "en": "Formerly Bekchi. The original Mac build is retired.",

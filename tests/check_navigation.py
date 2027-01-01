@@ -97,15 +97,15 @@ def check_menu(page, base, prefix, width):
         expect(nav).to_be_hidden()
 
 
-def check_home(page, directory, width):
+def check_home(page, base, directory, width):
     page.set_viewport_size({"width": width, "height": 900})
-    page.goto((ROOT / directory / "index.html").as_uri())
+    page.goto(base + ("" if directory == "." else directory + "/"))
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (directory, width)
-    links = page.locator('.routebox a[href^="#"]')
+    links = page.locator(".hop a")
     assert links.count() > 0
     for link in links.all():
-        expect(page.locator(link.get_attribute("href"))).to_have_count(1)
+        assert (ROOT / link.get_attribute("href").lstrip("/") / "index.html").exists(), link.get_attribute("href")
 
     field = page.locator("#try-pq")
     field.focus()
@@ -136,7 +136,7 @@ if __name__ == "__main__":
             for viewport in (375, 1121, 1440):
                 check_menu(page, base, "" if language == "." else language + "/", viewport)
             for viewport in (390, 1363):
-                check_home(page, language, viewport)
+                check_home(page, base, language, viewport)
         for scheme in ("light", "dark"):
             page.emulate_media(color_scheme=scheme)
             for path in QUALITY_PAGES:

@@ -199,7 +199,7 @@ UPDATED_WORD = {"en": "updated", "tr": "güncellendi", "es": "actualizado", "pt"
 def build_info(l):
     iso = BUILD_TIME.isoformat(timespec="minutes")
     shown = BUILD_TIME.strftime("%Y-%m-%d %H:%M") + " UTC"
-    return f'<span class="buildinfo">{UPDATED_WORD[l]} <time datetime="{iso}">{shown}</time> · {VERSION}</span>'
+    return f'<span class="buildinfo">{UPDATED_WORD[l]} <time datetime="{iso}">{shown}</time>, {VERSION}</span>'
 
 def foot_langs(paths):
     return '<span class="footlangs">' + "".join(
@@ -212,7 +212,7 @@ def writing_block(l, posts):
     for p in posts[:3]:
         P = p["langs"][l]
         cards.append(f'''        <a class="card post-card" href="{P['path']}">
-          <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)} · {u['minread'].format(n=P['minutes'])}</time>
+          <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}, {u['minread'].format(n=P['minutes'])}</time>
           <h3>{esc(P['title'])}</h3>
           <p>{esc(P['description'])}</p>
           <span class="more">{u['read']}</span>
@@ -222,7 +222,7 @@ def writing_block(l, posts):
       <div class="posts">
 {chr(10).join(cards)}
       </div>
-      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> · {profile.link(LANGS[l]["prefix"], l, "research")} · {profile.link(LANGS[l]["prefix"], l, "behind-the-internet")}</p>
+      <p class="allposts-row"><a class="allposts" href="{LANGS[l]['prefix']}blog/">{u['allposts']}</a> {profile.link(LANGS[l]["prefix"], l, "research")} {profile.link(LANGS[l]["prefix"], l, "behind-the-internet")}</p>
     </section>
 
 '''
@@ -539,10 +539,10 @@ def bar(l, paths, active="blog"):
 def reader_links(l):
     prefix = LANGS[l]["prefix"]
     names = profile.local(l, ("Invite me to speak", "Konuşmaya davet edin", "Invítame a hablar", "Convide-me para uma palestra"))
-    return (f'<span><a href="{prefix}blog/">{UI[l]["blog"]}</a> · '
-            f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> · '
-            f'<a href="{topics.path(prefix)}">{esc(topics.title(l))}</a> · '
-            f'<a href="{prefix}speaker/">{names}</a> · '
+    return (f'<span class="flinks"><a href="{prefix}blog/">{UI[l]["blog"]}</a> '
+            f'<a href="{prefix}tools/">{UI[l]["tools"]}</a> '
+            f'<a href="{topics.path(prefix)}">{esc(topics.title(l))}</a> '
+            f'<a href="{prefix}speaker/">{names}</a> '
             f'<a href="{prefix}feed.xml">RSS</a></span>')
 
 
@@ -738,7 +738,7 @@ def build_post(p, l, posts):
     srcs = "".join(f'<li><a href="{esc(s[1])}" rel="noopener">{esc(s[0])}</a></li>' for s in p["sources"])
     source_section = f'<section class="srcs"><h2 id="sources">{u["sources"]}</h2><ol>{srcs}</ol></section>' if srcs else ""
     tocl = "".join(f'<li><a href="#{i}">{esc(t)}</a></li>' for i, t in toc)
-    updated = f' · {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
+    updated = f', {u["updated"]} <time datetime="{p["updated"].isoformat()}">{fdate(p["updated"], l)}</time>' if p["updated"] != p["date"] else ""
     first, dot, rest = P["title"].partition(". ")
     h1 = f'{esc(first)}. <span class="grad">{esc(rest)}</span>' if rest else esc(P["title"])
     follow = profile.local(l, ("More articles", "Diğer yazılar", "Más artículos", "Mais artigos"))
@@ -759,7 +759,7 @@ def build_post(p, l, posts):
       <h1>{h1}</h1>
       <p class="dek">{esc(P['subtitle'])}</p>
       <div class="byline"><img src="/mehmet-akcin-104.webp" alt="Mehmet Akcin" width="40" height="40"><span><a rel="author" href="{LANGS[l]['prefix']}"><b>Mehmet Akcin</b></a><br>
-        <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated} · {u['minread'].format(n=P['minutes'])}</span></div>
+        <time datetime="{p['date'].isoformat()}">{fdate(p['date'], l)}</time>{updated}, {u['minread'].format(n=P['minutes'])}</span></div>
     </header>
     <div class="ptools">
       <span class="label">{u['share']}:</span>
@@ -1251,30 +1251,27 @@ def build_404():
 
 # ---------------------------------------------------------------- images
 def build_images(posts):
-    """Render consistent editorial share cards, using the site's personal palette."""
+    """Render share cards in the site's own palette and typeface, with the request path as the signature."""
     from PIL import Image, ImageDraw, ImageFont
     os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
-    paper, ink, cobalt, red = "#F5F0E7", "#262521", "#2142FF", "#DF4834"
+    paper, ink, muted, blue, route, orange = "#EEF0F2", "#14171A", "#434A53", "#0062B0", "#8DB4DB", "#E86E00"
+    face = os.path.join(ROOT, "src", "brand", "fonts", "InstrumentSans.ttf")
 
-    def font(size, bold=False):
-        name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            return ImageFont.load_default(size=size)
+    def font(size, weight=400):
+        f = ImageFont.truetype(face, size)
+        f.set_variation_by_axes([{"Weight": weight, "Width": 100}.get(
+            a["name"].decode() if isinstance(a["name"], bytes) else a["name"], a["default"]) for a in f.get_variation_axes()])
+        return f
 
     def card(title, kicker, out):
         W, H = 1200, 630
         im = Image.new("RGB", (W, H), paper)
         d = ImageDraw.Draw(im)
-        d.rectangle((0, 0, 19, H), fill=cobalt)
-        d.text((72, 52), kicker, font=font(25, True), fill=cobalt)
-        d.rectangle((72, 106, 130, 112), fill=red)
-        d.line((72, 505, 1128, 505), fill="#CFC5B5", width=2)
+        d.text((72, 58), kicker, font=font(27, 600), fill=blue)
 
         # Fit the entire translated title, rather than truncating a fixed number of lines.
-        for size in range(68, 21, -2):
-            f = font(size, True)
+        for size in range(76, 21, -2):
+            f = font(size, 700)
             lines, line = [], ""
             for word in title.split():
                 test = (line + " " + word).strip()
@@ -1285,24 +1282,30 @@ def build_images(posts):
                     line = test
             if line:
                 lines.append(line)
-            spacing = int(size * 1.18)
-            if all(d.textlength(ln, font=f) <= 1056 for ln in lines) and len(lines) * spacing <= 350:
+            spacing = int(size * 1.12)
+            if all(d.textlength(ln, font=f) <= 1056 for ln in lines) and len(lines) * spacing <= 330:
                 break
-        y = 140
+        y = 118
         for ln in lines:
             d.text((72, y), ln, font=f, fill=ink)
             y += spacing
-        d.text((72, 531), "Mehmet Akcin", font=font(31, True), fill=ink)
-        d.text((72, 573), "mehmet.akcin.net", font=font(23), fill="#504B43")
-        d.text((1128, 546), "@kcin", font=font(42, True), fill=cobalt, anchor="ra")
+
+        # Five stops and one packet, the same path the homepage opens with.
+        y, xs = 492, [82 + i * 259 for i in range(5)]
+        d.line((xs[0], y, xs[-1], y), fill=route, width=4)
+        for x in xs[:-1]:
+            d.ellipse((x - 10, y - 10, x + 10, y + 10), fill=blue)
+        d.ellipse((xs[-1] - 13, y - 13, xs[-1] + 13, y + 13), fill=orange)
+        d.text((72, 540), "Mehmet Akcin", font=font(32, 700), fill=ink)
+        d.text((1128, 544), "mehmet.akcin.net", font=font(27), fill=muted, anchor="ra")
         im.save(os.path.join(ROOT, out.lstrip("/")), optimize=True)
 
     for p in posts:
         for l in ORDER:
-            card(p["langs"][l]["card"], UI[l]["blog"].upper() + " · " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
-    card("Networks, technology and the Internet.", "MEHMET AKCIN", "/og/default.png")
+            card(p["langs"][l]["card"], UI[l]["blog"] + ", " + fdate(p["date"], l), f"/og/{p['id']}-{l}.png")
+    card("I build networks and tools that show how the Internet works.", "Founder and CEO of EdgeUno", "/og/default.png")
     brand = os.path.join(ROOT, "src", "brand")
-    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".") and n != "og-default.png"):
+    for name in sorted(n for n in os.listdir(brand) if not n.startswith(".") and n not in ("og-default.png", "fonts")):
         shutil.copyfile(os.path.join(brand, name), os.path.join(ROOT, name))
 
 # ---------------------------------------------------------------- io
@@ -1312,7 +1315,7 @@ def write(path, text):
     os.makedirs(os.path.dirname(full), exist_ok=True)
     if full.endswith(".html"):
         # Internal links read as links already; only ↗ (leaves the site) carries meaning.
-        text = re.sub(r"(?:\s|&nbsp;)*→(\s*</a>)", r"\1", text)
+        text = re.sub(r"(?:\s|&nbsp;)*→(\s*</(?:a|span)>)", r"\1", text)
     with open(full, "w", encoding="utf-8") as f: f.write(text)
 
 STYLE = ""

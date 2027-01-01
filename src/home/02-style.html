@@ -172,7 +172,7 @@
   @media (pointer: coarse) { .theme, .lang > summary { height: 44px; min-width: 44px; justify-content: center; } }
   @media print {
     :root, :root[data-theme] { --bg: #fff; --panel: #fff; --panel-2: #fff; --line: #ccc; --ink: #000; --muted: #333; --dim: #555; --signal: #2142FF; --cyan: #000; }
-    .bar, .pal, .try, .routebox .pkt { display: none !important; }
+    .bar, .pal, .try { display: none !important; }
     body { font-size: 11pt; background: #fff; }
   }
 
@@ -370,7 +370,7 @@
   .gh-ico circle { fill: none; }
   .gh-prs { list-style: none; margin: 0; padding: 0; display: grid; }
   .gh-prs li { display: grid; grid-template-columns: 16px auto minmax(0,1fr) auto; gap: 8px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
-  .gh-prs .gh-ico { align-self: center; }
+  .gh-prs .gh-ico { align-self: start; margin-top: 3px; }
   .gh-prs a { font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
   .gh-prs time { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .gh-more summary { cursor: pointer; padding: 9px 0 2px; border-top: 1px solid var(--line); font-size: 15px; color: var(--signal); list-style: none; }
@@ -392,7 +392,7 @@
   }
   @media print { .gh-cal { display: none; } }
   /* Hero signature: the request path, drawn as a fiber with one packet on it. */
-  .hop { margin: 26px 0 30px; padding: 0; position: relative; }
+  .hop { margin: clamp(26px, 3vw, 36px) 0 0; padding: 0; position: relative; }
   .hop ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
   .hop ol::before { content: ""; position: absolute; left: 7px; right: 7px; top: 6px; height: 2px; background: var(--route); }
   .hop li { position: relative; padding: 26px 12px 0 0; display: flex; flex-wrap: wrap; gap: 2px 10px; align-content: start; }
@@ -454,38 +454,6 @@
   .quick-tools .try .row { margin-top: auto; }
   .quick-tools .try input, .quick-tools .try button { min-height: 44px; }
 
-  /* the full picture: five places a request passes, one tool per job, a clock under all of it */
-  .routebox { margin-top: 34px; --stop: 5%; padding: 24px 16px 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
-  .jwrap { position: relative; }
-  .jcap { margin: 0 0 26px; color: var(--muted); font-size: 17px; text-wrap: balance; }
-  .jcap b { color: var(--ink); font-weight: 600; }
-  .journey, .journey ol { list-style: none; margin: 0; padding: 0; }
-  .journey { position: relative; display: grid; grid-template-columns: 1fr 2fr 3fr 1fr 3fr; }
-  .journey::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 49px; height: 2px; background: var(--route); }
-  .jz { position: relative; padding: 0 3px; }
-  .jzl { display: block; margin: 0 6px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); text-align: center; white-space: nowrap; }
-  .jz ol { display: grid; grid-template-columns: repeat(var(--n), 1fr); }
-  .jz li { position: relative; text-align: center; padding: 0 4px; }
-  .journey a, .clock { color: var(--ink); text-decoration: none; border-radius: var(--r); }
-  .journey a { display: block; padding-top: 30px; }
-  .journey a::before { content: ""; position: absolute; left: 50%; top: -6px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
-    background: var(--panel); border: 2px solid var(--route); box-sizing: border-box; transition: border-color .3s, background .3s; }
-  .journey a:hover code, .journey a:focus-visible code, .clock:hover code, .clock:focus-visible code { color: var(--signal); }
-  .journey a:hover::before { border-color: var(--signal); }
-  .journey code { display: block; font-size: clamp(15px, 1.5vw, 18px); color: var(--ink); transition: color .2s; }
-  .journey a span { display: block; font-size: 15px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
-  .clock { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px 0 0; padding: 14px 4px 0; text-align: center; }
-  .clock::before { content: ""; position: absolute; left: var(--stop); right: var(--stop); top: 0; height: 0; border-top: 2px dashed var(--route); }
-  .clock code { font-size: 17px; color: var(--ink); white-space: nowrap; transition: color .2s; }
-  .clock code::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--signal); box-sizing: border-box;
-    background: conic-gradient(var(--signal) 0 25%, transparent 0); }
-  .clock span { font-size: 15px; color: var(--muted); line-height: 1.35; }
-  .routebox .pkt { position: absolute; top: 50px; left: var(--stop); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--signal);
-    box-shadow: 0 0 0 5px var(--signal-soft); opacity: 0; pointer-events: none; }
-  .js .journey a::before { animation: stop .45s ease forwards; animation-delay: calc(var(--i) * .5s + .35s); }
-  .js .routebox .pkt { animation: travel 4.35s cubic-bezier(.45,.05,.55,.95) .35s forwards; }
-  @keyframes travel { 0% { opacity: 1; left: var(--stop); } 94% { opacity: 1; } 100% { opacity: 0; left: calc(100% - var(--stop)); } }
-  @keyframes stop { to { border-color: var(--signal); background: var(--signal); } }
 
   /* try it */
   .try { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -589,22 +557,6 @@
     .quick-tools .try { grid-template-columns: minmax(0, 1fr); }
     #contributions .card, #contributions .lines { grid-template-columns: minmax(0,1fr); }
     #contributions .card { gap: 12px; padding: 18px; }
-    .routebox { margin-top: 24px; padding: 18px; }
-    .journey { grid-template-columns: 1fr; }
-    .journey::before { left: 15px; right: auto; top: 24px; bottom: 16px; width: 2px; height: auto; }
-    .jz { padding: 0; }
-    .jzl { margin: 14px 0 4px 44px; padding-top: 0; border-top: 0; text-align: left; }
-    .jz:first-child .jzl { margin-top: 0; }
-    .jz ol { grid-template-columns: 1fr; }
-    .jz li { text-align: left; padding: 0; }
-    .journey a { padding: 7px 0 7px 44px; }
-    .journey a::before { left: 7px; top: 12px; margin-left: 0; }
-    .journey code { display: inline; margin-right: 8px; }
-    .journey a span { display: inline; }
-    .clock { justify-content: flex-start; flex-wrap: wrap; gap: 4px 0; padding: 14px 0 0 0; text-align: left; }
-    .clock::before { left: 0; right: 0; }
-    .clock span { flex-basis: 100%; }
-    .routebox .pkt { display: none; }
     .hero { padding-top: 30px; }
     .try { grid-template-columns: minmax(0, 1fr); }
   }
@@ -621,8 +573,6 @@
   }
   @media print { .quick-tools { display: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .js .journey a::before { animation: none; border-color: var(--signal); background: var(--signal); }
-    .js .routebox .pkt { animation: none; opacity: 0; }
   }
 
   /* Homepage reading order and featured projects */
@@ -637,9 +587,6 @@
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
   .quick-tools .map-tool h3 { font-size:17px; margin:0 0 4px }
   .map-tool .btn { margin-top:auto }
-  .tool-guide { border-block:1px solid var(--line); margin-top:20px }
-  .tool-guide summary { cursor:pointer; font-weight:600; padding:16px 0 }
-  .tool-guide .routebox { margin:0 0 20px }
   .invitation { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:32px; align-items:center; padding:clamp(20px,4vw,42px); background:var(--panel); border:1px solid var(--line); border-radius: var(--r) }
   .invitation h3 { font-size:clamp(22px,2.4vw,30px); line-height:1.18; margin:0 }
   .invitation p { color:var(--muted); margin:14px 0 0 }
@@ -671,10 +618,56 @@
   .portrait { border: 0; padding: 0; background: none; box-shadow: none; }
   .portrait img { border-radius: var(--r); }
   .portrait img { border: 0; box-shadow: none; filter: saturate(.9); }
-  .hero-check .row, .try form, .try input, .try button, .routebox, .inreview { border-radius: var(--r); }
+  .hero-check .row, .try form, .try input, .try button, .inreview { border-radius: var(--r); }
   .hero-check label { font-weight: 700; }
   .invitation { border-top-color: var(--paper-rule); }
   @media (max-width: 560px) {
     .headline { font-size: clamp(32px, 8.6vw, 40px); }
   }
+  /* Hero order: who, what, one thing to try, then the path across the full width. */
+  .hero { padding-top: clamp(26px, 3.4vw, 46px); }
+  .hero-grid { align-items: start; row-gap: 14px; }
+  .portrait { align-self: start; max-width: 330px; }
+  .headline { margin-bottom: 22px; }
+  .hero-check { margin: 0; }
+  .hero-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin-top: clamp(26px, 3vw, 36px); }
+  .hero-more .lede { font-size: 17px; margin: 0; max-width: 72ch; }
+  .hero .hero-more .cta .btn { border: 0; padding: 0; min-height: 44px; background: none; color: var(--signal); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
+  .hop figcaption a { font-size: inherit; }
+  .lead { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+  .lead h3 { font-size: 21px; margin: 0; }
+  .lead li { font-size: 17px; line-height: 1.5; }
+  .lead li b { font-size: 17px; margin-bottom: 2px; }
+  .founder > .card:not(.why) { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: 0 0 0 28px; }
+  .quick-tools .tlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 26px; border-bottom: 1px solid var(--line); }
+  .quick-tools .trow:last-child { border-bottom: 0; }
+  .allposts-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .flinks { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
+  @media (max-width: 760px) {
+    .hero-more { grid-template-columns: minmax(0, 1fr); }
+    .founder > .card:not(.why) { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
+    .quick-tools .tlist { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Stops sit at 0, 25, 50, 75 and 100% of the line, so the packet moves at an even pace. */
+  @media (min-width: 761px) {
+    .hop ol { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 2fr)) minmax(0, 1fr); }
+    .hop li:first-child { width: max-content; }
+    .hop li:last-child { width: max-content; max-width: 190px; }
+    .hop li:not(:first-child, :last-child) { padding: 26px 6px 0; justify-content: center; text-align: center; }
+    .hop li:not(:first-child, :last-child)::before { left: calc(50% - 7px); }
+  }
+  .ledkey { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .onpage { margin-top: clamp(22px, 2.6vw, 32px); }
+  .onpage a:first-child { margin-left: -12px; }
+  #aib { margin-top: 30px; }
+  @media (max-width: 760px) {
+    /* Same swipe row as the writing and life cards, so seven projects don't become seven screens. */
+    .gh-repos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 86%; align-items: start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px; scrollbar-width: none; }
+    .gh-repos::-webkit-scrollbar { display: none; }
+    .gh-repos > * { scroll-snap-align: start; grid-column: auto; }
+    .about .life, .life { grid-template-columns: none; }
+  }
+  .hero .intro .hero-check { display: block; }
+  .hero .hero-check label { display: block; margin-bottom: 10px; }
+  .hero .hero-check .hint { margin-top: 12px; }
 </style>
