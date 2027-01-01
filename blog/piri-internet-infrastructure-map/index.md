@@ -95,11 +95,11 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
 
+- **1.1.7, January 1, 2027.** New versions of piri now go live within minutes of passing their checks, instead of waiting for one of two daily updates. If a new version doesn't work on the live site, the previous one comes back by itself.
+
 - **1.1.6, January 1, 2027.** The map views work again when Population density is on. Globe, Perspective, Earth imagery, Terrain and 3D city could do nothing when clicked, because the map was waiting for population data in places where nobody lives. The earthquake, natural event and satellite layers could get stuck the same way, and that is fixed too.
 
 - **1.1.5, December 21, 2026.** piri keeps working when something it depends on fails. If the base map can't load, cables, sites and search appear on a plain background with a note. Without WebGL, the menu says why the map can't start. Link values that can't be used are dropped from the address.
-
-- **1.1.4, December 20, 2026.** piri now opens in the Day theme and the flat map, sized so the whole world fits in the window. A theme or view you picked before still wins.
 
 ## Data credits
 

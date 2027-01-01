@@ -95,11 +95,11 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.1.7, 1 Ocak 2027.** piri'nin yeni sürümleri artık günde iki kez yapılan güncellemeyi beklemiyor; testlerden geçtikten birkaç dakika sonra yayına giriyor. Yeni sürüm sitede çalışmazsa önceki sürüm kendiliğinden geri geliyor.
+
 - **1.1.6, 1 Ocak 2027.** Nüfus yoğunluğu açıkken harita görünümleri yeniden çalışıyor. Harita, kimsenin yaşamadığı yerler için nüfus verisi beklediğinden küre, perspektif, uydu görüntüsü, arazi ve 3B şehir düğmeleri tıklandığında tepki vermeyebiliyordu. Deprem, doğa olayları ve uydu katmanları da aynı nedenle takılabiliyordu; o da düzeldi.
 
 - **1.1.5, 21 Aralık 2026.** piri, dayandığı bir şey bozulduğunda çalışmaya devam ediyor. Altlık harita yüklenemezse kablolar, tesisler ve arama düz bir arka planda bir notla görünür. WebGL yoksa menü haritanın neden başlamadığını söyler. Kullanılamayan bağlantı değerleri adresten çıkarılır.
-
-- **1.1.4, 20 Aralık 2026.** piri artık Gündüz temasında ve düz haritada açılıyor; harita tüm dünya pencereye sığacak şekilde ayarlanıyor. Daha önce seçtiğiniz tema veya görünüm geçerli kalır.
 
 ## Veri kaynakları ve teşekkür
 

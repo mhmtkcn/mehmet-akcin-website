@@ -745,9 +745,9 @@ sudo ./kalkan audit</code></pre>
 <h2>Qué ha cambiado</h2>
 <p>Aquí están las tres últimas versiones. Todas las anteriores están en el <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de cambios en GitHub</a> (en inglés).</p>
 <ul>
+<li><b>1.1.7, 1 de enero de 2027.</b> Las versiones nuevas de piri ahora se publican pocos minutos después de pasar las pruebas, sin esperar a una de las dos actualizaciones diarias. Si una versión nueva no funciona en el sitio, la anterior vuelve sola.</li>
 <li><b>1.1.6, 1 de enero de 2027.</b> Las vistas del mapa vuelven a funcionar con la densidad de población activada. Antes, los botones de globo, perspectiva, imágenes de la Tierra, relieve y ciudad en 3D podían no responder, porque el mapa se quedaba esperando datos de población de lugares donde no vive nadie. Las capas de terremotos, eventos naturales y satélites podían atascarse por lo mismo, y eso también está corregido.</li>
 <li><b>1.1.5, 21 de diciembre de 2026.</b> piri sigue funcionando cuando falla algo de lo que depende. Si no carga el mapa base, los cables, los sitios y la búsqueda aparecen sobre un fondo liso con una nota. Sin WebGL, el menú explica por qué el mapa no arranca. Los valores de enlace que no sirven se quitan de la dirección.</li>
-<li><b>1.1.4, 20 de diciembre de 2026.</b> piri ahora se abre con el tema Día y el mapa plano, ajustado para que todo el mundo quepa en la ventana. El tema o la vista que elegiste antes sigue mandando.</li>
 </ul>
 
 <h2>Créditos de los datos</h2>
