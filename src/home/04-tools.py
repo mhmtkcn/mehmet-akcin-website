@@ -24,4 +24,5 @@ T = [
  'Abrir piri ↗',
  'Abrir piri ↗'),
 ('Green means ready for post-quantum encryption.', 'Yeşil, kuantum sonrası şifrelemeye hazır demek.', 'El verde indica que ya está lista para el cifrado poscuántico.', 'O verde indica que a ferramenta já está pronta para a criptografia pós-quântica.'),
+('Gray means it doesn’t apply, or isn’t public yet.', 'Gri, geçerli olmadığını ya da henüz herkese açık olmadığını gösterir.', 'El gris indica que no aplica o que aún no es pública.', 'O cinza indica que não se aplica ou que ainda não é pública.'),
 ]

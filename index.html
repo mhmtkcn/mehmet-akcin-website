@@ -393,7 +393,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.6911ea7adb.css">
+<link rel="stylesheet" href="/assets/site.0bc1c86540.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -454,11 +454,12 @@
   #contributions .lines a { display: inline-block; font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
   .inreview { margin: 16px 0 0; color: var(--muted); font-size: 15px; max-width: none; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel-2); }
   .job .lines { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-  .job .lines li { padding-left: 16px; border-left: 2px solid var(--signal); }
+  .job .lines:not(#contributions *) { gap: 0; }
+  .job .lines li { padding: 12px 0; border-left: 0; border-top: 1px solid var(--line); }
   .job .lines b { font-weight: 600; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
   .facts b { color: var(--ink); font-weight: 600; }
-  .facts > a { padding: 2px 0; }
+  .facts a { display: inline-flex; align-items: center; min-height: 24px; }
   .why p { font-size: 17px; }
   .why .quote { font-size: clamp(21px, 2.4vw, 26px); font-weight: 600; line-height: 1.35; text-wrap: balance; letter-spacing: -.4px; margin: 16px 0 0; color: var(--ink); }
   .advisor { margin-top: 16px; }
@@ -476,7 +477,7 @@
   .hops .n { font-family: var(--mono); font-size: 13px; color: var(--dim); }
   .hops h3 { margin: 0; font-size: 21px; font-weight: 600; }
   .hops .when { font-size: 15px; color: var(--muted); }
-  .hops p { margin: 0; color: var(--muted); font-size: 15px; }
+  .hops p { margin: 0; color: var(--muted); font-size: 15px; max-width: 53ch; }
   .hops p b { color: var(--ink); font-weight: 500; }
 
   /* about */
@@ -581,7 +582,7 @@
   /* Editorial front page: large type and an understated portrait frame. */
   .hero { padding-top: clamp(32px, 5vw, 65px); }
   .hello .name { font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
-  .headline { font-size: clamp(36px, 4.1vw, 56px); font-weight: 700; line-height: 1.015; letter-spacing: -.055em; text-wrap: pretty; max-width: 17ch; }
+  .headline { font-size: clamp(36px, 4.1vw, 56px); font-weight: 700; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; max-width: 17ch; }
   .portrait { border: 0; padding: 0; background: none; box-shadow: none; }
   .portrait img { border-radius: var(--r); }
   .portrait img { border: 0; box-shadow: none; filter: saturate(.9); }
@@ -598,7 +599,7 @@
   .headline { margin-bottom: 22px; }
   .hero-check { margin: 0; }
   .hero-more { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin-top: clamp(26px, 3vw, 36px); }
-  .hero-more .lede { font-size: 17px; margin: 0; max-width: 72ch; }
+  .hero-more .lede { font-size: 17px; margin: 0; max-width: 53ch; }
   .hero .hero-more .cta .btn { border: 0; padding: 0; min-height: 44px; background: none; color: var(--signal); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; box-shadow: none; }
   .hop figcaption a { font-size: inherit; }
   .lead { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
@@ -623,9 +624,16 @@
     .hop li:not(:first-child, :last-child) { padding: 26px 6px 0; justify-content: center; text-align: center; }
     .hop li:not(:first-child, :last-child)::before { left: calc(50% - 7px); }
   }
-  .ledkey { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+  .ledkey { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; font-size: 15px; color: var(--muted); }
   .onpage { margin-top: clamp(22px, 2.6vw, 32px); }
+  .ledkey span { display: inline-flex; align-items: baseline; gap: 10px; }
   .onpage a:first-child { margin-left: -12px; }
+  @media (max-width: 760px) {
+    /* Every section stays visible: a cut-off row hid half of them on phones. */
+    .onpage { flex-wrap: wrap; gap: 0 26px; }
+    .onpage a { padding: 10px 0; }
+    .onpage a:first-child { margin-left: 0; }
+  }
   #aib { margin-top: 30px; }
   @media (max-width: 760px) {
     /* Same swipe row as the writing and life cards, so seven projects don't become seven screens. */
@@ -820,7 +828,7 @@
           <li class="trow" id="p-hekim"><a href="/tools/hekim/"><code>Hekim</code><span>Keeps Linux servers patched against critical CVEs</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-nabiz"><a href="/tools/nabiz/"><code>Nabız</code><span>Health watchdog for Linux servers</span></a><b class="led ready" title="Post-quantum ready"><span class="vh">Post-quantum ready</span></b></li>
           <li class="trow" id="p-bekchi"><a href="/tools/bekchi/"><code>DeviceHawk</code><span>Identify devices on your Wi-Fi, Private Mac preview</span></a><b class="led na" title="Private preview"><span class="vh">Private preview</span></b></li></ul>
-    <p class="ledkey"><b class="led ready" aria-hidden="true"></b> Green means ready for post-quantum encryption.</p>
+    <p class="ledkey"><span><b class="led ready" aria-hidden="true"></b> Green means ready for post-quantum encryption.</span><span><b class="led na" aria-hidden="true"></b> Gray means it doesn’t apply, or isn’t public yet.</span></p>
     <p class="alltools"><a href="/tools/">See all 13 tools</a></p>
     </section>
     <section id="contributions">
@@ -940,7 +948,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="flinks"><a href="/blog/">Blog</a> <a href="/tools/">Tools</a> <a href="/topics/">Technical topics</a> <a href="/speaker/">Invite me to speak</a> <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2027-01-01T20:51+00:00">2027-01-01 20:51 UTC</time>, v1.257</span>
+    <span class="flinks"><a href="/blog/">Blog</a> <a href="/tools/">Tools</a> <a href="/topics/">Technical topics</a> <a href="/speaker/">Invite me to speak</a> <a href="/feed.xml">RSS</a></span><span class="buildinfo">updated <time datetime="2027-01-01T20:52+00:00">2027-01-01 20:52 UTC</time>, v1.258</span>
   </div>
 </footer>
 

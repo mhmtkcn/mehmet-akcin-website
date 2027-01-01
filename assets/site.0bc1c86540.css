@@ -50,7 +50,7 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; overflow-x: hidden; font-feature-settings: "ss01"; }
-  h1, h2, h3 { font-family: var(--display); }
+  h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
   a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: 4px; }
   a { color: var(--cyan); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -118,6 +118,7 @@
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; position: relative; box-shadow: var(--shadow); }
   .card h3 { font-size: 21px; font-weight: 600; margin: 0 0 4px; letter-spacing: -.3px; }
   .meta { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
+  p, li, dd, figcaption { text-wrap: pretty; }
   p { margin: 0 0 12px; } p:last-child { margin-bottom: 0; }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; padding: 10px 16px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); transition: border-color .15s; font-family: var(--body); }
@@ -139,7 +140,7 @@
 
   footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
-  footer a { color: var(--muted); }
+  footer a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); }
   .buildinfo { font-family: var(--mono); font-size: 13px; color: var(--dim); }
 
   /* command palette */
@@ -311,7 +312,7 @@
   .btn, .card, .pal-box, .lang ul { border-radius: 6px; }
   .btn { font-weight: 600; }
   .sh { border-top: 1px solid var(--paper-rule); padding-top: 20px; }
-  .sh h2 { font-weight: 700; letter-spacing: -.045em; }
+  .sh h2 { font-weight: 700; letter-spacing: -.035em; }
   .posts { gap: 20px; }
   .post-card h3 { font-weight: 700; letter-spacing: -.025em; }
   .post-card time { font-family: var(--mono); font-size: 13px; }
@@ -348,7 +349,7 @@
   .gh-grid i.l1, .gh-legend i.l1 { background: var(--c1); } .gh-grid i.l2, .gh-legend i.l2 { background: var(--c2); }
   .gh-grid i.l3, .gh-legend i.l3 { background: var(--c3); } .gh-grid i.l4, .gh-legend i.l4 { background: var(--c4); }
   .gh-facts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 24px; }
-  .gh-facts div { border-left: 2px solid var(--route); padding-left: 12px; }
+  .gh-facts div { min-width: 0; }
   .gh-facts dt { font-size: 13px; color: var(--muted); }
   .gh-facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .gh-review ul { margin-top: 4px; }
@@ -360,6 +361,7 @@
   .gh-repo { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); padding: 18px 20px; min-width: 0; }
   .gh-repo header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 12px; align-items: baseline; margin-bottom: 10px; }
   .gh-repo h3 { margin: 0; font-size: 21px; }
+  .gh-repo .gh-slug { display: inline-flex; align-items: center; min-height: 24px; max-width: 100%; }
   .gh-slug { grid-column: 1; justify-self: start; font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
   .gh-slug:hover { color: var(--signal); text-decoration: underline; }
   .gh-meta { grid-column: 1; margin: 4px 0 0; font-size: 15px; color: var(--muted); }
@@ -370,7 +372,7 @@
   .gh-prs { list-style: none; margin: 0; padding: 0; display: grid; }
   .gh-prs li { display: grid; grid-template-columns: 16px auto minmax(0,1fr) auto; gap: 8px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
   .gh-prs .gh-ico { align-self: start; margin-top: 3px; }
-  .gh-prs a { font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
+  .gh-prs a { display: inline-flex; align-items: center; min-height: 24px; font-family: var(--mono); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; }
   .gh-prs time { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .gh-more summary { cursor: pointer; padding: 9px 0 2px; border-top: 1px solid var(--line); font-size: 15px; color: var(--signal); list-style: none; }
   .gh-more summary::-webkit-details-marker { display: none; }
@@ -399,6 +401,7 @@
   .hop li:last-child { justify-self: end; padding-right: 0; text-align: right; justify-content: flex-end; }
   .hop li:last-child::before { left: auto; right: 0; }
   .hopl { flex-basis: 100%; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .hop li a { display: inline-flex; align-items: center; min-height: 24px; }
   .hop a { font-family: var(--mono); font-size: 13px; color: var(--signal); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--signal) 35%, transparent); text-underline-offset: 3px; }
   .hop a:hover { text-decoration-color: currentColor; }
   .hop-pkt { position: absolute; top: 7px; left: 7px; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--urgent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--urgent) 25%, transparent); }
@@ -415,7 +418,7 @@
     .hop ol { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .hop li, .hop li:last-child { flex-wrap: nowrap; align-items: baseline; }
     .hopl { flex: 0 0 128px; font-size: 15px; }
-    .hop ol::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 2px; height: auto; }
+    .hop ol::before { left: 6px; right: auto; top: 6px; bottom: 14px; width: 2px; height: auto; }
     .hop li, .hop li:last-child { padding: 0 0 0 28px; justify-self: stretch; text-align: left; justify-content: flex-start; }
     .hop li::before, .hop li:last-child::before { top: 4px; left: 0; right: auto; }
     .hop-pkt { display: none; }
