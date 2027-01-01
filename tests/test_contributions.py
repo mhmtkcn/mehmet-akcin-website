@@ -29,12 +29,14 @@ class ContributionTests(unittest.TestCase):
                 self.assertEqual(page.count('id="contributions"'), 1)
                 section = page.split('id="contributions"', 1)[1].split("</section>", 1)[0]
                 pr = r'<a href="(https://github.com/[^/"]+/[^/"]+/pull/[0-9]+)"'
-                # The homepage shows the full GitHub-style overview: every merged
-                # snapshot record exactly once, as plain crawlable links.
-                self.assertCountEqual(re.findall(pr, section), merged_links)
-                self.assertIn('class="gh-cal"', section)
-                self.assertIn('class="gh-stats"', section)
+                # The homepage shows only the totals and a link; the impact page
+                # lists every merged snapshot record exactly once.
+                self.assertEqual(re.findall(pr, section), [])
+                self.assertNotIn('class="gh-cal"', section)
+                self.assertEqual(section.count('class="gh-stats"'), 1)
+                self.assertIn('href="' + ("/" + language if language else "") + '/impact/"', section)
                 full = (ROOT / language / "impact/index.html").read_text(encoding="utf-8")
+                self.assertIn('class="gh-cal"', full)
                 self.assertCountEqual(re.findall(pr, full.split('class="gh"', 1)[1].split('id="downstream-adoption"', 1)[0]), merged_links)
 
 

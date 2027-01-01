@@ -291,17 +291,14 @@ SEARCH_DESCRIPTIONS = {
 
 
 def home_highlights(page, prefix, lang):
-    """Keep the GitHub-style overview on the homepage; link to the full localized records."""
+    """Keep the four contribution totals on the homepage; the impact page has the full record."""
     start = page.index('<section id="contributions">')
     end = page.index('</section>', start)
     section = page[start:end]
-    cut = section.index('<p class="inreview">')
+    stats_end = section.index('</ul>', section.index('<ul class="gh-stats">')) + len('</ul>')
     label = local(lang, ('All contributions and downstream adoption', 'Tüm katkılar ve projelerde kullanımı', 'Todos los aportes y dónde se usan', 'Todas as contribuições e onde são usadas'))
-    gh = local(lang, ('Merged pull requests on GitHub', 'GitHub’da kabul edilen pull request’ler', 'Pull requests integrados en GitHub', 'Pull requests incorporados no GitHub'))
-    merged_url = re.search(r'class="allposts" href="([^"]+)"', section)[1]
-    links = (f'<p class="gh-links"><a href="{prefix}impact/">{label} →</a>'
-             f'<a href="{merged_url}">{gh} ↗</a></p>')
-    page = page[:start] + section[:cut].rstrip() + links + page[end:]
+    links = f'<p class="gh-links"><a href="{prefix}impact/">{label} →</a></p>'
+    page = page[:start] + section[:stats_end] + '</div>' + links + page[end:]
     start = page.index('<details>', page.index('id="patents"'))
     end = page.index('</details>', start) + len('</details>')
     label = page[start:end].split('<summary>')[1].split('</summary>')[0]
