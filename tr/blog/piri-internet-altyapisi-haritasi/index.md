@@ -95,6 +95,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.3.1, 2 Ocak 2027.** 1.3.0 ile sıkışan istatistik tablosu düzeldi; Afrika dışındaki ülke profilleri yeniden rahat okunuyor. Bir pencerede Esc tuşuna basınca arkadaki kart artık kapanmıyor, seçilen internet değişim noktası da veri merkezlerinden net biçimde ayrılıyor. Telefonda ilk düğme "Ara ve keşfet" diyor, ağ bağlantıları da profili görünür tutuyor. Uydular gündüz modunda da görünüyor ve renk açıklaması eklendi; heyelanların da artık kendi rengi var.
+
 - **1.3.0, 2 Ocak 2027.** Vurgulanan bir ülke ya da ağın dışında bir şey seçtiğinizde vurgu artık kalkıyor; seçtiğiniz şey soluklaşmıyor. Telefonda paylaşılan ağ bağlantıları doğrudan profili açıyor, menü çubuğunda da piri adı ve bir arama düğmesi var. "Equinix" gibi bir şirketi aradığınızda şirket listenin başına yakın çıkıyor. Bunlara ek olarak klavye kısayolları (? tuşuna basın), "Haritayı sıfırla" bağlantısı, daha sakin uydu ve karaya çıkış noktası işaretleri, bir kablo seçildiğinde diğerlerinin soluklaşması, gece moduna uyan harita düğmeleri ve daha yardımcı bir "sayfa bulunamadı" sayfası geldi.
 
 - **1.2.1, 2 Ocak 2027.** Düğmelerin ve arama kutularının kenarları artık hem gündüz hem gece modunda net biçimde görünüyor. Yenile ve Giriş yap düğmeleri alt bilgiye taşındı: biri veri tarihinin yanında "Verileri yenile" oldu, diğeri haritanın hesap olmadan da çalıştığını söyleyen bir giriş bağlantısı. Ağ ve ülke profilleri hangi listenin açık olduğunu gösteriyor, kablo kartları kısaldı ve doğal afet seçenekleri sıralı duruyor.
