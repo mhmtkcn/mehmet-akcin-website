@@ -1542,6 +1542,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el registro de cambios en GitHub (en inglés).
 
+- 1.4.6, 2 de enero de 2027. Solo mantenimiento: se actualizaron las herramientas con las que se genera y se prueba piri. El mapa no cambia.
+
 - 1.4.5, 2 de enero de 2027. El buscador ya reconoce los países por sus otros nombres, como «Brasil» o «Turkey». Los filtros indican qué se está mostrando y los enlaces filtrados abren el mapa en la zona correcta. Los terremotos y demás fenómenos naturales tienen símbolos propios y ya no se confunden con averías de cables.
 
 - 1.4.4, 2 de enero de 2027. Los filtros ya no se pierden al recargar la página y se incluyen en el enlace que compartes. En tabletas, la vista de averías va directa a ellas, y en modo día el cable seleccionado se distingue mucho mejor.

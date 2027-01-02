@@ -97,6 +97,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.4.6, 2 Ocak 2027.** Yalnızca bakım: piri’yi derleyip test eden araçlar güncellendi. Haritada değişen bir şey yok.
+
 - **1.4.5, 2 Ocak 2027.** Arama artık ülkeleri “Turkey” ya da “Brasil” gibi farklı adlarıyla da buluyor. Filtreler neyi gösterdiğini açıkça yazıyor, filtreli bağlantılar haritayı doğru bölgede açıyor. Depremlerin ve diğer doğa olaylarının artık kendi simgeleri var, kablo arızalarıyla karışmıyor.
 
 - **1.4.4, 2 Ocak 2027.** Filtreler artık sayfa yenilenince kaybolmuyor, paylaştığınız bağlantıda da yer alıyor. Tablette arıza görünümü doğrudan arızalara gidiyor, gündüz modunda seçili kablo çok daha rahat seçiliyor.
