@@ -97,6 +97,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no [registro de mudanças no GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (em inglês).
 
+- **1.4.4, 2 de janeiro de 2027.** Os filtros não se perdem mais ao recarregar a página e vão junto no link que você compartilha. Em tablets, a visão de falhas vai direto até elas, e no modo dia ficou bem mais fácil ver o cabo selecionado.
+
 - **1.4.3, 2 de janeiro de 2027.** O menu ganhou uma seção com um feed das versões do piri, para você acompanhar as novidades no seu leitor de feeds.
 
 - **1.4.2, 2 de janeiro de 2027.** Ficou mais fácil confiar nas informações sobre falhas: ao apontar para um marcador, aparece o cabo certo; cada ficha mostra quando o registro foi atualizado; e uma borda tracejada indica posição aproximada. Cabos sem falhas também informam isso, e o vermelho agora é só para falhas. O uso com teclado e com letras grandes também melhorou.

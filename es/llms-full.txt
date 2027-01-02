@@ -1542,6 +1542,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el registro de cambios en GitHub (en inglés).
 
+- 1.4.4, 2 de enero de 2027. Los filtros ya no se pierden al recargar la página y se incluyen en el enlace que compartes. En tabletas, la vista de averías va directa a ellas, y en modo día el cable seleccionado se distingue mucho mejor.
+
 - 1.4.3, 2 de enero de 2027. El menú tiene una nueva sección con un feed de las versiones de piri, para seguir las novedades desde tu lector de feeds.
 
 - 1.4.2, 2 de enero de 2027. Las averías ahora son más fiables de leer: al pasar por un marcador aparece el cable correcto, cada ficha dice cuándo se actualizó el registro y un borde discontinuo avisa de que la posición es aproximada. Los cables sin averías también lo indican, y el rojo queda reservado para las averías. Además, el mapa se usa mejor con el teclado y con letra grande.

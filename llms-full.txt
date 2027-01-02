@@ -1676,6 +1676,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the full changelog on GitHub.
 
+- 1.4.4, January 2, 2027. Filters now stay on when you reload and travel with the link you share. On tablets, the faults-only view goes straight to the faults, and a selected cable is much easier to see in Day.
+
 - 1.4.3, January 2, 2027. A new Get updates section in the menu has a feed of piri releases, so you can follow along in your feed reader.
 
 - 1.4.2, January 2, 2027. Cable faults are easier to trust: each one names the right cable when you point at it, shows when its record was last updated, and has a dashed edge if its position is approximate. Cables without a fault now say so, and red on the map always means a fault. Keyboard and large-text use got better too.

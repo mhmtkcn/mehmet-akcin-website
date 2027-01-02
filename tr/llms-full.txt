@@ -1542,6 +1542,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi GitHub’daki değişiklik günlüğünde (İngilizce).
 
+- 1.4.4, 2 Ocak 2027. Filtreler artık sayfa yenilenince kaybolmuyor, paylaştığınız bağlantıda da yer alıyor. Tablette arıza görünümü doğrudan arızalara gidiyor, gündüz modunda seçili kablo çok daha rahat seçiliyor.
+
 - 1.4.3, 2 Ocak 2027. Menüye yeni bir bölüm eklendi: piri sürümlerini artık RSS okuyucunuzdan takip edebilirsiniz.
 
 - 1.4.2, 2 Ocak 2027. Kablo arızaları artık daha net: işaretin üzerine gelince doğru kablonun adı çıkıyor, kartta kaydın en son ne zaman güncellendiği yazıyor, konum yaklaşıksa işaretin kenarı kesik çizgili oluyor. Arızası olmayan kablolarda bu da belirtiliyor ve kırmızı artık yalnızca arıza demek. Klavyeyle ve büyük yazıyla kullanım da iyileşti.
