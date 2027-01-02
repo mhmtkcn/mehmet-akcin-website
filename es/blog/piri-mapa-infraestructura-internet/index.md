@@ -67,6 +67,8 @@ Ese era el intercambio que buscaba: menos control sobre los datos, mucho menos m
 
 - **Girar el mundo.** piri se abre como un globo. Puedes cambiar a un mapa plano, a una perspectiva inclinada, a las imágenes Blue Marble de la NASA o al relieve, cada uno con mapa base de día o de noche. En 23 ciudades puedes acercarte hasta ver los edificios en 3D.
 
+- **Ver qué cables están averiados.** Las averías conocidas se marcan sobre los propios cables, con el tiempo que llevan abiertas y la fecha prevista de reparación. Si eliges [ver solo las averías](https://piri.akcin.net/?outages=1), el resto del mapa se atenúa. Solo aparecen las que se han hecho públicas, así que faltará alguna.
+
 - **Ver qué está haciendo la naturaleza.** Activa las capas de Tierra y espacio para ver sismos, tormentas, incendios forestales, inundaciones y volcanes recientes junto a los cables y edificios que podrían afectar. Vienen apagadas para que el mapa siga siendo rápido.
 
 - **Mirar hacia arriba.** Activa los satélites para ver dónde está ahora el catálogo activo, y luego limítalo a Starlink, OneWeb, Amazon Kuiper o Iridium, o filtra por operador, tipo de hardware y año de lanzamiento.
@@ -94,6 +96,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 ## Qué ha cambiado
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el [registro de cambios en GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (en inglés).
+
+- **1.4.0, 2 de enero de 2027.** Las averías de los cables submarinos ya se ven en el mapa. Los cables afectados aparecen en rojo, o en ámbar discontinuo cuando la reparación está prevista o en marcha, con una marca donde está la avería. [Un solo botón](https://piri.akcin.net/?outages=1) deja a la vista solo las averías, y la ficha de cada cable incluye las fechas, la reparación prevista y las fuentes. Los registros vienen de [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), donde una persona revisa cada uno.
 
 - **1.3.1, 2 de enero de 2027.** Los perfiles de países fuera de África vuelven a leerse bien, después de que la 1.3.0 apretara su tabla de datos. Pulsar Esc en un cuadro de diálogo ya no cierra la tarjeta de detrás, y el punto de intercambio seleccionado ahora se distingue de sus centros de datos. En el móvil, el primer botón dice "Buscar y explorar" y los enlaces a redes mantienen el perfil a la vista. Los satélites se ven en modo día, con una leyenda de colores, y los deslizamientos de tierra tienen color propio.
 

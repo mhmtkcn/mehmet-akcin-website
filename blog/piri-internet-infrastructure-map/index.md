@@ -67,6 +67,8 @@ That’s the trade I wanted: less control over the data, much less upkeep, and a
 
 - **Turn the world.** piri opens as a globe. Switch to a flat map, a tilted perspective, NASA’s Blue Marble imagery or terrain, each with a day or night base map. In 23 cities you can zoom right in and see the buildings in 3D.
 
+- **See which cables are broken.** Reported faults are marked on the cables themselves, with how long they have been open and when a repair is expected. [Show only the faults](https://piri.akcin.net/?outages=1) and the rest of the map fades back. Only publicly reported faults appear, so some will be missing.
+
 - **See what nature is doing.** Switch on the Earth & space layers to show recent earthquakes, storms, wildfires, floods and volcanoes next to the cables and buildings they could hit. They’re off by default, so the map stays fast.
 
 - **Look up.** Switch on satellites to see where the active catalogue is right now, then narrow it down to Starlink, OneWeb, Amazon Kuiper or Iridium, or filter by operator, hardware type and launch year.
@@ -94,6 +96,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 ## What’s changed
 
 The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
+
+- **1.4.0, January 2, 2027.** Subsea cable faults are now on the map. Affected cables turn red, or dashed amber once a repair is planned or under way, with a marker where the fault is. [One button](https://piri.akcin.net/?outages=1) shows only the faults, and each cable’s card gives the dates, the expected repair and the sources. The records come from [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), where a person checks each one.
 
 - **1.3.1, January 2, 2027.** Country profiles outside Africa read properly again after 1.3.0 squeezed their stats table. Esc in a dialog no longer closes the card behind it, and a selected exchange now stands out from its data centers. On phones the first button reads "Search & explore" and network links keep the profile in view. Satellites are visible in Day, with a colour key, and landslides have their own colour.
 

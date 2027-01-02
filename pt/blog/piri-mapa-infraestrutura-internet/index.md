@@ -67,6 +67,8 @@ Era essa a troca que eu queria: menos controle sobre os dados, muito menos manut
 
 - **Girar o mundo.** O piri abre como um globo. Dá para trocar para um mapa plano, uma perspectiva inclinada, as imagens Blue Marble da NASA ou o relevo, cada um com mapa base diurno ou noturno. Em 23 cidades dá para chegar bem perto e ver os prédios em 3D.
 
+- **Ver quais cabos estão com falha.** As falhas divulgadas aparecem nos próprios cabos, com o tempo em aberto e a previsão de reparo. Ao [mostrar só as falhas](https://piri.akcin.net/?outages=1), o resto do mapa esmaece. Só entram as que vieram a público, então algumas vão faltar.
+
 - **Ver o que a natureza está aprontando.** Ligue as camadas de Terra e espaço para ver terremotos, tempestades, queimadas, enchentes e vulcões recentes ao lado dos cabos e prédios que eles podem atingir. Elas vêm desligadas para o mapa continuar rápido.
 
 - **Olhar para cima.** Ligue os satélites para ver onde está o catálogo ativo agora, depois restrinja a Starlink, OneWeb, Amazon Kuiper ou Iridium, ou filtre por operadora, tipo de hardware e ano de lançamento.
@@ -94,6 +96,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 ## O que mudou
 
 Aqui estão as três últimas versões. Todas as anteriores estão no [registro de mudanças no GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (em inglês).
+
+- **1.4.0, 2 de janeiro de 2027.** As falhas em cabos submarinos agora aparecem no mapa. Os cabos afetados ficam vermelhos, ou em âmbar tracejado quando o reparo está previsto ou em andamento, com um marcador no local da falha. [Um único botão](https://piri.akcin.net/?outages=1) mostra só as falhas, e o cartão de cada cabo traz as datas, a previsão de reparo e as fontes. Os registros vêm do [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), onde uma pessoa confere cada um.
 
 - **1.3.1, 2 de janeiro de 2027.** Os perfis de países fora da África voltaram a ser legíveis, depois que a 1.3.0 espremeu a tabela de números. Apertar Esc numa janela não fecha mais o cartão que está atrás, e o ponto de troca de tráfego selecionado agora se destaca dos seus data centers. No celular, o primeiro botão diz "Buscar e explorar" e os links de redes mantêm o perfil à vista. Os satélites aparecem no modo dia, com uma legenda de cores, e os deslizamentos de terra ganharam cor própria.
 
