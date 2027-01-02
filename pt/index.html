@@ -2,7 +2,7 @@
 <html lang="pt-BR" dir="ltr">
 <head>
 <meta charset="utf-8">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BvbTO+yK4ZU2vI5ogxfjbiJpH7E2OShhar95nqEnAAo=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6GXmJnziYgEZzJMLc7rbwmTRWgmSYbpOORw8FGCK4/k=' 'sha256-HaMIZKPDcyVwCU9vlzJmRYZNNG+gi1KQJrmCU8NKY5g=' 'sha256-ubWxVgx8c1eTwVbL8MBLxcVN4VfenYd7HDINaPL1BZk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://mhmtkcn.goatcounter.com; font-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'self' https://pq.akcin.net https://miami.akcin.net; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin"><!--csp-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="7193AF41B45090091E47D49471F8ED37">
@@ -393,7 +393,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/site.6a64693723.css">
+<link rel="stylesheet" href="/assets/site.22872cf475.css">
 <style>
   /* ---------- homepage ---------- */
   .hero { padding-top: 56px; }
@@ -948,7 +948,7 @@
   <div class="wrap">
     <span>© <span id="y">2026</span> Mehmet Akcin</span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="flinks"><a href="/pt/blog/">Blog</a> <a href="/pt/tools/">Ferramentas</a> <a href="/pt/topics/">Tópicos técnicos</a> <a href="/pt/speaker/">Convide-me para uma palestra</a> <a href="/pt/feed.xml">RSS</a></span><span class="buildinfo">atualizado <time datetime="2027-01-02T00:16+00:00">2027-01-02 00:16 UTC</time>, v1.262</span>
+    <span class="flinks"><a href="/pt/blog/">Blog</a> <a href="/pt/tools/">Ferramentas</a> <a href="/pt/topics/">Tópicos técnicos</a> <a href="/pt/speaker/">Convide-me para uma palestra</a> <a href="/pt/feed.xml">RSS</a></span><span class="buildinfo">atualizado <time datetime="2027-01-02T00:35+00:00">2027-01-02 00:35 UTC</time>, v1.263</span>
   </div>
 </footer>
 
@@ -1064,6 +1064,10 @@
       li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; renderPal(); } });
       pall.appendChild(li);
     });
+    if (!shown.length) {
+      var none = document.createElement('li'); none.className = 'none'; none.setAttribute('role', 'status'); none.textContent = 'Nenhum resultado. Tente outra palavra.';
+      pall.appendChild(none);
+    }
     var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
   var previousFocus;

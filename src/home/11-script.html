@@ -102,6 +102,10 @@
       li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; renderPal(); } });
       pall.appendChild(li);
     });
+    if (!shown.length) {
+      var none = document.createElement('li'); none.className = 'none'; none.setAttribute('role', 'status'); none.textContent = 'No results. Try another word.';
+      pall.appendChild(none);
+    }
     var cur = pall.querySelector('.sel'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
   }
   var previousFocus;

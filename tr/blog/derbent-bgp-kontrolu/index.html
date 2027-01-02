@@ -144,7 +144,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.6a64693723.css">
+<link rel="stylesheet" href="/assets/site.22872cf475.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); } .crumbs a:hover { color: var(--signal); }
@@ -156,6 +156,7 @@
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
   .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .prose p > strong:first-child + a:only-of-type { display: inline-block; padding-block: 2px; }
   .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
@@ -186,7 +187,7 @@
   .blog-list .post-card { flex-direction: column; }
   .blog-empty { margin-top: 26px; color: var(--muted); }
   .rsslink { font-family: var(--mono); font-size: 13px; }
-  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: minmax(0, 1fr); } .toc { position: static; order: -1; display: none; } }
   @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 21px; } }
 
   body:has(article.post) { background-image: none; }
@@ -360,12 +361,12 @@
 
 <h2 id="deneyin">Deneyin</h2>
 <p><a href="https://bgp.akcin.net/">bgp.akcin.net</a> adresini açıp kendi ASN’nizi yazın. Terminalden:</p>
-<pre><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
+<pre tabindex="0"><code>curl 'https://bgp.akcin.net/api/v1/diagnose?resource=AS13335'
 curl 'https://bgp.akcin.net/api/v1/rpki?asn=AS13335&amp;prefix=1.1.1.0/24'
 curl 'https://bgp.akcin.net/api/v1/paths?resource=1.1.1.0/24'
 curl 'https://bgp.akcin.net/api/v1/version'</code></pre>
 <p>Ya da kendi kopyanızı çalıştırın. Veritabanı gerektirmeyen, küçük tek bir Go programı:</p>
-<pre><code>git clone https://github.com/mhmtkcn/derbent
+<pre tabindex="0"><code>git clone https://github.com/mhmtkcn/derbent
 cd derbent &amp;&amp; go run .</code></pre>
 <p>Derbent erken aşamada, ticari olmayan bir sürüm. Veriler RIPE NCC’ye ait ve onların kullanım koşullarına tabi. Kod <a href="https://github.com/mhmtkcn/derbent">github.com/mhmtkcn/derbent</a> adresinde. Ağınız hakkında yanlış bir şey gösterirse ya da henüz olmayan bir kontrol isterseniz bir issue açın ya da bana <a href="https://x.com/mhmdatx">X</a> veya <a href="https://www.linkedin.com/in/mehmet">LinkedIn</a> üzerinden ulaşın.</p>
 
@@ -411,7 +412,7 @@ cd derbent &amp;&amp; go run .</code></pre>
     <span>© 2027 Mehmet Akcin</span>
     <span class="flinks"><a href="/tr/blog/">Blog</a> <a href="/tr/tools/">Araçlar</a> <a href="/tr/topics/">Teknik konular</a> <a href="/tr/speaker/">Konuşmaya davet edin</a> <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2027-01-02T00:16+00:00">2027-01-02 00:16 UTC</time>, v1.262</span>
+    <span class="buildinfo">güncellendi <time datetime="2027-01-02T00:35+00:00">2027-01-02 00:35 UTC</time>, v1.263</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

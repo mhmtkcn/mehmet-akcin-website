@@ -210,7 +210,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.6a64693723.css">
+<link rel="stylesheet" href="/assets/site.22872cf475.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 36px 0 18px; }
   .crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); } .crumbs a:hover { color: var(--signal); }
@@ -222,6 +222,7 @@
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
   .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .prose p > strong:first-child + a:only-of-type { display: inline-block; padding-block: 2px; }
   .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
@@ -252,7 +253,7 @@
   .blog-list .post-card { flex-direction: column; }
   .blog-empty { margin-top: 26px; color: var(--muted); }
   .rsslink { font-family: var(--mono); font-size: 13px; }
-  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: minmax(0, 1fr); } .toc { position: static; order: -1; display: none; } }
   @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 21px; } }
 
   body:has(article.post) { background-image: none; }
@@ -504,7 +505,7 @@
     <span>© 2027 Mehmet Akcin</span>
     <span class="flinks"><a href="/pt/blog/">Blog</a> <a href="/pt/tools/">Ferramentas</a> <a href="/pt/topics/">Tópicos técnicos</a> <a href="/pt/speaker/">Convide-me para uma palestra</a> <a href="/pt/feed.xml">RSS</a></span>
     <span><a href="/pt/privacidade/">Privacidade</a></span>
-    <span class="buildinfo">atualizado <time datetime="2027-01-02T00:16+00:00">2027-01-02 00:16 UTC</time>, v1.262</span>
+    <span class="buildinfo">atualizado <time datetime="2027-01-02T00:35+00:00">2027-01-02 00:35 UTC</time>, v1.263</span>
   </div>
 </footer>
 <script>var DAY="Dia",NIGHT="Noite",COPIED="Link copiado";

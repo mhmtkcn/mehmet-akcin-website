@@ -477,7 +477,7 @@ cd derbent &amp;&amp; go run .</code></pre>
 @media (max-width:720px){.nbz-modes{grid-template-columns:1fr}}
 .nbz-mode{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel-2)}
 .nbz-mode p{font-size:14px;margin:6px 0 10px!important;line-height:1.5}
-.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
+.nbz-mode .nbz-mhead span{background:var(--panel)}.nbz-mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.nbz-mhead code{font-size:15px;font-weight:700}
 .nbz-mhead span{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 8px;color:var(--ready);background:var(--ready-soft)}
 .nbz-mode.strict{border-color:var(--ready)}
 .nbz-lock{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}

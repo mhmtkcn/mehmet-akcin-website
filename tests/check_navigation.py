@@ -73,6 +73,25 @@ def check_csp(context, base):
     return len(pages)
 
 
+def check_phone_width(page, base):
+    """No page may be wider than a phone screen; the smallest and a typical width are checked."""
+    pages = sorted(p.relative_to(ROOT).as_posix()[:-len("index.html")] for p in ROOT.rglob("index.html")
+                   if not p.relative_to(ROOT).as_posix().startswith(("src/", "node_modules/")))
+    pages = [route for route in pages
+             if 'http-equiv="refresh"' not in (ROOT / route / "index.html").read_text(encoding="utf-8")]
+    too_wide = []
+    for width in (320, 390):
+        page.set_viewport_size({"width": width, "height": 800})
+        for route in pages:
+            page.goto(base + route)
+            page.evaluate("document.fonts.ready")
+            extra = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+            if extra > 0:
+                too_wide.append((route, width, extra))
+    assert not too_wide, too_wide
+    return len(pages)
+
+
 def check_menu(page, base, prefix, width):
     page.set_viewport_size({"width": width, "height": 800})
     page.goto(base + prefix + "impact/")
@@ -113,6 +132,9 @@ def check_home(page, base, directory, width):
     for key in ("Tab", "Shift+Tab"):
         page.keyboard.press(key)
         expect(page.locator("#palq")).to_be_focused()
+    page.keyboard.type("zzzz")
+    expect(page.locator("#pall .none")).to_be_visible()
+    page.keyboard.press("Enter")
     page.keyboard.press("Escape")
     expect(field).to_be_focused()
 
@@ -132,6 +154,7 @@ if __name__ == "__main__":
         print("CSP clean on", check_csp(browser.new_context(), base), "pages")
         # The accessibility checker is injected as an inline script, which the pages' own policy correctly blocks.
         page = browser.new_context(bypass_csp=True).new_page()
+        print("Phone width clean on", check_phone_width(page, base), "pages")
         for language in (".", "tr", "es", "pt"):
             for viewport in (375, 1121, 1440):
                 check_menu(page, base, "" if language == "." else language + "/", viewport)

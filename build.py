@@ -334,6 +334,7 @@ ARTICLE_CSS = """
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
   .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .prose p > strong:first-child + a:only-of-type { display: inline-block; padding-block: 2px; }
   .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
@@ -364,7 +365,7 @@ ARTICLE_CSS = """
   .blog-list .post-card { flex-direction: column; }
   .blog-empty { margin-top: 26px; color: var(--muted); }
   .rsslink { font-family: var(--mono); font-size: 13px; }
-  @media (max-width: 980px) { .post-wrap { grid-template-columns: 1fr; } .toc { position: static; order: -1; display: none; } }
+  @media (max-width: 980px) { .post-wrap { grid-template-columns: minmax(0, 1fr); } .toc { position: static; order: -1; display: none; } }
   @media (max-width: 560px) { .prose { font-size: 17px; } .prose h2 { font-size: 21px; } }
 """
 
@@ -678,7 +679,8 @@ def build_post(p, l, posts):
     P, u = p["langs"][l], UI[l]
     paths = {o: p["langs"][o]["path"] for o in ORDER}
     img = url(f"/og/{p['id']}-{l}.png")
-    visible, sep, archive = P["body"].partition("<details><summary>")
+    # Code blocks scroll sideways on phones, so they must be reachable by keyboard.
+    visible, sep, archive = P["body"].replace("<pre>", '<pre tabindex="0">').partition("<details><summary>")
     body, toc = add_ids(visible, l)
     if sep:
         body += sep + archive

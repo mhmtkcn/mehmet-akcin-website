@@ -3,6 +3,10 @@
 # In tr/es/pt use the typographic apostrophe ’, never a straight one.
 
 T = [
+("none.textContent = 'No results. Try another word.';",
+ "none.textContent = 'Sonuç yok. Başka bir kelime deneyin.';",
+ "none.textContent = 'Sin resultados. Prueba con otra palabra.';",
+ "none.textContent = 'Nenhum resultado. Tente outra palavra.';"),
 ("tlabel.textContent = c === 'dark' ? 'Day' : 'Night';",
  "tlabel.textContent = c === 'dark' ? 'Gündüz' : 'Gece';",
  "tlabel.textContent = c === 'dark' ? 'Día' : 'Noche';",
