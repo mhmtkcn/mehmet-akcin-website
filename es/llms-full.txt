@@ -57,7 +57,7 @@ Estado poscuántico: Listo para la era poscuántica. Se sirve solo por TLS 1.3, 
 https://mehmet.akcin.net/es/tools/piri/
 Un mapa de la capa física de internet: cables submarinos, estaciones de aterrizaje, fibra terrestre en África, centros de datos y puntos de intercambio, todo en un solo mapa en el que se puede buscar. Se arma con datos de PeeringDB, TeleGeography y AfTerFibre y se actualiza cada semana. Retoma mi vieja idea de Infrapedia, sin el mantenimiento.
 Estado poscuántico: Listo para la era poscuántica. Se sirve por TLS 1.3 con X25519 + ML-KEM-768, y su política de seguridad solo deja que la página se conecte a servidores que también lo usan. Pendiente: la firma del certificado, hasta que las autoridades de certificación públicas emitan certificados poscuánticos.
-Última actualización: 2027-01-01
+Última actualización: 2027-01-02
 - Abrir piri: https://piri.akcin.net/
 - Leer más: https://mehmet.akcin.net/es/blog/piri-mapa-infraestructura-internet/
 - Código fuente: https://github.com/mhmtkcn/piri
@@ -95,7 +95,7 @@ Instalación: brew install mhmtkcn/tap/ferman
 https://mehmet.akcin.net/es/tools/peyk/
 Un resolvedor recursivo. Empieza en los servidores raíz, sigue las delegaciones por su cuenta, valida DNSSEC y responde solo a los clientes que autorices.
 Estado poscuántico: Listo para la era poscuántica. DNS sobre TLS y DNS sobre HTTPS usan X25519 + ML-KEM-768. Aún no: el DNS plano en el puerto 53 y las firmas DNSSEC de hoy.
-Última actualización: 2026-12-28
+Última actualización: 2027-01-01
 - Código fuente: https://github.com/mhmtkcn/peyk-dns
 Instalación: brew install mhmtkcn/tap/peyk
 - ¿Para qué sirve Peyk? — Responder consultas DNS a tus propios clientes. Comienza en los servidores raíz, sigue las delegaciones, valida DNSSEC y guarda lo que aprende, pero no guarda zonas propias ni reenvía a nadie. Para un resolvedor con listas de bloqueo o zonas locales, usa Unbound o Knot Resolver.
