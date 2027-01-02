@@ -95,6 +95,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.2.0, 2 Ocak 2027.** Arama artık ülkeleri de buluyor: "Brezilya" ya da "BR" yazıp Enter'a basınca o ülkenin veri merkezleri, internet değişim noktaları ve kabloları açılıyor. Sonuçlar türlerine göre gruplanıyor; adı aynı olan satırlarda hangisinin hangisi olduğunu anlatan şehir ya da güzergâh görünüyor. İki arama kutusu yerine artık tek kutu var. Verilerde artık bulunmayan bir şeye giden paylaşılmış bağlantı, dünya haritasını sessizce açmak yerine durumu söylüyor. Telefonda bir şey seçince menü aşağı iniyor, böylece haritanın daha büyük kısmı görünüyor; üstteki tutamaçla yeniden yukarı çekilebiliyor.
+
 - **1.1.7, 1 Ocak 2027.** piri'nin yeni sürümleri artık günde iki kez yapılan güncellemeyi beklemiyor; testlerden geçtikten birkaç dakika sonra yayına giriyor. Yeni sürüm sitede çalışmazsa önceki sürüm kendiliğinden geri geliyor.
 
 - **1.1.6, 1 Ocak 2027.** Nüfus yoğunluğu açıkken harita görünümleri yeniden çalışıyor. Harita, kimsenin yaşamadığı yerler için nüfus verisi beklediğinden küre, perspektif, uydu görüntüsü, arazi ve 3B şehir düğmeleri tıklandığında tepki vermeyebiliyordu. Deprem, doğa olayları ve uydu katmanları da aynı nedenle takılabiliyordu; o da düzeldi.

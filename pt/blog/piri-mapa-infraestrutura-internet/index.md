@@ -95,6 +95,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no [registro de mudanças no GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (em inglês).
 
+- **1.2.0, 2 de janeiro de 2027.** A busca agora encontra países: digite "Brasil" ou "BR" e aperte Enter para ver os data centers, pontos de troca de tráfego e cabos do país. Os resultados aparecem agrupados por tipo, e linhas com o mesmo nome mostram a cidade ou a rota que as diferencia. Agora há uma só caixa de busca, em vez de duas. Um link compartilhado para algo que não está mais nos dados avisa isso, em vez de simplesmente mostrar o mapa-múndi. No celular, ao escolher algo o menu desce para deixar mais mapa à vista, e uma alça no topo permite subi-lo de novo.
+
 - **1.1.7, 1º de janeiro de 2027.** As novas versões do piri agora entram no ar poucos minutos depois de passar nos testes, sem esperar por uma das duas atualizações diárias. Se uma versão nova não funcionar no site, a anterior volta sozinha.
 
 - **1.1.6, 1º de janeiro de 2027.** As vistas do mapa voltaram a funcionar com a densidade populacional ativada. Antes, os botões de globo, perspectiva, imagens da Terra, relevo e cidade em 3D podiam não responder, porque o mapa ficava esperando dados de população de lugares onde não mora ninguém. As camadas de terremotos, eventos naturais e satélites podiam travar pelo mesmo motivo, e isso também foi corrigido.
