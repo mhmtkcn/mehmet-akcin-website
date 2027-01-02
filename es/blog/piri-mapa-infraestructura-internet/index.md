@@ -95,6 +95,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el [registro de cambios en GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (en inglés).
 
+- **1.2.1, 2 de enero de 2027.** Los botones y los cuadros de búsqueda tienen bordes bien visibles, tanto de día como de noche. Actualizar e Iniciar sesión pasaron al pie de página: el primero como "Recargar datos", junto a la fecha de los datos, y el segundo como un enlace que aclara que el mapa funciona sin cuenta. Los perfiles de redes y países muestran qué lista está abierta, las fichas de cables son más cortas y las opciones de amenazas naturales aparecen en orden.
+
 - **1.2.0, 2 de enero de 2027.** La búsqueda ahora encuentra países: escribe "Brasil" o "BR" y pulsa Enter para ver sus centros de datos, puntos de intercambio y cables. Los resultados se agrupan por tipo, y las filas con el mismo nombre muestran la ciudad o la ruta que las distingue. Ahora hay un solo cuadro de búsqueda en vez de dos. Un enlace compartido a algo que ya no está en los datos lo dice, en lugar de mostrar sin más el mapa del mundo. En el celular, al elegir algo el menú baja para que se vea más mapa, y una pestaña arriba permite subirlo de nuevo.
 
 - **1.1.7, 1 de enero de 2027.** Las versiones nuevas de piri ahora se publican pocos minutos después de pasar las pruebas, sin esperar a una de las dos actualizaciones diarias. Si una versión nueva no funciona en el sitio, la anterior vuelve sola.
