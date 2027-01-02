@@ -97,6 +97,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi [GitHub’daki değişiklik günlüğünde](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (İngilizce).
 
+- **1.4.2, 2 Ocak 2027.** Kablo arızaları artık daha net: işaretin üzerine gelince doğru kablonun adı çıkıyor, kartta kaydın en son ne zaman güncellendiği yazıyor, konum yaklaşıksa işaretin kenarı kesik çizgili oluyor. Arızası olmayan kablolarda bu da belirtiliyor ve kırmızı artık yalnızca arıza demek. Klavyeyle ve büyük yazıyla kullanım da iyileşti.
+
 - **1.4.1, 2 Ocak 2027.** Kablo arızaları da artık depremler ve fırtınalar gibi 30 dakikada bir güncelleniyor.
 
 - **1.4.0, 2 Ocak 2027.** Denizaltı kablolarındaki arızalar artık haritada. Arızalı kablolar kırmızıya, onarım planlandığında ya da başladığında ise kesikli turuncuya dönüyor; arızanın yeri de ayrıca işaretleniyor. [Tek bir düğmeyle](https://piri.akcin.net/?outages=1) yalnızca arızaları görebilirsiniz. Kablonun kartında tarihler, beklenen onarım zamanı ve kaynaklar yer alıyor. Kayıtlar, her birini bir insanın kontrol ettiği [Submarine Cable Status](https://submarinecablestatus.com) sitesinden geliyor (CC BY 4.0).

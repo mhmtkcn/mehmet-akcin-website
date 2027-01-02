@@ -1676,6 +1676,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the full changelog on GitHub.
 
+- 1.4.2, January 2, 2027. Cable faults are easier to trust: each one names the right cable when you point at it, shows when its record was last updated, and has a dashed edge if its position is approximate. Cables without a fault now say so, and red on the map always means a fault. Keyboard and large-text use got better too.
+
 - 1.4.1, January 2, 2027. Cable faults now refresh every 30 minutes, along with earthquakes and storms.
 
 - 1.4.0, January 2, 2027. Subsea cable faults are now on the map. Affected cables turn red, or dashed amber once a repair is planned or under way, with a marker where the fault is. One button shows only the faults, and each cable’s card gives the dates, the expected repair and the sources. The records come from Submarine Cable Status (CC BY 4.0), where a person checks each one.

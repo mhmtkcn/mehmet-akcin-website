@@ -97,6 +97,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no [registro de mudanças no GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (em inglês).
 
+- **1.4.2, 2 de janeiro de 2027.** Ficou mais fácil confiar nas informações sobre falhas: ao apontar para um marcador, aparece o cabo certo; cada ficha mostra quando o registro foi atualizado; e uma borda tracejada indica posição aproximada. Cabos sem falhas também informam isso, e o vermelho agora é só para falhas. O uso com teclado e com letras grandes também melhorou.
+
 - **1.4.1, 2 de janeiro de 2027.** As falhas nos cabos agora são atualizadas a cada 30 minutos, assim como os terremotos e as tempestades.
 
 - **1.4.0, 2 de janeiro de 2027.** As falhas em cabos submarinos agora aparecem no mapa. Os cabos afetados ficam vermelhos, ou em âmbar tracejado quando o reparo está previsto ou em andamento, com um marcador no local da falha. [Um único botão](https://piri.akcin.net/?outages=1) mostra só as falhas, e o cartão de cada cabo traz as datas, a previsão de reparo e as fontes. Os registros vêm do [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), onde uma pessoa confere cada um.
