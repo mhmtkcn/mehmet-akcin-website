@@ -97,6 +97,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
 
+- **1.4.1, January 2, 2027.** Cable faults now refresh every 30 minutes, along with earthquakes and storms.
+
 - **1.4.0, January 2, 2027.** Subsea cable faults are now on the map. Affected cables turn red, or dashed amber once a repair is planned or under way, with a marker where the fault is. [One button](https://piri.akcin.net/?outages=1) shows only the faults, and each cable’s card gives the dates, the expected repair and the sources. The records come from [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), where a person checks each one.
 
 - **1.3.1, January 2, 2027.** Country profiles outside Africa read properly again after 1.3.0 squeezed their stats table. Esc in a dialog no longer closes the card behind it, and a selected exchange now stands out from its data centers. On phones the first button reads "Search & explore" and network links keep the profile in view. Satellites are visible in Day, with a colour key, and landslides have their own colour.

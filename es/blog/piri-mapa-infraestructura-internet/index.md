@@ -97,6 +97,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el [registro de cambios en GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md) (en inglés).
 
+- **1.4.1, 2 de enero de 2027.** Las averías de los cables ahora se actualizan cada 30 minutos, igual que los sismos y las tormentas.
+
 - **1.4.0, 2 de enero de 2027.** Las averías de los cables submarinos ya se ven en el mapa. Los cables afectados aparecen en rojo, o en ámbar discontinuo cuando la reparación está prevista o en marcha, con una marca donde está la avería. [Un solo botón](https://piri.akcin.net/?outages=1) deja a la vista solo las averías, y la ficha de cada cable incluye las fechas, la reparación prevista y las fuentes. Los registros vienen de [Submarine Cable Status](https://submarinecablestatus.com) (CC BY 4.0), donde una persona revisa cada uno.
 
 - **1.3.1, 2 de enero de 2027.** Los perfiles de países fuera de África vuelven a leerse bien, después de que la 1.3.0 apretara su tabla de datos. Pulsar Esc en un cuadro de diálogo ya no cierra la tarjeta de detrás, y el punto de intercambio seleccionado ahora se distingue de sus centros de datos. En el móvil, el primer botón dice "Buscar y explorar" y los enlaces a redes mantienen el perfil a la vista. Los satélites se ven en modo día, con una leyenda de colores, y los deslizamientos de tierra tienen color propio.
