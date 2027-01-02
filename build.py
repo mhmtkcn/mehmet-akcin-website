@@ -335,6 +335,7 @@ ARTICLE_CSS = """
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
   .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
   .prose figcaption { max-width: 54ch; }
+  .post-head time { white-space: nowrap; }
   .chart-scroll { overflow-x: auto; } .chart-scroll:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
   @media (max-width: 620px) { .chart-scroll > svg { width: 700px; max-width: none; } } .prose blockquote { text-wrap: pretty; }
   .prose p > strong:first-child + a:only-of-type { display: inline-block; padding-block: 2px; }
