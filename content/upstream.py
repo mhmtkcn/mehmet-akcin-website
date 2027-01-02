@@ -117,6 +117,15 @@ def summaries(data, lang):
         f"Outros {o} pull requests, incluindo rascunhos, aguardam revisão em {ore} repositórios. Só contam quando um mantenedor os incorpora.")
     return summary, pending
 
+def intro(data, lang):
+    """Homepage lead-in. The totals sit right below it, so it doesn't repeat them."""
+    stamp = long_date(date.fromisoformat(data["as_of"]), lang)
+    return t(lang,
+        f"Fixes I sent to other people’s projects, merged by their maintainers. Updated daily from public GitHub records, last on {stamp}.",
+        f"Başka ekiplerin projelerine gönderdiğim ve proje sorumlularının kabul ettiği düzeltmeler. Açık GitHub kayıtlarından her gün güncelleniyor, son güncelleme {stamp}.",
+        f"Arreglos que envié a proyectos de otros equipos y que sus mantenedores integraron. Se actualiza a diario con datos públicos de GitHub, la última vez el {stamp}.",
+        f"Correções que enviei para projetos de outras equipes e que os mantenedores incorporaram. Atualizado todos os dias com dados públicos do GitHub, a última vez em {stamp}.")
+
 # ---------------------------------------------------------------- curated records
 def curated_cards(section):
     """Read the reviewed, translated cards (name, description, per-PR text) from the page."""
@@ -316,7 +325,7 @@ def review_list(data, lang, curated=None):
             + "".join(f"<li>{html.escape(n)}</li>" for n in names) + "</ul></aside>")
 
 def apply(page, data, lang):
-    summary, pending = summaries(data, lang)
+    _, pending = summaries(data, lang)
     start = page.index('<section id="contributions">')
     end = page.index("</section>", start)
     section = page[start:end]
@@ -332,5 +341,5 @@ def apply(page, data, lang):
         review = review.replace('class="gh-repo gh-review"', 'class="gh-repo gh-review gh-wide"', 1)
     visual = ('<div class="gh">' + stats(data, lang) + calendar(data, lang)
               + '<div class="gh-repos">' + "".join(cards) + review + "</div></div>")
-    section = section[:body_start].replace("%%UPSTREAM_SUMMARY%%", html.escape(summary)) + visual + links
+    section = section[:body_start].replace("%%UPSTREAM_SUMMARY%%", html.escape(intro(data, lang))) + visual + links
     return page[:start] + section + page[end:]

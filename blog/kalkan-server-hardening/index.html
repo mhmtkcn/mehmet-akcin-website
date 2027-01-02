@@ -151,17 +151,19 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="/assets/site.0bc1c86540.css">
+<link rel="stylesheet" href="/assets/site.6a64693723.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 36px 0 18px; }
-  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); } .crumbs a:hover { color: var(--signal); }
   .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
-  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 53ch; }
   .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
   .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
   .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
+  .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
   .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
@@ -176,7 +178,7 @@
   .toc { position: sticky; top: 84px; font-size: 15px; }
   .toc .k { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
-  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a { display: block; padding: 6px 0 6px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
   .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
   .sharebar a, .sharebar button { font-family: var(--mono); font-size: 13px; padding: 6px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
@@ -221,7 +223,7 @@
 .post-visual figcaption{font-size:21px;font-weight:700;margin-bottom:14px;color:var(--ink)}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
 .visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius: var(--r);min-width:0;padding:12px}
-.visual-step summary,.visual-choice summary{cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.visual-step summary,.visual-choice summary{min-height:24px;cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
 .visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
 .visual-step p{margin:8px 0 0;font-size:15px;color:var(--muted)}
@@ -388,7 +390,7 @@ sudo ./kalkan audit</code></pre>
     <span>© 2027 Mehmet Akcin</span>
     <span class="flinks"><a href="/blog/">Blog</a> <a href="/tools/">Tools</a> <a href="/topics/">Technical topics</a> <a href="/speaker/">Invite me to speak</a> <a href="/feed.xml">RSS</a></span>
     <span><a href="/privacy/">Privacy</a></span>
-    <span class="buildinfo">updated <time datetime="2027-01-01T23:34+00:00">2027-01-01 23:34 UTC</time>, v1.259</span>
+    <span class="buildinfo">updated <time datetime="2027-01-01T23:39+00:00">2027-01-01 23:39 UTC</time>, v1.260</span>
   </div>
 </footer>
 <script>var DAY="Day",NIGHT="Night",COPIED="Link copied";

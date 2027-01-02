@@ -101,17 +101,19 @@
   }
 }
 </script>
-<link rel="stylesheet" href="/assets/site.0bc1c86540.css">
+<link rel="stylesheet" href="/assets/site.6a64693723.css">
 <style>
   .crumbs { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 36px 0 18px; }
-  .crumbs a { color: var(--muted); } .crumbs a:hover { color: var(--signal); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); } .crumbs a:hover { color: var(--signal); }
   .post-head h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 16px; font-weight: 700; }
-  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+  .post-head .dek { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); margin: 0 0 22px; max-width: 53ch; }
   .byline { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); flex-wrap: wrap; }
   .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--signal); padding: 1px; }
   .byline b { color: var(--ink); font-weight: 500; font-family: var(--body); font-size: 15px; }
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
+  .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
   .prose p { margin: 0 0 18px; }
   .prose ul, .prose ol { padding-left: 22px; margin: 0 0 20px; } .prose li { margin: 0 0 10px; }
@@ -126,7 +128,7 @@
   .toc { position: sticky; top: 84px; font-size: 15px; }
   .toc .k { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .toc ol { list-style: none; padding: 0; margin: 0 0 22px; border-left: 1px solid var(--line); }
-  .toc li a { display: block; padding: 5px 0 5px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
+  .toc li a { display: block; padding: 6px 0 6px 14px; color: var(--muted); margin-left: -1px; border-left: 2px solid transparent; line-height: 1.35; }
   .toc li a:hover, .toc li a.on { color: var(--ink); border-left-color: var(--signal); text-decoration: none; }
   .sharebar { display: flex; flex-wrap: wrap; gap: 8px; }
   .sharebar a, .sharebar button { font-family: var(--mono); font-size: 13px; padding: 6px 10px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
@@ -167,9 +169,9 @@
 .profile{margin:auto;max-width:850px;padding-block:clamp(32px,6vw,78px);overflow-wrap:anywhere}
 .profile h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:1.08;margin:0 0 .35em}
 .profile h2{font-size:1.45rem;line-height:1.22;margin:.2em 0 .5em}
-.profile .deck{font-size:1.2rem;max-width:64ch;margin:0 0 2rem;color:var(--muted)}
+.profile .deck{font-size:1.2rem;max-width:53ch;margin:0 0 2rem;color:var(--muted)}
 .profile .entry{border-top:1px solid var(--line);padding:1.4rem 0}
-.profile .entry p{max-width:68ch;margin:.6em 0}
+.profile .entry p,#downstream-adoption>p{max-width:54ch}.profile .entry p{margin:.6em 0}
 .profile .entry a,.profile nav a{text-decoration:underline;text-underline-offset:4px}
 .profile .cta,.profile nav{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:16px}
 .profile nav{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.94rem}
@@ -180,8 +182,9 @@
 .profile .pat{padding:0;list-style:none}
 .profile .pat li{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .profile .pat .yr{margin-left:auto}
-.profile .pat .note{flex-basis:100%;max-width:68ch;color:var(--muted)}
+.profile .pat .note{flex-basis:100%;max-width:54ch;color:var(--muted)}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
+.profile .gh-more{padding:0;border-top:0}
 .profile summary{cursor:pointer;font-weight:700}
 .profile blockquote{margin:0 0 2.4rem;padding:0;font-size:clamp(1.9rem,4.4vw,3rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:var(--ink);max-width:22ch;text-wrap:balance}
 .profile blockquote::before{content:"“";display:block;height:.55em;color:var(--signal);font-size:1.6em;line-height:1}
@@ -259,7 +262,7 @@
     <span>© 2027 Mehmet Akcin</span>
     <span class="flinks"><a href="/tr/blog/">Blog</a> <a href="/tr/tools/">Araçlar</a> <a href="/tr/topics/">Teknik konular</a> <a href="/tr/speaker/">Konuşmaya davet edin</a> <a href="/tr/feed.xml">RSS</a></span>
     <span><a href="/tr/gizlilik/">Gizlilik</a></span>
-    <span class="buildinfo">güncellendi <time datetime="2027-01-01T23:34+00:00">2027-01-01 23:34 UTC</time>, v1.259</span>
+    <span class="buildinfo">güncellendi <time datetime="2027-01-01T23:39+00:00">2027-01-01 23:39 UTC</time>, v1.260</span>
   </div>
 </footer>
 <script>var DAY="G\u00fcnd\u00fcz",NIGHT="Gece",COPIED="Ba\u011flant\u0131 kopyaland\u0131";

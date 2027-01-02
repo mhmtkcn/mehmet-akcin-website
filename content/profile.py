@@ -18,9 +18,9 @@ CSS = """
 .profile{margin:auto;max-width:850px;padding-block:clamp(32px,6vw,78px);overflow-wrap:anywhere}
 .profile h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.04em;line-height:1.08;margin:0 0 .35em}
 .profile h2{font-size:1.45rem;line-height:1.22;margin:.2em 0 .5em}
-.profile .deck{font-size:1.2rem;max-width:64ch;margin:0 0 2rem;color:var(--muted)}
+.profile .deck{font-size:1.2rem;max-width:53ch;margin:0 0 2rem;color:var(--muted)}
 .profile .entry{border-top:1px solid var(--line);padding:1.4rem 0}
-.profile .entry p{max-width:68ch;margin:.6em 0}
+.profile .entry p,#downstream-adoption>p{max-width:54ch}.profile .entry p{margin:.6em 0}
 .profile .entry a,.profile nav a{text-decoration:underline;text-underline-offset:4px}
 .profile .cta,.profile nav{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:16px}
 .profile nav{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.94rem}
@@ -31,8 +31,9 @@ CSS = """
 .profile .pat{padding:0;list-style:none}
 .profile .pat li{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
 .profile .pat .yr{margin-left:auto}
-.profile .pat .note{flex-basis:100%;max-width:68ch;color:var(--muted)}
+.profile .pat .note{flex-basis:100%;max-width:54ch;color:var(--muted)}
 .profile details{padding:1em 0;border-top:1px solid var(--line)}
+.profile .gh-more{padding:0;border-top:0}
 .profile summary{cursor:pointer;font-weight:700}
 .profile blockquote{margin:0 0 2.4rem;padding:0;font-size:clamp(1.9rem,4.4vw,3rem);font-weight:600;line-height:1.12;letter-spacing:-.03em;color:var(--ink);max-width:22ch;text-wrap:balance}
 .profile blockquote::before{content:"“";display:block;height:.55em;color:var(--signal);font-size:1.6em;line-height:1}

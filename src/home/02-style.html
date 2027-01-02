@@ -141,6 +141,8 @@
 
   footer { padding: 72px 0 56px; font-size: 13px; color: var(--dim); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 22px; }
+  .topic-links li a, .srcs li a, .archive p > a, .archive header > a, .profile p > a:only-child, .topic-page p > a:only-child { display: inline-block; padding-block: 2px; }
+  .flinks { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
   footer a { display: inline-flex; align-items: center; min-height: 24px; color: var(--muted); }
   .buildinfo { font-family: var(--mono); font-size: 13px; color: var(--dim); }
 
@@ -586,6 +588,7 @@
   .founder .why p:first-child { margin-top:0 }
   .founder .why .quote { padding-left:18px; border-left:3px solid var(--signal); margin-top:24px }
   .founder .why .more { margin-top:20px }
+  .founder .why .more a, .alltools a, #patents p a, .allposts-row a { display:inline-flex; align-items:center; min-height:24px }
   .quick-tools { margin-top:0 }
   .quick-tools .try { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .map-tool { display:flex; flex-direction:column; align-items:flex-start; padding:22px }
@@ -646,7 +649,6 @@
   .quick-tools .tlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 26px; border-bottom: 1px solid var(--line); }
   .quick-tools .trow:last-child { border-bottom: 0; }
   .allposts-row { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-  .flinks { display: inline-flex; flex-wrap: wrap; gap: 6px 18px; }
   @media (max-width: 760px) {
     .hero-more { grid-template-columns: minmax(0, 1fr); }
     .founder > .card:not(.why) { border-left: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
