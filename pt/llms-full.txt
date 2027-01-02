@@ -1542,6 +1542,8 @@ O nome vem de Piri Reis, almirante e cartógrafo otomano. O mapa-múndi dele, de
 
 Aqui estão as três últimas versões. Todas as anteriores estão no registro de mudanças no GitHub (em inglês).
 
+- 1.4.8, 2 de janeiro de 2027. O botão Voltar retorna ao ponto do mapa em que você estava. Os links copiados também guardam a visualização, os fenômenos naturais e os satélites, e os links com filtros já abrem na lista de resultados. A busca reconhece mais formas de escrever o nome de um país, e “aws” encontra a Amazon. A visualização de relevo mostra as cadeias de montanhas, e cada falha informa a que distância foi registrada.
+
 - 1.4.7, 2 de janeiro de 2027. Clique no logo do piri para voltar ao mapa completo, sem filtros e sem nada selecionado.
 
 - 1.4.6, 2 de janeiro de 2027. Apenas manutenção: as ferramentas usadas para gerar e testar o piri foram atualizadas. Nada muda no mapa.

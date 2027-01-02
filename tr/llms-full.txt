@@ -1542,6 +1542,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi GitHub’daki değişiklik günlüğünde (İngilizce).
 
+- 1.4.8, 2 Ocak 2027. Geri düğmesi artık haritada kaldığınız yere dönüyor. Kopyalanan bağlantılar görünümü, doğal afetleri ve uyduları da içeriyor; filtreli bağlantılar doğrudan eşleşen sonuçlarla açılıyor. Arama, ülke adlarının farklı yazılışlarını tanıyor ve “aws” yazınca Amazon çıkıyor. Arazi görünümünde sıradağlar seçiliyor, arızalarda bildirilen uzaklık da yazıyor.
+
 - 1.4.7, 2 Ocak 2027. piri logosuna tıklayınca haritanın tamamına dönüyorsunuz, seçimler ve filtreler de temizleniyor.
 
 - 1.4.6, 2 Ocak 2027. Yalnızca bakım: piri’yi derleyip test eden araçlar güncellendi. Haritada değişen bir şey yok.

@@ -1542,6 +1542,8 @@ El nombre viene de Piri Reis, almirante y cartógrafo otomano. Su mapamundi de 1
 
 Aquí están las tres últimas versiones. Todas las anteriores están en el registro de cambios en GitHub (en inglés).
 
+- 1.4.8, 2 de enero de 2027. El botón Atrás vuelve al punto del mapa donde estabas. Los enlaces copiados guardan también la vista, los fenómenos naturales y los satélites, y los enlaces con filtros se abren con la lista de resultados. El buscador reconoce más formas de escribir un país, y «aws» encuentra Amazon. La vista de relieve muestra las cordilleras, y cada avería indica a qué distancia se notificó.
+
 - 1.4.7, 2 de enero de 2027. Al pulsar el logo de piri vuelves al mapa completo, sin filtros ni nada seleccionado.
 
 - 1.4.6, 2 de enero de 2027. Solo mantenimiento: se actualizaron las herramientas con las que se genera y se prueba piri. El mapa no cambia.
