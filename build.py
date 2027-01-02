@@ -334,6 +334,9 @@ ARTICLE_CSS = """
   .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; margin-top: 34px; }
   .prose { font-size: 17px; line-height: 1.75; max-width: 72ch; }
   .prose > :is(p, ul, ol, h2, h3, blockquote) { max-width: 54ch; }
+  .prose figcaption { max-width: 54ch; }
+  .chart-scroll { overflow-x: auto; } .chart-scroll:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  @media (max-width: 620px) { .chart-scroll > svg { width: 700px; max-width: none; } } .prose blockquote { text-wrap: pretty; }
   .prose p > strong:first-child + a:only-of-type { display: inline-block; padding-block: 2px; }
   .post .prose > h2:first-child + ul { max-width: none; } .prose > h2:first-child + ul > li { max-width: 54ch; }
   .prose h2 { font-family: var(--display); font-size: 28px; letter-spacing: -.5px; margin: 46px 0 12px; line-height: 1.2; scroll-margin-top: 80px; }
@@ -391,7 +394,7 @@ POST_CSS = """
   .post .pbtn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); box-shadow: 0 8px 20px -10px var(--signal); }
   .post .pbtn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .post .prose h2 { font-family: var(--body); font-weight: 700; letter-spacing: -.6px; }
-  .post .prose > h2:first-child + ul { border-radius: 5px; border-color: var(--line); border-left: 3px solid var(--signal); background: var(--panel); box-shadow: none; }
+  .post .prose > h2:first-child + ul { border-radius: 5px; border-color: var(--line); background: var(--panel); box-shadow: none; }
   .post .srcs { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 20px 22px 12px; }
   .post .cta-end { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 18px 20px; justify-content: space-between; }
   .post .cta-end .btn.primary { background: var(--signal); border-color: transparent; color: var(--on-signal); }
@@ -592,8 +595,8 @@ VISUAL_CSS = """
 .photo figcaption{margin-top:10px;font-size:15px;line-height:1.5;color:var(--muted)}
 .post-visual{margin:24px 0 30px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius: var(--r);background:var(--panel);box-shadow:var(--shadow);font-size:15px;line-height:1.5}
 .post-visual figcaption{font-size:21px;font-weight:700;margin-bottom:14px;color:var(--ink)}
-.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
-.visual-step{border:1px solid var(--line);background:var(--panel-2);border-radius: var(--r);min-width:0;padding:12px}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:4px 22px}
+.visual-step{border-top:1px solid var(--line);min-width:0;padding:12px 0}
 .visual-step summary,.visual-choice summary{min-height:24px;cursor:pointer;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
 .visual-step summary:focus-visible,.visual-choice summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .visual-step .step-number{font-family:var(--mono);color:var(--signal);display:block;font-size:13px;margin-bottom:6px}
