@@ -1542,6 +1542,8 @@ Adını Osmanlı amirali ve haritacısı Piri Reis’ten alıyor. 1513 tarihli d
 
 Son üç sürüm aşağıda. Öncekilerin hepsi GitHub’daki değişiklik günlüğünde (İngilizce).
 
+- 1.4.5, 2 Ocak 2027. Arama artık ülkeleri “Turkey” ya da “Brasil” gibi farklı adlarıyla da buluyor. Filtreler neyi gösterdiğini açıkça yazıyor, filtreli bağlantılar haritayı doğru bölgede açıyor. Depremlerin ve diğer doğa olaylarının artık kendi simgeleri var, kablo arızalarıyla karışmıyor.
+
 - 1.4.4, 2 Ocak 2027. Filtreler artık sayfa yenilenince kaybolmuyor, paylaştığınız bağlantıda da yer alıyor. Tablette arıza görünümü doğrudan arızalara gidiyor, gündüz modunda seçili kablo çok daha rahat seçiliyor.
 
 - 1.4.3, 2 Ocak 2027. Menüye yeni bir bölüm eklendi: piri sürümlerini artık RSS okuyucunuzdan takip edebilirsiniz.

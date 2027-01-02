@@ -746,6 +746,7 @@ sudo ./kalkan audit</code></pre>
 <h2>Qué ha cambiado</h2>
 <p>Aquí están las tres últimas versiones. Todas las anteriores están en el <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de cambios en GitHub</a> (en inglés).</p>
 <ul>
+<li><b>1.4.5, 2 de enero de 2027.</b> El buscador ya reconoce los países por sus otros nombres, como «Brasil» o «Turkey». Los filtros indican qué se está mostrando y los enlaces filtrados abren el mapa en la zona correcta. Los terremotos y demás fenómenos naturales tienen símbolos propios y ya no se confunden con averías de cables.</li>
 <li><b>1.4.4, 2 de enero de 2027.</b> Los filtros ya no se pierden al recargar la página y se incluyen en el enlace que compartes. En tabletas, la vista de averías va directa a ellas, y en modo día el cable seleccionado se distingue mucho mejor.</li>
 <li><b>1.4.3, 2 de enero de 2027.</b> El menú tiene una nueva sección con un feed de las versiones de piri, para seguir las novedades desde tu lector de feeds.</li>
 <li><b>1.4.2, 2 de enero de 2027.</b> Las averías ahora son más fiables de leer: al pasar por un marcador aparece el cable correcto, cada ficha dice cuándo se actualizó el registro y un borde discontinuo avisa de que la posición es aproximada. Los cables sin averías también lo indican, y el rojo queda reservado para las averías. Además, el mapa se usa mejor con el teclado y con letra grande.</li>
