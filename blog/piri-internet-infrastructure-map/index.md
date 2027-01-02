@@ -95,6 +95,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
 
+- **1.3.0, January 2, 2027.** Picking something outside a highlighted country or network now clears the highlight, instead of greying out what you picked. On phones, shared network links open on the profile, and the menu bar has the piri name and a search button. Searching a company such as "Equinix" lists it near the top. There are keyboard shortcuts (press ?), a "Reset map" link, calmer satellites and landing stations, fading of other cables when one is picked, map controls that follow Night, and a friendlier page-not-found page.
+
 - **1.2.1, January 2, 2027.** Buttons and search boxes have clearly visible outlines in both Day and Night. Refresh and Sign in moved to the footer, as "Reload data" next to the data date and a sign-in link that says the map works without an account. Network and country profiles show which list is open, cable cards are shorter, and hazard options are listed in order.
 
 - **1.2.0, January 2, 2027.** Search finds countries now: type "Brazil" or "BR" and press Enter to see its data centers, exchanges and cables. Results are grouped by type, and rows with the same name show the city or route that tells them apart. There is one search box instead of two. A shared link to something that is no longer in the data says so instead of just showing the world map. On phones, picking something lowers the menu so more of the map stays visible, with a handle to raise it again.
