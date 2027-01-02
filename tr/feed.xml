@@ -746,6 +746,7 @@ sudo ./kalkan audit</code></pre>
 <h2>Neler değişti?</h2>
 <p>Son üç sürüm aşağıda. Öncekilerin hepsi <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">GitHub’daki değişiklik günlüğünde</a> (İngilizce).</p>
 <ul>
+<li><b>1.4.7, 2 Ocak 2027.</b> piri logosuna tıklayınca haritanın tamamına dönüyorsunuz, seçimler ve filtreler de temizleniyor.</li>
 <li><b>1.4.6, 2 Ocak 2027.</b> Yalnızca bakım: piri’yi derleyip test eden araçlar güncellendi. Haritada değişen bir şey yok.</li>
 <li><b>1.4.5, 2 Ocak 2027.</b> Arama artık ülkeleri “Turkey” ya da “Brasil” gibi farklı adlarıyla da buluyor. Filtreler neyi gösterdiğini açıkça yazıyor, filtreli bağlantılar haritayı doğru bölgede açıyor. Depremlerin ve diğer doğa olaylarının artık kendi simgeleri var, kablo arızalarıyla karışmıyor.</li>
 <li><b>1.4.4, 2 Ocak 2027.</b> Filtreler artık sayfa yenilenince kaybolmuyor, paylaştığınız bağlantıda da yer alıyor. Tablette arıza görünümü doğrudan arızalara gidiyor, gündüz modunda seçili kablo çok daha rahat seçiliyor.</li>

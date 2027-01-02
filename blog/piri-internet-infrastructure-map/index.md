@@ -97,6 +97,8 @@ The name comes from Piri Reis, the Ottoman admiral and mapmaker. His world map o
 
 The last three releases are below. Every earlier one is in the [full changelog on GitHub](https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md).
 
+- **1.4.7, January 2, 2027.** Click the piri logo to go back to the whole map, with selections and filters cleared.
+
 - **1.4.6, January 2, 2027.** Maintenance only: the tools that build and test piri are up to date. Nothing changes on the map.
 
 - **1.4.5, January 2, 2027.** Searching for “Turkey” or “Brasil” now finds the country. Filters say what they are showing, and a filtered link opens on the right part of the map. Earthquakes and other hazards have their own symbols, so they no longer look like cable faults.

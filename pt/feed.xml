@@ -746,6 +746,7 @@ sudo ./kalkan audit</code></pre>
 <h2>O que mudou</h2>
 <p>Aqui estão as três últimas versões. Todas as anteriores estão no <a href="https://github.com/mhmtkcn/piri/blob/main/CHANGELOG.md">registro de mudanças no GitHub</a> (em inglês).</p>
 <ul>
+<li><b>1.4.7, 2 de janeiro de 2027.</b> Clique no logo do piri para voltar ao mapa completo, sem filtros e sem nada selecionado.</li>
 <li><b>1.4.6, 2 de janeiro de 2027.</b> Apenas manutenção: as ferramentas usadas para gerar e testar o piri foram atualizadas. Nada muda no mapa.</li>
 <li><b>1.4.5, 2 de janeiro de 2027.</b> A busca agora reconhece os países por outros nomes, como “Brasil” ou “Turkey”. Os filtros dizem o que está sendo mostrado, e um link com filtro já abre o mapa na região certa. Terremotos e outros fenômenos naturais ganharam símbolos próprios e não se confundem mais com falhas em cabos.</li>
 <li><b>1.4.4, 2 de janeiro de 2027.</b> Os filtros não se perdem mais ao recarregar a página e vão junto no link que você compartilha. Em tablets, a visão de falhas vai direto até elas, e no modo dia ficou bem mais fácil ver o cabo selecionado.</li>
